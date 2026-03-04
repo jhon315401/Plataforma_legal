@@ -1,0 +1,247 @@
+<!-- Declara el documento como HTML5 para que el navegador use el modo estándar-->
+<!DOCTYPE html>
+<!--
+    ================================================
+    ARCHIVO: base.html
+    PROYECTO: Legalis
+    TIPO:Plantilla base (Layout Maestro)
+    
+    FUNCION:
+    Este archivo define la estructura general del sitio web:
+    - Encabezado
+    - Menú
+    - Contenido dinamico
+    - Pie de pagina
+    
+    Usa jinja2 junto con flask para que otras paginas
+    hereden esta estructura sin repetir codigo
+    
+    En términos simples: es el "esquleto del sistema"
+    ================================================
+-->
+<!--Etiqueta raiz del documento HTML. Defien el idioma principal del contenido (español).-->
+<html lang="es">
+
+    <!-- Cabecera del documento: contiene metadatos , titulo, estilos y configuracion general de la pagina-->
+    <head>
+
+        <!-- =============================== CONFIGURACION DEL DOCUMENTO===========================-->
+
+        <!-- Define la codificacion de caracteres. Permite usar tildes, ñ y simbolo sin errores. -->
+        <meta charset="UTF-8">
+
+        <!-- Configura la visualizacion responsive: adapta el ancho al dispositivo y evita zoom inicial -->
+        <meta name="viewport" content="width=davice-width, initial-scale=1.0">
+
+        <!-- afine la favicon del sistema Lealis.
+                - rel="icon": Indica que es el icono del sitio.
+                - usa url_for de Flask para apuntar al logo ubicado en /static/img/logo/logo.svg. Garatizando una ruta correcta en cualquie entorno.
+        -->
+        <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo/logo.svg') }}">
+
+        <!-- Titulo dinamico de la pestaña. Usa un bloque de jinja para que cada pagina defina su nombre manteniendo la marca de legalis-->
+        <title> {%block titulo_pestaña %} Base {%endblock %} - Legalis </title>
+
+        <!-- Vincula la hoja de estilos principal usando url_foor de Flask para generar la ruta correcta al archivo estatico -->
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+
+
+        <!--Cierre de la cabecera del documento. A partir de aqui inicia el contenido visible del sitio-->
+    </head>
+
+    <!-- Cuerpo del documento: Contiene todo el contenido visible e interactivo del sistema legalis-->
+    <body>
+
+        <!--Encabezado principal del sitio. Contiene logo, navegacion y elementos superiores del sistema legalis-->
+        <header class="encabezado-principal">
+
+            <!--Contenedor estructural de la zona de navegacion. Agrupa logo, menu y accesos del encabezado -->
+            <div class="contenedor-navegacion">
+
+                <!-- Bloque de identidad visual del sitio. Contiene el logo y nombre del sistema Legalis -->
+                <div class="bloque-logo">
+
+                <!-- Etiqueta <a> (anchor) que crea un enñace de navegacion. Atributos:
+                    - href="/": define la ruta de destino (pagina principal de Legalis).
+                    - aria-label= Ir al inicio de Legalis": Descripccion accesible Para lectores de pantalla.
+                    Puede incluir ademas: targer (pestaña) rel (seguridad/SEO), title (tooltip), dowload (descarga).
+                    Este enlace normalmente envuelve el logo para permitir volver al inicio del sistema -->
+                    <a href="/" aria-label="Ir al inicio de Legalis" title="Ir al inicio">
+                        
+                        <!-- Etiqueta <img> qeue inserta el logo del sistema Legalis. Atributos:
+                            - src: ruta dinamica generada con url_for hacia el archivo SVG del logo en static/img/logo.
+                            - alt: texto alternativo para accesibilidad y SEO ("logo de Legalis")
+                            - class: Clase CSS para controlar tamaño y estilo del logo.
+                            El logo normalmente va dentro de un <a> para permitir navegacion al inicio
+                        -->
+                        <img
+                            src="{{ url_for('static' , filename='img/logo/logo.svg') }}"
+                            alt="Logo de Legalis"
+                            class="imagen-logo"
+                        >
+
+                        <!-- Etiqueta <span> que muestra el nombre del sistema ("Legalis") justo al logo.
+                            Se usa como texto de marca y estabiliza mediante la clase CSS "texto-marca
+                            para controlar tipografia, tamaño y color sin romper el flujo del layout"
+                        -->
+                        <span class="texto-marca"> Legalis </span>
+                    
+                    <!-- Cierre del enlace <a> que envuelve el logo y el texto de marca, finalizando la zona clickeable hacia el inicio de Legalis -->
+                    </a>
+                    
+                <!-- Cierre del contenedor del bloque de logo e identidad visual -->
+                </div>
+                
+                <!-- Etiqueta <nav> que define la seccion de navegacion principal. La clase "menu-visitante" Identifica el menu mostrado a usuarios no autenticados
+                permitiendo aplicar estilos y logica diferenciada dentro del sistema Leagalis.-->
+                <nav class="menu-visitante">
+
+                    <!-- Enlace del menu principal hacia la seccion "Tienda". Atributos y logica:
+                        - href"/": dirige a la ruta principal (vista inicio de flask)
+                        - class="enlace-,menu": clase base de estilo del menu.
+                        - {% if request, endpoint == 'inicio' %}activo{% endif %}: Logica jinja que agrega la clase "activo" Cuando la vista actial coincide con 'inicio' , resaltado visualmente la opcion seleccionada. Esto permite mostrar al usuario en que seccion del sistema Legalis se encuentra.
+                    -->
+                    <a href="/" class="enlace-menu {% if request.endpoint == 'inicio' %}activo {% endif %}">Tienda</a>
+
+                    <!-- Enlace del menú principal hacia la seccion "Preguntas Frecuentes". Atributos y logica: 
+                        -href="/preguntas": dirige a la ruta del modulo FAQ de Legalis
+                        -class="Enlace-menu": clase base de estilo comun del menu.
+                        -{% if request.endpoint == 'preguntas' %}activo {% endif %}: logica jinja que añade la clase "activo"cuando la vista actual corresponde a preguntas, resaltanado visualmete la opcion activa.
+                        Permite al usuario identificar en que seccion del sistema se encuentra.
+                    -->
+                    <a href="/preguntas" class="enlace-menu {% if request.endpoint == 'preguntas'%}activo{% endif %}"> Preguntas Frecuentes </a>
+
+                    <!-- Enlace del menu principal haci la seccion institucional "quienes somos".
+                        - href= "/nosotros": dirige a la vista nosotros del sistema Legalis
+                        - class="enlace-menu": clase base de estilos de menu.
+                        - {% if request.endpoint == 'nosotros' %}activo{% endif %}: agrega la clase "activo" cuando
+                        la vista actual es "nosotros", resaltando la opcion seleccionada.Permite identificar visualemten la seccion activa del sistema.
+                    -->
+                    <a href="/nosotros" class="enlace-menu {% if request.endpoint == 'nosotros' %}activo{% endif %}">Quienes somos</a>
+
+                <!-- Cierre de la seccion de navegacion principal del menu de visitantes-->
+                </nav>
+
+                <!-- Contenedor de la zona de acceso de usuarios. Agrupa los elementos relacionados con registro e ingreso dentro del encabeazado del sistema de lagalis
+                -->
+                <div class="zona-acceso">
+
+                    <!-- Enlace de la zona de acceso que dirige al formulario de regitro de usuarios.
+                        -href="/registro":apunta a la vista de creacion de cuenta.
+                        -class="enlace-menu": clase base de estilos del header.
+                        - {% if request.endpoint == 'registro' %}activo{% endif %}: agrega la clase "activo" cuando la pagina actual correponde al endpoint "registro", resaltando el enlace.
+                        forma parte del modulo de autenticacion del sistema Legalis.
+                        -->
+                        <a href="/registro" class="enlace-menu {% if request.endpoint == 'registro' %}activo{% endif %}">Registrarse</a>
+
+                        <!-- Enalce de la zona de acceso que dirige a la vista de inicio de sesion(login)
+                            -href="/ingreso": apunta al endpoint de autenticacion de usuarios
+                            -class="enlace-menu": clade de estilosde header.
+                            -{% if request.endopoint == 'ingreso'%}activo{% endif %}: agrega la clase "activo" cuando la pagina actual corresponde al endpoint "ingreso", resaltando visualmente el enlace.
+                            Forma parte del modulo de control de acceso del sistema legalis.
+                            -->
+                            <a href="/ingreso" class="enlace-menu {% if request.endpoint == 'ingreso' %}activo{% endif %}">Ingresar</a>
+
+                <!-- Cierre del contenedo de la zona de acceso de usuarios del encabezado -->
+                </div>
+
+            <!-- cierre del encabezado principal de navegacion del encabezado-->
+            </div>
+
+        <!-- Cierre del encabezado principal del sitio Legalis -->
+        </header>
+
+        <!-- Separador horizontal que delimita el encabezado del contenido principal del sistema-->
+        <hr>
+
+        <!-- =========================CONTENIDO PRINCIPAL============================= -->
+        
+        <!-- Contenedor semantico principal del documento. Aqui se renderiza el contenido dinamico de cada vista del sistema Legalis(tienda, formularios,paginas informaticas, etc.). La clase "seccion principal" controla el layout , espacidado y comportamiento visual
+        -->
+        <main class="seccion-principal">
+
+            <!-- Bloque dinamico de jinja2 para inyeccion de contenido, Las plantillas hijas que extienden de este archivo reemplazan este bloque con su propio contenido, permitiendo reutilizr la estructura base del sistema Legalis. -->
+            {% block contenido %}
+
+                <!-- Bloque de contenido provisional dentro del bloque dinamico principal. Funciona como placeholder mientras se implementa la logica real de la tienda
+                - text-aling: center: centra el contenido
+                - color:#888: aplica un tono gris para indicar que informativo.
+                Incluye un titulo (h2) y un parrafo descriptivo de orientacion.
+                -->
+                <div style="text-align: center; color: #888;">
+
+                    <h2>Estructura Maestra de Legalis</h2>
+                    <p>El contenido de la tienda se cargar aqui en las proximas guias de aprendizaje.</p>
+
+                </div>
+
+            <!-- Cierre del bloque dinamico de jinja denominado "contenido". Marca el final de la seccion que sera reemplazada por las plantillas hijas que extienden la estructura base del sistema Legalis. -->
+            {% endblock %}
+
+            <!-- Cierre del contenedor semantico principal donde se renderisa el contenido dinamico-->
+        </main>
+
+        <!-- Separador horizontal que delimita el contenido principal del pie de pagina del sistema -->
+        <hr>
+
+        <!-- ====================PIE DE PAGINA========================= -->
+        <!-- Contenedor semantico del pie de pagina del sistema Legalis. Incluye informacion instuticiona, legal y enlaces secundarios. La clase "pie-Pagina" controla la presentacion visual footer.
+        -->
+        <footer class="pie-pagina">
+
+            <!-- Contenedor interno del pie de pagina. Agrupa y organiza los elementos del footer del sistema Legalis, permitiendo controlar ancho, alineacion y diseño responsivo mediante CSS.
+            -->
+            <div class="contenedor-footer">
+
+                <!-- Bloque de derechos de autor de pie de pagina. Contiene la informacion legal de titularidad y proteccion del sistema Legalis. La clase "copyright" controla el estilo del texto institucional.-->
+                <div class="copyright">
+
+                    <!-- Parrafo de derechos de autor del sistema.
+                        -&copy;: entidad HTML  que muestra el simbolo @.
+                        -2026: año de referencia de la proteccion.
+                        -Legalis: titulas de los derechos.
+                        -"Todos los derechos reservados": declaracion legal de protecion del contenido.
+                        -->
+                        <p>&copy; 2026 Legalis. Todos los derechos reservados.</p>
+
+                    </div>
+
+                    <!-- Contenedor de enlaces legales del pie de pagina. Agrupa acceso a politicos, terminos, avisos legales y otra informacion juridica relevante del sistema Legalis. La clase "enalces-legales" controla la presentacion y distribucion visual.
+                    -->
+                    <div class="enlaces-legales">
+
+                        <!--Enlace a la Politica de privacidad de Legalis. Permite al usuario consultar el tratamiento de datos personales, derechos, deberes y condiciones de proteccion de informacion. incluye aria-label para accesibiliadad y mejor navegacion con lectores de pantalla.El atributo href define la ruta condiciones de proteccion de informacion. Incluye aria.label para accesibilidad y mejor navegacion con lectores de pantalla.El atributo href define la ruta interna del sistema.
+                        -->
+                        <a href="/politica-privacidad" aria-label="Ver politica de privacidad de Legalis ">Politica de privacidad</a>
+                        <!-- Enlace a los Terminos y condiciones de Legalis. Define el marco contractual del uso de la plataforma. Incluye aria-label para accesibilidad y mejor navegacion con lectores de pantalla. El atributo href señala la ruta interna del sistema.
+                        -->
+                        <a href="/terminos-condiciones" aria-label="Ver terminos y condiciones de Legalis">Terminos y condiciones</a>
+
+                    <!-- Cierre del contenedor de enlaces legales del footer. Finaliza el bloque que agrupa los accesos a politicas y terminos del sistema legalis.
+                    -->
+                    </div>
+
+                    <!-- contenedor de contacto y soporte del pie de pagina. Agrupa los anales oficionales de atencion al usuario de Legalis, como correos, enlaces de ayuda o informacion instutocional. La clase "contacto-soporte" controla su presentacion visual.
+                    -->
+                    <div class="contacto-soporte">
+
+                        <!-- Parrafo de informacionde atencion al usuario (PQR). Muestra el canal oficial de soporte de Legalis para peticiones, quejas y reclamos. El correo se resalta con <strong> para mejorar la visibilidad del dato de contacto.
+                        -->
+                        <p>Atencion al usuario (PQR): <strong>soporte@legalis.com</strong></p>
+                    
+                    <!-- Cierre de contenedor de contacto y soporte del footer. Finaliza el bloque que representa los canales oficiales de atencion al usuario del sistema legalis.
+                    -->
+                    </div>
+
+                <!--cierre del contenedor principal del footer. Finaliza la agrupacion de los modulos: copyright, enlaces legales y contacto-soporte del sistema Legalis-->
+                </div>
+
+            <!--Cierre del elemento semantico <footer>. Marca el final del pie de pagina que contiene informacion legal, institutcional y de sopor del sistema Legalis-->
+        </footer>
+
+    <!-- Cierre del elemento <body>. Fializa todo el contenido visible e interactivo del documento HTML de la plataforma legalis-->
+    </body>
+
+<!-- Cierre del elemento raiz <html>. marca el final completo del documento HTML que estructura
+la interfaz base del sistema legalis. -->
+</html>

@@ -1,17 +1,21 @@
-#Importamos la herramienta Flask para habilitar funciones de servidor web
+# ======================================================
+# Archivo: app.py
+# Proyecto: Legalis
+# Descripccion: Punto de entrada de la aplicacion flask.
+# ======================================================
+
 from flask import Flask,render_template
 
-#Creamos la aplicacaion principal (instancia del motor web)
-#'__name__'indica que el servidor se ejecutara desde este archivo
+# Inicializacion de la aplicacion
 app = Flask (__name__)
 
-#Definimos la ruta raiz o pagina o pagiana de inicio con el simbolo '/'
-@app.route('/')
+@app.route('/') #Defin una ruta web en flask y la asocia a una funcion que atendera las peticiones a esa URL.
 def inicio():
-    #Esta funcion devuelve el mesnaje que el ciudadano vera en su navegaor
-    return render_template('index.html')
+    """Ruta principal del sistema Legalis.
+    Temporalmete renderiza la plantilla base para auditar
+    menú y footer antes de integrar la tienda."""
 
-# Bloque de seguridad para iniciar el servidor
+    return render_template('base.html')
 if __name__== '__main__':
-#Activamos el modo debug para redactar errores y refrescar cambios automaticamente
+# Arranque del servidor en modo desarrollo
     app.run(debug=True)

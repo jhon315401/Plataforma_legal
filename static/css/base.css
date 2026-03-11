@@ -1,0 +1,650 @@
+/*==================================================================*/
+/* 1. RESET Y CUERPO
+/*==================================================================*/
+
+/* El selector universal * permite definir propiedades CSS que adectan a tosdos los elementos del documento(margenes, padidng, box-sizing, fuente, etc.) asegurando consistencia en el diesñeo  y base para los estilos globales.*/
+/* Selecciona todos los elementos de la pagina y aplica estilos globales */
+* {
+
+    /*Resetea los márgenes por defecto que aplican los navegadores a cada elemento, garantizando que el diseño tenga un control total sobre el espacidado y se vea consistente en todas las secicones.*/
+    /* Elimina el margen predeterminado de todos los elementos para evitar espacios no deseados */
+    margin: 0;
+
+    /*Resetea los espacios internos por defecto de los elementos HTML, permitiendo que el diseño y la maquetacion sean consistentes y totalmente controlados mediante CSS.*/
+    /*Elimina el relleno interno (padding) predeterminado de todos los elementos */
+    padding: 0;
+
+    /*Hace que el tamaño total de un elemento (width y height) considere el padding y el border , facilitando el cálculo de dimensiones y evitando que los elementos se desborden del contenedor, lo que simplifica la maquetacion responsiva*/
+    /* Establece que el ancho y alto de los elementos incluya el padding y el borde */
+    /* Garantiza que el padding no aumente el tamaño total */
+    box-sizing: border-box;
+
+/*Finaliza la declaracion del selector*, asegurando que las propiedades margin :0;, padding: 0; y box-sizing: border-box; se apliquen de manera global y consistente en toda la pagina.*/
+/* Cierra el bloque del selector universal que aplica estilos globales a todos los elementos */
+}
+
+/*Permite definir propiedades que afecten a todo el contenido visible de la pagina, como tipodgrafia, color de fondo, margenes generales o comportamientos del layout, asegurando coherencia en el diseño principal.*/
+/* Seleccion el elemento <body> para aplicar estilos globales de fondo, fuente y diseño general de la pagina */
+body {
+
+    /*Especifica la tipogrfia principal para todo el contenido del <body>, priorizando fuentes nativas del sistema para mejorar rendimiento y legalibilidad, y proporcionando alternativas en caso de que la fuente principal no este disponibles no este disponibl. Esto Garantia coherencia visual en distintos dispositivos y navegadores . */
+    /*Define la familia tipografia del body, usando fuentes del sistema y alternativas web para asegurar consistencia visual */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto , Helvetica, Arial, sans-serif, "Apple color Emoji", "Segoe UI Emoji";
+
+    /*Define el fondo principal de la pagina, proporcionando contraste con los elementos de contenido y contribuyendo a una apariencia uniforme y limpia en todo el sitio web.*/
+    /* Establece el color de fondo del body con un tono gris muy claro*/
+    background-color: #f5f5f7;
+
+    /*Establece el color por defecto del texto en la pagina, asegurando buen contraste en fondo (#F5F5F7) y faciliteando la lectura para todos los usuarios./*
+    /*Define e lcolor de texto principa del body,  un gris oscuro para mejorar la legibilibidad */
+    color: #333333;
+
+    /*Convierte el <body> en un contenedor flexible, habilitando alineacion, distribucion de espacio y ordenamiento de los elementos hijos con propiedades de flexbox, lo que facilita el diseño responsivo y la estructura dinamica de la pagina. */
+    /* Aplica aun contenedor flexible al body, permitiendo organizar los elementos hijos en filas o columnas de manera flexible */
+    /* Flexbox para empuja el footer al fondo si hay poco contenido */
+    display: flex;
+
+    /* Configura el contenedor flexible (display: felx) para que sus elementos hijos se alineen verticalmente, de arriba hacia abajo, facilitando la organizacion de secciones como encabezado, contenido principal y piede pagina de forma ordenada y responsiva.*/
+    /* Establece que los elementos hijos del body se dispongan en una columa vertical */
+    flex-direction: column;
+
+    /*Garantiza que el <bddy> siempre ocupe al menos toda la altura visible de la pantalla, evitando que el contenido quede demasiado pequeño en pantallas grandes permitiendo un diseño que se expanda correctamente en layout de columna flexible*/
+    /* Establece una altura minima para el body igual al 100% de la altura de la ventana del navegador */
+    min-height: 100vh;
+
+/*finaliza la definicion de estilos para el <body>, asegurando que todas las reglas como font- family, backgorund-color, color , display: flex, flex- direction:  column y min-height se apliquen correctamente a la pagina. */
+/* Cierra el bloque de estilos de body, aplicando las propiedades de tipografia, fondo y layout general */
+}
+
+/* ===========================================================*/
+/* 2. ENCABEZADO (HEADER) - DISEÑO FLEXIBLE                   */
+/*============================================================*/
+
+/*permite definidr propiedadades de diseño(como fondo, margenes, alineacion o tipografia) para la seccion principal de envabezado , asegurando que destaque viusalmente y mantenga coherencia con el resto del layout. */
+/* Selecciona el contenedor con la clase encabezado-Principal para aplicar estilos especificos al encabezado de la pagina */
+.encabezado-principal {
+
+    /*Proporciona un fondo limpio y neutro al encabezado, asegurando contraste con el texto y otros elementos  visuales, y contribuyendo a una apariencia profesional y clara del sitio web.*/
+    /*Establece un color de fonodo blanco para el encabezado principal*/
+    background-color: #FFFFFF;
+
+    /*Crea una delimitacion visual entre el encabezado y el resto de la pagina, mejorando la jerarquia de contenido y facilitando la percepcion estructural del layout.*/
+    /*Agrega una linea de borde inferior gris claro al enceabezado para separar visualemente esta seccion del contenido */
+    border-bottom: 1px solid #e5e5e5;
+
+    /*Garantiza que el encabezado mantenga un tamaño suficiente para mostrar su contenido correctamente, independiente del contenido interno, asegurando consistencia visual y buen espaciado en la pagina.*/
+    /*Define una altura minima de 60 pixeles para el encabezado principal */
+    min-height: 60px;
+
+    /*Asegura que el contenido del encabezado tenga espacio interno suficiente en la parte superior e inferior, mejorando la legabilidad y la separacion visual de otros elementos de la pagina.*/
+    /*Aplica una relleno vertical de 10 pixeles arriba y abajo del encabezado, sin agregar espacio lateral */
+    padding: 10px 0;
+
+    /*Permite organizar los elementos internos del encabezado (como logo, menu o botones) de manera flexible, facilitando alineacion, distribucion de espacio y diseño responsivo dentro de la barra superior.*/
+    /* Convierte el encabezado principal en un contenedor flexible para alinear sus elementos hijos horizontal o verticalmente */
+    display: flex;
+
+    /*Garantiza que los elementos del encabezado (logo, menu, iconos) se centren verticalmente dentro del contenendor flex, mejorando la estatica y la uniformidad visual de layout.*/
+    /* Alinea verticalmente al centro todos los elementos hijos dentro del contenedor flexible dela encabezado*/
+    align-items: center;
+
+    /*Permite que el encabezado se "pegue" al topo viewport mientra el usuario se desplaza, manteniendo accesibles elementos importantes como el menu o el logo sin ocupar espacio fijo absolut. */
+    /*Hace que el encabezado permanezca visible en la parte superior de la pagina al hacer scroll */
+    position: sticky;
+
+    /*Especifica la posicion exacta donde comienza a "pegarse" el encabezado, asegurando que permanezca siempre visible en la parte superior mientras el usuario hace scroll.*/
+    /* Define que el encabezado se adhiera a la parte superior de la ventana del navegador cuando se utuliza position: sticky*/
+    top: 0;
+
+    /*Garantiza que el encabezado permanezca visible sobre otros elementos superpuestos, evitando que se esconda detras de secciones , menus desplegables u otros componentes del layout.*/
+    /* Asigna un indice de apilamiento alto al encabezado para que se muestre por encima de otros elementos de la pagina */
+    z-index: 1000;
+
+/*finaliza la definicion de estilos de .encabezado-principal, asegurando que todas las reglas de diseño y posicionamiento se apliquen correctamente al contenedor del encabezado.*/
+/* Cierra el bloque de estilos del encabezado principal, aplicando propiedades de fondo, altura, padding, flex y posicionamiento */
+}
+
+/*Permite aplicar estilos especificos al area que contiene el menú, enlaces y botones de navegacion, facilitando la alineacion, el espaciado y la organizacion de los elementos dentro del encabezado principal.*/
+/* Selecciona el contenedor que agrupa los elementos de navegacion dentro del encabezado */
+.contenedor-navegacion{
+
+    /*Garantiza que la barra de navegacion se extienda completamente dentro del encabezado, permitiendo que los elementos internos se distribuyen correctamente y ocupann todo el espacio horaizonta disponibles.*/
+    /* Establce que el cotenedor de navegacion ocupe el 100% del ancho disponible del encabezado.*/
+    width: 100%;
+
+    /*evita que el contenido se extienda demasiado en monitores greandes, aseguradno que la navegacion mantenga proporciones adecuadas, centrado y facil de leer, mejorando la estatica y la experiencia de usuario. */
+    /* limita el ancho maximo del contenedo de navegacion a 1100 pixeles para mantener una presentacion centrada y legible en pantalla grandes.*/
+    max-width: 1100px;
+
+    /*Aplica un margen automatico a los lados izquierdo y derecho, manteniendo el contenedor centrado en su espacio disponible, mientras que el margen superior e inferior se mantiene en 0, contribuyendo a un layout equilibrado y estético.*/
+    /* Centra horizontalmente el contenedor de navegacion dentro del encabezado */
+    margin: 0 auto;
+
+    /*Genera espacio interno entre los elementos de navegacion y los bordes del contenedor, mejorando la separacion visual y evitando que los enlaces o botnoes queden pegados a los extremos del encabezado.*/
+    /*Aplica un relleno horizontal de 40 pixeles a los lados izquierdo y derecho del contenedor de navegacion, sin agregar padding vertical */
+    padding: 0 40px;
+
+    /*Permite alinear y distribuir los elementos del menú (enlaces, botones, iconos) de manera horizontal, facilitando elcontol del espacio, alineacion y diseño responsivo dentro del encabezado. */
+    /*Convierte el contenedor de navegacion en un contenedor flexible para organizar sus elemento internos en fila */
+    display: flex;
+
+    /* coloca el primer elemento al inicio y el ultimo al final del contenedor, separando uniformememente los elementos intermedios. Este permite un diseño equilibrado y claro del menú
+    /* Distribuye los elementos hijos del contenedor de navegacion con el maximo espacio posible entre ellos*/
+    justify-content: space-between;
+
+    /*Garantiza que los enlaces, botones o iconos del menú se centren verticalmente dentro del contenedor flexible, mejorando la estética y la uniformidad del encabezado*/
+    /* Alinea verticcalmente al centro todos los elementos hijos dentro del contenerdor de navegacion*/
+    align-items: center;
+
+/*Finaiza la definicion de estilos de .contenerdor-navegacion, asegurano que todos los elementos del menú se presenten correctamente centrados, distribuidos y con espacio adecuado dentro del encabezado.*/
+/* Cierra el bloque de estilos del contenedro de navegacion, aplicando propiedades de flex, alienacion , distribucion y padding*/
+}
+
+/*LOGO Y MARCA*/
+
+/*Permite definir propiedades visuales o de interaccion (como color, tamaño, cursos, texto decorativo) especificamente para el enlace del logo, asegurando que se mantenga coherente con el diseño del encabezado y funciones correctamente como en la navegacion principal*/
+/* selecciona los enlaces dentro del bloque de logo para aplicarles estilos especificos */
+.bloque-logo a {
+
+    /*quita el estilo de subrayado que los navegadores aplican por defecto a los enlaces, proporcionado un diseño mas limpio y profesional para el logo, manteniendo su fucnion como enlace sin afectar la estatica.*/
+    /* Elimina el subrayado predeterminado de los enlaces dentro del bloque de logo*/
+    text-decoration: none;
+
+    /*Define un color consistente y visible para el enlace del logo, asegurando buen contraste con el fondo y mantenieno la legabilidad y coherencia visual del encabezado.*/
+    /* Establece el color negro para el texto del enlace del logo*/
+    color: #000000;
+
+    /*Permite alinear y distribuir los elementos hijos del enlace del logo horizontal o verticalmente, facilitando la alineacion de icono, imagenes o texto de forma oredenada dentro del bloque. */
+    /*Convierte el enlace del logo en un contenedor flexible para organizar posible elementos internos (como texto e imagen) */
+    display:flex;
+
+    /*Separa que cualquier contenido interno del logo (imagen, texto o iconos) se centre verticalmente manteniendo un diseño equilibrado y unifrome dentro del enccabezado.*/
+    /* Alinea verticalmente al centro los elementos hijos dentro del enlace del logo */
+    align-items: center;
+
+    /*Separa de manera uniforme los elementos internos del logo (por ejemplo, icono y texto) mejorando la legabilidad y la estatica sin necesidad de margenes individuales.*/
+    /* Establece un espacio de 10 pixeles entre los elementos hijos dentro del enlace del logo*/
+    gap: 10px;
+
+/*finaliza la definicion de estilos de .bloque-logo a, asegurando que el enlace del logo mantenga alineacion vertical, espacidado interno y un diseño limpio y consistente dentro del encabezado*/
+/* Cierra el bloque de estilos del enlace dentro del bloque de logo, aplicando propiedades de flex, alineacion y espaciado */
+}
+
+/* Permite definir propiedades visuales de la imagen del logo, como tamaño, margen o alineacion, asegurando que se integre correctaemente en el bloque del encabezado y mantenga coherencia con el diseño general */
+/* Selecciona la imagen del logo dentro del encabezado para aplicar estilos especificos */
+.imagen-logo{
+
+    /* contorla el tamaño de la imagen del logo, asegurando que sea proporciona y consistente dentro del encabezado, evitando que desborde o desalinee otro elementos de layout.*/
+    /* Establece la altura de la imagen del logo en 20 pixeles */
+    height: 20px;
+
+    /* Permite que la imagen del logo conserve sus proporciones naturales mientras se ajusta la altura, evitando deformaciones y asegurando un diseño visualmente armonioso en el encabezado */
+    /* Mantiene la proporcion original de la imagen del logo ajustando automaticamente el ancho segun la altura*/
+    width: auto;
+
+/* Finaliza la definicion de estilos de imagen-logo, garantizando que el logo se muestre correctamente, mantenga su proporcion y se alinee con el resto de elementos del encabezado. */
+/* Cierra el bloque de estilos de la imagen del logo, asegurando tamaño y proporcion correctos dentro del encabezado */
+}
+
+/* permite aplicar estilos especificos al texto de la marca, como fuente tamaño, color y espaciado, asegurando coherencia visual con el logo y manteniendo la legibilidad dentro del encabezado */
+/* Selecciona el elemento de texto que acompaña al logo (nombre de la marca) dentro del encabezado */
+.texto-marca{
+
+    /*Hace que el texto del nombre de la marca destaque visualmente, aumentando su legabilidad y presencia dentro del encabezado y reformazando la identidad visual del sitio.*/
+    /* Aplica un estilo de fuente en negrita al texto de la marca */
+    font-weight: bold;
+
+    /*controla la proporcion y legabiliada del texto de la marca dentro del encabezado, asegurando que se vea claramente sin afectar la armonia del diseño general*/
+    /* Establece el tamaño de la fuente del texto de la marca en 1.1 rem ( */
+    font-size: 1.1rem;
+
+/*Finaliza la definicion de .texto-marca, gatantizando que el nombre de la marca se muestre correctamente con negrita y tamaño adecuado , manteniendo coherencia visual con el logo y la estructura del encabezado*/
+/* Cierra el bloque de estilos del texto de la marca, asegurando tamaño, peso y legabilidad dentro del encabezado */
+}
+
+/* ========================================================== */
+/*  3, NAVEGACION E INTERACCION                               */
+/* ========================================================== */
+
+/* Permite aplicar estilos compratidos a ambas secciones del encabezado, facilitanco la alineacion, distribucion y presentacion de los elementos de navegacion y control de acceso de manera uniforma. */
+/* Seleccion los contenedores de menu para visitantes y la zona de acceso (login/registro) dentro del encabezado */
+.menu-visitante, .zona-acceso {
+
+    /* Permite organizar los elementos internos (enlaces, botones , iconos) de manera horizontal o vertical, facilitando la alineacion, distribucion de espacio y diseño responsivo dentro del encabezado */
+    /* Convierte los contenedores de menú de visitantes y zona de acceso en contenedores flexibles */
+    display: flex;
+
+    /* Defines la separacion horizontal entre enlaces o botones dentro de los contenedores flexibles, mejorando la legibilidad, el orden visual y la experencia de navegacion. */
+    /* Establace un espacio uniforme de 30 pixeles entre los elementos hijos del menú y la zona de acceso. */
+    gap: 30px;
+
+/*Finaliza la definicion de estilos compratidos entre ambos contenedoresm asegurando alineación y separación uniforme de sus elementos dentro del encabezado */
+/* Cierra el bloque de estilos aplicado a .menu-visitante y .zona-acceso, consolidando su comportamiento flexible y espaciado */
+}
+
+/* Permite definir propiedades visuales y de interaccion (color,tamaño transicion, estado hover) para los enlaces del menú, asegurando coherencia estetica y una experiencia de usuario clara dentro de la barra de navegacion.*/
+/* Seleccion los enlaces del menú principal para aplicarles estilos especificos de navegacion */
+.enlace-menu {
+
+    /*Suprime la decoracion por defecto de los enlaces , logrando un diseño más limpio y profesional de la barra de navegación , sin afectar su funcionalidad interactiva */
+    /* Elimina el subrayado predeterminado de los enlaces de menú */
+    text-decoration: none;
+
+    /* Establce un tono neutro para los enlaces de navegación, manteniendo buena legibilidad y diferenciación visual frente a otros elementos del encabezado */
+    /* Define un color gris medio para los enlaces del menú */
+    color: #666666;
+
+    /* Define una tamamaño ligeramente menor al texto base para los enlaces de navegacion, manteniendo jerarquia visual legibilidad */
+    /* Establece el tamaño de la fuente de los enlaces del menú en 0.9 rem (~14.4px) */
+    font-size: 0.9rem;
+
+    /*Proporciona mayor presencia visua al texto del menú respecto al texto normal, manteniendo una apariencia equilibrada y profesiona sin ser tan fuerte como bold (700). */
+    /* Aplica un peso de fuente medio (500) a los enlaces del menú para destacarlos sin usar negrita completa */
+    font-weight: 500;
+
+    /*Elementos:
+    Trasition; es la propiedad principal (shorthand) que permite que los cambios en las propiedades CSS ocurran de forma gradual en luar de instantanea.
+    all: Es un valor que indica el navegador que todas las propiedades que cambien (como el color, el tamaño o el fondo) deben animarse.
+    0.2s: Define la duracion del efecto. En este caso. la transicion durara 0.2 segundos (200 milisegundos)
+    ease: Es la funcion de tiempo (timing fuction). Define una curava de velocidad donde la animacion comienza lento, se acelera en el medio y termina lento.
+    ;: operador de finalizacion de sentencia.*/
+    /* Suaviza los cambios de estilo 0.2 segundos para una navegacion mas fluida y organiza */
+    /* Su funcion es eliminar el cambio brisco entre estados. Actua como un motor de animacion que calcula los pasos intermedios entre el estado original y el nuevo (como el: hover), creando una sensacion de suavidad del usuario*/
+    transition: all 0.2s ease;
+
+    /* Finaliza la definicion de .enlace-menu, aplicando correctamente sus propiedades visuales e interactivas e interactivas dentro de la barra de navegacion. */
+    /* Cierre el bloque de estilos de los enclaces del menú */
+}
+
+/* ESTADO DINAMICO: Define el comportamiento visual de los enlaces del menú cuando el usuario interactua mediante el puntero(hover), mejorando la retroalimentiacion tatil-cisual de la interfaz. */
+/* Su funcion es detectar la interaccion del usuario para avisarle visualemente que el enlace es un objeto que pued pulsar (clic). */
+.enlace-menu:hover {
+
+    /* Elementos:
+    color: Es una propiedad CSS que define el tono cromatico del texto (frente) del elemento.
+    : (Dos puntos): Es el operador de asignacion que separa la propiedad del valor que le vamos a dar.
+    #000000: Es un valor hexadecimal que representa el color negro puro( la ausencia total de luz en el modelo RGB
+    ; (punto y coma): Es el finalizador de sentencia, indicando la intruccion para esa propiedad ha terminado*/
+    /* Establece el color del texto en negro absoluto para maximizar la legabilida */
+    /* Su funcion es cambiar el color de las letras a negro en el momento exacto en que el usuario pasa el mouse, logrando que el texto resalte visualmente sobre el fondo.*/
+    color: #000000;
+
+    /* Elementos:
+    font- weight: Es la propiedad de CSS encargada de controlar el grosor o peso de los trazos de las letras.
+    : (dos puntos): Actua como el operador de asignacion, vinculando la propiedad con su valor especifico.
+    600: Es el valor numerico que define el peso. En la escala tipografica, el 600 corresponde al estilo semi-bold (seminegrita).
+    ; (punto y coma): Es el finalizador de sentencia, indicando el navegador que la instruccion ha terminado y puede pasar a la siguiente.*/
+    /* Incrementa el grosor de la fuente a semi-bold (600) para enfatizar el enlace seleccionado */
+    /*Su funcion es aumentar el peso visual del texto de manera inmediata. Al hacer la letra mas gruesa, se crea un constraste fisico que ayuda al usuario a distinguir que opción del menú esta señalando sin necesidad de hacer clic todavia. */
+    font-weight: 600;
+
+/* Elemento:}: Se conoce como Llave de cierre, Es el simboo que marca el limite final de un grupo de instrucciones en CSS*/
+/* Fin de las reglas de estilo para el estado interactivo (hover)*/
+/* Su funcion es delimitar y finalizar el bloque de declaraciones. Actua como una "frontera " que le indica al navegador que las instrucciones para .enlace-menu:hover han terminado y que no debe aplicar las reglas siguientes a este selector.*/
+}
+
+/* Elementos: * .enlace-menu.activo: Es un Selector de Clase Compuesto (o encadenado). Indica que los estilos solo se aplicaran a elemtos que tengas ambas clases al mismo tiempoen el HTML (class="enlace-menu activo")*/
+/* {:Llave de apertura del bloque de declaración. */
+/* Define el estilo para el item del mnenú que representa la ubicacion actual del usuario*/
+/* Sirve para resaltar la seccion activa del sitio, ayudando al usuario a orientarse espacialmente dentro de la navegacion (Ubicacion actual).*/
+.enlace-menu.activo {
+
+    /* Elemento: Propuedad color (texto) y valor hexadecimal #000000 (negro). */
+    /* Asegura que el texto activo mantenga el contraste maximo en negro*/
+    /* Establece la identidad cormatica del elemento seleccionado para que destaque sobre los demás enlaces que podrian tener tonos mas claros.*/
+    color: #000000;
+
+    /* Elementos: Propiedad font-weight (paso de fuente) y valor 600 (semi-bold)*/
+    /* Aplica un grosor de fuente seminegrita para dar peso visual al estado activo */
+    /* Proporciona enfasis tipografico, Permitiendo que el ojo del usuario identifique la opcion activa mediante el grosor mediante el grosor de la letra y no solo por el color. */
+    font-weight: 600;
+
+    /* Elementos: Propiedad padding-bottom (espacio inferior) y valor de 4px*/
+    /* Espacio de seguridad entre el texto y el bode inferior decorativo */
+    /* Actua como un marcador de enfasis inferior. A diferencia de un subrayado comun, este borde es parte del modelo de caja y permite un diseño mas limpio y profesional*/
+    border-bottom: 2px solid #000000;
+
+    /* Elementos: Propiedad padding-bottom (espacio interno inferior) y valor de 4px */
+    /* Espaciado de seguridad entre el texto y el boede inferior decorativo */
+    /* Gestiona al aire visual del componente, Evita que el texto "toque" la linea del borde, mejorarndo la legibilidad y la estetica del diseño. */
+    padding-bottom: 4px;
+
+/* Elemento: Llave de cierre */
+/* Fin de la declaracion de estilos para el estado activo */
+/*Cierra el alcance de las reglas, asegurando que el resto de los estilos del archivo no se vean afectado por este bloque */
+}
+
+/* ================================================== */
+/* 4. SECCION PRINCIPAL Y FOOTER                      */
+/* ================================================== */
+
+/* Elemento: Selecetor de clase y apertura de bloque. */
+/* Define el contenedor maestro que organiza el contenido central del sitio*/
+/*Identifica y nombra el bloque de contenido principal para poder darle forma. */
+.seccion-principal {
+
+    /* Elemento: Propiedad de dimesion relativa. */
+    /* Instruye al contenedor para que use todo el ancho disponible de la pantalla */
+    /* Hace que laseccion sea fluida y se adapte a cualquier tamaño de pantalla (celular, table o PC) */
+    width:  100%;
+
+    /* Elemento: Limite dimensional superior. */
+    /* Establece un tipo de 1100 pixeles para que el contenido no se estire demasiado en monitores gigantes */
+    /*Pone un "freno" al crecimiento del diseño para mantener la elegancia y legibilidad. */
+    max-width: 1100px;
+
+    /* Elemento: Propiedad de altura minima. */
+    /* Garantiza que la seccion tenga al menos 400px de alto, incluso si tiene un poco de texto */
+    /* Evita que la pagina se vea "vacia" o colapsada si hay un poco de contenido */
+    min-height: 400px;
+
+    /* Elemento: prpopiedad de espaciado exterior automatizado. */
+    /* Centra el bloqeu entero horizontalmente dentro de la ventana del navegador */
+    /* Alinea automaticamente el contenido al centro de la pantalla. */
+    margin: 0 auto;
+
+    /* Elemento: Propiedad de espaciado interno. */
+    /* Crea un "colchon" de espacio adentro: 60px arriba/abajo y 40px a los lados */
+    /* Evita que el texto y las imagenes choquen contra los bordes del contenedor */
+    padding: 60px 40px;
+
+    /* Elemento: propiedad de flexibilidad (flexbox). */
+    /* Permite que esta seccion se estire para ocupar todo el espacio vertical sobrante */
+    /*Ayuda a que el pie de pagina (footer) se mantenga siempre al final de la pantalla. */
+    /* Ocupa el espacio disponible verticalmente */
+    flex: 1;
+
+    /* Elemento: propiedad de estilo visual. */
+    /* Aplica un color gris casi blanco para difereneciar suavemente el fondo */
+    /* Da un identidad visual limpia al area donde el usuario pasara mas tiempo leyendo.*/
+    background-color: #fafafa;
+
+/* Elemento: Delimitador de cierre. */
+/* Fin de la configuracion estructural de la seccion principal */
+/* Termina las instrucciones para este contenedor especifico. */
+}
+
+/* Elemento: Selector de clase y apertura de bloque. */
+/* Define el contenedor de cierre del sitio (footer). */
+/*Identifica el final de la para aplicarle estilos de cierre. */
+.pie-pagina {
+
+    /* Elemento: Propiedad de color de fondo con valor hexadecimal. */
+    /* Establece un fondo blanco puro para una estetica limpia */
+    /*Pinta el fondo  del área para que resalte o se integre con el diseño. */
+    background-color: #FFFFFF;
+
+    /* Elemento: Propiedad de borde superior (grosor, estilo y color). */
+    /* Crea una linea sutil de separacion con el contenido superior */
+    /*Funciona como un divisor visual para indicar donde termina el contenido y donde empiza el pie. */
+    border-top: 1px solid #e5e5e5;
+    
+    /* Elemento: prpiedad de espaciado interno (arriba/abajo e izquierda/derecha). */
+    /* Genera aire vertical de 25px sin afectar los laterales */
+    /*Da espacio comodo al texto o logos dentro del pie para que no se vean apretados */
+    padding: 25px 0;
+
+    /* Elemento: Propiedad de margen superior automatico. */
+    /* Empuja el pie de pagina hacia la bes si el contenido es corto */
+    /*Asegura que el pie de pagina siempre se quede abajo, incluso si la pagina tiene muy poca informacion */
+    margin-top: auto;
+
+/* Elemento:}: Es el Delimitador de cierre de bloque. infia al navegador que las instruccion para el selector .pie de pagina han finalizado. */
+/* Finalizacion del bloque de estilos del pie de pagina */
+/*Su funcion es encapular las declaraciones, estableciendo un limite fisico que evita que los estilos de pie de pagina se "filtren" o afecten a otros elementos que sigan en el archivo CSS. */
+}
+
+/* Elemento: Selector de clase CSS apunta el contenedor interno del pie de pagina y apertura de bloque.*/
+/* Define el area de contenido restringia y el modelo de diseño flexible para el footer */
+/*Sirve para agrupar y alinear los elementos (como el copyright y los enlaces legales) dentro de un espacio controlado. */
+.contenedor-footer {
+
+    /* Elemento: Propiedad de ancho maximo con valor de pixeles. */
+    /* Limita la expansion del contenido a 1100px para mantener la armonia visual en pantallas anchas */
+    /*Evita que la informacion del pie de pagina se disperse demasiado hacia los bordes en monitores grandes. */
+    max-width: 1100px;
+
+    /* Elemento: Propiedad de margen; 0 para arriba/abajo y auto para los lados.*/
+    /* Centra el contenedor horizontalmente dentro de su elemento padre (.pie-pagina)*/
+    /* Alinea el bloque al centro de la pantalla automaticamente. */
+    margin: 0 auto;
+
+    /* Elemento: Esaciado interno; 0 vertical y 40 px horizontal. */
+    /* Asegura una separacion de 40px con los bordes laterales en dispositivos moviles */
+    /*Crea un margen de seguridad interno para que el texto no toque las orillas de la pantalla */
+    padding: 0 40px;
+
+    /*Elemento: Activador del modelo de caja flexible (flexbox) */
+    /*Activa el modo flexblox para permitir la distribucion dinamica de los elementos hijos*/
+    /*Convierte el contenedor en una herramienta de organizacion inteligente que alinea sus elementos en fila */
+    display: flex;
+
+    /* Elementos: Prpiedad de alineacion en el eje pincipa.*/
+    /* Distribuye los elementos dejando el maximo espacio posible entre ellos (uno al inicio y otro al final) */
+    /* Empuja los elementos dejando el maximo espacio posible entre ellos (uno al inicio y otro al final) */
+    justify-content: space-between;
+
+    /* Elementos: propiedad de tamaño de fuente con unidad relativa (rem) */
+    /* Reduce el tamaño del texto para indicar que es informacion secundaria o legal */
+    /* Hace que la letra sea un poco mas pequeña que la del resto de la pagina para no distraer */
+    font-size: 0.8rem; /* 12.8px */
+
+    /* Elemento: Propiedad de color de texto con valor hexadecimal (gris medio). */
+    /* Aplica un tono gris para suavizar la jerarquia visual del texto en el footer */
+    /*Cambia el color del texto a un gris discreto, dandole un acabado masa elegante y profesional */
+    color: #666666;
+
+/* Elemento: Llave de cierre */
+/* Cierre de la configuracion del contenedor flexible del footer */
+/* Finaliza las instrucciones para esta clase. */
+}
+
+/* Elemento: Selector decendente que combina una Clase y una etiqueta HTML con apertura de bloque. */
+/* Selecciona especificamente todas las etiquetas de hipervinvulo (a) que residen dentro del contenedor '.enlaces-elegales'. */
+/* Define el alcance de los estilos para los links secundarios, separandolos visualemente del menu principal */
+.enlaces-legales a {
+
+    /* Elemento: propiedad de estilo tipografico con valo de anulacion */
+    /* Remueve la linea de subrayado que el navegador añade automaticamente a los enlaces por defecto.*/
+    /* limpia la estetica del texto para lograr un diseño mas minimalista y profesional en el pie de pagina */
+    text-decoration: none;
+
+    /* Elemento: propiedad de color de primer plano con valor hexadecimal. */
+    /* Asigna un tono gris neutro que disminuye la jerarquia visual en comparacion con el contenido principal */
+    /* Establece la identidad cromatica del texto legal para que sea legible pero discreto. */
+    color: #666666;
+
+    /* Elemento: Propiedad del modelo de caja para espaciado exterior izquierdo */
+    /* Inserta una separacion fisica de 20 pixeles a la izquierda de cada enlace en la lista. */
+    /* Genera "aire" o espacio en blanco entre los elementos para evitar que el texto se amontone horizontalmente. */
+    margin-left: 20px;
+
+    /*Elemento: Lllave de cierre o delimitador final */
+    /* Configura un suavizado de 0.2 segundos para cualquier cambio en las prpiedades del enlace(como el color). */
+    /* Crea una transicion organica que elimina los cambios bruscos, mejorando la experiencia del usuario */
+    transition: all 0.2s;
+
+/* Elemento: Llave de cierre o delimitador final. */
+/* Cieree de la configuracion de estilos especificos para los enlaces del area legal. */
+/* Finalza las instrucciones para este bloque, encapsulando las reglas de diseño */
+}
+
+/* Elemento: Selector descendente que combina una clase (.enlaces-legales) una etiqueta (a) y uns pseudo-clase de estado (:hover). */
+/* Define los cambios visuales que se activaran unicamente el usuario posicione al cursor sobre los enlaces del area legal */
+/* Actua como un detector de presencia que transdorma el diseño del link para confirmar que es un elemento interactivo */
+.enlaces-legales a:hover {
+
+    /* Elemento: Propiedad de color de texto con valor hexadecimal para negro absoluto (#000000) */
+    /* Sustituye el color gris base por un negro puro para generar un constraste maximo durante la intereaccion. */
+    /* Actua como un detector de presencia que transforma el diseño del link para confimar que es un elemento interactivo */
+    color: #000000;
+
+    /* Elemento: Propiedad de peso tipogrfico con valor numerico de enfasis (600 - semibold) */
+    /* Aumenta el grosor de los trazos de la fuente para proporcionar una resuesta tactil visual mas fuerte. */
+    /* Hace que la letra se vea mas gruesa, indicando visualmente que el enlace esta "seleccionado" antes de hcer clic. */
+    font-weight: 600;
+
+/* Elemento: Llave de cierre o delimitador final de bloqued. */
+/* Fianliza la declaracion de estilos par el estado interactivo de este grupo especifico de enlaces. */
+/* Cierra las instrucciones de este bloque para que no interfieren con el resto del archivo CSS */
+}
+
+/* ============================================ */
+/* 5. ADAPATACION PARA MOVIL (MEDIA QUERY)      */
+/* ============================================ */
+
+/* Elemento: regla de At-rule (@media) con condicion de ancho maximó*/
+/* Establce un punto de quiebre (breakpoint) Para que los estilos dentro de las llaves solo se apliquen en pantallas 768px de ancho o menos. */
+/* Es el interruptor que activa el "modo movil" Para que la web se vea vien en tabletas y celulares*/
+@media (max-width: 768px) {
+
+    /* Elemento: Selector de clase dentro de un contexto de consulta de medios (media query) */
+    /* Selecciona el contenedor del encabezado principal para modficar su estructura especificamente en dispositivos pequeños. */
+    /* Define el inicio de los ajustes visuales para la parte superior de la pagina en pantallas estrechas */
+    .encabezado-principal {
+        
+        /* Elemento: Propedad de espacidado interno (padding) con valores especificos para los cuatro lados, (arriba, derecha, abajo, izquierda) */
+        /* Reduce y ajusta los margenes internos (30px arriba 0 laterales, 20px abajo) para optimiar el espacio vertical en moviles.*/
+        /* Ajusta el "colchon" de espacio dentro del encabezado para que el logo o menú no se vean muy apretados o muy dispersos. */
+        padding: 30px 0 20px 0;
+
+        /* Elemento: Propiedad de dimension (height) con valor de calculo automatico. */
+        /* Anula cualquier altura fija previa, permitiendo que el contenedor se expanda segun el tamaño de su contenido interno. */
+        /* Permite que el encabezado crezca o se encoja de forma flexible segun lo que tenga adentro */
+        height: auto;
+
+    /* Elemento: Llave de cierre o delimitado final del bloque de declaracion. */
+    /* Finaliza las modificaciones de estilo para el encabezado principal ajustadas al punto de quiebre de 768px. */
+    /* Encapsula las reglas de diseño para que este componente, evitando errores de sintaxis en el archivos CSS */
+    }
+
+    /* Elemento: Selector de clase con apertura de bloque decorativo. */
+    /* Identifica el contenedor que agrupa los elementos de navegacion para redifinir su estructura en pantallas pequeñas. */
+    /* Inicia la configuracion para que el menú deje de ser horizontal y se adpate al espacio vertical de un celular. */
+    .contenedor-navegacion {
+
+        /* Elemento: Propiedad de direccion del flujo en el modelo flexbox. */
+        /* Cambia la orientacion de los elementos hijos (enlaces) de una fila (row) a una columna (column).*/
+        /* Aplica los elementos del menú uno debajo del otro para facilitar la lectura y el desplazamiento en moviles. */
+        flex-direction: column;
+
+        /* Elemento: Propiedad de espaciado entre elementos de un contenedor flexibles. */
+        /* Define una separacion constante de 15 pixeless entre cada item del menú sin necesidad de márgenes individuales. */
+        /* Crea una distancia uniforme entre los enlaces para evitar clics accidentales y mejorar la limpieza visual. */
+        gap: 15px;
+
+        /* Elemento: Propiedad de espaciado interno con valores para ejes vertical y horizontal. */
+        /* Aplica 0 pixeles de espacio arriba/aajo y 20 piexeles en los laterales del contenedor. */
+        /* Genera un margen de seguridad a los lados para que el texto no toque los bordes fisicos de la pantalla del teléfono.*/
+        padding: 0 20px;
+    
+    /* Elemento: Llave de cierre o delimitador final de bloque. */
+    /* Finaliza las intrucciones de diseño responsivo para el contenedor de navegacion. */
+    /* Cierra el bloque para que el navegador deje de aplicar estas reglas especificas a este elemento. */
+    }
+
+    /* Elemento: Selector de grupo (multiple) que afecta a las clses '.menu-visitante' y '.zona-acceso' con apertura de bloque */
+    /* Aplica las misamas reglas de diseño a dos secciones distintas simulataneamente para mantener la consistencia y reducir el codigo. */
+    /* Agrupa estos contenedores para que sus elementos internos se organicen de forma flexible en dispositivos con poco espacio. */
+    .menu-visitante, .zona-acceso{
+
+        /* Elemento: Propiedad de espaciado (gap) para contenedores flexibles */
+        /* Defines un margen de separacion de 15 pixeles entre los elementos hijos (botones o enlaces) del contenedor. */
+        /* Crea un espacio uniforme entre los componentes para que no se toquen, mejorando la legibilidad y la precision de los clics.*/
+        gap: 15px;
+    
+        /* Elemento: Propiedad de comportamiento de envoltura en modelo flexbox.*/
+        /* Instruye al nevegador para que, si los elementos no caben en una sola fila, se muevan automáticamente a la siguiente linea (multilínea). */
+        /* Evita que los botones se salgan de la pantalla, permitiendo que el diseño se "rompa" ordenamente hacia bajo cuando el espacui es poco. */
+        /* Permite quelos botones se bajen si no caben */
+        flex-wrap: wrap;
+
+        /* Elemento: Propiedad de alineacion del eje principal (horizontal por defecto)*/
+        /* Alinea todos los elementos internos exactamente en el centro del ancho del contenedor.*/
+        /* Garantiza que el contenido esté visualmente equilibrado y centrado, lo cual es vital para que la estetica en celulares */
+        justify-content: center;
+
+        /* Elemento: Propiedad de alineacion del eje principal (horizontal por defecto)*/
+        /* Alinea todos los elementos internos exactamente en el centro del ancho del contenedor.*/
+        /* Garantiza que el contenido esté visualmente equilibrado y centrado, lo cual es vital para que la estetica en celulares */
+    }
+    
+    /* Elemento: Selector de clase con apertura de bloque para entorno responsivo */
+    /* Comentario Tecnico: Refedine los límites del contenedor principal especificamente para el punto de quiebre(breakpoint) movil */
+    /* Actua como la "caja maestra" que protege el contenido, asegurando que se adapte al ancho de dispositvos pequeños. */
+    /* Contenedor de Contenido | Evita que la web se vea desproporcionada en celulares | Siempre usa nombres de clase descriptivos como este. */
+    .seccion-principal{
+
+        /* Elemento: Propiedad de espaciado interno (padding) con valores abreviados (Vertical y Horizontal) */
+        /* Reduce el relleno a 40px arriba/abajo y 20px a los lados para maximizar el área de lectura en pantallas estrechas. */
+        /* Gestiona el "colchon" interno del componente para evita que el texto choque con los bordes fisicos del teléfono */
+        /* Relleno Dinamico | es vital para legibilidad | Menos es más en pantallas pequeñas: prioriza el contenido sobre los espacios vacios. */
+        padding: 40px 20px; /* Reducimos margenes en movil */
+
+    /* Elemento: Lave de cierre o delimitador de bloque */
+    /* Finaliza las instrucciones de estilo responsvos para la seccion principal. */
+    /* Encapsula el comportamiento del sistema, evitando que estas reglas se filtren a otros componentes. */
+    /* Cierre de Sintaxis | Previene errores que pordrian "romper" todo el diseño del sitio | Mantén siempre en sangría (indentacíon) clara para no olvidar este cierre. */
+    }
+
+    /* Elemento: Selector de clase con apertura de bloque para diseño responsivo. */
+    /* Modifica la disposicion del pie de pagina para pantallas pequeñas dentro del punto de quiebre establecido. */
+    /* Actua como el nodo organizador que reorienta los elementos hijos del footer para visullizacion vertical. */
+    /* Selector de Estructura | Evita que el contenido se amontone horizontalmente | USen nombres que reflejen la jerarquia del sistema. */
+    .contenedor-footer{
+
+        /* Elemento: Propiedad de direccion de flujo en el modelo Flexbox. */
+        /* Comentario Tecnico: Cambia la orientacion de los elementos de una fila (row) a una columna (column) */
+        /* Apila los componentes del pie de pagina para optimizar el espacio en pantallas angostas.*/
+        /* eje de flujo | Es la base del diseño movil moderno para evitar desbordamientos | cambie a columna siempre que el ancho de pantalla sea meno a 768px. */
+        flex-direction: column;
+
+        /* Elemento: Propiedad de alineacion de texto y contenido en linea.*/
+        /* Comentario Tectnico: Centra todos los eleletnor de texto y componentes internos dentro de su caja contenedora. */
+        /* Equilibra visualemnte la interfaz en dispositivos moviles,donde el centrado mejora la lectura. */
+        /* Alineador de texto| Proporciona una estetica profesional y simretrica en celulares | Centrar el teto corto es una regla de oro en UX movil.*/
+        text-align: center;
+
+        /* Elemento: Propiedad de espaciado (guitter) entre elementors del contenedo flexible. */
+        /* Establece una separacion unofrme de 20 pixeles entre los elementos apilados. */
+        /* Crea una zona de respiro automaica que evita que los enlaces o texto se toquen entre si, */
+        /* Espaciador inteligente | Mejora la presicion tactil al separa botones y liks| Use 'gap' En lugar de margenes individuales para mantener un codigo limpio. */
+        gap: 20px;
+
+    /* Elemento: Llave de cierre o delimitador de bloque */
+    /* Finaliza las instrucciones de estilo responsivo para sección principal */
+    /* Encapsula el comportamiendo del sistema, evitando que estas reglas se filtren a otros componentes. */
+    /* Cierre de Sintaxi | Previene errores que podrian " romper" todo el diseño del sitio| Manten siempre sangri (indentacion) clara para no olvidar este cierre. */
+    }
+
+    /* Elemento: Selector descendetn que apunt a las etiquetas de enclakje (a) dentro de la clase .enlaces-legales con apertura de bloque.  */
+    /* Defines reglas especificas de espaciado y visualizacion para los links legales durante el estado responsivo. */
+    /* Actua como el filtro que permite modificar la apariencia de los enlaces de soporte sin afectar el menu principal */
+    /* Selector de Relacion | Asegura que el estilo sea quirurgico y no afecte otros links| siempre sea especifico con sus selectores para evitar " efecto cascada" no deseado. */
+    .enlaces-legales a{
+
+        /* Elemento: Propiedad de margen (shortband) para espacio exterior. */
+        /* Comentario Tecnico: Establece 0 pixeles de margen vertical y 10 pixeles horizontales para separar los enlaces entre si. */
+        /* Crea una zona de respiro lateral para que los textos legales no se vean amontonados en la fila. */
+        /* Espacio exterior | Evita el solapamiento visual en pantallas pequeñas |En moviles, use margenes horizontales moderados para no comprimir el texto. */
+        margin: 0 10px;
+
+        /* Elemento: Propiedad display con valor de flujo hibrido (inline-block) */
+
+        /* Permite que el elemento se compone como linea (para estar junto a otros) pero acepte dimensiones de bloque ( como margenes).*/
+
+        /* habilita la capacidad e aplicar espaciados verticales y horizontales precisos que el valor 'inline´ por defecto no permite. */
+        /* Modelo de caja hibrido | Es vital para que los links respeten los margenes y rellenos asignados | Uselo Cuando necesite que un link tenga "cuerpo" sin saltar de linea oblligatoriamente.*/
+        display: inline-block;
+
+    /* Elemento: Llave de cierre o delimitador final. */
+    /* Finaliza las instrucciones de diseño para los enlaces en el modo responsivo.*/
+    /* Cierra el bloque de instrucciones, devolviendo el control al flujo general del archivo CSS. */
+    /* Sello de bloque | Evita errores de lectura en el navegador que podrian anular todo el CSS | Mantenga siemprela simetria de llaves para un codigo profesional. */
+    }
+
+/* Elemento: Llave de cierre de la regla AT-rule (@media) */
+/* Finaliza el contenedor de consultas de medios (medi query) cerrando el bloque de instrucciones especificas para el punto de quiebre de 768px */
+/* Actua como el limite logico del entorno condicional, permitiendo que el navegador retome el procesamiento de estilos globales fuera de esta regla. */
+/* Cierre de At-rule | Evita errores fatales de sintaxis que invalidarian el resto de la hoja de estilos | verifique siempre que cada @media abierto tenga su pareja de cierre al final de la seccion responsiva. */
+}

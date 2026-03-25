@@ -1,1 +1,65 @@
-<h1>Bienvenido a la Tienda de documentos Legales</h1>
+
+<!-- Establece la herencia de plantillas en jinja2, perminitendo que este archivo se reutilice la estructura principa l y solo redefina los bloque necesarios (por ejemplo, contenido , titulo o estilos adicionales) -->
+<!-- Indica que esta plantilla hereda la estructura de base.html, reutilizando su diseño general(menú, puede de pagina y bloques definidos) -->
+{% extends "base.html" %}
+
+<!-- Sobreescribe el bloque titulo_pestaña de base.html para establece el nombre especifico de esta página (por ejemplo: inicio - Legalis). -->
+<!-- Define el titulo que se mostrara en la pestaña del navegador, reemplazando el bloque correspondiente en la plantilla base -->
+{%block titulo_pestaña %} inicio {% endblock %}
+
+<!-- Define la seccion central que será reemplazada o completada por la plantilla hija ,permitiendo insertar el contenido propio de la pagina sin alterar el menú, el pie de página sin alterar el menú, el pie de página ni la estructura general de base.html -->
+<!-- Indica el bloque principa de contenido de la pagina, donde se inyecta la informacion especifica de esta vista dentro de la plantilla base -->
+{%block contenido %}
+
+    <!-- Crea un contenedor semántico que organiza el contenido inicial de la vista (titulo, texto, buscado, etc.), facilitando el diseño con css y mejorando la accesibilidad y la estrucutura . -->
+    <!-- Define una seccion semantica llamada "bienvenida" para agurapar el contenido principal de introduccion de la pagina -->
+    <section class="bienvenida">
+
+        <!-- Define el titulo principal de la seccion (nivel jerarquico h1), mejorando la estructura semantica del documento, el posicionamientosed y la accesibilidad para lectores de pantalla. -->
+        <!-- Encabezado principal de la pagina que comunica la propuesta de valor del sitio -->
+        <h1> Documentos legales con validez juridica.</h1>
+
+        <!-- Proporciona informacion complementaria al titulo, aportando contexto al usuario y fortaleciendo el mensaje institucional dentro de la estructura semantica de la seccion. -->
+        
+        <!-- Parrafo descriptivo que complementa el encabezado principal y refuerza la propuesta de valor del servicio -->
+        <p> Plantilla redactadas por abogados expertos.</p>
+    
+    <!-- Define un bloque estructural que permite alinear, espaciar y diseñar el componente de busqueda dentro de la pagina, facilitando la maquetacion y la experiendia de usuario. -->
+    <!-- Contenedor que agrupa los elementos del buscador (campo de entrada y botones) para su organizacion y estilo con CSS -->
+    </section>
+
+    <!-- Define un bloque estructural que permite alinear, espaciar y diseñar el compoente de busqeuda dentro de la pagina, facilitando la maquetacion y la experiencia de uario -->
+    <!-- Contenedor que agrupa los elementos del buscado (campo de entrada y botones) para su organizacion y estilo con CSS -->
+    <div class="contenedor-busqueda"> 
+
+        <!-- crea un input de tipo texto estilizado  con la clase input-busqueda, mostrado un texto guia (placeholder) que orienta al usuario sobre que debe ingresar, mejorando la visibilidad del buscador-->
+        <!-- Campo de entrada de texto donde el usuario escribe el termino o tipo de tutela que desea buscar -->
+        <input type="text" class="input-busqueda" placeholder="Busque la tutela que requiere.">
+
+        <!-- Inserta una imagen SVG como icono del buscador, utilizando url_fort('static', ...) para generar correctamente la ruta del recurso y el atributo alt para mejorar accesibilidad y SEO.  -->
+        <!-- Muestra el iono de busqueda (lupa) cargadp desde la carpeta static mediante url_for, con texto alternatvio para accesibilidad -->
+        <img src="{{ url_for('static',filename='img/tienda/lupa.svg') }}" class="icono-lupa" alt="buscar">
+
+    <!-- finaliza el div que organiza visual y estructuralmente el buscador dentro de la página -->
+    <!-- Cierra el contenedro del componente e busqueda, delimitado el bloque que agrupa el input y el icono de la lupa -->
+    </div>
+    
+    <!-- Define un contenedor semantico destinado a agrupar controles de filtrado dentro de la estructura de la pagina-->
+    <!-- Inicia la seccion de filtros, donde se ubican opciones para refinar la busqueda de documentos legales -->
+    <section class="seccion-filtros">
+    
+    <!-- Finaliza el contenedor semantico seccion-filtros , delimitado correctamente el area destinada a los controles de filtrado dentro de la estuctura de la pagina -->
+    <!-- Cierra la seccion de filtros, indicando el fianl del bloque que contiene las opciones de refinamiento de busqueda -->
+    </section>
+
+    <!-- Agrupa los elementos que representa cada documento o tutela, permitiendo su organizacion, maquetacion y futura carga dianmica desde el backend o con javascript.-->
+    <!-- Contenedor principal donde se mostrara el listado dinamico de tutelas o documentos legales disponibles -->
+    <div class="listado-tutelas">
+
+    <!-- Finaliza el div que agrupa los elementos del listado, manteniendo una estructura HTML organizada y preparada para el renderizado dinamico. -->
+    <!-- Cierra el contenedor del listado de tutelas, delimitando el bloque donde se muestran los documnetos. -->
+    </div>
+
+    <!-- indica el cierre del bloque contenido, completando la herencia de la plantilla y devolviendo el control estrucutural a base.html. -->
+    <!-- Finaliza el bloque de contenido, cerrando la seccion que remplaza el bloque correspondiente en la plantilla base -->
+    {% endblock %}

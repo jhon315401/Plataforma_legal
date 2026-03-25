@@ -163,17 +163,6 @@
             <!-- Bloque dinamico de jinja2 para inyeccion de contenido, Las plantillas hijas que extienden de este archivo reemplazan este bloque con su propio contenido, permitiendo reutilizr la estructura base del sistema Legalis. -->
             {% block contenido %}
 
-                <!-- Bloque de contenido provisional dentro del bloque dinamico principal. Funciona como placeholder mientras se implementa la logica real de la tienda
-                - text-aling: center: centra el contenido
-                - color:#888: aplica un tono gris para indicar que informativo.
-                Incluye un titulo (h2) y un parrafo descriptivo de orientacion.
-                -->
-                <div style="text-align: center; color: #888;">
-
-                    <h2>Estructura Maestra de Legalis</h2>
-                    <p>El contenido de la tienda se cargar aqui en las proximas guias de aprendizaje.</p>
-
-                </div>
 
             <!-- Cierre del bloque dinamico de jinja denominado "contenido". Marca el final de la seccion que sera reemplazada por las plantillas hijas que extienden la estructura base del sistema Legalis. -->
             {% endblock %}

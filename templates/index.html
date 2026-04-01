@@ -7,6 +7,18 @@
 <!-- Define el titulo que se mostrara en la pestaña del navegador, reemplazando el bloque correspondiente en la plantilla base -->
 {%block titulo_pestaña %} inicio {% endblock %}
 
+<!-- Permite inyectar reglas de estilos propias de la vista actual, mateniendo separada la presentacion general definida en base.htnl -->
+<!-- inicia el bloque donde se pueden agregar estilos CSS especificos de esta pagina sin afectala plantilla -->
+{%block estilos_adicionales%}
+
+    <!-- Carga el archivos CSS especifico de esta vista utilizando url_for ('static', ...), lo que permite que flask construya la URL adecuada hacia los archivos estaticos, garantizando compatibilida y buena practica en la gestion de recursos.-->
+    <!-- Vincula la hoja de estilos tienda.css ubicada en la carpeta static/css mediante url_for para genera dinamicamente la ruta correcta -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tienda.css') }}">
+
+<!-- Finaliza un bloque de jinja (block) y señala hasta donde llega el conteido que reemplaza o complementa el definido en base.html, manteniendo la correcta herencia de plantillas. -->
+<!-- Cierra el bloque definido previmente, indicando el final de la seccion personalizable dentro de la plantilla -->
+{% endblock %}
+
 <!-- Define la seccion central que será reemplazada o completada por la plantilla hija ,permitiendo insertar el contenido propio de la pagina sin alterar el menú, el pie de página sin alterar el menú, el pie de página ni la estructura general de base.html -->
 <!-- Indica el bloque principa de contenido de la pagina, donde se inyecta la informacion especifica de esta vista dentro de la plantilla base -->
 {%block contenido %}

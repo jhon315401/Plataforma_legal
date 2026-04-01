@@ -1,0 +1,309 @@
+/* ====================================================== */
+/* ESTILOS ESPECIFICOS DE LA TIENDA LEGAL                 */
+/* ====================================================== */
+
+/* 1. Diseño de la bienvenida (Hero) */
+
+/* Elemento: Selector de clase con apertura de bloque */
+/* Comentario Tecnico: Idetifica el contenedor de la seccion de bienvenida(hero) para aplicar estilos de estructura inicial */
+/* Funcion Tecnica Corta: Establece el marco visual donde se presenta el mensaje principal de la tienda legal. */
+/* DICCIONARIO: Clase de contenedor | Es el primer elemento de impacto que ve el usuario al ingresar | Use nombre que describan claramente el proposito de la seccion */
+.bienvenida {
+
+    /* Elemento: Proepieda de alineacion de texto */
+    /* Comentario Tecnico: Centra horizontalmente todo el contenido tipografico y elementos en linea dentro del bloque */
+    /* Funcion Tecnica corta: Garantaiza un composision visual simetrica y equilibrada en el mensaje de apertura */
+    /* DICCIONARIO: Alienador de Texto | Mejora la jerarquia y lectura en secciones de encabezado | Evite centrar bloques de texto muy largos para no dificultar la lectura */
+    text-align: center;
+
+    /* Elemento: Propiedad de margen exterior inferior con unidad de medida relativa (rem) */
+    /* Comentario Tecnico: Genera un espacio de separacion de 3rem hacia abajo respecto al sigueiente compenente del sistema */
+    /* Funcion Tecnica corta: Proporciona "aire" visual entre la bienvenida y el buscado para evitar el hacinamiento de elementos */
+    /* DICCIONARIO: EScpaciado Externo | Es vital para que el diseño "Respire" y se sienta organizado | Prefiera unidades 'rem' sobre 'px' para garantiza que el diseño se escalable y accesible */
+    margin-bottom: 3rem;
+
+/* Elemento: Llave de cierre o delimitado final */
+/* Comentario Tecnico: concluye la definicion de reglas de estilo para el bloque de bienvenida */
+/* Funcion Tecnica Corta: Cierra el ambito de aplicacionde este selector, permitiendo que el navegador procese la siguiente regla */
+/* DICCIONARIO: Sello de bloque | Asegura la integridad tecnica del archivos CSS| Verifique siempre que cada apertura tenga su cierre para evitar errores de renderizado */
+}
+
+/* Elemento: Selector descendente que combina una clase (.bienvenida) y una etiqeuta HTML (h1) */
+/* Comentario Tecnica: Aplica reglas de estilo especificas al encabezado de primer nivel ubicado delntro del contenedor de bienvenida */
+/* Funcion Tecnica corta: Establece la jerarquia visual principal (titulo_maestro) de la pagina de la tienda legal. */
+/* DICCIONARIO: Selector de Titilo | Es el elemento de texto mas importante para el usuario y los buscadores | use un solo h1 por pagina para mantener un SEO óptimo y una estructura clara. */
+.bienvenida h1 {
+
+    /* Elemento: Propiedad de color de texto con valor hexadecimal */
+    /* Comentario Tecnico: Aplica un tono gris casi negro (#1d1d1f) para lograr un constraste profesional sin la dureza del negro puro */
+    /* Funcion Tecnico Corta: Define la identidad cromatica del titulo, mejorando la legibilidad sobre fondos claros */
+    /* DICCIONARIO: Contraste Visual | Un buen constraste es vital para la accesibilidad y reduce la fatiga visual | Verifique siempre que el color del texto resalte suficiente sobre el fondo. */
+    font-size: 2.5rem;
+
+    /* Elemento: Propiedad de color de texto con valor hexadecimal */
+    /* Comentario Tecnico: Aplica un totno gris casi negro (#1d1d1f) para lograr un contraste profesional sin la dureza del negro puro */
+    /* Funcion Tecnica Corta: Define la identidad cromatica del titulo, mejorando la legibilidad sobre fondos claros */
+    /* DICCIONARIO: Contraste Visual | Un Buen contraste es vital para la accesibilida y reduce la fatiga visual | Verifique siempre que el color del texto resalte suficientemente sobre el fondo.*/
+    color: #1d1d1f;
+
+    /* Elemento: Propiedad de margen exterior inferior con unidad rem*/
+    /* Comentario Tecnico: Genera un espacio de separacíon de 0.5 unidades hacia el elemnto que se encuentre debajo */
+    /* Funcion Tecnica Corta: Crea una realcion de proximidad equilibrada entre el titulo y el parrado descriptivo */
+    /* DICCIONARIO: Margen de Relacion | El espacio en blanco ayuda a separar ideas y mejorar la organizacion visual | Use margenes pequeños para elementos que estan logicamente conectados.*/
+    margin-bottom: 0.5rem;
+
+/* Elemento: Llave de cierre o delimitador final de bloque */
+/* Comentario Tecnico: Finaliza la declaracion de estilo para el elemento h1 dentro del contexto de bienvenida. */
+/* Funcion Tecnica Corta: Cierra  */
+/* DICCIONARIO: Sello de Bloque | Es indespensable para mantener la integridad tecnica del archivo CSS | Una indentacion correcta facilita la lectura y el mantenimiento del codigo a largo plazo. */
+}
+
+/* Elemento: Selector descendentes que combina una clase (.biencenida) y una etiqueta HTML (p) */
+/* Comentario Tecnico: Define las reglas de estilo para el parrafo descriptivo ubicado dentro de la seccion de bienvenida */
+/* Funcion Tecnica Corta: Establece la apariencia del texto de soporte que complemena el estilo principal. */
+/* DICCIONARIO: Selector de Parrafo | Permite diferencia el cuerpo de texto del titulo | Use selectores especificos para evitar cambios globales no deseados. */
+.bienvenido p {
+
+    /* Elemento: Propiedad de tamañao de fuente con unidad relativa rem */
+    /* Comentario Tecnico: ajusta el tamaño del texto a 1 unidad rem, equivalente generalmente al tamaño base del navegador (16px) */
+    /* Funcion Tecnica Corta: Garantiza una lebilidad óptima y proporcional para la lecturar de informacion secundaria. */
+    /* DICCIONARIO: Tamaño de cuerpo | Es la base de la accesibilida en lectura web | 1rem es el estandar recomendado para textos de parrafo */
+    font-size: 1rem;
+
+    /* Elemento: Propiedad de color de texto convalor hexadecimal */
+    /* Comentario Tecnico: Aplica un tono gris suave que genera un constraste de segundo nivel respecto al titulo */
+    /* Funcion Tecnica Corta: Reduce la intensidad visual del parrafo para guiar la atencion del usuario primero hacia el encabezado */
+    /* DICCIONARIO: Color de Contraste | Crea un jerarquia visual mediante la saturacion del color */
+    color: #86868b;
+
+/* Elemento: Llave de cierre o delimitador final del bloque */
+/* Comentario Tecnico: Concluye la declaracion de estilos para el parrafo de la seccion de bienvenida */
+/* Funcion Tecnica Corta: Cierra el ambito del selector, protefiendo la integridad estructural del archivo CSS. */
+/* DICCIONARIO: Cierre de sintaxis | Evita errores que podrian anular las reglas siguietes | Mantenga el codigo organizado para facilitar futuras actuliazaciones */
+}
+
+/* Elemento: Selector de clse con apertura de bloque.*/
+/* Comentario Tecnico: Define el contenedor maestro que agrupa los elementos del buscado de la tienda legal */
+/* Funcion Tecnico Corta: Establece el marco estructural para organizar el campo de entrada y el icono de busqueda. */
+/* DICCIONARIO: Nodo maestro de Busqueda | Permite agrupar compenentes relacionados en una solo bloque logico | Use nombres semanticos que faciliten la lectura de la estructura HTML. */
+.contenedor-busqueda {
+
+    /* Elemento: propiedad de posicionamiento con valor relativo. */
+    /* Comentario Tecnico: Crea un marco de referencia espacial para que los elementos hijos (como la lupa) se posicionen respecto a este contenedor */
+    /* Funcion Tecnica Corta: Sirve como eje coordenadas para que los elementos internos con posicion absoluta no se "escapen" del buscador. */
+    /* DICCIONARIO: Contexto de posicionamiento | Es el ancla necesaria par el uso de 'position:absolute' en elementos hijos | siempre declare 'relative' en el padre si los hijos requieren ubicacion precisa */
+    position: relative;
+
+    /* Elemento: Propiedad de diemsion de ancho fijo */
+    /* Comentario Tecnico: Establece una extension horizontal fija de 500 pixeles para el componente en la version de escritorio */
+    /* Funcion Tecnica Corta : Controla el tamaño del buscador para mantener la proporcion y el equilibrio estetico del diseño */
+    /* DICCIONARIO: Ancho Definido | Evita que el campo de busqueda se deforme o se estire demasiado en monitores grandes | en el diseño responsivo, este valor debe ajustarse mediante Media Queries */
+    width: 500px;
+
+    /* Elemento propiedad margen (shorthand) con cuatro valores de direccion*/
+    /*  Comentario Tecnico: Aplica 0 margen superior, centra horizontalmente el bloque (auto) y deja 40 pixeles de saparacion inferior */
+    /* Funcion Tecnica Corta: Ubica el buscador exactamente en el centro del eje horizontal y genera "aire" respecto a la seccion siguiente */
+    /* DICCIONARIO: Centrado por Margen| El valor 'auto' en los laterales es la tecnica estandar para centrar elementos de bloque | Mantenga margenes consistentes para preservar el ritmo visual. */
+    margin: 0 auto 40px auto;
+
+/* Elemento. Llave de cierre o delimitado final. */
+/* Comentario Tecnico: Finaliza la declaracion de reglas para el contenedor de busqueda del sistema*/
+/* Funcion Tecnica Corta: Cierra el ambito del selector , garantizando la integridad tecnica de la hoja de estilos.*/
+/* DICCIOARIO: Delimitador de Bloque | Previene errores de sintaxis que podrian invalidar el codigo CSS posterior | Verifique siempre la correspondencia de llaces en su editor. */
+}
+
+/* Elemento: Selector de clase para el campo de entrada (input) */
+/* Comentario Tecnico: Define los estilos visuales y de comportamiento del elemento donde el usario escribira sus consultas. */
+/* Funcion Tecnica Corta: Establece la apariencia del "campo de texto" dentro del sistema de busqueda. */
+/* DICCIONARIO: Clase de componente | Es la interfaz primaria de entrada de datos | Use nombre que indique la funcion especifica del elemento para facilitar el mantenimiento. */
+.input-busqueda {
+
+    /* Elemento: Propiedad de dimension de ancho relativo */
+    /* Comentario Tecnico: Ordena al input que ocupe el 100% del ancho disponible de su contenedor padre (.contenedor-busqueda) */
+    /* Funcion Tecnica Corta: Asegura que el buscador se estire completamente hasta los 500px definidos previamente */
+    /* DICCIONARIO: Ancho Fluido | Permite que el elemento se adapte automaticamente al tamaño del contenedor | Es fundamental para mantener la consistencia en el diseño responsivo */
+    width: 100%;
+
+    /* Elemento: Propiedad de dimension de altura fija */
+    /* Comentario Tecnico: Establece una altura vertical constante de 48 pixeles. */
+    /* Funcion Tecnica Corta: Define el "grosor" visual de la barra para que sea facil de ver y tocar */
+    /* DICCIONARIO: Altura controlada | Proporciona un area de interaccion comoda para el usuario | 48px es un estandar de accesibilida para evitar clics imprecisos*/
+    height: 48px;
+
+    /* Elemento: Propiedad espaciado interno (padding) a la izquierda.  */
+    /* Comentario Tecnico: Genera un espacio de 20 pixeles entre el borde izquierdo del input y el inicio del texto */
+    /* Funcion Tecnica Corta: Evita que el texto escrito por el usuario "choque" contra el borde del componente*/
+    /* DICCIONARIO: Sangria de texto | Mejora drasticamente la legibilidad y estetica del campo| Siempre deje un margen interno para que la lectura no se sienta sofocada.*/
+    padding-left: 20px;
+
+    /* Elemento: Propiedad de espaciado interno (padding) a la derecha */
+    /* Comentario tecnico: Reserva 50 pixeles de espacio libre en el extremo derecho del input*/
+    /* Funcion Tecnia corta: Crea el lugar necesario para que el icno de la lupa no se encime sobre el texto escrito */
+    /* DICCIONARIO: Espacio de Reserva | Es vital cuando se usan icono posicionados de forma absoluta dentro de un campo | Calcule este espacio segun el tamaño del icono que planea insertar */
+    padding-right: 50px;
+
+    /* Elemento: propiedad de borde (shorthand) con estilo, grosor y color */
+    /* Comentario tecnico: Aplica una linea solidad de 1 pixel en color gris claro (#E5E5E5) alrededor del componente */
+    /* Funcion tecnica corta: Delimita fisicamente el area del buscador para que resalte sobre el dondo de la pagina */
+    /* DICCIONARIO: Divisor de Contorno| Define la forma y limites del elemento en la intergaz | Use colores suaves para bordes para mantener un diseño lipio y moderno.  */
+    border: 1px solid #e5e5e5;
+
+    /* Elemento: Propiedad de curvatura de esquinas */
+    /* Comentario Tecnico: Redondea las esquinas del borde con una radio de 8 pixeles */
+    /* Funcion Tecnica corta: Suaviza la estetica del componente, dandole un acabado moderno y menos agresivo */
+    /* DICCIONARIO: Radio de borde | Cambia la percepccion psicologica del diseño hacia algo mas amigable | mantenga este valor consistente en todos los botones e inputs del sitio. */
+    border-radius: 8px;
+
+    /* Elementos: Propiedad de tamaño de fuente con unidad relativa  */
+    /* Comentario Tecnico: Establece el tamaño de la letra escrita en 1.1 unidades rem */
+    /* Funcion Tecnica Corta: Asegura que el texto que ingresa el usuario sea lo suficientemente grande para ser legible */
+    /* DICCIONARIO: Escala tipografica | Facilita la visualizacion del contenido ingresado | tamaño ligeramente mayor al base (1rem) mejora la experiencia en buscadores. */
+    font-size: 1.1rem;
+
+    /* Elemento: Propiedad de estilo de contorno de enfoque */
+    /* Comentario Tecnico: Elimina el borde azul o resaltado que el navegador coloca por defecto al hacer click en el input. */
+    /* Funcion Tecnica Corta: Permite personalizar el estilo de "foco" sin interferencias visuales automaticas del sistema */
+    /* DICCIONARIO: Anulacion de contorno | Limpia el diseño de efectos predeterminados del navegador | si usa 'none'. asegurese de definir un estado ':focus' Propio para accesibilidad. */
+    outline: none;
+
+    /* Elemento: Propiedad de animacion de estados con duracion y curva de velocidad */
+    /* Comentario Tecnico: Configura una transicion de 0.3 segundos para todas las propiedades cuando cambien */
+    /* Funcion tecnica corta: Suaviza cambios como el color del borde o sombras cuando el usuario interactua con el campo */
+    /* DICCIONARIO: Suavizado de Interaccion | Evita cambios bruscos que distraen al usuario | Use 'ease' para que la animacion se sienta natural (comienza y termina despacio). */
+    transition: all 0.3s ease;
+
+/* Elemento: llave de cierre de bloque */
+/* Comentario Tecnico: Finaliza la declaracion de reglas para la clase .input-busqueda */
+/* Funcion Tecnica Corta: Cierra el ambito de estilos para este componente especifico */
+/* DICCIONARIO: Cierre Estructural   Garantaiza que el codigo siguiente se procese correctamente | Siempre revise que sus bloques esten bien cerrados para evitar fallos globales. */
+}
+
+/* Elemento: Selector de clase con pseudo-clase de estado (:focus) y apertura de bloque */
+/* Comentario tecnico: Definelos cambios de estil que se activan cuando el usuario hace clic o selecciona el campo de entrada mediante el teclado */
+/* Funcion Tecnica Corta: Actua como un disparador de "estado activo", Confirmando al usuario que el sistema esta listo para recibir datos. */
+/* DICCIONARIO: Selector de Estado | Proporciona retroalimentacion visual (feedback) insipensable | Nunca deje un campo de entrada sin un estado de enfoque claramente definico.*/
+.input-busqueda:focus{
+
+    /*Elemento: Propiedad de color de borde con valor hexadecimal */
+    /* Comentario Tecnico: Canmbia el color del contorno a un azul corporativo (#0066cc) para resaltar el elementos.*/
+    /* Funcion Tecnica Corta: Diferencia visualmente el campo que tiene el control de interfaz respecto a los demas elementos */
+    /* DICCIONARIO: Color de Enfasis | Guia la atencion del usuario hacia la accion principal | Use colores que constraste nbien con el fondo para cumplor con normativas de accesibilidad. */
+    border-color: #0066cc;
+
+    /* Elemento:Propiedad de sobra de caja (box-shadow) con valores de desplazamiento, desendoque y color RGBA */
+    /* Comentario Tecnico: Aplica una sombra sutil de 8px de desenfoque con un 10% de opacidad para dar profundidad al compoenete */
+    /* Funcion Tecnica Corta: Crea un efecto de "elevacion" (Z-index visual) que hace que le buscador parezca estar por encima del resto del contenido */
+    /* DICCIONARIO: Efecto de Elevacion| Mejora la estetica moderna (Material design) y el enfoque visual | Use sombras con opacidad baja (0.1 o 0.2) para mantener la elegancia. */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+/* Elemento: Llave de cierre o delimitado final del bloque de estado */
+/* Comentario Tecnico: Concluye la declaracion de reglas para el estado interactivo */
+/* Funcion Tecnica Corta: Cierra el ambito de las instrucciones, asegurando que estos estilos solo funcionen durante el enfoque */
+/* DICCIONARIO: Sello de interaccion | Evita que los estilos "foco" se apliquen permenentemente al elemente | Mantenga el orden de las llaves para facilitar la depuracion del codigo,*/
+}
+
+/* Elemento: Selector de clase con apertura de bloque. */
+/* Comentario Tecnico: Identifica el elemento visual de la lupa para aplicarle reglas de ubicacion espacial. */
+/* Funcion Tecnica Corta: Definela apariencia y poscion del icono que indica la funcionalidad de busqueda. */
+/* FICCIONARIO : Icono de interfaz | Es la señal visual universal para buscar | use formatos vectoriales (SVG) para que no pieda calidad al escalar. */
+.icono-lupa {
+
+    /* Elemento: Propiedad de posicionamietno absoluta */
+    /* Comentario Tecnico: Extrae el icono del flujo normal para posicionarlo respeto a su contenedor padre (.contenedor-busqueda).*/
+    /* Funcion Tecnica Corta: Permite "flotar" el icono dentro del buscador sin desplazar el texto que escribe el usuario. */
+    /* DICCIONARIO: Posicionamiento Quirurgico | Es vital para superponer elementos UI | Requiere que el padre tenga 'posicion: relative' para no "escaoar" de la caja */
+    position: absolute;
+
+    /* Elemento: propiedad de desplazamiento horizonal derecho. */
+    /* Comentario TEcnico: Fija la distancia del icono de 15 pixeles desde el borde derecho del contenedor.*/
+    /* Funcion Tecnica Corta: Alinea el grafico al final del campo de entrada para mantener la convencion de diseño estandar */
+    /* DICCIONARIO: Offset Lateral | Manetiene el icono lejos de la orilla para evitar el hacinamiento visual | debe ser menor al 'padding- right' del input para que el texto no lo tape. */
+    right: 15px;
+
+    /* Elemento: Propiedad de desplazamiento vertical superior.  */
+    /* Comentario Tecnico: Ubica el borde superior del icono exactamente en la mitad (50%) de la altura del padre. */
+    /* Funcion Tecnica Corta: Es el primer paso para lograr un centrado vertical pefecto del elemento grafico.  */
+    /* DICCIONARIO: Anclaje Central | Coloca el inicio del elemento en el ecuador del contenero | por si solo no centra el elemento; necesita el apoyo de 'transform' */
+    top: 50%;
+
+    /* Elemento: Funcion de transformacion para traslacion en el eje Y.  */
+    /* Comentario Tecnico: Desplaza el elemento hacia arriba exactamente la mitad de su propia altura (-50%) */
+    /* Funcion Tecnica Corta: Corrige el desfase del 'top:50%', logrando que el icono quede centrado verticalmente sin importar su tamaño. */
+    /* DICCIONARIO: Centrado Dinamico | Es la tecnica pro para evitar margenes fijos que se rompen con diferentes alturas | funciona automaticamente sidecides cambiar el tamaño del icono. */
+    transform: translateY(-50%);
+
+    /* Elemento: Propiedad de dimension de ancho fijo. */
+    /* Comentario Tecnico: Define una medidad horizontal de 20 pixeles para el grafico. */
+    /* Funcion Tecnica Corta: Controla la escala de la llupa para que sea proporciona y legible dentro de la barra de 48px de alto. */
+    /* DICCIONARIO:Control de escala | Garantiza consistencias visual en la UI | Un tramaño de 20px a 25 px es ele estandar de oro para icono de barra de herramientas. */
+    width: 20px;
+
+    /* Elemento: Propiedad de dimension de altura fija. */
+    /* Comentario Tecnico: Establece una medida vertial de 20 pixeles para el grafico. */
+    /* Funcion Tecnica Corta: Asegura que el icono mantenga una proporcioncuadrada (1:1) para evitar distorsiones. */
+    /* DICCIONARIO: Simetria de Caja| Vital para que los iconono se vean estieados o aplastados | Mantenga siempre el ancho y alto iguales en elementos iconograficos. */
+    height: 20px;
+
+    /* Elemento: Propiedad de opacidad de canal alfa. */
+    /* Comentario Tecnico: Reduce la intesnsidad visual del icono al 50% de su capacidad total.  */
+    /* Funcion TEcnica Corta: Suaviza el protagonismo del icono para que sea una guia sutil y no distraiga la lectura del usuario */
+    /* DICCIONARIO: jerarquia visual | Ayuda a integrar elementos decorativos sin saturar el diseño | Puede aumentarse al 100% en un estado ':hover' para indicar interactividad */
+    opacity: 0.5;
+
+/* Elemento: Llave de cierre o delimitador final. */
+/* Comenario Tecnico: Finaliza la declara cion de reglas de poscionamiento para la lupa */
+/* Funcion Tecnica Corta: Cierra el bloque de instrucciones, manteniendo la integridad del archivo CSS de la tienda. */
+/* DICCIONARIO: Sello de Bloque| Proviene errores de sintaxis que inhabilitarian el codigo posterior| siempre verifique que cada llave abierta tenga su correspondiente cierre. */
+}
+
+/* =============================================== */
+/* 3. ADAPTACION PARA MOVIL (MEDIA QUERY)          */
+/* =============================================== */
+
+/* Elemento: Regla de at-rule (@media) con condicion de ancho maximo. */
+/* Comentario Tecnico: Establece un punto de quiebre (breakpoint) para que los estilos dentro de las llaves solo se apliquen en pantallas de 768px de ancho o menos. */
+/* Funcion Tecnica Corta: Activa el diseño responsivo para adaptar la interfaz a tabletas y dispositivos moviles. */
+/* DICCIONARIO: Punto de quiebre | PErmite que la arquitectua visual sea flexible y adaptable | Use 768px como estandar para separa la experiencia de escritorio de la movil. */
+@media (max-width: 768px) {
+
+    /* Elemento: Selector descendente dentro de una consulta de medios */
+    /* Comentario Tecnico: Selecciona el encabezado principal dentro de la seccion de bienvenida para modifica su comportamiento en moviles. */
+    /* Funcion Tecnica Corta: Inicia el ajuste de la jerarquia tipografica para optimizar el espacio en pantallas pequeñas. */
+    /* DICCIONARIO: Selector Responsivo | Permite refinar componentes especificos sin alterar el diseño global | Agrupe siempre estos selectores dentro de la media query correspondiente. */
+    .bienvenida h1 {
+
+        /* Elemento: Propiedad de tamaño de fuente con unidad relativa rem. */
+        /* Comentario Tecnico: Reduce el tamaño del titulo de 2.5rem a 2rem para garantizar que el texto quepa comodamente en el ancho de la pantalla */
+        /* Funcion Tecnia Corta: Adpata el impacto visual del mensaje principal, evitando desbordamientos de texto en celulares.*/
+        /* DICCIONARIO: Reajuste de Escala | Previene que titulos largos se corten o fuercen un desplazamiento horizontal indeseado | la legibilidad en moviles es la prioridad numero uno en UX */
+        font-size: 2rem;  /* Reduce el titulo para que quepa en pantalla. */
+
+    /* Elemento: Lllave de cierre de bloque de selector. */
+    /* Comentario Tecnico:finaliza la declaracion de estilos especificos para el titulo h1 dentro del entorno movil*/
+    /* Funcion Tecnica Corta: Cierra el ambito de la regla responsiva para este elemento, permitiendo continuar con otros ajustes. */
+    /* DICCIONARIO: Delimitado de bloque | Mantiene la integridad logia y estructural del archivo CSS | Verifique sempre la paridad de llaves para evitar errores de renderizado en cascada. */
+    }
+
+    /* Elemento: Selector de clase dentro de una consulta de medios (Media Query) */
+    /* Comentario Tecnica: Redefine el comportamiento del contenedor de busqueda para que sea fluido en dispositivos moviles */
+    /* Funcion Tecnica Corta: Cambia el ancho estatico por una porcentrual para garantizar la adaptabilidad en pantallas estrechas. */
+    /* DICCIONARIO: Contenedor Responsivo | Evita el desbordamiento horizontal y el desplazamiento lateral en celulares | Use poscentajes en moviles para maximizar el areade interaccion. */
+    .contenedor-busqueda {
+
+        /* Elemento: Propiedad de dimension de ancho relativo (procentual). */
+        /* Comentario Tecnico: Anula el ancho fijo de 500px definido para escritorio y expande el componente al 100% del espacio disponible. */
+        /* Funcion Tecnica Corta: Permite que el buscador se "estire" o "encoja" dinamicamente segun el tamaño de la pantalla del celular.  */
+        /* DICCIONARIO: Ancho fluido | Es el pilar del diseño liquido para que el buscador sea usable en cualquier resolucion | Evite anchos fijos en pixeles dentro de las media queries para mantener la flexibilidad. */
+        width: 100%; /* El buscador deja de ser fijo (500px) y se adapta al celular */
+
+    /* Eleento: Lllave de cierre del selector */
+    /* Comentario Tecnico: Finaliza las instrucciones especificas para el contenedor de busqueda en el modod movil. */
+    /* Funcion Tecnica Corta: Delimita el fin del bloque de estilos responsivos para este componente especifico */
+    /* DICCIONARIO: Delimitador de bloque | Garantiza que las reglas no se mezclqen coon el siguiente selector | Mantenga la indentacion para leer facilmente la jerarqueia de llaves */
+    }
+
+/* Elemento: Llave de cierre de la regla de At-rule (@media) */
+/* Comentario Tecnico: Termina el ambito de la consulta de medios de 768px, cerrando el bloque de diseño responsivo de la tienda. */
+/* Funcion Tecnica Corta: Actua como el cierre definitivo del sistema de adapatacion movil para este archivo, */
+/* DICCIONARIO: Cierre de At-rule | Es la pieza final que encapsula toda la logica de diseño movil| Verifique siempre que esta llave exista para no invalidar el resto de la cascada de estilos.*/
+}

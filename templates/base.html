@@ -105,13 +105,17 @@
                     -->
                     <a href="/" class="enlace-menu {% if request.endpoint == 'inicio' %}activo {% endif %}">Tienda</a>
 
-                    <!-- Enlace del menú principal hacia la seccion "Preguntas Frecuentes". Atributos y logica: 
-                        -href="/preguntas": dirige a la ruta del modulo FAQ de Legalis
-                        -class="Enlace-menu": clase base de estilo comun del menu.
-                        -{% if request.endpoint == 'preguntas' %}activo {% endif %}: logica jinja que añade la clase "activo"cuando la vista actual corresponde a preguntas, resaltanado visualmete la opcion activa.
-                        Permite al usuario identificar en que seccion del sistema se encuentra.
-                    -->
-                    <a href="/preguntas" class="enlace-menu {% if request.endpoint == 'preguntas'%}activo{% endif %}"> Preguntas Frecuentes </a>
+                    <!-- Elemento: enlace de navegacion dinamico (HTML + jinja2).-->
+                    <!-- Comentario Tecnico: Crea un enlace que lleva a la pagina de preguntas usando Flask y ademas detecta si el usuario ya esta en esa pagina.-->
+                    <!-- Funcion Tecnica:
+                    1) url  for ('preguntas') genera automaticamente la direccion correcta de la pagina.
+                    2) request.endpoint verifica que vista esta actualmente abierta.
+                    3) Si coincide con "preguntas", agrega la clase CSS "activo" para resaltar el menú-->
+                    <!-- Diccionario:
+                    url_for        | construye la URL desde el nombre de la funcion Flask | Evita errores al cambiar rutas.
+                    request.endpoint | Nombre interno de la vista actual | Permite saber en que pagina esta el usuario.
+                    activo         | Clase CSS  de estado | Sirve para marcar la opcion del menu selecionada.-->
+                    <a href="{{ url_for('preguntas') }}" class="enlace-menu {% if request.endpoint == 'preguntas'%}activo{% endif %}"> Preguntas Frecuentes </a>
 
                     <!-- Enlace del menu principal haci la seccion institucional "quienes somos".
                         - href= "/nosotros": dirige a la vista nosotros del sistema Legalis

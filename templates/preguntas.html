@@ -1,0 +1,189 @@
+
+<!-- Elemento: Etiqueta de herencia de plantilla en Jinja2. -->
+<!-- Comentario Tecnico: Indica que esta plantilla reuitliza la estructura definida en un archivo padre, importando automaticamente su esqueleto HTML. -->
+<!-- Funcion Tecnica: Establece un modelo de composicion jerarquica donde esta vista solo define el contenido variable mientras la plantilla base mantiene encabezado, pie de pagina y recursos comunes. -->
+<!-- Diccionario: Herenecia de Plantillas | Permite reutilziar una estructura HTML comun evitando duplicacion de codigo | Mantenga una unica plantilla base para consistencia viusal y mantenimiento eficiente -->
+{% extends "base.html" %}
+
+<!-- Elemento: Bloque de jinja 2 que define el titulo de la pantalla del navegador. -->
+<!-- Comentario Tecnico: Este texto reemplaza el titulo configurado en la plantilla base (base.html). -->
+<!-- Funcion Tecnico: hace que cada pagina tenga su propio nombre en la pestaña del navegador sin cambiar toda la estructura del sistio. -->
+<!-- Diccionario: Titulo de Pestaña | Texto que aparece arriba en el navegador | Debe ser corto y describir la pagina. -->
+{% block titulo_pestana %} Preguntas Frecuentes {% endblock %}
+
+<!-- Elemento: Bloque de contenido de Jinja2. -->
+<!-- Comentario Tecnico: Indica el inicio de una seccion que reemplazara el bloque con el mismo nombre definido en base.html.-->
+<!-- Funcion Tecnica: Marca el espacio donde se escribira el contenido principal de esta pagina (lo que el ususario vera en el cuerpo del sitio). -->
+<!-- Diccionario: Bloque de contenido | Espacio reservado en una plantilla para insertar informacion propia de cada pagina | Debe tener el mismo nombre que el bloque definidio en la plantilla base. -->
+{% block contenido %}
+
+    <!-- Elemento: Etiqueta semantica HTML <section> con clase CSS. -->
+    <!-- Comentario Tecnico: Crea un contenedor que agrupa todo el contenido relacionado con la seccion de preguntas frecuente.  -->
+    <!-- Funcion Tecnica : Permite organizar la pagina por partes y aplicar estilos especificos desde CSS usando la clase "seccion-faq".-->
+    <!-- Diccionario: Seccion | Bloque estructural que agrupa contenido relacionado | úselo para dividir la pagina en areas claras y faciles de diseñar. 
+    -->
+    <section class="seccion-faq">
+
+        <!-- Elemento: Encabezado Principal HTML<h1>-->
+        <!-- Comentario Tecnico: Muestra el titulo principal de la pagina para identificar el tema del contenido. -->
+        <!-- Funcion Tecnica: Indica al navegador y a los buscadores cual es el tema mas importante de la pagina.-->
+        <!-- Diccionario:Encabezado Principal | Titulo mas importante del documento | solo debe existir uno por pagina. -->
+        <h1> Preguntas Frecuentes sobre la Accion de Tutela</h1>
+
+        <!-- Elemento: Eitqueta contendora HTML <div< con clase CSS. -->
+        <!-- Comentario Tecnico: crea un bloque destinado a alojar la imagne representativa de la seccion de preguntas frecuentes. -->
+        <!-- Funcion Tecnica : Permite posicionar y dar estilo a la imagen desde CSS sin afectar otros elementos de la pagina. -->
+        <!-- Diccionario: Contenedor | Caja usada para organizar elementos dentro del diseño | Se utilia para aplicar estilos o ubicar contenido en pantalla. -->
+        <div class="contenedor-imagen-faq">
+
+            <!-- Elemento: Etiqueta de imagen HTML <img> con ruta dinamica de Flask/jinja2. -->
+            <!-- Comentario Tecnico: Carga una imagen desde la carpeta static del proyecto usando la funcion url_for para generar la ruta correcta automaticamente. -->
+            <!-- Funcion Tecnica: Garantiza que la imagen siemrpe se encuentre sin importar donde este alojada la aplicacion (evita rutas rotas) . -->
+            <!-- Diccionario: url_for | Funcion de Flask que construye rutas seguras a archivos o paginas | Siempre usela en luar de escribirla ruta manualmente. -->
+            <img src="{{url_for('static' , filename='img/preguntas/preguntas.svg') }}" alt="Ilustracion preguntas frecuentes">
+            <!-- Elemento: Atributo alt de la etiqueta <img>. -->
+            <!-- comentario Tecnico: Define un texto descriptivo que se muestra si la imagen no carga o para lectores de pantalla. -->
+            <!-- Funcion Tecnica : Mejora la accesibilida y permite que buscadores entiendadn el contenido de la imagen. -->
+            <!-- Diccionario: Texto Altenativo (alt) | Descripccion escrita de una imagen | Debe explicar brevemente que muestra la imagen. -->
+        <!-- Elemento: Etiqueta de cierre </div>.  -->
+        <!-- Comentario Tecnico: Finaliza el conenedor que agrupaba la imagen de la seccion de preguntas frecuentes. -->
+        <!-- Funcion Tecnica: Indica al navegador donde termina ese bloque para no mezclar sus estilos con otros elemento.--> <!-- Diccionario: Cierre de contenedor | marca el final de una caja <div> | Todo elemento abierto debe cerrarse para evitar errores de diseño -->
+        </div>
+
+        <!-- Elemento: Etiqueta interactiva HTML <details>. -->
+        <!-- Comentario Tecnico: Crea un bloque desplegable que el usuario puede abrir o cerra haciendo clic -->
+        <!-- Funcion Tecnica:Permite mostrar informacion solo cuando el usuario la necesita, evitando textos largos en pantalla. -->
+        <!-- Diccionario: Desplegable | Contenedor que se expande al hacer clic | Ideal para preguntas frecuentes (FAQ).-->
+        <details>
+
+            <!-- Elemento: Etiqueta interactiva HTML <datails>. -->
+            <!-- Comnetario Tecnico: Crea un bloque desplegable que el usuario puede abrir o cerrar haciendo clic. -->
+            <!-- Funcion Tecnica : Actia como el titulo de la pregunta dentro del acordeon de preguntas frecuentes. -->
+            <!-- Diccionario: Titulo Desplegable | Texto clickeable que muestra u oculta informacion | debe ser corto y claro para el usuario. -->
+            <summary>1. ¿ Que es una accion de tutela?</summary>
+
+            <!-- Elemento: PArrafo HTML <p>. -->
+            <!-- Comentario Tecnico: Contiene le texot explicativo que se mostrara al abrir la pregunta frecuente. -->
+            <!-- Funcion Tecnica: Presenta la respuesta de forma clara y separa del titulo para facilitar la lectura.-->
+            <!-- Diccionario: Parrafo | Bloque de texto informativo | Debe redactarse en lenguaje sensicllo para el usuario. -->
+            <p>Es un mecanismo judicional rapido que permite a cualquier pesona solicitar ante un juez la protección inmeiata de sus derechos fundamentales cuando estos estén siendo vulnerados o amenazados por una autoridad o , en algunos casos, por un particular.</p>
+
+        <!-- Elemento: Etiqueta de cierre </details> -->
+        <!-- Comentario Tecnico: Finaliza el bloque desplegable de la pregunta frecuente. -->
+        <!-- Funcion Tecnica: Hace que el navegador entienda donde termina la respuesta asociada a esa pregunta.-->
+        <!-- Diccionario: Desplegable | Contenedor que se abre y se cierra al hacer clic | Cada pregunta FAQ debe tener su propio <datails.-->
+        </details>
+
+        <!-- Elemento: Etiqueta interactiva HTML <details>. -->
+        <!-- Comentario Tecnico: Crea un nuevo bloque desplegable independiente para otra pregunta frecuente.-->
+        <!-- Funcion Tecnica : Permite organizar cada pregunta con su propia respuesta sin mezclar la informacion. -->
+        <!-- Diccionario: Desplegables | Contenedor que se abe y se cierra al hacer clic | Cada pregunta FAQ debe tener su propio <details> -->
+        <details>
+
+            <!-- Elemento: Etiqueta <summary> dentro de <details>. -->
+            <!-- Comentario Tecnico: Muestra la segunda pregunta que el susuario podra presionar para ver la respuesta. -->
+            <!-- Funcion Tecnica : Identifica el tema del contenido oculto que se desplegara al hacer clic. -->
+            <!-- Diccionario: Titulo Desplegable | Texto clickeable que abre o cierra la infomracion | debe formularse como pregunta clara. -->
+            <Summary>2. ¿Quienes pueden presentar una acción de tutela?</Summary>
+
+            <!-- Elemento: Parrafo HTML <p>.  -->
+            <!-- Comentario Tecnico: Contiene la respuesta breve a la pregunta mostrada en el desplegable. -->
+            <!-- Funcion Tecnica : informa al usuario de manera directa quie npuede usar este mecanismo judicial. -->
+            <!-- Diccionario: Respuesta | Texto que explica la pregunta realizada | Debe ser claro y facil de entender. -->
+            <p> Puede Presentarla cualquier persona, sin necesidad de abogado.</p>
+
+            <!-- Elemento: Parrafo HTML <p>-->
+            <!-- Comentario Tecnico: Amplia la respuesta indicando otras personas que pueden presentar la solicitud en nombre del afectado. -->
+            <!-- Funcion Tecnica: Aclara que no solo el titular del derecho puede actuar, si no tambie terceros autorizado o que lo presenten. -->
+            <!-- Diccionario: Representacion | Actuar en nombre de otra persona | Se usa cuando el afectado no puede presentar la solicitud direcatamente-->
+            <p>También puede hacerlo un familiar, representante, defensor del pueblo, personero municipal o cualquier tercero que actúe en nombre del afectado cuando este no pueda hacerlo por si mismo.</p>
+        
+            <!-- Elemento: Etiqueta de cierre </details>, --> <!-- Comentario Tecnico: Finaliza el segundo bloque desplegable correspondiente a la pregunta numero 2.--> <!-- Funcion Tecnica : Separa esta pregunta de la siguiente para mantener el orden y la estrucutra correcta del código.  --> <!-- Diccionario: Cierre de Desplegable | Indica el final del contenido asociado a una pregunta | Evita errores de visualiacion si se se omite. -->
+        </details>
+
+        <!-- Elemento: Etiqueta interactiva HTML <details>. -->
+        <!-- Comentario Tecnico: Inicia un nuevo bloque desplegable para otra pregunta frecuente. -->
+        <!-- Funcion Tecnica :Permite añadir mas preguntas manteniendo la misma estructura organizada. -->
+        <!-- Despleable | Contenedor que muestra u oculta informacion al hacer clic | Cada pregunta debe abrir su propio bloque.-->
+        <details>
+
+            <!-- Elemento: Etiqueta <Summary> dentro de <details>. -->
+            <!-- Comentario Tecnico: Muestra la tercera pregunta que el usuario podra presionar para ver la respuesta. -->
+            <!-- Funcion Tecnica: Identifica el tema del contenido que se despliegara al hacer clic -->
+            <!--Diccionario: Titulo Despliegable | Texto clickeable que abre la respuesta | Debe ser una pregunta clara y contreta. -->
+            <Summary>3. ¿Cuándo Presentar una acción de tutela? </Summary>
+
+            <!-- Elemento: Parrafo  HTML <p> -->
+            <!-- Comentario Tecnico: Introduce una explicacion Previa a una lista de situaciones. -->
+            <!-- Funcion Tecnica : Prepara al usuario para entender los casos en los que aplica la accion.-->
+            <!-- Diccionario: Texto Introductorio | Frase que anuncia informacion que viene a continuacíon | Sirve para contextualizar listas o ejemplo -->
+            <p>Debe presentarse cuando:</p>
+
+            <!-- Elemento: Lista no ordenada HTML <ul>. -->
+            <!-- Comentario Tecnico: Inicia un listado de elementos sin numeracion automatica. -->
+            <!-- Funcion Tecnica: Permite mostrar varios casos o situaciones de forma organizada y facil de leer. -->
+            <!-- Diccionario: Lista | Conjunto de items relacionado | Se usa para presentar informacion en forma ordenada visualmente.-->
+            <ul>
+
+                <!-- Elemento: item de lista HTML <li>. -->
+                <!-- Comentario Tecnico: Muestra el primer caso en el que procede presentar la accion de tutela. -->
+                <!-- Funcion Tecnica : Permite enumerar claramente cada situacion dentro de la lista.-->
+                <!-- Diccionario: Item | Elemento individual dentro de una lista | Cada idea debe ir en un <li> separado. -->
+                <li> Se Este vulnerando o amenzando un derecho fundamental</li>
+
+                <!-- Elemento: item de lista HTML <li> -->
+                <!-- Comentario Tecnico: Presenta otro caso en el que procede la acción de tutela -->
+                <!-- Funcion Tecnica : Continua la enumeracion de situaciones dentro de la lista.-->
+                <!-- Diccionario: Item | Elemento indivudual dentro de una lista | Manteniene separadas las ideas para mejor comprension. -->
+                <li>No exista otro medio judicial eficaz para protegerlo</li>
+
+                <!-- Elemento: item de lista HTML<l1>. -->
+                <!-- Comentario Tecnico: Presenta otro caso en el que procede la acción de tutela. -->
+                <!-- Funcion Tecnica: Continua la enumeracion de situaciones para que el usuario identifique cuando puede usar este mecanisimo. -->
+                <!-- Diccionario: Prejuicio Irremediable | Daño grave que debe evitarse de inmediato | Permite usar la tutela de forma urgente. -->
+                <li> El daño sea urgente y requiera proteccion inmediata (perjuicio Irremediable).</li>
+
+            <!-- Elemento: Etiqueta de cierre </ul>. -->
+            <!-- Comentario Tecnico: Finaliza la lista de situaciones en la que procede la acción de tutela. -->
+            <!-- Funcion Tecnica: Indica al navegador donde termina el conjunto de items para mantener la estructura ordenada. -->
+            <!-- Diccionario: Cierre de lista | Marca el final de una lista | Siempre debe colocarse desues del último <li>. -->
+            </ul>
+
+        <!-- Elemento: Etiqueta de cierre </details>. -->
+        <!-- Comentario Tecnico: Finaliza le bloque desplegable correspondiente a la pregunta numero 3. -->
+        <!-- Funcion Tecnica: Cierra Correctamente la estructura para evitar que el siguiente contenido quede dentro del mismo desplegable. -->
+        <!-- Diccionario: Cierre de Desplegable | Indica el final del contenido asociado a una pregunta | Es obligatorio cerrar cada <details> que abre. -->
+        </details>
+
+        <details>
+            <summary> 4.¿Que requisitos debe cumplir una accion de tutela?</summary>
+            <p>Debe contener:</p>
+            <ul>
+                <li>Identificacion del solicitante.</li>
+                <li>Identificacion de la entidad o persona demandada</li>
+                <li>Descripccionclara de los hechos.</li>
+                <li>Derecho fundamental vulnerado.</li>
+                <li>Lo que se solicita al juez (pretensión)</li>
+                <li>Pruebas, si se tienen</li>
+            </ul>
+            <p>No requiere formalidades estrictas ni lenguaje juridico complejo</p>
+        </details>
+
+        <details>
+            <summary>5.¿Cuánto tiempo tiene un juez para fallar un acción de tutela? </summary>
+            <p>El juez debe decidir en maximo 10 dias habiles desde la presentacion de la tutela.</p>
+        </details>
+
+    <!-- Elemento Etiqueta de cierre </section>. -->
+    <!-- Comentario Tecnico: Finaliza la seccion que agrupaba todo el contenido de preguntas frecuentes. -->
+    <!-- Funcion Tecnica : Indica al navegador que aqui termina esta parte de la pagina, separandola de otras secciones. -->
+    <!-- Diccionario: Cierre de seccion | Marca al final de un bloque tematico del documento | Mantiene el orden y la correcta estructura del HTML -->
+    </section>
+
+<!-- Elemento: Etiqueta de cierre de bloque de jinja2. -->
+<!-- Comentario TEcnico: Finaliza el bloque llamado "Contenido" que fue abierto anteriormente. -->
+<!-- Funcion Tecnica : Indica donde termina el contenido propio de esta pagina dentro de la plantilla base -->
+<!-- Diccionario: Endblock| instruccion que cierra un bloque en jinja2 | Todo bloque abierto debe cerrarse para evitar errores en la plantilla. -->
+{% endblock %}
+
+

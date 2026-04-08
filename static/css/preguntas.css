@@ -1,0 +1,419 @@
+/* ========================================== */
+/* ESTILOS ESPECIFICOS DE LA SECCION FAQ      */
+/* ========================================== */
+
+/* 1.Contenedro Principal */
+
+/* Elemento: Selector de clase CSS {.section-faq} */
+/* Comentario Tecnico: SElecciona todoslos elementos HTML que tengan la clse "seccion-faq*/
+/* Funcion Tecnica: Permite aplicar estilos especificos unicamente a la seccion de preguntas frecuentes. */
+/* Diccionario: Clase CSS | nombre que identifica un grupo de elementos para aplicarles diseño | Se escribe con punto (.) antes del nombre. */
+.seccion-faq{
+
+    /* Elemento: propiedad CSS max-width */
+    /* Comentario Tecnica: limita el ancho maximo del contenedor a 800 pixeles aunque la pantalla sea mas grande. */
+    /* Funcion Tecnica: Evita que el contenedor se vea demasiado ancho y dificil de leer en pantallas grandes. */
+    /* Diccionario: max-width | Ancho maximo permitido de un elemento | Mejora la legibilidad del texto en paginas web. */
+    max-width: 800px;    /* Limitamos el ancho para facilitar la lectura. */
+
+    /* elemento: propiedad CSS margin con contenido automatico */
+    /* Comentario Tecnico: Elimina margen arriba y abajo (0) y reparte automaticamente los lados izquierdo y derecho (auto.) */
+    /* Funcion Tecnica: Centra el contenedor horizontalmente en la pagina. */
+    /* Diccionario: margin auto| Tecnico de centrado horizontal en CSS | Funciona cuando el elemento tiene un ancho definido.*/
+    margin: 0 auto;         /* Centramos el bloque en la pantalla */
+
+    /* Elemento: Propiedad CSS padding. */
+    /* Comentario Tecnico: Agrega espacio interno de 40px arriba y abajo, y 20 px a los lados dentro del contenedor.*/
+    /* Funcion Tecnico: Evita que el contenido quede pegado a los bordes y mejora la lectura. */
+    /* Diccionario: Padding | Espaciointernoentre el borde y el contenido | Hace que el diseño respire visualmente. */
+    padding: 40px 20px;    /* Espacion interno */
+
+/* Elemento: Llave de cierre. }*/
+/* Comentario Tecnico:indica el final del bloque de estilos para la clase .seccion-faq. */
+/* Funcion Tecnica: Le dice al nevagador que aqui terminan las reglas aplicadas a este selector. */
+/* Diccionario: Cierre bloque */
+}
+
+/* 1.Estilo del Titulo */
+
+/* Elemento: Selector compuesto (.seccion-faq h1). */
+/* Comentario Tecnico : Selecciona unicamente el titulo <h1> que este dentro de la seccion con clase "seccion-faq". */
+/* Funcion Tecnico: Permite aplicar estilos el titulo principal sin afectar otros <h1> del sitio web.*/
+/* Diccionario: Selector compuesto | Selector que combina dos elementos (contenedor + elemento interno) | Sirve para aplicar estilos especificos dentro de una Seccion correcta. */
+.seccion-faq h1 {
+
+    /* Elemento: Propiedad CSS text-aling*/
+    /* Elemento Tecnico: Centra el texto del titulo horizontalmente. */
+    /* Funcion Tecnico: Hace que el encabezado se vea equilibrado visualmente dentro de la seccion */
+    /* Diccionario: text-aling | Controla la alineacion horizontal del texto | Puede ser left, center, right o justify */
+    text-align: center;
+
+    /* Elemento: propiedad CSS color. */
+    /* Comentario Tecnico: Establece el color del texto usando un codigo hexadecimal */
+    /* Funcion Tecnica: Define el tamaño del texto del titulo usando la unidad rem. */
+    /* Diccionario: rem | Unidad de medida relativa al tamaño de fuente raiz del documento | Permite diseños mas adaptables y accesibles. */
+    font-size: 2.2rem; /* 35.2 px */
+
+    /* Elemento: Propiedad Css color.  */
+    /* Comentario Tecnico: Establece el color del texto usando un codigo hexadecimal.*/
+    /* Funcion Tecnica: Define la apariencia visual del titulo para mantener coherencia con el diseño. */
+    /* Diccionario: Codigo Hexadecimal | Forma de representar colores en CSS con el simbolo #| Se compone de 6 caracteres (numeros y letras.) */
+    color: #1d1d1f; /* Negro elegante Legalis */
+
+    /* Elemento: propiedad Css margin-bottom. */
+    /* Comentario Tecnico: Agrega espacio debajo del titulo */
+    /* Funcion Tecnica: Agrega espacio debajo del titulo */
+    /* Diccionario: margin-bottom | Espacio externo inferior de un elemento | Evita que los elementos queden visualemente pegados. */
+    margin-bottom: 3rem;    /* 48px */
+
+/* Elemento: Llave de cierre). */
+/* Comentario Tecnico: Finaliza las reglas aplicadas al titulo dentro de la seccion FAQ.*/
+/* Funcion Tecnica:Indica el fin del bloque de titulos para este selector especeficos.  */
+/* Diccionario: Cierre de bloque | Marca el final de un conjunto de reglas CSS | Toda apertura (debe cerrarse con). */
+}
+
+/* 2. Estilo de la Imagen */
+
+/* Elemento: selector de clase CSS (.contenedor-imagen) */
+/* Comentario Tecnico: Selecciona el contenedor que guarda la imagen de la seccion FAQ */
+/* Funcion Tecnica: Permite aplicar esstilos solo a la zona donde aparece la ilustracion. */
+/* Diccionario: Clase CSS | Identificador para aplicar diseño a un grupo especificado de elementos | Se escribe con punto (.) al inicio. */
+.contenedor-imagen-faq{
+
+    /* Elemento: Propiedad CSS margin-buttom  */
+    /* Comentario Tecnico: Agrega espacio externo inferior debajo del contenedor.*/
+    /* Funcion Tecnica: Separa la imagen del titulo o contenido que aparece debajo.*/
+    /* Diccionario: text-aling | alineacion horizontal del contenido | puedeser left,right, center o justify */
+    text-align: center;     /* Centra  la imagen SVG */
+
+    /* Elemento: propiedad CSS margin-bottom */
+    /* Comentario Tecnico: Agrega espacio externo inferior debajo del contenedor. */
+    /* Funcion Tecnico: Separa la imagen del titlo o contenido. */
+    /* Diccionario: margin-bottom | Espacio por fuera en la parte inferior de un elemento | Ayuda a avisar que los elementos quedan pegados. */
+    margin-bottom: 2rem; /* 32px */
+
+/* Elemento: LLave de cierre } */
+/* Comentario Tecnico: Finaliza los estilos aplicados el contenedor de la imagen. */
+/* Funcion Tecnica: indica el navegador que aqui termina la configuracion de esta clase. */
+/* Diccionario: Cierre de bloque | Final de reglas CSS asociados a un selector | Siempre debe cerrar una apertura */
+}
+
+/* 3.Estilo de las Tarjetas de preguntas (details). */
+
+/* Elemento: Selector de elemento HTML (details). */
+/* Comentario Tecnico : Selecciona todas las etiquetas <detail> de la pagina */
+/* Funcion Tecnica: Permite aplicar estilos a cada bloque desplegable de preguntas frecuentes. */
+/* Diccionario: Selector de Elemento| Aplica estilos a todas las etiquetas de ese tipo | No usa punto (.) porque no es clase. */
+details {
+
+    /* Elemento : propiedad Css background-color */
+    /* Comentario Tecnico: Define el color del bloque desplegable. */
+    /* Funcion Tecnica: Hace que cada pregunta tenga fondo blanco para destacarse del resto de la pagina. */
+    /* Diccionario: backgroun-color | Color de fondo de un elemento | Puede definirse con nombre, RGB o codifo hexadecimal. */
+    background-color: #ffffff;
+
+    /* Elemento: Propiedad CSS border. */
+    /* Comentario tecnico: Agrega un borde 1 pixe. linea solida y color gris claro alrededor del bloque. */
+    /* Funcion Tecnica: Delimita visualmente cada pregunta para que se vea como una tarjeta independiente */
+    /* Diccionario:borde | Linea que rodea un elemento | Se define con grosor, estilo y color. */
+    border:1px solid #e5e5e5; /* border gris suave */
+
+    /* Elemento: Propiedad CSS borde-radius. */
+    /* Comentario tecnico: Redondea las esquinas del bloque en 8 pixeles. */
+    /* Funcion Tecnica: Hace que el diseño se vea mas moderno y menos rigido.*/
+    /* Diccionario: Border-radius | Redondea las esquinas de un elemento | Mientras mayor el numero,mas redondo.*/
+    border-radius: 8px;    /* Bordes redondeados. */
+
+    /* Elemento: Propiedad CSS padding.*/
+    /* Comentario tecnico: Agrega espacio interno de 15px arriba y abajo, y 20 px a los lados*/
+    /* Funcion Tecnica: Evita que el texto quede pegado al borde del bloque*/
+    /* Diccionario: Padding | Espacio interno entre el contenido y el borde | mejora la legibilidad.*/
+    padding: 15px 20px;
+    
+    /* Elemento: Propiedad CSS margin-bottom. */
+    /* Comentario tecnico: Agrega espacio exteno debajo de cada bloque desplegable.*/
+    /* Funcion Tecnica: Separa visualmente cada pregunta de la siguiente.*/
+    /* Diccionario: margin-bottom | Espacio exterior inferior | Organiza verticalmente los elementos. */
+    margin-bottom: 15px;    /* Separacion entre preguntas. */
+
+    /* Elemento: Propiedad CSS transition. */
+    /* Comentario tecnico: Aplica una animacion suave de 0.3 segundos a cualquie cambio visual del elemento. */
+    /* Funcion Tecnica: Hace que efectos como cambios de color o sombra se vean fluidos y no bruscos.*/
+    /* Diccionario: Transition | Permite animar cambios en propiedades CSS | Mejora la experiencia visual del usuario.*/
+    transition: all 0.3s ease;    /* Suavizado de efectos. */
+
+/* Elemento: llave de cierre } */
+/* Comentario tecnico: Finaliza las reglas aplicada a los elementos <details>*/
+/* Funcion Tecnica: Indica el cierre de bloque de estilos para este selector.*/
+/* Diccionario:Cierre de bloque | Final de un conjunto de reglas CSS | Siempre debe corresponder a una apertura.*/
+}
+
+/* Efecto al pasar el mouse por encima de la tarjeta completa. */
+
+/* Elemento: Pseudoclase :hover aplicada a <details> */
+/* Comentario tecnico: Activa estilos solo cuando el usuario coloca el cursor sobre el bloque.*/
+/* Funcion Tecnica: Permite crear efectos visuales interactivos al pasar el mouse.*/
+/* Diccionario: :hover | Estado temporal al pasar el cursor encima | Se usa para dar retroalimentacion visual al usuario.*/
+details:hover {
+
+    /* Elemento: Propiedad CSS border-color */
+    /* Comentario tecnico:Cambia el color del borde cuando el cursor esta sobre el bloque.*/
+    /* Funcion Tecnica: Indica visualmente que el elemento es interactivo.*/
+    /* Diccionario: border-color | color del borde de un elemento | Puede cambiar segun estados como hover o focus.*/
+    border-color: #b3b3b3;
+
+    /* Elemento: Propiedad CSS box-shadow. */
+    /* Comentario tecnico: Agrega una sombra suave debajo del bloque. */
+    /* Funcion Tecnica: Hace que la tarjeta parezca elevarse cuando el usuario pasa el mouse.*/
+    /* Diccionario: boxshadow | Sombra externa de un elemeento | Da sensacion de profundidad en la interfaz.*/
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+
+/* Elemento: Llave de cierre }*/
+/* Comentario tecnico: Finaliza los estilos del estado hover.*/
+/* Funcion Tecnica: Cierra el bloquede interaccion visual del elemento.*/
+/* Diccionario:Cierre de bloque | Final de reglas CSS | Toda apertura { debe cerrarse*/
+}
+
+/* Cambio de estilo cuando la pregunta esta abierta/desplegando */
+
+/* Elemento: Selector por atributo (details[open])*/
+/* Comentario tecnico: Aplica estilos unicamente cuando el elemento <details> esta desplegado (abierto).*/
+/* Funcion Tecnica: Permite diferencia visualmente una pregunta abierta de las cerradas.*/
+/* Diccionario: Selector de Atributo | Seleccion elementos que poseen un atributo especifico | Se escribe entre cochetes [].*/
+details[open] {
+
+    /* Elemento: Propiedad CSS border-color. */
+    /* Comentario tecnico: Cambia el color del borde cuando la pregunta esta abierta. */
+    /* Funcion Tecnica: Indica al usuario cual pregunta esta activa actualmente.*/
+    /* Diccionario: Estado Activo | Apariencia distinta cuando un elemento esta en uso | Mejora la orientacion viusal del usuario.*/
+    border-color: #0066cc;
+
+    /* Elemento: Propiedad CSS background-color.*/
+    /* Comentario tecnico: Cambia ligeramnte el fondo del bloque al estar abierto.*/
+    /* Funcion Tecnica: Refuerza visualmente que el contenido se encuentra desplegado.*/
+    /* Diccionario: Fondo Activo | Color de fondo diferente al interactuar | Ayuda a distinguir estados abiertos y cerrados.*/
+    background-color: #fafafa;
+
+/* Elemento: Llave de cierre } */
+/* Comentario tecnico: Finaliza los estilos aplicados al estado abierto del desplegable.*/
+/* Funcion Tecnica: Cierra el bloque de reglas del selector por atributo.*/
+/* Diccionario: Cierre de Bloque | Final de reglas CSS | Siempre corresponde a una apertura {.*/
+}
+
+/* 4. Estilo del encabezado de la pregunta (summary) */
+
+/* Elemento: Selector de elemento HTML (summary). */
+/* Comentario Tecnico: Selecciona toas las etiquetas <summary> de la pagina*/
+/* Funcion Tecnica: Permite estilos al texto que actua como titulo clickeable de cada pregunta. */
+/* Diccionario: Summary | Titulo visible dentro de <details> | Es el texto que el usuario presiona para abrir o cerrar el contenido. */
+summary {
+
+    /* Elemento: Propiedad CSS font-weight. */
+    /* Comentario tecnico: Define el grosor del texto. El valor 600 equivale a seminegrita.*/
+    /* Funcion Tecnica: Hace que la pregunta destaque visualemente frente al texto de la respuesta.*/
+    /* Diccionario: font-weight | Grosor del texto | Valores comunes: 400 (normal),600(semibold), 700 (negrita).*/
+    font-weight: 600; /* Seminegrita. */
+
+    /* Elemento: Propiedad CSS font-size */
+    /* Comentario tecnico: Aumenta ligeramente eltamño del texto del resumen.*/
+    /* Funcion Tecnica: Hae que la pregunta sea mas visible que el contenido interno.*/
+    /* Diccionario: rem | Unidad Relativa basada en el tamaño raiz del documento | Permite diseño adaptable.*/
+    font-size: 1.1rem; /* 17.6 px */
+
+    /* Elemento: Propiedad CSS color. */
+    /* Comentario tecnico: Define el color del texto del resumen en gris oscuro. */
+    /* Funcion Tecnica: Mantiene buena legibilidad sin usar negro puro. */
+    /* Diccionario: Color | Define el color del texto | Puede utlizar codigo heaxadecimal.*/
+    color: #333333;
+
+    /* Elemento: Propiedad Css cursor. */
+    /* Comentario tecnico: Cambia el cursor a forma de mano cuando pasa sobre el resumen.*/
+    /* Funcion Tecnica: Indica al usuario que el elemento es clickeable.*/
+    /* Diccionario: cursor | Define la forma del puntero del mouse | "pointer" se usa para elementos interactivos.*/
+    cursor: pointer; /* manita al pasar el mouse */
+
+    /* Elemento: Propiedad CSS outline. */
+    /* Comentario tecnico: Elimina el borde automatico que aparece al hacer clic o navegar con teclado.*/
+    /* Funcion Tecnica: Permite personalizar el diseño sin mostrar el contorno predeterminado del navegador.*/
+    /* Diccionario:outline |Linea externa que indica enfoque (focus) | Debe usarse con cuidado para no afectar accesibilidad.*/
+    outline: none; /* Quita el borde azul por defecto al hacer clic */
+
+    /* Elemento: Propiedad CSS list-style. */
+    /* Comentario tecnico: Elimina el estilo de lista predeterminado (como flechas o marcadores)*/
+    /* Funcion Tecnica: Permite personalizar la apariencia del resumen sin icono automaticos del navegador.*/
+    /* Diccionario: list -style | Define marcadores de listas | "none" elimina viñetas o simbolos.*/
+    list-style: none; /* opcional: Quita el triangulo por defecto en alguno navegadores. */
+
+/* Elemento: Llave de cierre } */
+/* Comentario Tecnico: Finaliza las reglas aplicadas al elemento <Summary> */
+/* Funcion Tecnica: Indica el cierre del bloque de estilos para este selector. */
+/* Diccionario: Cierre de Bloque | Final de un conjunto de reglas CSS | Cada apertura {requiere una}. */
+}
+
+/* 5. Estilo del contenido de la Respuesta. */
+
+/* Elemento: Selector descentente (details p) */
+/* Comentario Tecnico: Selecciona los parrafos <p> que esten dentro de un elemento <details> */
+/* Funcion Tecnica: Aplica estilos solo al teto de las respuestas y no a otros parrafos del sitio. */
+/* Diccionario: Seletor Descendente | Aplica estilo a elementos dentro de otro elemento | Se escribe: Contenedor espacio elemento. */
+details p {
+
+    /* Elemento: Propiedad CSS margin-top*/
+    /* Comentario Tecnico: Agrega espacio encima del parrafo*/
+    /* Funcion Tecnica: Separa la respuesta del titulo para mejorar la lectura.*/
+    /* Diccionario: margin-top | Espacio exterio superior | Evita que los textos queden pegados.*/
+    margin-top: 15px;
+
+    /* Elemento: Propiedad CSS color.*/
+    /* Comentario Tecnico: Define el color del texto en un gris medio*/
+    /* Funcion Tecnica: Diferencia visualmente la respuesta del titulo de la pregunta.*/
+    /* Diccionario: Jerarquia Visual | Uso de tamaños y colores para distinuir importancia| Ayuda a entender la informacion mas rapido.*/
+    color: #555555;
+
+    /* Elemento: Propiedad CSS line-height*/
+    /* Comentario Tecnico: Aumneta el espacio entre lineas del texto.*/
+    /* Funcion Tecnica: HAce la lextura mas comoda, especialmente en parrafos largos.*/
+    /* Diccionario: lie-height| Altura de cada linea de texto | Mejora la lebibilidad del contenido.*/
+    line-height: 1.6; /* Altura de linea para buenalectura */
+
+/* Elemento: Clave de cierre }*/
+/* Comentario Tecnico: Finaliza los estilos aplicados a los parrafos dentro del desplegable.*/
+/* Funcion Tecnica: Cierra el bloque de reglas para este selector especifico.*/
+/* Diccionario: Cierre de Bloque | Final de un conjunto de reglas CSS | Toda apertura { debe cerrarse con }.*/
+}
+
+/* Elemento:Selector descentente (details ul). */
+/* Comentario Tecnico: Selecciona las listas <ul> que esten dentro de un elemento <details>*/
+/* Funcion Tecnica: Permite aplicar estilos unicamente a las listas de las respuestas FAQ*/
+/* Diccionario: Selector Descendente | Aplica estilos a elementos interno de otro elementos internos de otro elemento | Se escribe: Contenedor espacio elemento. */
+details ul {
+
+    /* Elemento: Propiedad CSS margin-top. */
+    /* Comentario Tecnico: Agrega espacio encima de la lista.*/
+    /* Funcion Tecnica: Separa la lista del texto anterior para mejorar la organizacion visual.*/
+    /* Diccionario: Margin-top | Espacio interno en el lado izquierdo | Se usa comunmente en listas.*/
+    margin-top: 10px;
+
+    /* Elemento: Propiedad CSS padding-left*/
+    /* Comentario Tecnico: Agrega espacio interno a la izquieda de la lista.*/
+    /* Funcion Tecnica: Desplaza el contenido hacia la derecha para que las viñetas se vean correctamente alineadas.*/
+    /* Diccionario: padding-left | Espacio interno en el lado izquierdo | Se usa comunmente en listas.*/
+    padding-left: 20px;
+
+    /* Elemento: Proepiedad CSS color.*/
+    /* Comentario Tecnico: Define el color del texto de la lista en gris medio.*/
+    /* Funcion Tecnica: Mantiene coherencia visual con el texto de los parrafos de respuesta.*/
+    /* Diccionario: Color | Controla el color del texto | Puede definirse con codigos hexadecimales.*/
+    color: #555555;
+
+/* Elemento: Llave de cierre */
+/* Comentario Tecnico: Finaliza las reglas aplicadas a las listas dentro del desplegable. */
+/* Funcion TEcnica: Cierra el bloque de estilos para este selector especifico. */
+/* Diccionario: Cierre de Bloque | Marca el final de reglas CSS | Toda apertura { requiere.su }. */
+}
+
+/* Elemento: Selector descendente (detail li). */
+/* Comentario Tecnico: Permite Selecciona cada item <li> que este dentro de un elemento <details>. */
+/* Funcion Tecnica: Permte ajustar la separacion de cada punto de la lista en las respuestas FAQ. */
+/* Diccionario: Item de lista | Elemento individual dentro de <ul> o <ol>| Representa una idea separada dentro de un listado. */
+details li {
+
+    /* Elemento: Propiedad CSS margin-bottom */
+    /* Comentario Tecnico: Agrega un pequeño espacio debajo de cada elemento de la lista.*/
+    /* Funcion Tecnica: Evita que los puntos de la lista queden pegados entre si, mejorando la lectura.*/
+    /* Diccionario: Espaciado Vertical | Separacion entre elementos uno debajo de otro | Mejora la claridad visual.*/
+    margin-bottom: 5px;
+
+/* Elemento: Llave de cierre }. */
+/* Comentario Tecnico: Finaliza las reglas aplicadas a los elementos de lista dentro del desplegable. */
+/* Funcion Tecnica: Cierre de bloque de estilos para este selector especifico.  */
+/* Diccionario: Cierre de Bloque | Final de reglas Css | Cada (debe cerrarse con ). */
+}
+
+/* ============================================ */
+/* ADAPTACION PARA MOVIL (MEDIA QUERY < 768PX)  */
+/* ============================================ */
+
+/* Elemento: Media Query (consulta de medios). */
+/* Comentario Tecnico: Aplica estilos solo cuando el ancho de la pantalla es de 768px o menor. */
+/* Funcion Tecnica:Permite adapata el diseño para tablts y celulares. */
+/* Diccionario: Responsive Desingn | Diseño que se adapta al tamaño de pantalla | Mejora la experiencia en moviles. */
+@media (max-width: 768px) {
+
+    /* Elemento: Selector compuesto dentro de media query.*/
+    /* Comentario Tecnico: Selecciona el titulo principal solo en pantallas pequeñas.*/
+    /* Funcion Tecnica: Permite modifincar el tamaño del encabezado en diapositivas moviles.*/
+    /* Diccionario: Adaptacion movil| Ajustes especificos para pantallas pequeñas | Evita textos demasiado grandes.*/
+    .seccion-faq h1 {
+
+        /* Elemento: Propiedad CSS font-size. */
+        /* Comentario Tecnico: Reduce el tamaño del titulo ccuando la pantalla es pequeña*/
+        /* Funcion Tecnica: Eita que el encabezado ocupe demasiado espacio en el celular*/
+        /* Diccionario: Escalado tipografico | Ajuste del tamaño del texto segun pantalla | Mejora legbilidad en moviles.*/
+        font-size: 1.8rem; /* Reduce el tamaño del titulo 28.8 px */
+
+    /* Elemento: Llave de cierre }*/
+    /* Comentario Tecnico: Finaliza las reglas para el titulo en pantallas pequeñas. */
+    /* Funcion Tecnica: Cierra el bloque interno del media query.*/
+    /* Diccionario: Cierre de bloque | fin de Reglas CSS asociadas a un selector |Debe corresponder a una apertura {.*/
+    }
+
+    /* Elemento:Selector descendente (.contenedor-imagen-faq img). */
+    /* Comentario Tecnico: Selecciona la etiqueta <img> que esta dentro del contenedro de imagen FAQ.*/
+    /* Funcion Tecnica: Permite modificar el tamañode la imagen solo en dispositivos moviles.*/
+    /* Diccionario: Selector Descendente | Aplica estilos a un elemento especifico dentro de un contenedor | Se escribe: .clase elemento.*/
+    .contenedor-imagen-faq img {
+
+        /* Elemento: Propiedad CSS width.*/
+        /* Comentario Tecnico: Define que la imagen tendra un ancho fijo de 200 pixeles en patnallas pequeñas.*/
+        /* Funcion Tecnica: Evita que la imagen sea demasiado grande en celulares o tablets.*/
+        /* Diccionario: width | Ancho de un elemento | Puede definirse en px, % , rem u otras unidades.*/
+        width: 200px;
+
+    /* Elemento: Llave de cierre }. */
+    /* Comnentario Tecnico: Finaliza las reglas aplicadas a la imagen dentro del media query. */
+    /* Funcion Tecnica: Cierre el bloque interno de estilos adaptativos. */
+    /* Diccionario: Cierre de Bloque | Marca el final de reglas CsS | Cada {debe cerrarse con }. */
+    }
+
+    /* Elemento: Selector de elemento HTML (details) dentro de media query */
+    /* Comentario Tecnico: Selecciona los bloques desplegables cuano la pantalla es pequeña. */
+    /* Funcion Tecnica: Permite ajustar el espacio interno para moviles. */
+    /* Diccionario: Estilo Adaptativo | Cambio de diseo segun tamaño de pantalla | Mejora la visualizacion en celulares. */
+    details {
+
+        /* Elemento:Propiedad CSS padding. */
+        /* Comentario Tecnico: Reduce el espacio interno del bloque desplegable en dispositivos pequeños. */
+        /* Funcion Tecnica: Evita que las Tarjetas ocupen demasiado espacio en pantallas reducidas. */
+        /* Diccionario: Compactacion | Ajuste para ocupar menors espaio en movil | Mantiene el contenido comodo de leer. */
+        padding: 15px; /* Menos padding en pantallas pequeñas. */
+
+    /* Elemento: Llave de cierre } */
+    /* Comentario Tecnico: Finaliza las reglas adaptadas para moviles del elemento <details> */
+    /* Funcion Tecnica: Cierra el bloque de estilos dentro del media query. */
+    /* Diccionario: Cierre de Bloque | Adaptacion de estilos para pantallas pequeñas | Evita textos demasiado grandes. */
+    }
+
+    /* Elemento: Selector de elemento HTML (summary) dentro de media query. */
+    /* Comentario Tecnico: Selecciona los estilos clickeables de las preguntas en pantallas pequeñas. */
+    /* Funcion Tecnica: Permite ajustar el tamaño  del texto para moviles.*/
+    /* Diccionario: Ajuste movil | Adaptacion de estilos para pantallas pequeñas | Evita textos demasiado grandes. */
+    summary {
+
+        /* Elemento: Propiedad CSS font-size */
+        /* Comentario Tecnico: Reduce el tamaño del texto del titulo en dispositvos moviles. */
+        /* Funcion Tecnica: Mejora la lectura y evita que el titulo ocupe demasiado espacio vertical. */
+        /* Diccionario: Escala Tipografica | Cambio del tamaño de letra segun pantalla | Hace el diseño mas adaptable. */
+        font-size: 1rem; /* 16px */
+
+        /* Elemento: Llave de cierre } */
+        /* Comentario Tecnica: Finaliza los estilos del summary en modo movil. */
+        /* Funcion Tecnico: Cierra el bloque interno dentro del media query. */
+        /* Diccionario: Cierre de Bloque | Fin de reglas CSS | Toda apertura { necesita su}. */
+    }
+
+/* Elemento: Llave de cierre }. */
+/* Comentario Tecnico: Finaliza el bloque @media (max-width: 768px). */
+/* Funcion Tecnica: Indica que terminan los estilos especiales paa pantallas pequeñas (moviles y tablets) */
+/* Diccionario: Media Query | Regla CSS que solo aplican bajo ciertas condiciones | Debe cerrarse correctamente para no afectar otros estilos. */
+}

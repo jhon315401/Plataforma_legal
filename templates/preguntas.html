@@ -11,6 +11,22 @@
 <!-- Diccionario: Titulo de Pestaña | Texto que aparece arriba en el navegador | Debe ser corto y describir la pagina. -->
 {% block titulo_pestana %} Preguntas Frecuentes {% endblock %}
 
+<!-- Elemento: bloque de jinja2 para agregar estilos personalizados.-->
+<!-- Comentario Tecnico:inicia un bloque que permitira incliur CSS adicional en esta pagina sin modificar la plantilla base. -->
+<!-- Funcion Tecnica: Sirve para agregar estilos especificos solo a esta vista (por ejemplo, diseño exclusivo de FAQ) --> <!-- Diccionario: Estilos Adicionales | Espacio reservado para agregar CSS propio de una pagina | Evita modificar directamente los estilos globales-->
+{%block estilos_adicionales%}
+    
+    <!-- Elemento Etiqueta <link> para conectar un hoja de estilos CSS externa. -->
+    <!-- Comentario Tecnico: Aplica los estilos especificos de esta pagia sin afectar otras secciones del sitio. -->
+    <!-- Funcion Tecnica: Aplica los estilos especificos de esta pagina sin afectar otras secciones del sitio. -->
+    <!-- Diccionario: Hoja de estilos (CSS)| Archivo que controla colores, tamaños y diseño visual | debe guardarseen la carpeta static para que flask pueda servirlo correctamente. -->
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/preguntas.css') }}">
+
+<!-- Elemento: Etiqueta de cierre de bloque en jinja2 -->
+<!-- Comentario Tecnico: Finaliza el bloque "estilos_adicionales" abierto anteriormente. -->
+<!-- Funcion Tecnica:indica a la plantilla base que ya no se agregaran mas estilos personlizado para esta pagina-->
+{% endblock %}
+
 <!-- Elemento: Bloque de contenido de Jinja2. -->
 <!-- Comentario Tecnico: Indica el inicio de una seccion que reemplazara el bloque con el mismo nombre definido en base.html.-->
 <!-- Funcion Tecnica: Marca el espacio donde se escribira el contenido principal de esta pagina (lo que el ususario vera en el cuerpo del sitio). -->
@@ -66,7 +82,7 @@
             <!-- Comentario Tecnico: Contiene le texot explicativo que se mostrara al abrir la pregunta frecuente. -->
             <!-- Funcion Tecnica: Presenta la respuesta de forma clara y separa del titulo para facilitar la lectura.-->
             <!-- Diccionario: Parrafo | Bloque de texto informativo | Debe redactarse en lenguaje sensicllo para el usuario. -->
-            <p>Es un mecanismo judicional rapido que permite a cualquier pesona solicitar ante un juez la protección inmeiata de sus derechos fundamentales cuando estos estén siendo vulnerados o amenazados por una autoridad o , en algunos casos, por un particular.</p>
+            <p>Es un mecanismo judicional rapido que permite a cualquier persona solicitar ante un juez la protección inmediata de sus derechos fundamentales cuando estos estén siendo vulnerados o amenazados por una autoridad o , en algunos casos, por un particular.</p>
 
         <!-- Elemento: Etiqueta de cierre </details> -->
         <!-- Comentario Tecnico: Finaliza el bloque desplegable de la pregunta frecuente. -->

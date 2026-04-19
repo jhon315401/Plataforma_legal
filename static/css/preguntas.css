@@ -271,8 +271,8 @@ details p {
     color: #555555;
 
     /* Elemento: Propiedad CSS line-height*/
-    /* Comentario Tecnico: Aumneta el espacio entre lineas del texto.*/
-    /* Funcion Tecnica: HAce la lextura mas comoda, especialmente en parrafos largos.*/
+    /* Comentario Tecnico: Aumenta el espacio entre lineas del texto.*/
+    /* Funcion Tecnica: Hace la lectura mas comoda, especialmente en parrafos largos.*/
     /* Diccionario: lie-height| Altura de cada linea de texto | Mejora la lebibilidad del contenido.*/
     line-height: 1.6; /* Altura de linea para buenalectura */
 

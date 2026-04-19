@@ -1,0 +1,254 @@
+
+<!-- Elemento: Herencia de plantilla en Jinja2. -->
+<!-- Comentario Tecnico: Indica que este archivo HTML utilizara la estrutura principal en "base.html" -->
+<!-- Funcion Tecnico: Evita repetir encabezado, menú y pie de pagina;  solo se escribe aqui el contenido propio de esta vista. -->
+<!-- Diccionario: 
+    Extends   | Sistema de herencia de plantillas | Permite reutilizar un diseño base.
+    base.html | Plantilla maestra del sitio | Contiene la estructura general compartida por todas las paginas.-->
+{% extends "base.html" %}
+
+<!-- Elemento: Bloque de contenido Jinja2 (titulo_pestaña).-->
+<!-- Comentario Tecnico: Define el texto que aparecera en la pestaña del navegador para esta pagina. -->
+<!-- Funcion Tecnica: Reemplza el espacio reservado en la plantilla base con el titulo especifico de esta vista. -->
+<!-- Diccionario:
+    Block | Seccion editable dentro de un platilla hereddada | Permite insertar el contenido propio.
+    titulo_pesta{a | nombre del bloque destinado al <title> del HTML | controla lo que se ve en la pestaña del navegador.
+    endblock | indica el final del contenido del bloque | Oblitatorio para cerra la seccion. -->
+{%block titulo_pestaña %} ¿Quienes somos? {% endblock %}
+
+<!-- Elemento: Bloque de contenido principal en jinja2. 
+    Comentario Tecnico:Reemplaza el bloque llamado "contenido" que esta declarado en base.html, permitiendo que cada vista tenga informacion diferente sin repetir la estructura general.
+    uncion Tecnica: reemplza el bloque llamado "contenido" que esta declarado en base.html, permitiendo que cada vista tenga informacion diferente sin repetir la estructura general.-->
+<!--Diccionario:
+    block | Estructura de Jija2 que define una seccion editable | Permite sobreescribir contenido en plantilla heredadas.
+    Contenido | Nombre del bloque principal del cuerpot de la pagina | Normalmente contenie todo el HTML visible.endblock   | Cierre obligatorio del bloque| Indica donde termina la seccion personlizada-->
+{% block contenido %}
+
+        <!-- Elemento: Seccion semantica HTML de tipo institucional. -->
+        <!-- Comentario Tecnico: Agrupa el contenido informativo sobre la organizacion o proyecto dentro de un contenedor logico y accesible. -->
+        <!-- Funcion Tecnica: Permite organizar el Dom en bloques tematicos, facilitando estilos CSS ,accesibilidad y posicionamiento dentro de la pagina. -->
+        <!-- Diccionario:
+            section | Etiqueta semantica de HTML5 | Representa un bloque tematico del documento.
+            class | Atributo global de HTML | Asocia el elemento con reglas CSS o scripts.
+            Seccio-institucional | Nombre personlizado de clase | Identifica el area de informacion corporativa o "Quienes somos".-->
+    <section class="seccion-institucional">
+
+            <!-- Elemento: Encabezado principal de la seccion. -->
+            <!-- Comentario Tecnico: Define el titulo jerarquico mas impotante dentro de la seccion institucional. -->
+            <!-- Funcion Tecnica: Mejora la accesiblidad, el SEO y la compresion estructural del documento por navegadores y lectores de pantalla. -->
+            <!-- Diccionario:
+                h1 | Etiqueta de encabezado nivel 1 | Representa el titulo principal del bloque de contenido.
+                ¿Quienes somos? | Contenido textual | Identifica la naturaleza informativa de la seccion institucional.-->
+            <h1>¿Quienes somos?</h1>
+
+            <!-- Elemento: Contenedor estructural para imagen institucional. -->
+            <!-- Comentario Tecnico: Agrupa la imagen representativa de la seccion "Quienes somos" Para poder aplicarle estilos y control de diseño -->
+            <!-- Funcion Tecnica: Permite centrar, dimesionar y separar visualmente la imagen respecto del teto mediante CSS, manteniendo una maquetacio ordenada. -->
+            <!-- Diccionario:
+                div | Contenedor generico de bloque | No aporta signidicado semantico, Soloorganizacion estructural.
+                class" contenedor-imagen-nosottro | Clase CCS | Identificador para aplicar estilos especificos a la imagen institucional.-->
+            <div class="contenedor-imagen-nosotros">
+
+                <!-- Elemento: Imagen institucional cargada desde la carpeta estatica del servidor Flask. -->
+                <!-- Comentaio Tecnico: Inserta una imagen almacenada en /static/img/nosotros y genera automaticamente su ruta correcta usando url_for,evitando rutas absolutas.  -->
+                <!-- Funcion Tecnica: Mostrar un recurso visual representativo del proyecto y mantener la compatibilidad si cambia la estrutura del servidor o del dominio. -->
+                <!-- Diccionario:
+                    img | Etiqueta de imagen | Inserta contenido grafico en la pagina.
+                    src:| Ruta dinamica Jinja2 | Flask construye la URL correcta del archivo estatico.
+                    'Static' Carpeta publica Flask | Directorio accesible para CSS, JS e imagenes.
+                    filename= 'img/nosotros/ nosotros.png' | Ruta interno del archivo | Ubicacion relativa dentro de static. 
+                    alt = "Equipo de trabajo Legalis" | Texto alternativo accesible | Describe la imagen para lectores de pantalla y SEO.-->
+                <img src="{{ url_for('static', filename='img/nosotros/nosotros.png') }}" alt="Equipo de trabajo Legalis">
+            
+            <!-- Elemento: Cierre de contenedor HTML. -->
+            <!-- Comentario Tecnico: Finaliza el <div class="contenedor-imagen-nosotros"> abierto previamente, delimitando el bloque visual de la imagen intitucional. -->
+            <!-- Funcion Tecnica: Mantener la correcta jerarquia del DOM y evitar errores de maquetacion o estilos heredados fuera del area prevista. -->
+            <!-- Diccionario: </div> | Etiqueta de cierre | Indica el final logico de lcontenedor abierto anteriormente. -->
+            </div>
+
+            <!-- Elemento: Contenedor semantico de tipo articulo.-->
+            <!-- Comentario Tecnico: Agrupa el contenido textual principal de la seccion instituciona bajo una estuctura con significado semantico. -->
+            <!-- Funcion Tecnica : comunica al usuario la identidad del servicio y su propuesta de valor antes de mostrar detalles especificos. Tambien aporta  contexto semantico para buscadores (SEO.) -->
+            <!-- Diccionario:
+                Article | Etiqueta semantica HTML5 | Representa contenido independiente o informativo dentro de la pagina.
+                class | Atributo global| Permite aplicar estilos o comportamiento especifico.
+                bloques-texto | Clase personalizada | Identifica el bloque de texto institucional para su diseño en CSS.-->
+            <article class="bloque-texto">
+
+                <!-- Elemento: Encabezado secundario + Parrafos descriptivos institucionales. -->
+                <!-- Comentario Tecnico: Presenta la introduccion formal del proyecto, explicando su naturaleza , finalidad social y enfoque funcional. -->
+                <!-- Funcion Tecnica: Comunica al usuario la identida del servicio y su propuesta de valor antes de mostrar detalles especificos. Tambien aporta contexto semantico para buscadores (SEO) -->
+                <!-- Diccionario:
+                    h2 | ENcabezado de seccion | Titulo principal del bloque informativo dentro del articulo.
+                    p | Parrafo | Contiene informacion descriptiva continua.-->
+                <h2>Bienvenido a Legalis</h2>
+                <p>Legalis es un proyecto juridico-educativo creado para facilitar el acceso a la justicia en Colombia mediante plantillas legales claras, comprensibles y listas para usar. Nuestro Proposito es que cualquier ciudadano pueda ejercer sus derechos fundamentales sin depender de tramites complejos, costosos o dificiles de entender.</p>
+                <p>A través de documentos estructurados profesionalmente -especialmente acciones de tutela- buscamos transformar el lenguaje juridico en una herramienta práctica el alcance de todos.</p>
+
+            <!-- Elemento: Cierre de etiqueta semántica <article>. -->
+            <!-- Comentario Tecnico: Finaliza el bloque de contenido autonómo iniciado previamente, indicando al navegador y a los motores de búsueda que el texto institucional ha incluido. -->
+            <!-- Funcion Tecnica: Mantiene la estructura lógica del documento HTML5, separando correctamente secciones independientes dentro de la página.-->
+            <!-- Diccionario: </article> | Etiqueta de cierre | Termina el conteneor Sematico de informacion principal. -->
+            </article>
+
+            <!-- Elemento: Nuevo bloque semantico de contenido institucional. -->
+            <!-- Comentario Tecnico: inicia un segundo articulo dentro de la seccion, permitiendo organizar la informacion en undiades tematicas independientes.-->
+            <!-- Funcion Tecnica : Divide el contenido en secciones claras( por ejemplo: mision, vision, objetivos), Mejorando la estructura, el orden visual y la comprension del usuario. -->
+            <!-- Diccionario:
+                Article | Etiqueta sematica HTML5 | Representa contenido autonomo dentro de la pagina.
+                class       | Atributo global | Permite aplicar estilos especificos desde CSS.
+                bloque-texto| Clase personlizada | Identifica los bloques textuales institucionales para mantener coherenccia visual.-->
+            <article class="bloque-texto">
+
+                    <!--Elemento: Subtitulo tematico + parrafos introductorios del problema juridico. -->
+                    <!-- Comentario Tecnico: Presenta la razon de existencia del proyecto , explicando la dificultad que enfrentan las ciudades al intentar defender sus detechos y preparando el contexto para una lista explicativa.-->
+                    <!-- Funcion Tecnica:
+                        1) El <h2> organiza jerarquicamente el contenido dentro del articulo.
+                        2) los <p> desarrolan el problema social que motica el proyecto.
+                        3) El ultimo parrafo funcionacomo transicion hacia una enumeracion estructurada.-->
+                    <!--Diccionario:
+                        h2 | Encabezado de seguno nivel | Divide grandes ideas dentro de la pagina.
+                        p  | Parrafo descriptivo | Expone informacionde manera clara y continua.
+                        transicion | Recurso textual | Introduce una lista o desarrollo posterior.-->
+                <h2>¿Por qué existe Legalis?</h2>
+                <p>En colombia muchas personas saben que tienen derechos, pero no saben cómo defenderlos correctamente.</p>
+                <p>Los formatos que encuentran en internet suelen ser:</p>
+
+                <!-- Elemento: Lista descriptiva de problemas comunes. -->
+                <!-- Comentario Tecnico: Representa una enumeracion de fallas detectadas en los formatos juridicos disponibles en internet. Cada <li> corresponde aun defecto especifico . -->
+                <!-- Funcion Tecnica : 
+                    La etiqueta <ul> agrupa elementos relacionados sin orden de prioridada,
+                    miesntras que cada <li> permite presentar la informacion de forma clara,
+                    Rapida de leer y facil de escanear por el usuario. Mejora comprension y usabilidd.-->
+                <!-- Diccionario:
+                    ul | Lista no ordenada | Agrupa varios puntos relacionados sin numeracion.
+                    li | item de lista     | Cada elemento individual dentro de la lista.-->
+                <ul>
+                    <li>Incompletos</li>
+                    <li>Desactualizados</li>
+                    <li>Mal estructurados</li>
+                    <li>O juridicamente débiles</li>
+                </ul>
+
+                <!-- Elemento: Parrafos de cierre argumentativo del bloque institucional. -->
+                <!-- Comentario Tecnico: Explican las consecuencias del problema identificado y presentar la solucion que ofrece el proyecto, aclarando ademas su alcance y limites.-->
+                <!-- Funcion Tecnica:
+                    1) El primer <p> describe el impacto negativo (rechazados o demoras).
+                    2) El segundo <p> Expone la propuesta de valor de Legalis.
+                    3) El tercer <p> delimita la responsablilida del proyecto, fortaleciendo la transparencia y crediblidad institucional.-->
+                <!-- Diccionario:
+                    P | Parrafo | Unidad basica de contenido textual.
+                    Propuesta de valor | Beneficio principal ofrecido | Explica que problema resuelve el proyecto.
+                    alcance | Limite funcional del servicio  | Define hasta donde llega la responsabilida del proyecto.-->
+                <p>Esto provoca rechazos, inadmisiones o demoras innecesarias.</p>
+                <p>Legalis nace para resolver ese problema: Proporcionar platnillas bien diseñadas, redactadas con criterio legal y pensabas para cualquier ciudadano pueda presentar una solicitid válida ante un juez.</p>
+                <p>No reemplezamos al abogado en casos complejos. Pero si eliminamo la principal barrera de acceso: no saber por donde empezar.</p>
+            
+            <!-- Elemento: Cierre de bloque semantica <article> -->
+            <!-- Comentario Tecnico: Finaliza el segundo articulo institucional que contiene la descripción del problema y la propuesta de Legalis. -->
+            <!-- Funcion Tecnica: Mantiene la correctar jerarquia del documento HTML, separando secciones independientes y facilitando la lectura y el estilo CSS. -->
+            <!-- Diccionario: </article> | Etiqueta de cierre | Marca el final de un blqoue de contenido autonomó dentro de la seccion institucional. -->
+            </article>
+
+            <!-- Elemento: Seccion semantica de misión y vision con un bloque de mision. -->
+            <!-- Comentario Tecnico: Agrupa de manera estructurada la misión de la oranizacion dentro de un contenedor especifico para estilos y jerarquia semantica. -->
+            <!-- Funcion Tecnica | Permite diferenciar visual y estructuralemente los objetivos de la organizacion, failitando su comprension y aplicacion de CSS.-->
+            <!-- Diccionario:
+                section | Etiqueta semántica HTML5| Agrupa contenido de la pagina.
+                class="mision-vision"| Clase CSS | Identifica toda la seccion de objetivos instituionales.
+                div | Contenedor generico | Agrupa El bloque individual de misión
+                class="item-mev" | Clase CSS | Permite aplicar estilos especificos a cada item (mision o vision).
+                h3 | Encabezado de tercer nivel | Titulo de la subseccion.
+                p | Parrafo descriptivo | Contenido que explica la misión.-->
+            <section class="mision-vision">
+                <div class="item-mv">
+                    <h3>Nuestra misión</h3>
+                    <p>Facilitar el ejercicio de los derechos funadmentales ofreciendo documentos juridicos claros, confiables y pedagogicos que permitan a los ciudadanos actuar de forma autonom, correcta y efectiva ante las autoridades.</p>
+                </div>
+
+                <!-- Elemento: Bloquede vision dentro de la seccion mision-vision.-->
+                <!-- Comentario Tecnico: Agrupa y presenta vision de la organizacion, separado de la mision para mantener claridad semantica y visual. -->
+                <!-- Funcion Tecnica: Permite mostrar los objetivos futuros de la plataforma, contribuyendo a la identidad instituciona y facilitando estilos CSS independientes. -->
+                <!-- Diccionario:
+                    div | Contenedor generico | Agrupa el bloque individual de vision.
+                    class="item-mv" | Clase CSS | Identfica el bloque de vision para apliar estilos especificos.
+                    h3 | Encabezado de tercer nivel | Titulo de la subseccion.
+                    P| Parrafo descriptivo | Contenido que explica la vision instotucional.-->
+                <div class="item-mv">
+                    <h3>Nuestra vision</h3>
+                    <p>Ser la plataforma colombiana de referencia en documentos legales guiados, contribuyedo a una ciudadania informada, capaz de usar el derecho como herramienta cotidiana de proteccion y participacion.</p>
+                </div>
+
+            <!-- Elemento: Cierre de seccion semantica <section> -->
+            <!-- Comentario Tecnico: Finaliza la seccion "mision-vision" que contiene los bloques de mision y vision de la organizacion.-->
+            <!-- Funcion Tecnica: Mantiene la correcta jerarquia del DOM, separando claramente la seccion de objetivos institucionales de otras partes de la pagina. -->
+            <!-- Diccionario: </section> | Etiqueta de cierre | Indica el final de un bloque tematico dentro del documento HTML. -->
+            </section>
+
+            <!-- Elemento: seccion semantica de valores institucionales. -->
+            <!-- Comentario Tecnico: Presenta de forma organizada los principios que guian la plataforma Legalis, usando encabezado y lista para mejorar claridad y legibilidad. -->
+            <!-- Funcion Tecnica:
+                1) <section> agrupa el contenido tematico de los valores.
+                2) <h3> titula la seccion para jerarquia semantica y SEO.
+                3) <ul> y <li> permiten enumerar cada valor de forma clara y escaneable.
+                4) <strong> resalta la palabra clave de cada valor para facilitar lectura rapida y comprension.-->
+                <!-- Diccionario:
+                    section | Etiqueta semantica HTML5 | Bloque tematica de contenido.
+                    h3 | Encabezado de tercer nivel | Titulo de la seccion de valores.
+                    ul | Lista no ordenada | Agrupa los valores sin indicar prioridad
+                    li | item de lista | Cada valor individual.
+                    strong | Enfasis Fuerte | Destaca la palabra clave de cada valor para mayor legibilidad.-->
+            <section class="valores">
+                <h3>Nuestro valores</h3>
+                <ul>
+                    <li><strong>Accesiblidad:</strong> El derecho debe poder endenderse y utilizarse, no solo estudiarse.</li>
+                    <li><strong>Claridad:</strong> Cada plantilla está diseñada para que el ciudadano sepa que escribir, donde hacerlo y por qué.</li>
+                    <li><strong>Rigor juridico:</strong> Los documentso siguen estrutura procesal real, no simples modelos genéricos.</li>
+                    <li><strong>Educacion:</strong> Más que vender formatos, enseñamos cómo ejercer derechos correctamente.</li>
+                    <li><strong>Autonomia ciudadana:</strong> Buscamos que las personas puedan actuar sin miedo frente a las instituciones.</li>
+                </ul>
+            </section>
+
+                <!-- Elemento: Seccion semantica "sobre el proyecto" con descripcion y pasos de uso. -->
+                <!-- Comentario Tecnico: Explica el origen, proposito y funcionamiento de Legalis, combinando párrafos descriptivos y lista ordenada para paso a seguir. -->
+                <!-- Funcion Tecnica :
+                    1) <section> agrupa el contenido tematico del proyecto.
+                    2) <h3> establece los titulos de subseccion para jerarquia y SEO
+                    3) <p> explica la motivacion y la utilidad de las plantillas.
+                    4) <ol> Presenta una secuencia clara de pasos que el usuario debe seguir, failitando la comprension.
+                    5) <strong> enfatiza la propuesta de valor clave del proyecto.-->
+                <!-- Diccionario:
+                    section | Etiqueta sematica HTML5  | Bloque tematico del documento.
+                    h3 | Encabezado de tercer nivel | Titulo de la subserccion.
+                    P  | Parrafo | Contenido descriptivo.
+                    ol | Lista ordenada | Presenta pasos secuenciales para completar un proceso.
+                    li | Item de lista | Cada paso individual dentro de la secuencia.
+                    strong | Enfasis  fuerte | Destaca frases importantes dentro del texto.-->
+            <section class="sobre-proyecto">
+                <h3>Sobre el proyecto</h3>
+                <p>Legalis surfe desde el estudio del derecho aplicado a la realidad cotidiana: salud, educacion, servicios publicos, pensiones, minimo vital, peticiones sin respuesta, entre otros.</p>
+                <p>Cada plantilla está pensada como una guia practica: no solo un documento para llenar, sino una herramineta para comprender el proceso.</p>
+                <h3>¿Como funciona?</h3>
+                <ol>
+                    <li>El usuario identifica su situacion juridica.</li>
+                    <li>Descarga la plantilla de tutela adecuada en formato Word.</li>
+                    <li>Completa los espacios guiados paso a paso.</li>
+                    <li>Presenta el documento ante el juez competente.</li>
+                </ol>
+                <p><strong>Sin lenguaje innecesariamente tecnica. sin empezar desde cero. Sin improvisar</strong></p>
+            </section>
+
+    <!-- Elemento: Cierre de seccion semantica <section>. -->
+    <!-- Comentario Tecnico: Finaliza la seccion "seccion-institucional" que contiene toda la informacion sobre la organizacion, incluyendo mision. -->
+    <!-- Funcion Tecnica : Mantiene la jerarquia y estructura del DOM, delimitando claramente el bloque de contenido institucional de la pagina. -->
+    <!-- Diccionario: </section> | Etiqueta de cierre | Marca el final de un bloque temático que engloba multiples subsecciones relacionadas con la institucion -->
+    </section>
+
+<!-- Elemento: Cieerre de bloque Jinja2. -->
+<!-- Comentario Tecnico:Finaliza el bloque "contenido" iniciado, que ontiene toda la seccion institucional de la pagian. -->
+<!-- Funcion Tecnica: Indca a jinja2 donde termina el contenido es´pecifico que reemplazara el bloque correspondiente en la plantilla base (base.html). 
+-->
+<!-- Diccionario:
+    Palabara clave de Jinja2 | Cierre un bloque definido previamente
+    contenido | nombre del bloque | Contiene todo el HTML especifico de esta vista que inyectara en la plantilla base.-->
+{% endblock %}

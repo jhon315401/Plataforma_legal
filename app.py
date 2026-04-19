@@ -12,6 +12,10 @@ from flask import Flask,render_template # type:ignore
 #inicializa el servidorweb y configura el contexto de la aplicacion para manejar rutas, vistas y archivos estaticos.
 app = Flask (__name__)
 
+#===========================================================
+# RUTA;INICIO-INDEX
+#===========================================================
+
 # Define la ruta principal del sitio ("/") y la asocia a una función que atenderá las solicitudes HTTP de inicio.
 # Indica que cuando un usuario accede a la URL raiz del proyecto, Flask ejectura la función decorada para generar la respuesta correspondiente.
 @app.route('/') 
@@ -31,6 +35,10 @@ def inicio():
 #Verifica si el archivo se esta ejecutando directamente (no importado como módulo) Para iniciar la aplicación.
 #Garantiza que el servidor Flask se ejecute únicamente cuando este archivo sea el programa principal, evitando que se inicie automaticamente si es importado desde otro módulo.
 
+#==================================================
+# RUTA: PREGUNTAS FRECUENTES
+#==================================================
+
 #Elemento: Decorador de ruta de flask (@app route).
 #comentario Tecnico: Registra un punto de acceso (endpoint) en la aplicacion para la URL especifica '/preguntas'.
 #Funcion Tecnica: mapea la direccion que el usuario escribe en su navegador hacia una funcion logica en el backend.
@@ -49,12 +57,36 @@ def preguntas():
     #DICCIONARIO: Renderizador | Transforma codigo estaticoen paginas dinamica | El archivo mencionadodebe existir dentro de la carpeta 'templates´ del proyecto.
     return render_template('preguntas.html')
 
+#==========================================================
+#RUTA: QUIENES SOMOS (IDENTIDAD INSTITUCIONAL)
+#==========================================================
+
+#Elemento: Decorador de ruta en flask.
+#Comentario Tecnico: Asocia la URL "/nosotros" con la funcion que se define inmediatamente despues.
+#Funcion Tecnica: Permite que cuando un usuario escriba /nosotros en el navegador, le servidor ejecute una funcion especifica.
+#Diccionario: @app.route | Decorador que registra una direccion web (URL) en la aplicacion flask | siempre se coloca encima de la funcion que atendera esa ruta.
+@app.route('/nosotros')
+
+#Elemento: Definicion de funcion en python.
+#Comentario Tecnico: Declarala funcion llamada "nosotros" que sera ejecurada cuando el usuario visite la ruta asociada.
+#Funcion Tecnica: Contiene la logica que generara la respuesta del servidor para la pagina "Nosotros".
+#Diccionario: Funcion | Bloque de codigo reutilizable que se ejecuta cuando es llamado | En flask representa una vista (view function).
+def nosotros ():
+
+    #Elemento: Funcion Render_template de Flask.
+    #Comentario Tecnico: Carga el archivo "nosotros.html". desde la carpeta templates y lo envia al navegador del usuario.
+    #Funcion Tecnica: Genera la pagina web que vera al visitante al entrar a la seccion Nosotros.
+    #Diccionario: Render_template | Funcion de Flask que convierte un archivo HTML en respuesta web | Permite mostrar paginas dinamicas.
+    return render_template('nosotros.html')
+
 #elemento: Condicional de ejecucion principal (Bollerplate)
 #Comentario Tecnico: Evalua la variable especial '__name__' para determinar si el script se esta ejecutando como el programa principal o si esta siendo importado como un modulo.
 #Funcion Tecnica: Actua como el interruptor de seguridad que autoriza el encendido del servidor Flask.
 #DICCIONARIO: Punto de Entrada | Protege el codigo de ejecuciones accidentales en otros archivos | Es una convencion obligatoria para scripts profesionales en python.
 if __name__== '__main__':
 
-# Arranque del servidor de desarrollo de flask en modo depuración para mostrar errores detallados y recargar automáticamente los cambios.
-#Ejecuta la aplicacion web localmente, permititiendo detectar fallos en tiempo real y actualizar sin reiniciar manualmente el servidor.
+    #Elemento: Metodo de ejecucion de la instancia de la aplicacion flask.
+    #Comentario Tecnico: Inicia el servidor web de desarrollo local en la direccion predeterminada (usualmente localhost:5000) con el modo de depuracion.
+    #Funcion Tecnica: Poneal sistema en estado de "escucha" para recibir peticiones y reinicia el servidor automaticamente cada vez que guardas un cambio.
+    #Diccionario: Arrancador de aplicacion | Permite probar la web en tiempo real y ver errores detallados en el navegador | El modo 'debug=True'debe ser desactivado estricatamente antes de desplegar la web a un servidor de produccion.
     app.run(debug=True)

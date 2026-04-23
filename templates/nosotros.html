@@ -22,7 +22,26 @@
 <!--Diccionario:
     block | Estructura de Jija2 que define una seccion editable | Permite sobreescribir contenido en plantilla heredadas.
     Contenido | Nombre del bloque principal del cuerpot de la pagina | Normalmente contenie todo el HTML visible.endblock   | Cierre obligatorio del bloque| Indica donde termina la seccion personlizada-->
-{% block contenido %}
+
+<!-- Elemento bloque jinja2 para estilos adicionales especificos de la vista. -->
+<!-- Comentario Tecnico: Permite inyectar hojas de esilo particulares dentro del <head> de la plantilla base sin modificar su estructura general. -->
+<!-- Funcion Tecnica:
+    1) block estilos_adicionales abre un espacio personalizable definido en base.html
+    2) <link> conecta el archivo CSS especifico de esta vista.
+    3) url_for {'static', ...} genera la ruta correta del arvhico dentro del directorio /static.
+    4) endbloxk cierra el bloque para que jinja2 procese correctamente la herencia.-->
+    <!-- Diccionario:
+        block estilos_adicionales | Bloque heredable | Permite agregar CSS adicional por vista.
+        link                      | Etiqueta HTML| Vincula una hoja de estilos externa.
+        rel="stylesheet"          | Relacion del recurso | Indica que el archivo es una hoja de estilo CSS
+        url_for                   | Funcion De flask | Genera rutas dianicas Seguras.
+        Static                    | Carpeta publica | Diectorio para archivos estaticos
+        nosotros.css              | Archivo CSS especifico | Contiene los estilos exclusivos de la visa "nosotros".-->
+    {% block estilos_adicionales %}
+        <link rel="stylesheet" href="{{ url_for ('static', filename='css/nosotros.css') }}">
+    {% endblock %}
+
+    {% block contenido %}
 
         <!-- Elemento: Seccion semantica HTML de tipo institucional. -->
         <!-- Comentario Tecnico: Agrupa el contenido informativo sobre la organizacion o proyecto dentro de un contenedor logico y accesible. -->
@@ -235,7 +254,7 @@
                     <li>Completa los espacios guiados paso a paso.</li>
                     <li>Presenta el documento ante el juez competente.</li>
                 </ol>
-                <p><strong>Sin lenguaje innecesariamente tecnica. sin empezar desde cero. Sin improvisar</strong></p>
+                <p><strong>Sin lenguaje innecesariamente técnico. sin empezar desde cero. Sin improvisar</strong></p>
             </section>
 
     <!-- Elemento: Cierre de seccion semantica <section>. -->

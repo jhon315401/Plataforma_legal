@@ -1,0 +1,623 @@
+/* ============================================================ */
+/* ESTILOS DE IDENTIRDAD INSTITUCIONAL (QUIENES SOMOS)          */
+/* ============================================================ */
+
+/* 1. Contenedor Maestro. */
+
+/* Elemento: Selector de clase principal de la sección institucional.*/
+/* Comnetario Tecnico: Identifica el contenedor que agrupa toda la informacion "Quienes somos", mision, vision, valores y descripción del proyecto.*/
+/* Funcion Tecnica: Permite aplicar estilos unicamente a esta seccion sin afectar otros elementos de la pagina. Es la referencia base dpara todas las reglas internas. */
+/* Diccionario:
+    .seccion-institucional | Selector de clase | Aplica estilos a todos los elementos que tengan esta clase.
+    (   |Llave de apertira | indica el inicio del bloque de reglas CSS.*/ñ
+.seccion-institucional {
+
+    /* Elemento:propiedad de ancho máximo del contenedor. */
+    /* Comentario Tecnico: Establece el limite maximo de anchura que puede ocupar la seccion institucional dentro de la página */
+    /* Funcion Tecnica: Mejora la legibilidad evitando lineas de texto deasiado largas en pantallas grandes y mantiene un diseño centrado tipo columna de lectura.*/
+    /* Diccionario: max-width | Propiedad CSS | Define el ancho maximo permitido del elemento.
+        800px   | Valor en pixeles | Tamaño suficiente para elctura cómoda en escritorio.*/
+    max-width: 800px;       /*Ancho de lectura óptimo */
+
+    /* Elemento: Propiedad de margen exteno del contenedor. */
+    /* Comentario Tecnico:  Define los margenes externo del elemento, estableciendo 0 para arriba y abajo, y automario para izquierda y derecha.*/
+    /* Funcion Tecnica: Centra horizontalmente el contenedor dentro de su elemento padre cuando tiene un ancho definido (max-width).*/
+    /* Diccionario:
+        Margin | Propiedad CSS | Controla el espacio externo alrededor del elemento.
+        0      |Valor numérico | Sin margen superior ni inerior.
+        auto   |Valor  automático | Distribuye el espaio disponible a izquierda y derecha para centrar el elemento.*/
+    margin: 0 auto;      /*  Centrado horizontal */
+
+    /* Elemento: Propiedad de color de texto */
+    /* Comentario Tecnico: Agrega espacio interno etre el borde del contenedor y su contenido.*/
+    /* Funcion Tecnica: Evita que el texto quede pegado a los bordes, mejorando la legibilidad y la estetia visual.*/
+    /* Diccionario: 
+        Padding | Propiedad CSS | DEfine el espacio interno del elemento.
+        40px    | Priemr valor | Espacio vertical (arriba y abajo).
+        20px    | Segundo valor | Espaciohorizontal (izquierda y derecha). */
+    padding: 40px 20ox;     /* Aire interno */
+
+    /* Elemento: Propieda de color de texto */
+    /* Comentario Tecnico: Define el color principal del texto dentro de la sección institucional.*/
+    /* Funcion Tecnica: Establece un tono gris oscuro para mejora la lectura y evitar el contraste excesivo del negro puro.*/
+    /* Diccionario: 
+        color | Propiedad CSS | Controla elcolor del texto del elemento.
+        #333 | codigo hexadecimal | Gris oscuro comunmnete usado para lectura comoda en pantallas.*/
+    color: #333;    /* Color base de texto gris oscuro */
+
+/* Elemento: cierre del blque de reglas CSS*/
+/* Comentario Tecnico: Finaliza la definicion de estilos aplicados al selecto .seccion-institucional. */
+/* Funcion Tecnica: Indica al navegador que la propiedades declaras para esta clase han terminado, evitando que afecten otros selectores.*/
+/* Diccionario: ) | Llave de cierre | Marca el fin del conjunto de reglas CSS asociadas al selector.*/
+}
+
+/* 2. Encabezado e Imagen */
+
+/* Elemento: Selector descendente de encabezado principal */
+/* Comentario tectnico: Selecciona el titulo principal (h1) unicamente cuando se encuentra dentro de la seccion institucional. */
+/* Funcion Tecnica ; Permite aplicar estilos exclusicvos al encabezado sin afectar otros h1 del sitio web. */
+/* Diccionario:
+    .seccion-institucional h1 | Selector decendente | Aplica estilos al h1 que esta dentro de esa clase. 
+    { | Llave de apertura | inicia el bloque de reglas CSS.*/
+.seccion-institucional h1 {
+
+    /* Elemento: Propiedad de alineaion de texto*/
+    /* Comentario Tecnico: Define la alineacion horizontal del contenido textual dentro del encabezado h1.*/
+    /* Funcion Tecnica: Centra visualmente el titulo principal para darle mayor protagonismo y equilibrio dentro de la seccion institucional. */
+    /* Diccionario:
+        text-align | Propiedad CSS | Controla la alineacion horiontal del texto.
+        center | Valor | Centra el contenido dentro del contenedor.*/
+    text-align: center;
+
+    /* Elemento: Tamaño de fuente del encabezado */
+    /* Comentario Texnico: Establece el tamañao del texto del titulo principal usando una unidad relativa, */
+    /* Funcion Tecnica: Hace que el encabezado destaque visualemente y ademas sea adapatable a diferentes configuaciones de pantalla y accesibilidad del usuario. */
+    /* Diccionario:
+        font-size: | Propiedad CSS | Define el tamaño del texto. 
+        rem        |Unidad relativa | Depende del tamaño de fuente raiz del navegador ( mas accesible que px) 
+        2.5 rem    | Valor | Aproximadamente 2.5 veces el tamaño base de la tipografia.*/
+    font-size: 2.5rem;
+
+    /* Elemento: Propiedad de color del encabezado principal */
+    /* Comentario Tecnico: Define el color especifico del texto del h1 dentro de la seccion institucional. */
+    /* Funcion Tecnica: Aplica un tono negro elegante personalizado para rezora la identidad visual de Legalis y generar alto contraste sin usar negro absoluto. */
+    /* Diccionario:
+        color | Propiedad CSS | Establece el color del texto.
+        #1d1d1f | Codigo hexadecimal | Tono negro-gris oscuro utilizado como color institucional.*/
+    color: #1d1d1f;         /* Negro elegante Legalis */
+
+    /* Elemento: Margen inferior del encabezado */
+    /* Comentario Tecnico: Agrega espaio debajo del titulo principal para separarlo del contenido siguiente. */
+    /* Funcion Tecnico: Mejora la jerarquia visual y evita que el texto posterior quedo pegado al encabezado.*/
+    /* Diccionario:
+        margin-bottom | Propiedad CSS | Define el espacio externo inferior del elemento.
+        rem           | Unidad relativa | Depende del tamaño base de fuente del navegador.
+        2rem          | Valor | Aproximadamente dos lineas base de separacion vertical.*/
+    margin-bottom: 2rem;
+
+/* Elemento: Cierre del bloque de reglas CSS */
+/* Comentario Tecnico: Finaliza la definiion de estilos aplicados al selector .seccion-institucional h1. */
+/* Funcion Tecnica: indica al navegador que las propiedades del encabezado han terminado, evitando afectar otros elementos. */
+/* Diccionario:} | Llave de cierre | Marca el fin del conjunto de reglas CSS asociadas al selector. */
+}
+
+/* Elemento: Selector de clase del contenedor de imagen institucional */
+/* Comentario Tecnico: Seleciona el bloque que contiene la imagen representativa de la seccion "Quienes somos".  */
+/* Funcion Tecnica: Permite aplicar estilos especificos al contenedor de la imagen sin afectar otras imagenes del sistio. */
+/* Diccionario:
+    .contenedor-imagen-nosotros | Selector de clase | Aplica estilos al div que envuelve la imagen institucional.
+    { | Llave de apertura | Inicia el bloque de reglas CSS.*/
+.contenedor-imagen-nosotros {
+
+    /* Elemento: Alineacion del contenido dentro del contenedor */
+    /* Comentario Tecnico: Centra horizontalmente la imagen ubicada dentro del contenedor. */
+    /* Funcion Tecnica: Garantiza que la ilustracion institucional quede visualmente equilibrada respecto al texto de la seccion. */
+    /* Diccionario:
+        text-aling | Propiedad CSS | Define la alineacion horizontal del contenido en linea.
+        center     | Valor | Coloca el contenido en el centro del contenedor.*/
+    text-align: center;
+
+    /* Elemento: Margen inferior del contenedor de image-rendering */
+    /* Comentario Tecnico: AGrega espacio debajo de la imagen institucuional.*/
+    /* Funcion Tecnica: Separa visualmente la imagen del contenido textual siguiente, evitando saturacion visual y mejorando la lectura. */
+    /* Dicionario:
+        margin-bottom | Propiedad CSS | Define el espacio externo inferior del elemento.
+        rem           | Unidad relativa | Basada en el tamaño de fuente raiz del documento.
+        3rem          | Valor | Genera una separacion vertical amplia y comoda.*/
+    margin-bottom: 3rem;
+
+/* Elemento: Cierre del bloque de reglas CSS */
+/* Comentario Tecnico: Finaliza la definicion de estilos aplicados al selector . contenedor-imagen-nosotros. */
+/* Funcion Tecnica: Indica el fin del conjunto de propiedades asociadas al contenedor de la imagen institucional, evitando que afecten otros selectores. */
+/* Diccionario: } | Llave de cierre | Marca el final del bloque de reglas CSS. */
+}
+
+/* Elemento: Selector decendente de imagen dentro del contenedor institucional */
+/* Comentario Tecnico: SElecciona unicamente la imagen ubicada dentro del contenedor .contenedo-imagen-nosotros. */
+/* Funcion tecnica: Permite aplicar estilos exclusivos a la imagen institucional sin afectar otras imagenes del sitio web. */
+/* Diccionario:
+    .contenedor-imagen-nosotros img | Selector descendente | Aplica estilos a la imagen dentro del contenedor especifico.
+    {                               | Llave de apertura | Inicia el bloque de reglas CSS.*/
+.contenedor-imagen-nosotros img {
+
+    /* Elemento: Ancho maximo adaptable de la imagen */
+    /* Comentario Tecnico: Limita el ancho de la imagen al tamaño maximo de su contenedor. */
+    /* Funcion Tecnica: Hace la imagen responsiva, evitando que se desborde en pantallas pequeñas o contenedores estrechos.*/
+    /* Diccionario:
+        max-width | Propiedad CSS | Define el ancho maximo permitido del elemento.
+        Comentario Tecnico: Limita el ancho de la imagen al tamaño maximo de su contenedor padre.*/
+    max-width: 100%;            /* La imagen nunca sera mas ancha que su contenedor. */
+
+    /* Elemento: Altura automatica proporcional de la imagen */
+    /* Comentario Tecnico: Permite que la altura de la imagen se ajuste automaticamente segun su ancho. */
+    /* Funcion Tecnica: Mantiene la proporcion original de la imagen evitando deformaciones al cambiar el tamaño*/
+    /* Diccionario:  
+        height | Propiedad CSS | Define la altura del elemento.
+        auto   | Valor automatico | Calcula la altura en funcion del ancho y la proporcion original.*/
+    height: auto;
+
+    /* Elemento: Borde redondeado de la imagen. */
+    /* Comentario Tecnico: Aplica esquinas redondeadas a la imagen institucional. */
+    /* Funcion Tecnica: Suaviza la apariencia visual, haciendo el diseño mas moderno y amigable para el usuario. */
+    /* Diccionario:
+        border-radius: | Propiedad CSS | Define el redondeo de las esquinas del elemento.
+        12 px          | Valor en pixeles | Radio de curvatura aplicado a cada esquina.*/
+    border-radius: 12px;
+
+    /* Elemento: Sombra externa de la imagen. */
+    /* Comentario Tecnico: Agrega una sombra difusa alrededor de la imagen para generar profundidad visual. */
+    /* Funcion Tecnica: Crea efectode elevacion (card-like), separando la imagen del fondo y mejorando la estetica profesional del diseño. */
+    /* Diccionario:
+        box-shadow | propiedad CSS | Aplica sombra alrededor del elemento.
+        0          | Desplazamiento horizontal | No hay moviemiento lateral.
+        4px        | Desplazamiento vertical | Lasombr se proyecta ligeramente hacia abajo.
+        12px       | Desplzamiento (blur) | Define que tan difusa es la sombra.
+        rgba ()    | Funcion de color | Permite definir color con canala alfa  (transparencia)
+        0.1        | Opacidad | Sombra sutil al 10% de intensidad.*/
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);     /* sombra elegante */
+
+/* Elemento: Cierre del bloque de reglas CSS */
+/* Comentario Tecnico: Finaliza la definicion de estios aplicados al selector .contenedor-imagen-nosotros img. */
+/* Funcion Tecnica: indica que las propiedades especificas de la imagen institucional han terminado, manteniendo la correcta estructura del archivo Css. */
+/* Diccionario: } | Llave de cierre | marca el final del bloque de reglas asociado al selector. */
+}
+
+/* 3.Tipografia GEneral de Bloques. */
+
+/* Elemento: Selector de clase del bloque de texto institucional */
+/* Comentario Tecnico: identifica cada contenedor de contenido textual dentro de la seccion institucional */
+/* Funcion Tecnica: Permite aplicar estilos independientes a cada bloque de informacion para mantener separacion visual entre apartados. */
+/* Diccionario:
+    .bloque-texto | Selectorde clase | Aplica estilos a cada articulode contenido descriptivo.
+    {             | Llave de apertura| Inicia el bloque de reglas CSS. */
+.bloque-texto {
+
+    /* Elemento: Margen inferior del bloque de texto */
+    /* Comentario Tecnico: Agrega espacio debajo de cada bloque tetual institucional. */
+    /* Funcion Tecnica: Separa visualemente los distintos articulos o apartados, mejorando la organizacion y evitando acumulacion de contenido. */
+    /* Diccionario: 
+        margin-bottom | Propiedad CSS | Define el espacio externo inferior del elemento.
+        rem           | Unidad relativa | Depende del tamaño base de fuente del documento.
+        3rem          | Valor | Genera una separacion amplia y consistente entre bloques.*/
+    margin-bottom: 3rem;
+
+/* Elemento: Cierre del bloque de reglas CSS.*/
+/* Comentario Tecnico: Finaliza la definicion de estilos aplicado al selector.bloque-texto. */
+/* Funcion Tecnica: Indica el fin del conjunto de propiedades asociadas a esta clase, anteniendo la estructura correcta del archivo CSS. */
+/* Diccionario: } | Llave de cierre | Marca el final del bloque de reglas CSS correspondiente al selector. */
+}
+
+/* Elemento:Selector descendente de encabezado dentro del bloque de texto. */
+/* Comentario Tecnico: Selecciona los titulos h2 que se encuentren dentro de un contenedor con clase .bloque-texto. */
+/* Funcion Tecnica: Permite estilizar subtitulos de cada apartado institucional sin afectar otros h2 del sitio.*/
+/* Diccionario:
+    .bloque-texto h2 | Selector descendente | Aplica estilos al h2 dentro del bloque textual.
+    {                | Llave de apertura | Inicia el bloque de reglas CSS.*/
+.bloque-texto h2{
+
+    /* Elemento: Color del subtitulo institucional */
+    /* Comentario Tecnico: Define el color del texto para los encabezados h2 dentro del bloque de texto.*/
+    /* Funcion Tecnica: Mantiene coherencia visual con el titulo principal usando el color institucional oscuro.*/
+    /* Diccionario:
+        color   | Propiedad CSS | Establece el color del texto.
+        #1d1d1f | Codigo hexadecimal | Tono negro-gris oscuro usado como color principal de la interfaz.*/
+    color: #1d1d1f;
+
+    /* Elemento: Tamaño de fuente del subtitulo (h2) */
+    /* Comentario Tecnico: Define el tamaño del texto para los encabezados de segundo nivel dentro del bloque textual. */
+    /* Funcion Tecnica: Establce jerarquia visual respecto al h1 (mas pequeño que el titulo principal pero claramente destacado). */
+    /* Diccionario:
+        font-size | Propiedad CSS | Controla el tamaño del texto.
+        rem       | Unidad relativa | Escala basada en el tamaño de fuente raiz.
+        1.8 rem   | Valor | Tamaño intermedio adecuado para subtitulos.*/
+    font-size: 1.8rem;
+
+    /* Elemento: Margen inferior del subtitulo */
+    /* Comentario Tecnico: Agrega espacio debajo del encabezado h2 dentro del bloque de texto. */
+    /* Funcion Tecnica: separa el subtitulo del parrafo siguiente , mejorando la lectura y la jerarquia visual. */
+    /* Diccionario:
+        margin-bottom | Propiedad CSS | Define el espacio externo inferior del elemento.
+        rem           | Unidad relativa | Basada en el tamaño de funete raiz del documento.
+        1 rem         | valor | Sepraracion moderada entre titulo y contenido.*/
+        margin-bottom: 1rem;
+
+    /* Elemento: Cierre del bloque de reglas CSS */
+    /* Comentario Tecnico: Finaliza la definicion de estilos aplicados al selector .bloque-texto h2. */
+    /* Funcion tecnica: Indica que las propiedades del subtitulo han terminado, evitando que afecten otros selectore. */
+    /* Diccionario: ) | Llave de cierre | Marca el dinal del conjunto de reglas CSS asociado al selector. */
+    }
+
+    /* Elemento: Selector descendente de parrafos dentro de la seccion institucional */
+    /* Comentario Tecnico: Selecciona todos los parrafos <p> ubicados dentro de .seccion-institucional */
+    /* Funcion Tecnica: Permite controlar la legibilidad del contenido textual general sin afectar otrso parrafos del sitio web. */
+    /* Diccionario:
+        -seccion-institucional p | Selector descendente | Aplia estilos a los parrafos dentro de la seccion.
+        {                        | Llave de apertura | Inicia el bloque de reglas CSS*/
+.seccion-institucional p {
+
+    /* Elemento: Altura de linea del texto  */
+    /* Comentario Tecnico: Define el espacio vertical entre cada linea del parrafo. */
+    /* Funcion Tecnica : Mejora la legiilidad del texto largo evitando que las lineas queden muy juntas. */
+    /* Diccionario: 
+        line-height | Propiedad CSS | Controla la separacion vertical entre lineas de texto.
+        1.6         | Valor relativo | 1.6 veces el tamaño de la fuente, considerado optimo para lectura en pantalla.*/
+    line-height: 1.6;
+
+    /* Elemento: Margen inferior del parrafo. */
+    /* Comentario Tecnico: Agrega espacio debajo de cada parrafo dentro de la seccion institucional.*/
+    /* Funcion Tecnica: Separa los parrafos entre si para evitar bloques de texto compactos y mejorar la lectura. */
+    /* Diccionario:
+        margin-bottom | Propiedad CSS | Define el espacio exteno inferior del elemento.
+        rem           | Unidad relativa | Basada en el tamaño de fuente raiz del documento. 
+        1rem          | Valor | separacion estandar entre parrafos.*/
+    margin-bottom: 1rem;
+
+    /* Elemento: tamaño de fuete del parrafo. */
+    /* Comentario Tecnico: Ajusta ligeramente el tamaño del texto de los parrafos dentro de la seccion institucional. */
+    /* Funcion Tecnica: Optimiza la lectura aumentando un poco el tamaño respecto al valor base del navegador sin romper la jerarquia tipografica. */
+    /* Diccionario:
+        font-size | Propiedad CSS | Define el tamaño del texto
+        rem       | Unidad relativa | Depende del tamaño de fuente raiz del documento.
+        1.05 rem  | Valor | Incremento leve para mejorar legibilidad en pantallas.*/
+    font-size: 1.05rem;
+
+/*Elemento: Cierre del bloque de reglas CSS. */
+/* Comentario Tecnico: finaliza la definicion de estilos aplicados al selector .seccion-institucional p. */
+/* Funcion Tecnica: Indica que las propiedades de los parrafos han terminado, evitando que afecten otros elementos. */
+/* Diccionario: }| Llave de cierre | MArca el final del conjunto de reglas CSS asociado al selector. */
+}
+
+/* 4. Listas (problematica y valores). */
+
+/* Elemento: Selectores multiples de listas dentro de la seccion institucional */
+/* Comentario Tecnico: Selecciona tanto listas no ordenadas (ul) Como listas ordenadas (cl) ubicadas dentro de .seccion-institucional */
+/* Funcion Tecnica: Permite aplicar los mismo estilos a ambos tipos de listas sin duplicar reglas CSS. */
+/* Diccionario:
+    ,  | Separador de selectores | Permite aplicar una misma regla a varios elementos.
+    ul | lista no ordenaa | Elemento HTML con viñetas.
+    ol | Lista ordenada | Elemento HTML nuemrado.
+    {  | Llave de apertura ! Inicia el bloque de reglas CSS.*/
+.seccion-institucional ul,
+.seccion-institucional ol{
+    
+    /* Elemento: Margen izquierdo de las listas */
+    /* Comentario Tecnico: Desplza las listas hacia la derecha respecto al texto principal. */
+    /* Funcion Tecnica: Genera sangria viual para diferencia claramente los items de listas del contenido normal. */
+    /* Diccionario: 
+        margin-left | Propiedad CSS | Define el espacio externo en el lado izquierdo del elemento.
+        20px        | Valor de piexeles | Sangria estandar para listas legibles.*/
+    margin-left: 20px;
+
+    /* Elemento: Margen inferior de las listas */
+    /* Comentario Tecnico ; Agrega espacio debajo de las listas dentro de la seccion institucional. */
+    /* Funcion Tecnica: Separa visualemente la lista del contenido siguiente para mantener claridad estructural. */
+    /* Diccionario:
+        margin-bottom | Porpiedad CSS | Define el espacio externo inferior del elemento.
+        rem           | Unidad relativa | Basada en el tamaño de fuente raiz del documento.
+        1.5 rem       | Valor | Separacion media entre bloques de contenido.*/
+    margin-bottom: 1,5rem;
+
+/* Elemento: cierre del bloque de reglas CSS */
+/* Comentario Tecnico: Finaliza la definicion de estilos aplicados a los selectores .seccion-institucional ul y .seccion-institucional ol. */
+/* Funcion Tecnica: indica el fin del conjunto de propiedades para las listas dentro de la secion institucional. */
+/* Diccionario: } | Llave de cierre | Marca el final del bloque de reglas CSS asociado a los selectores. */
+}
+
+/* elemento: items de lista dentro de la seccion institucional */
+/* Comentario Tecnico: Selecciona todos los elemento <li> que esten dentro del contenedor con clase .seccion-institucional */
+/* Funcion Tecnica: Permite aplicar estilos especificos solo a las listas de la seccion institucional, evitando afectar otras listas del sitio. */
+/* Diccionario:
+    .seccion-institucional | Clase CSS | Contenedor de la seccion institucional.
+    li                     | Selector de elemento | Aplica los estilos a caa item de lista dentro del contenedor.*/
+.seccion-institucional li {
+
+    /* Elemento: Margen inferior de los items de lista dentro de la seccion institucional. */
+    /* Comentario Tecnico: Agrega un pequeño espacio debajo de cada item de lista para que no queden pegados entre si. */
+    /* Funcion Tecnica: Mejora la legibilidad y la separacion visual entre los elementos de la lista, manteniendo orden y claridad. */
+    /* Diccionario:
+        margin-bottom | propiedad CSS | Define el espacio externo inferior del elemento.
+        em            | Unidad relativa | Basada en el tamaño de fuente raiz del documento.
+        0.5rem        | Valor | Espacio ligero aplicado debajo de cada item de lista. */
+    margin-bottom: 0.5rem;
+    
+    /* Elemento: Altura de linea de los items de lista dentro de la seccion institucional */
+    /* Comentario Tecnico: ajust la altura de linea del texto en cada item de lista para que el contenido sea mas legible y espaciado uniformemente. */
+    /* Funcion Tecnica: Mantiene coherencia tipografica y evita que el texto se vea amontonado, mejorando la lectura de la lista. */
+    /* Diccionario: 
+        line-height | Propiedad CSS | Controla la altura de cada linea de texto dentro del elemento.
+        1.5         | Valor numerico | Multiplica el tamañ de funete por 1.5 para establecer la altura de la linea.*/
+    line-height: 1.5;
+
+/* Elemento: Cierre del bloque de estilos para los items de lista dentro de la seccion institucional */
+/* Comentario Tecnico: Indica el fin del conjunto de reglas CSS aplicadas a .seccion-institucional li. */
+/* Funcion Tecnica: Mantiene la estructura del codigo clara y delimitada, facultando su lectura y mantenimiento. */
+/* Diccionario: } | Simbolo de cierre | Marca el final de un bloque de reglas CSS. */
+}
+
+/* Estilo para resaltar las negritas en los valores */
+
+/* Elemento: Texto en negrita dentro de la seccion de valores */
+/* Comentario Tecnico: Selecciona todos los elemento <strong> que esten dentro de cualquie contenedor con clase .valores. */
+/* Funcion Tecnica: Permite aplicar estilos especificos al texto destacado dentro de la seccion de valores, sin afectar otros <strong> fuera de esta seccion.*/
+/* Diccionario:
+    .valores | Clase CSS | Contenedor de la seccion de valores.
+    strong   | Selector de elemento | Aplica los estilos al texto marcado como fuerte (negrita) dentro del contenedor.*/
+.valores strong {
+
+    /* Elemento: Color del texto en negrita dentro de la seccion de valores. */
+    /* Comentario Tecnico: Aplica un color especifico (#1d1d1f) al texto destacado. */
+    /* Funcion Tecnica: Mantiene coherencia visual con la paleta de la seccion y asegura buena legibilidad del texto fuerte. */
+    /* Diccionario:
+        color | Propiedad CSS | Define el color del texto.
+        #1d1d1f | Valor hexadecimal | color gris oscuro casi negro aplicado al texto.*/
+    color: #1d1d1f;
+
+    /* Elemento: Grosor de la fuente en negrita dentro de la seccion de valores. */
+    /* Comentario Tecnico: Define el peso de la fuente como 700, equivalente a negrita. */
+    /* Funcion Tecnica: Resalta el texto fuerte oar que tenga mayo enfasis visual dentro de la seccion. */
+    /* Diccionario:
+        font-weight | Propiedad CSS | Controla el grosor o intesidad de la fuente.
+        700         | Valor numerico | Equivale a negrita (bold) en la tipogrfia utilizada.*/
+    font-weight: 700;
+
+/* Elemento: Cierre del bloque de estilos para los elementos strong dentro de .valores */
+/* Comentario Tecnico: Marca el final del conjunto de reglas CSS aplicadas a ..valores strong. */
+/* Funcion Tecnica: Delimita claramente el bloque de reglas, facilitando lectura y mantenimiento del codigo. */
+/* Diccionario: } | Simbolo de cierre | Indica el fin de un bloque de reglas CSS. */
+}
+
+
+/* 5. DISEÑO FLEXBOX: Mision y Vision (lado a lado)  */
+
+/* Elemento:Contenedor de mision y vision. */
+/* Comentario Tecnico: Selecciona el contenedor con clase .mision-vision donde se colocan los bloques de mision y vision. */
+/* Funcion Tecnica: Permite aplica estilos especificos a esta seccionsin afectar otros contenedores. */
+/* Diccionario:
+    .mision-vision | Clase CSS | Contenedor principal de las secciones de mision y vision.*/
+.mision-vision{
+
+    /* Elemento: Modo de visualizacion flexible */
+    /* Comentario Tecnico: Aplica display:flex para alinear horizontalmente los elementos hijos del contenedor.*/
+    /* Funcion Tecnica: Permite distribuir los bloques de mision y vision en fila y manejar su alineacion de sus hijos. */
+    /* Diccionario:
+        Display | Propidad CSS | Define como se comporta el contenedor en terminos de caja y alineacion de sus hijos.
+        flex    | Valor | Activa el modelo de caja flexible, permitiendo distribucion en fila o columna y alineacion dinamica.*/
+    display: flex;  /* Activa el modo flexible */
+
+    /* Elemento: Separacion entro columnas de mision y vision. */
+    /* Comentario Tecnico: Define un espacio de 30px entre los elementos hijos del contendor flex. */
+    /* Funcion Tecnica: Evita que los bloques de mision y vision queden pegados, mejorando la claridad visual. */
+    /* Diccionario:
+        gap | Propiedad CSS | Define el espacio entre los elementos hijos de un contenedor flex o grid.
+        30px | Valor | Espacio de 30 pixeles aplicado entre columnas.*/
+    gap: 30px;
+
+    /* Elemento: Marfen inferior del contenedor de mision y vision */
+    /* Comentario tecnico: Agrega un esapcio de 3rem debajo del contenedor para separa la seccion del contenido siguiente. */
+    /* Funcion Tecnica: Mejora la jerarquia visual y la separacion de secciones en la pagina. */
+    /* Diccionario: 
+        margin-bottom | Propiedad CSS | Define el espacio externo inferior del elemento.
+        rem           | Unidad relativa | Basada en el tamaño de fuente raiz del documento. 
+        3rem          | Valor | Separacion amplia para mantener claridad entre secciones.*/
+    margin-bottom: 3rem;
+
+/* Elemento: Cierre del bloque de estilos para el contenedor de mision y vision. */
+/* Comentario Tecnico: Marca el fin del conjunto de reglas CSS aplicadas a .mision-vision. */
+/* Funcion Tecnica: Mantiene la estucutra del codigo clara y delimitada, facilitando lectura y mantenimiento. */
+/* Diccionario: } | Simbolo de cierre | Marca el final de un bloque de reglas CSS. */
+}
+
+/* Elemento: Item individaul dentro de la seccion mision y vision.*/
+/* Comentario Tecnico: Seleccion cada contenedor hijo de la seccion mision-vision que representa un bloque de contenido (mision o vision).*/
+/* Funcion Tecnica: Permite aplicar estilos especificos a cada bloque sin afectar otros elementos de la pagina */
+/* Diccionario: .item-mv | Clase CSS | Contenedor individual de mision o vision dentro de .mision-vision */
+.item-mv {
+
+    /* Elemento: flexiblidad del item dentro del contenedor flex */
+    /* Comentario Tecnico: Permite que cada bloque ocupe proporcionalmente el espacio disponible dentro del contenedor flex. */
+    /* Funcion Tecnico: Hace que los bloques de mision y vision se distribuyan uniformemente y se adapten al tamaño del contenedor padre. */
+    /* Diccionario: 
+        flex | Propiedad CSS | Controla como se distribuye y escala un elemento dentro de un contenedor flexible.
+        1    | Valor numerico | El elemento crece y ocupa y proporciona el espacio disponibles.*/
+    flex: 1;
+
+    /* Elemento: Color de fondo del item */
+    /* Comentario Tecnico: Aplica un fondo gris claro (#f9f9f9) al bloque de contenido. */
+    /* FuncionTecnica: Destaca visualmente cada item y separa el contenido del fondo de la pagina, mejorando legibilidad. */
+    /* Diccionario:
+        background-color | Propiedad CSS | Define el color de fondo del elemento.
+        #f9f9f9          | Valor hexadecimal | Gris muyclaro aplicado como fondo.*/
+    background-color: #f9f9f9;
+
+    /* Elemento: Espaciado interno del item */
+    /* Comentario Tecnico: Aplica pading de 25px dentro del bloque para separar el contenido de los bordes. */
+    /* Funcion Tecnica: Mejora la legibilidad y evita que el contenido quede pegado a los bordes del contenedor. */
+    /* Diccionario: 
+        Padding | Propiedad CSS | Espacio interno entre el borde del elemento y su contenido.
+        25px    | Valor | Espacio uniforme de 25 pixeles en todos los lados.*/
+    padding: 25px;
+
+    /* Elemento: Bordes redondeados del item */
+    /* Comentario Tecnico: Aplica un radio de borde de 8px para suavizar las esquinas del bloque. */
+    /* funcion Tecnica Mejor la estetica visual y armoniza con un diseño moderno y amigable. */
+    /* Diccionario:
+        border-radius | Propiedad CSS | Redondea las esquinas del elemento.
+        8px           | Valor | Radio de 8 pixeles para esquinas suavizadas.*/
+    border-radius: 8px;
+
+    /* Elemento: Borde lateral izquierdo del item */
+    /* Comentario Tecnico: Añade una linea solida de 4px en el lado izquierdo con color #1d1d1f. */
+    /* Funcion Tecnica: Refuerza visualmente la jerarquia del bloque y propociona un detalle estitco distintivo. */
+    /* Diccionario:
+        border-left | Propiedad CSS | Define un borde solo en el lado izquierdo del elemento.
+        4px solid #1d1d1f | VAlor | Borde solido de 4 pixeles color gris oscuro.*/
+    border-left: 4px solid #1d1d1f;
+
+    /* Elemento: Sombra del bloque del item */
+    /* Comentario Tecnico: aplica una sombra ligera (0 2px 5px rgba (0,0,0,0.05)) para dar profundidad al contenedor. */
+    /* Funcion Tecnica: Crea un efecto visual de elevacion, destacando el bloque frente al fondo y mejorando la percepcion de separacion. */
+    /* Diccionario:
+        box-shadow | Propieda CSS | aplica sombra alrededor de elemento para generar profundidad.
+        0.2px 5px rgba (0,0,0,0.05) | Valor | Sombra vertical de 2px, desenfoque de 5px, color negro con 5% de opacidad. */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+
+/* Elemento: Cierre del bloque de estilos para los items de mision y vision */
+/* Comentario Tecnico: Marca el final del conjunto de reglas CSS aplicadas a item-mv. */
+/* Funcion Tecnica: Mantiene la estructura del codigo clara y delimitada, facilitando lectura y mantenimineto. */
+/* Diccionario: ) | Simbolo de cierre | indica el fin de un bloque de reglas CSS. */
+}
+
+/* Elemento: Titulos (h3) dentro de los items de mision y vision. */
+/* Comentario Tecnico: Selecciona todos los elementos <h3> que esten dentro de cada .item-mv */
+/* Funcion Tecnica: Permite aplicar estilos especificos solo a lo encabezados de los bloque de mision y vision sin afectar otros <h3> de la pagina. */
+/* Diccionario:
+    .item-mv | Clase CSS | Contenedor individual de mision o vision.
+    h3       | Selector de elemento | Aplica los estilo a los titulos de nivel 3 dentro del contenedor.*/
+.item-mv h3 {
+
+    /* Elemento: Color del texto de los titulos h3 dentro de los items. */
+    /* Comentario Tecnico: Aplica el color #1d1d1f al texto del encabezado. */
+    /* Funcion Tecnica: Mantiene coherencia visual con la seccion y asegura buena legibilidad de los titulos. */
+    /* Diccionario:
+        Color | Propiedad CSS | Define el color de texto.
+        #1d1d1f | Valor hexadecimal | Gris oscurocasi negro aplicado al encabezado.*/
+    color: #1d1d1f;
+
+    /* elemento Margen inferior del titulo h3 */
+    /* Comentario Tecnico: Agrega un espacio de 10px debajo del encabezado para separa el titulo del contenido siguiente. */
+    /* Funcion Tecnica: mejora la jerarquie visual y evita que el texto o elementos adyacentes queden demasiado pegados al titulo. */
+    /* Diccionario: 
+        Margin-bottom | Propieda CSS | Define el espacio externo inferior del elemento.
+        10px          | Valor | Espacio de 10 pixeles aplicado debajo del titulo.*/
+    margin-bottom: 10px;
+
+    /* Elemento: tamaño de fuente de los titulos h3 dentro de los items. */
+    /* Comentario Tecnico: DEfine el tamaño de fuente de los encabezados como 1.4rem. */
+    /* Funcion Tecnica: Asegura que los titulos sean legibles y propocionados respecto al resto del contenido. */
+    /* Diccionario: 
+        font-size | Propiedad CSS | Controla el tamaño de la funete del texto.
+        1.4 rem   | Valor | Tamaño de fuente relativo a la raiz del documento, equivalente a 1.4 vece el tamaño base.*/
+    font-size: 1.4rem;
+
+    /* Elemento: Cierre del bloque de estilos para los titulos h3 dentro de .item-mv */
+    /* Comentario Tecnico: Marca el fin del conjunto de reglas CSS aplicadas a item-mv */
+    /* Funcion Tecnica: Mantiene la estructura clara y delimitada del codigo, facilitando su lectura y mantenimineto. */
+    /* Diccionario: } | Simbolo de cierre | Indica el fin de un bloque de reglas CSS.*/
+}
+
+/* 6. Adaptacion Movil (responsive) */
+
+/* Elemento: media query para pantallas con ancho maximo de 768px */
+/* Comentario Tecnico: Aplica estilos especificos cuando la ventana o dispositivo tiene un ancho igual o mnor a 768 pixeles.*/
+/* Funcion Tecnica: Permite adapata la apariencia de la seccion institucionall  a dispositivos moviles y tables , mejorando la responsividad. */
+/* Diccionaro:
+    @media (max-width:768px) | Regla CSS | Define un bloque de estilos que solo se aplica bajo la condicion de ancho maximo de 768px.
+    max-width                | Condicion | El estilo se activo si el ancho del viewport es menor o igual a este valor.
+    768px                    | Valor | Ancho maximo del viewport para activar la regla. */
+@media (max-width: 768px) {
+
+    /* Elemento: Titulo h1 dentro de la seccion institucional en pantallas pequeñas. */
+    /* Comentario Tecnico: Ajusta el tamaño de fuente de h1 para que se vea proporcionado en dispositivos moviles. */
+    /* Funcion Tecnica: Mejora la legibilidad y evita que los titulos sean demasiado grandes en pantallas pequeñas. */
+    /* Diccionario: 
+        .seccion-institucional | clase CSS | Contenedror principal de la seccion institucional.
+        h1                     | Selector de elemento | Aplica el estilo solo al encabezado de nivel 1 dentro del contenedor.*/
+    .seccion-institucional h1 {
+
+        /* Elemento: Tamaño de fuente del titulo h1 en dispositivos moviles */
+        /* Comentario Tecnico: Define la funete como 2rem cuando el ancho de pantalla es < 768px. */
+        /* Funcion Tecnica: Ajusta la jerarquia visual del titulo para pantallas pequeñas, manteniendo proporcion y legibilidad. */
+        /* Diccionario:
+            Font-size | Propiedad CSS | Controla el tamaño de la fuente del texto.
+            2rem      | Valor | Tamaño relativo a la raiz del documento, equivalente a 2 veces el tamaño base.*/
+        font-size: 2rem;
+
+    /* Elemento: Cierre del bloque de estilos para h1 dentro de la media query*/
+    /* Comentario Tecnico: Marca el fin de las reglas aplicadas al h1 en pantallas < 768px */
+    /* Funcion Tecnica: Mantiene la claridad y delimitacion de los estilos responsivos dentro del bloque de media query */
+    /* Diccionario: } | Simbolo de cierre | Indica el fin de un bloque de reglas CSS. */
+    }
+
+    /* En celular, mision y vision se apilan una sobre otra. */
+
+    /* Elemento: Contenedor de mision y vision en dispositivos pequeños. */
+    /* Comentario Tecnico:Aplica estilos especificos a .mision-vision Cuando se requiere ajustar el diseño para pantallas reducidas. */
+    /* Funcion Tecnica: Permite que los bloques de mision y vision se adapaten a dispositivos moviles, cambiando la distribucion de horizontal a vertical. */
+    /* Diccionario: .mision-vision | Clase CSS | Contenedor principal de las secciones de mision y vision. */
+    .mision-vision {
+
+        /* Elemento: Direccion del flujo de los elementos hijos. */
+        /* Comentario Tecnico: Cambia la direccion del contenedor flex de fila (horizontal) a columna (vertical.) */
+        /* Funcion Tecnica: Permite que los bloques de mision y vision se apilen verticalmente en pantallas pequeñas para mejorar la legibilidad y adaptacion. */
+        /* Diccionario:
+            flex-direction | Propiedad CSS | Define la direccion principal de los elementos dentro de un contenedor flex.
+            columna         | Valor | Los elementos hijos se apilan verticalmente en columna.*/
+        flex-direction: column;
+
+        /* Elemento: Direccion del flujo de los elementos hijos. */
+        /* Comentario Tecnico: Cambia la direccion del contenedor flex de fila (horizontal) a columna (vertical). */
+        /* Funcion Tecnica: Permite que los bloques de mision y vision se apilen verticalmente en pantallas pequeñas para mejorar la legibilidad y adaptacion. */
+        /* Diccionario:
+            flex-direction | Propiead CSS | Define la direccion principal de los elementos dentro de un contenedor flex. 
+            column         | Valor        | Los elementos hijos se apilan verticalmente en columna.*/
+        gap: 20px;
+
+    /* Elemento: Cierre del bloque de estilos para .mision-vision en dispositivos pequeños. */
+    /* Comentario Tecnico: Marca el fin del conjunto de reglas aplicadas a .mision-vision en este contexto responsivo. */
+    /* Funcion Tecnica: Mantiene la estructura del codigo clara y delimitada, facilitando su lectura y mantenimiento. */
+    /* Diccionario| } | simbolo de cierre | Indica el fin de un bloque de reglas CSS. */
+    }
+
+    /* Elemento: Item individual de mision y vision en pantallas pequeñas. */
+    /* Comentario Tecnico: Selecciona cada bloque .item-mv para modificar sus bordes en dispositivos moviles o contextos responsivos. */
+    /* Funcion Tecnica: Permite adaptar la apariencia del bloque al diseño vertical, eliminando el boede lateral y agregando un borde superior para mantener jerarquia visual. */
+    /* Diccionario: item-mv | Clase CSS | Contenedor individual de mision o vision dentro de .mision-vision. */
+    .item-mv {
+
+        /* Elemento: Eliminacion del borde lateral izquierdo */
+        /* Comentario Tecnico: Quita el borde de 4px que estaba en el lado izquierdo del bloque. */
+        /* Funcion Tecnica: Evita que el borde lateral interfiera con la nueva disposicion vertical en dispositivos moviles. */
+        /* Diccionario:
+            border-left| propiedad CSS | Define el borde del lado izquierdo del elemento.
+            none       | valor| Elimina cualquier borde aplicado en el lado izquierdo.*/
+        border-left: none;
+
+        /* Elemenoto:Borde superior del item en pantallas pequeñas. */
+        /* Comentario Tecnico: APlica un borde solido de 4px en la parte superior del bloque con color. #1d1d1f */
+        /* Funcion Tecnica: Mantiene un detalle visual que indica jerarquia y separacion entre los bloques se apilan en columna. */
+        /* Diccionario: 
+            border-top | Propiedad CSS | Define un borde solo en la parte superior del elemento.
+            4px solid #1d1d1f | Valor | Borde solido de 4 pixeles color gris oscuro aplicado en la parte superior,*/
+        border-top: 4px solid #1d1d1f;
+
+    /* Elemento: cierre del bloque de esilos para .item-mv en dispositivos moviles */
+    /* Comentario Tecnico: Mara el final del conjunto de reglas aplicadas a .item-mv en este contexto responsivo. */
+    /* Funcion Tecnica: Mantiene la estructura clara y facilita la lectura y mantenimiento de codigo. */
+    /* Diccionario: } | Simbolo de cierre | Indica el fin de un bloque de reglas CSS.*/
+    }
+
+/* Elemento: Cierre del bloquede media query */
+/* Comentario Tecnico: indica el fin de las regals CSS aplicadas bajo la condicion responsiva definida previamente. */
+/* Funcion Tecnica: Delimita elalcance de los esilos adaptativos evitando que break */
+/* Diccionario: } | Simbolo de cierre | Marca el final de un bloque de reglas CSS o media query. */
+}

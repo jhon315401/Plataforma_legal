@@ -79,6 +79,35 @@ def nosotros ():
     #Diccionario: Render_template | Funcion de Flask que convierte un archivo HTML en respuesta web | Permite mostrar paginas dinamicas.
     return render_template('nosotros.html')
 
+# ===========================================================
+# RUTA: POLITICA DE PRIVACIDAD (LEGAL)
+# ===========================================================
+
+# Elemento: Decorador de ruta para la politica de privacidad
+# Comentario Tecnico: Define la URL '/privacidad' que activara la funcion privacidad cuando un usuario accedad a esa direccion.
+# Funcion Tecnica: Permite asociar una ruta especifica del sitio web con una funcion controladora dentro de la aplicacion flask.
+# Diccionario:
+    # @app.route {}           | Decorador Flask | Asocia una URL con una funcion.
+    #  '/privacidad'| Ruta URL     | Direccion a la que el usuario accede desde el navegador.
+@app.route('/privacidad')
+
+# Elemento: Funcion controladora de la vista  de politica de privacidad
+# Comentario Tecnico: Define la funcion que se ejectura cuando el usuario accede a la ruta indicada.
+# Funcion Tecnica: Actua como controlador en el patron MVC (Modelo-vista-controlador), Gestionando la solicitud y determinando que respuesta devolver.
+# Diccionario:
+    # def     | Palabra reservada | Define una funcion en python
+    # privacidad | Nombre de funcion | Identificador interno de la vista.
+def privacidad () :
+
+# Elemento: Funcion Controladora de la vista de politica de privacidad
+# Comentario Tecnico: Define la funcion que se ejecuta cuando el usuario accede a la ruta indicada.
+# Funcion Tecnica: Actua como controlador es el patron MVC|modelo-vista-controlador|, gestionando la solicitud y determinando y determinando que respuesta devolver.
+# Diccionario:
+    # return | Instruccion python | Devuelve un valor como respuesta de la funcion.
+    # render_template() |  Funcion Flask | Renderiza un archivo HTML desde la carpeta template.
+    # 'privacidad.html' | Plantilla HTML   | Archivo que contiene el contenido de la pagina.
+    return render_template('privacidad.html')
+
 #elemento: Condicional de ejecucion principal (Bollerplate)
 #Comentario Tecnico: Evalua la variable especial '__name__' para determinar si el script se esta ejecutando como el programa principal o si esta siendo importado como un modulo.
 #Funcion Tecnica: Actua como el interruptor de seguridad que autoriza el encendido del servidor Flask.

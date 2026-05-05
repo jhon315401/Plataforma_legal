@@ -1,0 +1,598 @@
+
+<!-- Elemento: Herencia de plantailla base -->
+<!-- Comentario Tecnico: Indica que esta plantilla HTML extiende la estructura definida en "base.html"-->
+<!-- Funcion Tecnica: Permite reutiliar la estrucutra principal (header, footer, navegacion) y definir solo el contenido especifico de esta vista.-->
+<!-- Rol arquitectonico: Composicion jerarquica de vistas (patron, Template inheritancel). -->
+<!-- Diccionario:
+    | Delimitador jinja2 | Indica una instruccion de control del motor de plantillas.
+    extends              | Directiva jinja2 | Establece que esta plantilla hereda de otra.
+    "base.html"          | Plantilla Padre | Archivo que contiene la estructura principal del sitio.-->
+    {% extends "base.html" %}
+
+<!-- Elemento: Bloque de titulo de pestaña -->
+<!-- Comentario Tecnico: Define el texto que se insertara en la etiqeuta <title> del documento a traves de la plantilla base. -->
+<!-- Funcion Tecnica: Personizar el nombre mostrado en la pestaña del navegador y mejoras identiicacion de la pagina. -->
+<!-- Rol arquitectonico: Paramatro de Configuracion del layout heredado -->
+<!-- Diccionario:
+    block       | estructura Jinja2| Area reemplzable dentro de la plantilla base.
+    titulo_pestaña | Identificador del bloque | Variable de titulo del documento.
+    title          | Elemento HTML | Nombre visible en la pestaña del navegado -->
+{% block titulo_pestaña %} Politica de Privacidad {% endblock %}
+
+<!-- Elemento: Declaracion de bloque de contenido -->
+<!-- Comentario Tecnico: Define una seccion reemplazable dentro de la plantilla heredada desde base.html -->
+<!-- Funcion Tecnica : Permite insertar el contenido especifico en el area designada por la plantilla padre sin modificar su estructura global. -->
+<!-- Rol arquitectonico: Punto de extension de la vista (placeholder de Composicion). -->
+<!-- Diccionario:
+    | Delimitado jinj2 | Indica una instruccion de control de motor de plantillas.
+    block              | Directiva jinj2 | Declara una seccion editable dentro de la plantilla hija.
+    contenido          | Nombre del bloque| Identificador que debe coincidir con el definido en la plantilla base. -->
+{% block contenido %}
+
+    <!-- Elemento: Seccion legal del documento. -->
+    <!-- Comentario Tecnico: Define un contenedor semantico tipo <section> identificado con la clase "seccion-legal" -->
+    <!-- Funcion Tecnica: Agrupa el contenido juridico o informativo dentro de un bloque independiente para su organizacion y estilizacion de CSS. -->
+    <!-- Rol arquitectonico: Contenedor tematico de informacion normativa dentro de la vista. -->
+    <!-- Diccionario 
+        section       | etiqueta HTML5 Semantica | Representa un bloque tematico dentro del documento.
+        class         | Atributo HTML            | Permite asociar estilos o comportamientos al elemento.
+        seccion-legal | Nombre de clase          | Identificador usado para aplicar estilos o scripts especificos -->
+    <section class="seccion-legal">
+
+        <!-- Elemento: Titulo principal del documento legal -->
+        <!-- Comentario Tecnico : Define un encabezado de nivel 1 (<h1>) que Representa el titulo principal de la politica de tratamiento datos personales. -->
+        <!-- Funcion Tecnica:Establece la jerarquia maxima del contenido, permitiendo a navegadores, motores de busqueda y lectores de pantallas identificar el tema central de la pagina. -->
+        <!-- Rol arquitectonico: Identificador semanticodel documento juridico digital. -->
+        <!-- Diccionario:
+            h1 | Etiqueta HTML Semantica | Encabezado principal del doumento.
+            POLITICA DE TRATAMIENTO DE DATOS PERONALES - LEGALIS |  Contenido textual | Nombre del documento legal mostrado al usuario.-->
+        <h1>POLITICA DE TRATAMIENTO DE DATOS PERSONALES - LEGALIS</h1>
+
+        <!-- elemento: Contenedor de imagen representativa de la politica -->
+        <!-- Comentario Tecnico: Define un Contenedor <div> que agrupa una imagen ilustrativa asociada al documento legal. -->
+        <!-- Funcion Tecnica: Permite posicionar y estilizar la imagen de forma independiente dentro de la seccion legal. -->
+        <!-- Rol arquitectonico: Recurso visual de apoyo informativo dentro de la vista. -->
+        <!-- Diccioanrio:
+            div                | Etiqueta HTML |  Contenedor generico de agrupacion.
+            class              | Atributo HTML |  Permite aplicar estilos CSS especificos.
+            Contenedor-imagen-legal | Nombre de clase | Identificador visual para estilos de imagenes legales. -->
+        <div class="conentenedor-imagen-legal">
+
+            <!-- Elemento: Imagen ilustrativa de proteccion de datos. -->
+            <!-- Comentario Tecnico: Inserta una imagen cargada desde la carpeta estatica usando la funcion url_for de Flask/Jinja2. -->
+            <!-- Funcion Tecnica:Muestra un recurso grafico que refuerza visualmente el contenido juridico de la pagina. -->
+            <!-- Rol arquitectonico: Recurso estatico servido por el backend. -->
+            <!-- Diccionario:
+                img                | Etiqueta HTML | Inserta una imagen en el documento. 
+                src                | Atributo HTML | Define la ruta del archivo imagen.
+                | Expresion Jinja2  | Evalua codigo del sevidor dentro del HTML.
+                url_for()           | Funcion Flask | Genera rutas dinamicas a archivos estaticos.
+                'static'            | Endpoint Flask | Carpeta publica de recursos del sistema.
+                filename            | Parametro      | ubicacio del archivo dentro de static.
+                alt                 | Atributo HTNK  | Texto alternativo para accesibilidad. -->
+            <img src="{{ url_for ('static', filename='img/privacidad/privacidad.svg') }}" alt="Ilustracion de Proteccion de datos Personales.">
+
+        <!-- Elemento: Cierre del contenedor de imagen legal -->
+        <!-- Comentario Tecnico: Mara el fin del bloque que agrupa la imagen ilustrativa. -->
+        <!-- Funcion Tecnica: Delimita la estructura del documneto y evita la interferencias de estilos con otros elementos. -->
+        <!-- Diccionario: </div> | Etiqueta de cierre | Finaliza el contenedor HTML  Previamente abierto. -->
+        </div>
+
+        <!-- Elemento: Articulo informativo legal -->
+        <!-- Comentario Tecnico: Define un contenedor semantico <article> que agrupa informacion juridica independiente dentro del documento. -->
+        <!-- Funcion Tecnica: Organiza un bloque autonomo de contenido normativo que puede interpretarse de maneara separa del resto del documento. -->
+        <!-- Rol arquitectonico: Unidad documentla juridica dentro de la politica. -->
+        <!-- Diccionario:
+            article      | Etiqueta HTML Semantica | Representa contenido independiente reutilizable.
+            class        | Atributo HTML | Permite aplicar estilos especificos.
+            bloque-legal | Nombre de clase | Identificador de secciones normatias del documento.  -->
+        <article class="bloque-legal">
+
+            <!-- Elemento: Subtitulo de seccion juridica -->
+            <!-- Comentario Tecnico: Encabezdo de nivel 2 que identifica la seccion de identificacion del responsable. -->
+            <!-- Funcion Tecnica: Establce jerarquia normativa secundaria dentro del documento legal -->
+            <!-- Diccionario: h2 | Encabezado HTML | Titulo de seccion dentro del documento. -->
+            <h2> IDENTIFICACION DEL RESPONSABLE DEL TRATAMIENTO </h2>
+
+            <!-- Elemento: Responsable del tratamiento -->
+            <!-- Comentario Tecnico: Parrafo que especifica el sujeto responsable del tratamiento de datos personales. -->
+            <!-- Funcion tecnica: Identificador juridicamente al titular de las obligacion legales. -->
+            <!-- Diccionario: 
+                P       | Etiqeuta HTML | Parrafo de texto.
+                strong  | Etiqueta HTML | Resalta texto con enfasis semantico -->
+            <p><strong>Responsable</strong>LEGALIS</p>
+
+            <!-- Elemento: Parrafo informativo de identificacion -->
+            <!-- Comnetario Tecnico: Etiqueta <p> que contiene un dato especifico del responsable del tratamiento. -->
+            <!-- Funcion Tecnica:Inforamr la ubicacion juridica declarada del responsable dentro de la politica de privacidad. -->
+            <!-- Rol arquitectonico: No solo pone el texto en negrita visualmente, semanticamente le dice al navegador:
+                "Este texto tienee relevacia estructural dentro del contenido."-->
+            <!-- Diccionario:
+                P       | Paragraph | Contenedor de texto en bloque.
+                strong  | Enfasis Semantico | Resalta texto con importancia estructural (no solo visual)
+                Domicilio | Concept juridico | Lugar donde una persona o entidad se considera ubicada legalmente. -->
+            <p><strong>Domicilio:</strong> Colombia</p>
+
+            <!-- Elemento: PArrafo informativo de contacto -->
+            <!-- Comentario Tecnico: Etiqueta <p> que muestra el canal de comunicacion electronico del responsable del tratamiento -->
+            <!-- Funcion Tecnica: ¨Proporcionar al titular un medio directo para ejercer derehos de consulta , atulizaion o supresion de datos. -->
+            <!-- Rol arquitectonico: Medio oficial de atencion al titular dentro de la politica de privacidad. -->
+            <!-- Diccionario:
+                p           | Paragraph | Contenedor de texto en bloque .
+                strong      | enfasis semantico | Resalta informacion relevante dentro del parrafo.
+                Correo electronico | Canal de comunicacion | Direccion digital para intercambio de mensajes.
+                Soporte@legalis.com | Dato de contacto | Buzon institucion de atencion al usuario. -->
+            <p><strong>Correo electrónico de contacto</strong> Soporte@legalis.com </p>
+
+            <!-- Elemento: Parrafo informativo de sitio web -->
+            <!-- Comentario Tecnico: Etiqueta <p> que indica la direccion principal de acceso publico a la plataforma -->
+            <!-- Funcion Tecnica: Permitir al titular identificar el canal digital oficial donde se presta el servicio y se publica la informacion legal. -->
+            <!-- Rol arquitectonico: Identificador del entorno digital del responsable del tratamiento. -->
+            <!-- Diccionario:
+                p           | Paragraph | Contenedor de texto en bloque.
+                strong      | Enfasis semantico| Destaca el tipo de informacion Presentada 
+                Sitio web   | Recurso digital | Direccion publica de acceso al servicio en internet.
+                www.Legalis.co | Dominio| Identificador unico del portal institucional. -->
+            <p><strong>Sitio web</strong> www.legalis.co</p>
+
+            <!-- Elemento: Parrafo declarativo normativo -->
+            <!-- Comentario Tecnico: Texto informativo que declara el fundamento juridico de la politico de tratamiento de datos personales -->
+            <!-- Funcion Tecnica: Establecer la base legal que legitima la existencia del documento dentro del ordenamiento juridico aplicable. -->
+            <!-- Rol arquitectocnico: Clausula de soporte normativo del documento legal. -->
+            <!-- Diccionario: 
+                p           | Paragraph | Contenedor de texto de bloque.
+                cumplimiento| Principio juridico | Actuacion conforme a la ley aplicable.
+                Ley 1581 de 2012 | norma juridica | Regimen colomibiano de proteccion de datos personales.
+                Normas concordantes | Tecnica Legislativa | Otras normas relacionadas que complementan la ley principal.
+                Politica de tratamiento de Datos personales | Documento legal | Reglas sobre la recoleccion,uso y proteccion de informacion personal. -->
+            <p>En cumplimiento de lo dispuesto por la Ley 1581 de 2012 y normas concordantes, LEGALIS adopta la presente Politica de Tratamiento de Datos Personales.</p>
+
+        <!-- Elemento: Cierre de articulo legal -->
+        <!-- Comentario Tecnico: MArca el final del bloque <article> que contiene una seccion independiente dentro del documento. -->
+        <!-- Funcion Tecnica: Delimitar estructuralemente la seccion juridica para evitar interferencias con otros bloques de contenido. -->
+        <!-- Rol arquitectonico: Separador semantico entre secciones de la politica de privacidad. -->
+        <!-- Diccionario: </article> | Etiqueta de cierre | Finaliza un contenedor semantico de contenido autonomo  -->
+        </article>
+
+        <!-- Elemento: Cierre de articulo legal -->
+        <!-- Comentario Tecnico: Marca el final del bloque <article> que contiene una seccion tematica independiente dentro del documento. -->
+        <!-- Funcion Tecnica: Delimitar estructuralmente la seccion juridica para evitar interferencias con otros bloque de contenido. -->
+        <!-- Rol arquitectornico: Modulo de interpretacion normativa dentro de la politica de privacidad. -->
+        <!-- Diccionario:
+            article | Etiqueta Semantica HTML5 | Representa contenido autonomo e independiente.
+            class   | Atributo HTML | Permite asociar estilos o comportamientos mediante CSS o JS.
+            bloque-legal | Clase CSS | Identifica secciones juridicas estructuradas dentro del documento -->
+        <article class="bloque-legal">
+
+            <!-- Elemento: encabezado principal de la seccion -->
+            <!-- Comentario Tecnico: Titulo jerarquico de nivel 2 que introduce el glosario normativo -->
+            <!-- Funcion Tecnica: Delimitar visual y semanticamente la seccion de definiones. -->
+            <!-- Diccionario: h2 | Heading nivel 2 | Encabezado secundario dentro de la jerarquia del documento. -->
+            <h2>DEFINICIONES RELEVANTES</h2>
+
+            <!-- Elemento: Parrafo introductorio -->
+            <!-- Comentario Tecnico: Texto Contextual que anuncia el caracter interpetativo de los terminos listados -->
+            <!-- Funcion Tecnica: Establecer que las definiciones tiene efecto juridico dentro del documento -->
+            <!-- Diccionario: P | Contenedor de texto en bloque- -->
+            <p> Para efecto de la presente política se entendera por:</p>
+
+            <!-- Elemento: Liesta de definiciones -->
+            <!-- Comentario tecnico: Lista no ordenada que agrupa los conceptos juridicos fundamentales -->
+            <!-- Funcion Tecnica: Organizar de forma clara y estructurada los termicos definidos. -->
+            <!-- Diccionario:
+                ul | Unordered list | Lista sin numeracion jerarquica. 
+                li | List item | Elemento individual dentro de la lista.-->
+            <ul>
+
+                <!-- Elemento: Definicion de dato personal. -->
+                <!-- Comentario Tecnico: Concepto base del regimen de proteccion de datos personales. -->
+                <!-- Funcion Tecnica: Determinar el objeto principal de proteccion normativa. -->
+                <!-- Diccionario:
+                    strong      | Enfasis semantico | Destaca el termino definido.
+                    Dato personal| Concepto juridico| Informacion asociable a una persona natural identificada o identificable. -->
+                <li><strong>Dato personal</strong> Información vinculada o que puede asociarse a una persona natural.</li>
+
+                <!-- Elemento : Definicion de dato sensible. -->
+                <!-- Comentario Tecnico: Categoria especial de datos con proteccion reforzada. -->
+                <!-- Funcion Tecnica: Identificar informacion que requiere consentimiento expreso y tratamiento especial. -->
+                <!-- Diccionario: Dato sensible | CAtegoria juridica especial | Informacion que afecta la intimidad o puede generar discriminacion. -->
+                <li><strong>Dato sensible</strong> Información que afecta la intimidad del titular, como salud, orientación politica, condicion socioeconomica o pertenencia a grupos protegidos.</li>
+
+                <!-- Elemento: Definicion de Tratamiento -->
+                <!-- Comentario Tecnico: Describe las operaciones permitidas sobre datos personales. -->
+                <!-- Funcion Tecnica: Delimitarel alcance operativo de la politica. -->
+                <!-- Diccionario: Tratamiento | Operacion juridica | Cualquier accion sobre datos personales (recoleccion, uso , almacenamiento, etc.). -->
+                <li><strong>Tratamiento:</strong> Recolección, almacenamiento, uso, circulación o supresion de datos.</li>
+
+                <!-- Elemento: Definicion de Titular -->
+                <!-- Comentario Tecnico: Identifica al sujeto de derechos dentro del regimen de proteccion de datos. -->
+                <!-- Funcion Tecnica: Determinar quien puede ejercer derechos frente al responsables. -->
+                <!-- Diccionario: Titular | Sujeto de derecho | Persona natural propietaria de los datos personales. -->
+                <li><strong>Titular</strong> Persona natural cuyos datos personales son objeto de tratamiento.</li>
+
+            <!-- Elemento: Cierre de lista -->
+            <!-- Comentario Tecnico: Marca el fin del bloque de autonomo de interpretacion normativa. -->
+            <!-- Funcion Tecnica: Separar esta seccion del resto del documento legal. -->
+            </ul>
+        
+        <!-- Elemento: Cierre del articulo de definiciones  -->
+        <!-- Comentario Tecnico: Marca el fin del bloque autonomo de interpretacion normativa -->
+        <!-- Funcion Tecnica: Separar esta seccion del resto del documento legal. -->
+        <!-- Diccionario: </article> | Etiqueta de cierre | Finaliza el contenedor semantico abierto previamente. -->
+        </article>
+
+        <!-- Elemento: Articulo de alcance del tratamiento -->
+        <!-- Comentario Tecnico: Contenedor semantico que agrupa la descripccion de los datos personales recolectados por la plataforma -->
+        <!-- Funcion Tecnica: Definir meterialmente el objeto del tratamiento de datos dentro de la politica. -->
+        <!-- Rol arquitectonico: Modulo de alcance informatico del tratamiento. -->
+        <!-- Diccionario:
+            article        | Etiqueta semantica HTML5 | Contenido independiente dentro del documento. 
+            class          | Atributo HTML | Permite asociar estilos y logica.
+            bloque-legal    | Class CSS | Identifica seccionaes juridicas estructuradas.  -->
+        <article class="bloque-legal">
+
+            <!-- Elemento: Encabezado principal de seccion -->
+            <!-- Comentario Tecnico: Titulo de segundo nivel que dentifica la tematica de recoleccion de datos. -->
+            <!-- Funcion Tecnica: Jerarquizar el contenido normativo del documento. -->
+            <!-- Diccionario: h2 | Heading nivel 2 | Encabezado secundario del documento. -->
+            <h2>DATOS QUE RECOLECTA LEGALIS</h2>
+
+            <!-- Elemento: Parrafo introductorio -->
+            <!-- Comentario Tecnico: Describe el principio de minimizacion de datos aplicado por la plataforma. -->
+            <!-- Funcion Tecnica: Informar al titular el alcance limitado del tratamiento. -->
+            <!-- Diccionario:
+                p | Paragraph | Contenedor de texto en bloque.
+                minimizacion de datos | Principio juridico | Solo se recolectan datos estrictamente necesarios. -->
+            <p>LEGALIS recolecta únicamente los datos minimos necesarios para la compra, descarga y gestión de acceso a plantillas juridicas tipo acción de tutela, incluyendo;</p>
+            
+            <!-- Elemento: Subtitulo categoria identificacion -->
+            <!-- Comentario Tecnico: Encabezado de nivel 3 que introduce la primera categoria de datos. -->
+            <!-- Funcion Tecnica: Clasificar la informacion recolectada. -->
+            <!-- Diccionario: h3 | Heading nivel 3 | Subencabezado temtico. -->
+            <h3>Datos de identificación</h3>
+
+            <!-- Elemento: Lista de datos de identificación -->
+            <!-- Comentario Tecnico: Agrupa los datos personales basicos del usuario. -->
+            <!-- Funcion Tecnica: Organizar informacion en forma estructurada. -->
+            <!-- Diccionario:
+                ul | Lista no ordenada | Enumeracion sin jerarquia numerica.
+                li | Elemento de lista | item individual.-->
+            <ul>
+
+                <!-- Elemento: Nombre -->
+                <!-- Comentario Tecnico: Identificador directo del titular. -->
+                <!-- Funcion Tecnica: Permtir individualizaion basica del usuario. -->
+                <!-- Diccionario: Nombre | Dato personal | Permite identeficar a una persona natural. -->
+                <li>Nombre</li>
+
+                <!-- Elemento: Correo electronico -->
+                <!-- Comentario Tecnico: Medio digital de contacto del titular. -->
+                <!-- Funcion Tecnica: Comunicacion y autenticacion del usuario. -->
+                <!-- Diccionario: Correo electronico | Dato de contacto Dirrecion digital unica del usuario. -->
+                <li>Correo electronico</li>
+
+            <!-- Elemento: Cierre lista identificacion -->
+            <!-- Comentario Tecnico: Finaliza la Enumeracion de datos basicos. -->
+            <!-- Funcion Tecnica: Cerrar estructura logica de la lista. -->
+            </ul>
+
+            <!-- Elemento: Subtitulo categoria tecnica -->
+            <!-- Comentario Tecnico: introduce la categoria de datos generados por intereccion tecnologica -->
+            <!-- Funcion Tecnica: Diferenciar datos personales de datos operativos -->
+            <!-- Diccionario: Datos tecnicos | Metadatos | Informacion generada por el uso del sistema. -->
+            <h3>Datos tecnicos de acceso</h3>
+
+            <!-- Elemento: Lista de datos tecnicos -->
+            <!-- Comentario tecnico: Agrupa los registro de actividad del sistema. -->
+            <!-- Funcion Tecnico: Garantiza seguridad, auditoria y funcionamiento. -->
+            <!-- Diccionario: ul | Lista no ordenada | Enumeracion estructurada. -->
+            <ul>
+
+                <!-- Elemento: Direccion IP -->
+                <!-- Comentario Tecnico: Identificador de red del dispositivo. -->
+                <!-- Funcion Tecnica: Seguridad informatica y trazabilidad. -->
+                <!-- Diccionario: IP | internet protocol | Identificador unico de conexion en red. -->
+                <li>Dirección IP</li>
+
+                <!-- Elemento: Tipo de navegador -->
+                <!-- Comentario Tecnico: Software cliente utilizado por el usuario. -->
+                <!-- Funcion Tecnica: Compatabilidad tecnica del servicio. -->
+                <!-- Diccionario: Navegador | Software | Programa que permite acceder a paginas web. -->
+                <li>Tipo de navegador</li>
+
+                <!-- Elemento: Fecha y hora de acceso -->
+                <!-- Comentario Tecnico: Registro temporal de interaccion -->
+                <!-- Funcion Tecnica: Auditoria y registro de actividad -->
+                <!-- Diccionario: Timestamp | Marca temporal | Momento exacto de la accion -->
+                <li>Fecha y hora de acceso</li>
+
+                <!-- Elemento: Registro de descargas -->
+                <!-- Comentario Tecnico: Evidencia de obtencion del archivo -->
+                <!-- Funcion Tecnica: Control de acceso y licenciamiento. -->
+                <!-- Diccionario: Descarga | Evento del sistema | Accion de obtencion de un recurso digital. -->
+                <li>Registro de descarga</li>
+
+            <!-- Elemento: Cierre lista tecnica -->
+            <!-- Comentario Tecnico: Finaliza la enumeracion de metadatos. -->
+            <!-- Funcion Tecnica: | Cerrar estuctura logica -->
+            </ul>
+
+            <!-- Elemento: Clausula de exclusion de datos sensibles -->
+            <!-- Comentario Tecnico: Declaracion express de no recoleccion de informacion sensible ni del caso concreto. -->
+            <!-- Funcion Tecnica: Delimitar responsabilidad y naturaleza de la plataforma. -->
+            <!-- Rol arquitectocnico: Clasula de limitacion del tratamiento  -->
+            <!-- Diccionario:
+                datos sensibles | Categoria especial |Informacion protegida reforzadamente.
+                Historia clinica | Dato de salud | Informacion medica protegida. 
+                Documento juridicos personlizados | Servicio profesional | Actividad reservada al ejecicio directot del derecho.-->
+            <p>LEGALIS no solicita ni almacena información información relacionada con los hechos del caso, datos médicos, historia clínica ni información sensible del usuario, toda vez que la plataforma no elabora documentos juridicos personalizados sino que provee formatos juridicos generales para diligenciamiento autonomo por parte del usuario. LEGALIS no utiliza la información para elaborar documentos juridicos ni para analizar situaciones personales del usuario.</p>
+
+            <!-- Elemento: cierre de articulo -->
+            <!-- Comentario Tecnico: Finaliza el bloque autónomo de alcance del tratamiento. -->
+            <!-- Funcion Tecnica : Separar esta seccion del resto de la politica -->
+            <!-- Diccionario: </article> | Etiqueta de cierre | Termina el ontenedor sematico. -->
+        </article>
+
+        <!-- Elemento: Articulo sobre tratamiento de datos sensibles -->
+        <!-- Comentario Tecnico: Contenedor semantico que regula la existencia oausencia de tratamiento de catergorias especiales de datos. -->
+        <!-- Funcion Tecnica: Delimitar responsabilidad frente a informacion altamente protegida. -->
+        <!-- Rol arquitectocnico: Modulo de exclusion de tratamiento reforzado. -->
+        <!-- Diccionario: 
+            article     | Etiqueta semantica HTML5 | Contenido autonomo dentro del documento. 
+            bloque-legal | clase CSS | Identifica secciones juridicas estructuras -->
+        <article class="bloque-legal">
+
+            <!-- Elemento:Encabezado principal -->
+            <!-- Comentario Tecnico: Titulo que identifica la seccion normatica relativa e datos sensibles. -->
+            <!-- Funcion Tecnica: Establece jerarquia tematica en la politica de privacidad .-->
+            <!-- Diccionario:h2| Heading nivel 2 | Encabezado secundario del documento. -->
+            <h2>TRATAMIENTO DE DATOS SENSIBLES</h2>
+
+            <!-- Elemento: Declaracion de no tratamiento -->
+            <!-- Comentario Tecnico: Clausula express de inexistencia de recoleccion o uso de datos sensibles. -->
+            <!-- Funcion Tecnico: Excluir responsabilidad por tratamiento de informacion especialmente protegida. -->
+            <!-- Rol Arquitectonico: Clausula de exclusion absoluta de categoria especial. -->
+            <!-- Diccionario: 
+                datos sensibles | Categoria especial | Informacion que afecta intimidad o puede generar discrimiacnacion. 
+                tratamiento     | Operacion juridica | Recoleccion , uso, almacenaiento o circulacion de datos. -->
+            <p>LEGALIS no solicita ni realiza tratamiento de datos sensibles.</p>
+
+            <!-- Elemento: Clausula de suministro voluntario -->
+            <!-- Comentario Tecnico: Regula el escenario en el que el usuario entrega datos sensibles sin ser requeridos -->
+            <!-- Funcion Tecnica: Transferir responsabilidad el titular y establecer eliminacion posterior. -->
+            <!-- Rol arquitectonico: Clasualr de contigencia por suministro espontaneo. -->
+            <!-- Diccionario: 
+                voluntariamente | Acto del titular | Entrega sin requrimento del responsable. 
+                canales de comunicacion | Medio de contacto | Ej. correo electronico de soporte.
+                eliminacion     | Supresion de datos | Borrado posterior a la atencion de la solicitud.-->
+            <p>En caso de que el usuario incluya voluntariamente información sensible en canales de comunicación abiertos (ej. correo de soporte), se entendera suministrada de manera espontánea y será eliminada una vez atendida la solicitud.</p>
+        
+        <!-- Elemento: Cierre del articulo -->
+        <!-- Comentario Tecnico: Finaliza la seccion autonoma de regulacion de datos sensibles. -->
+        <!-- Funcion Tecnica: Separa esta regla del resto del documento legal. -->
+        <!-- Diccionario: </article> | Etiqueta de cierre | Termina el contenedor. -->
+        </article>
+
+        <!-- Elemento: Articulo de derechos del titular. -->
+        <!-- Comentario Tecnico: Contenedor  semantico que enumeraco las facultades del titular de los datos personales. -->
+        <!-- Funcion Tecnica: informar los derechos ejecibles frente al responsables del tratamiento. -->
+        <!-- Rol ariquitectonico: Modulo de garantias del titular dentro de la politca de privacidad. -->
+        <!-- Diccionario:
+            article     | Etiqueta semantica HTML5 | Contenido independiente del documento. 
+            bloque-legal| Clase CSS | Identifica secciones juridicas estructuradas.-->
+        <article class="bloque-legal">
+
+            <!-- Elemento: Encabezado principal. -->
+            <!-- Comentario Tecnico: Titulo de la seccion que introduce los derechos del titular. -->
+            <!-- Funcion Tecnica: Delimitar el apartado de garantias legales del usuario. -->
+            <!-- Diciconario: h2 | Heading nivel 2 | Encabezado secundario dentro del documento. -->
+            <h2>DERECHOS DEL TITULAR</h2>
+
+            <!-- Elemento: Parrafo introductorio -->
+            <!-- Comentario Tecnico: Frase que anuncia la lista de derechos ejecibles -->
+            <!-- Funcion Tecnica: Conectar el encabezado con la enumeracion normativa. -->
+            <!-- Diccionario:
+                titular | Suejto de derecho | Persona natural propietaria de los datos personales. 
+                p       | Paragraph | Contenedor de texto en bloque. -->
+            <p>El titular podrá:</p>
+
+            <!-- Elemento: Lista de derechos. -->
+            <!-- Comentario Tecnico: Enumeracion no ordenadade facultades legales del titular -->
+            <!-- Funcion Tecnica: Organizar de manera clara los derechos ejecibles. -->
+            <!-- Diccionario: 
+                ul          | Lista no ordenada | Agrupa elementos sin nuemracion jerarquia  
+                li          | Elemento de lista | Item individual de la enumeracion. -->
+            <ul>
+
+                <!-- Elemento: Derecho de conocimiento, actualizacion y rectificación -->
+                <!-- Comentario Tecnico: Permite al titutlar verificar y corregir su infomracion. -->
+                <!-- Funcion Tecnica: Garantizar exactitud de los datos personales. -->
+                <!-- Diccionario: 
+                    rectificar | Accion juridica | Corregir informacion inexacta. 
+                    actualizar | Accion juridica | Mantener datos vigentes. -->
+                <li>Conocer, actualizar y rectificar sus datos personales.</li>
+
+                <!-- Elemento: Derecho de prueba de autorizacion. -->
+                <!-- Comentario Tecnico: Permite exigirevidencia del consentiiento otorgado. -->
+                <!-- Funcion Tecnica: Controlar la legabilidad del tratamiento.-->
+                <!-- Diccionario: Autorizacion | Consentimiento | Permiso otorgado por el titular para tratar datos. -->
+                <li>Solicitar prueba de la autorización otorgada.</li>
+
+                <!-- Elmeneto : Derecho de revocatoria y supresion -->
+                <!-- Comentario Tecnico: Faculta al titular para retirar el consentimiento y eliminar informacion. -->
+                <!-- Funcion Tecnica: Garantizar controlsobre la permanencia de los datos. -->
+                <!-- Diccionario:
+                    revocar | Retirar consentimiento| Dejar sin efecto la autorizacion.
+                    Supresion | Eliminacion | Borrado definitivo del dato personal.-->
+                <li>Revocar la autorización y/o solicitar la supresión del dato.</li>
+
+                <!-- Elemento: DErecho de queja ante autoridad -->
+                <!-- Comentario Tecnico: Permite acudir al ente de control en caso de incumplimiento. -->
+                <!-- Funcion Tecnica: Garantizar supervision administrativa del tratamiento. -->
+                <!-- Diccionario:
+                    queja       | Mecanismo administrativo | Reclamo ante autoridad competente 
+                    Autoridad de proteccion de datos | Entidad supervisora | Vigila cumplimiento de la normativa.-->
+                <li>Presentar quejas ante la autoridad de protección de datos.</li>
+
+                <!-- Elemento: Derecho de acceso gratuito -->
+                <!-- Comentario Tecnico: Permite consultar la informacion sin costo. -->
+                <!-- Funcion Tecnica:Asegurar tranparencia del tratamiento. -->
+                <!-- Diccionario: Acceos | Derecho del titular | Consuta de informacion almacenada. -->
+                <li>Acceder gratuitamente a sus datos personales.</li>
+
+            <!-- Elemento: Derecho de accesos gratuito -->
+            <!-- Comentario Tecnico: Permite consultar la informacion sin costo. -->
+            <!-- Funcion Tecnica: Asegurar tranparencia del tratamiento. -->
+            <!-- Diccionario: Acceso | Derecho del titular | Consulta de informacion almacenada. -->
+            </ul>
+        
+        <!-- Elemento: Cierre del articulo. -->
+        <!-- Comentario Tecnico: Finaliza el bloque de autonomo de derechos del titular. -->
+        <!-- Funcion Tecnica: Separar esta sección del resto del documento. -->
+        <!-- Diccionario: </article> | Etiqueta de cierre | Termina el contenedor semantico. -->
+        </article>
+
+        <!-- Elemento: Articulo de procedimineto de atencion. -->
+        <!-- Comentario Tecnico: Contenedro semantico que describe el mecanismo para ejercer de proteccion de datos. -->
+        <!-- Funcion Tecnica:Establcer el canal y reglas operativas de atencion al titular. -->
+        <!-- Rol arquitectonico: Modulo procedimentarl dentro de la politica de privacidad -->
+        <!-- Diccionario:
+            article     | Etiqueta semantica HTML5 | Contenido indepenediente dentro del documento. 
+            bloque-legal | Clase CSS| Identifica secciones juridicas estructuadas. -->
+        <article class="bloque-legal">
+
+            <!-- Elemento:Encabezado principal -->
+            <!-- Comentario Tecnico: Titulo que identifica el apartado de atencion de solicitudes. -->
+            <!-- Funcion Tecnica: Delimitar la seccion precedimental del documento. -->
+            <!-- Diccionario: h2| Heading nivel 2| Encabezado secundario del documento. -->
+            <h2>PROCEMIENTO PARA CONSULTAR Y RECLAMOS</h2>
+
+            <!-- Elemento: Canal de solicitud. -->
+            <!-- Comentario Tecnico: Indica el medio por el cual el titular puede ejercer sus derechos. -->
+            <!-- Funcion Tecnica: Determinar el cnaal oficial de recepcion de solicitudes. -->
+            <!-- Rol arquitectocnico: Punto de entrada del procedimiento. -->
+            <!-- Diccionario:
+                titular | Sujeto de derecho | Persona propietaria de los datos.
+                solicitud | Actuacion del usuario | Peticion para ejercer derechos. 
+                strong | Enfasis semantico | Reslata el dato relecante de contacto.-->
+            <p>El titular podrá ejecer sus derechos mediante solicitud al correo: <strong>soporte@legalis.com</strong></p>
+
+            <!-- Elemento: Parrafo introductorio de plazos. -->
+            <!-- Comentario Tecnico: Introduce los tiempos de respuesta del responsable. -->
+            <!-- Funcion Tecnica: Informar la duracion maxima del tramite. -->
+            <!-- Diccionario: | Tiempos de respuesta | Plazo juridico | Periodo maximo para atender la solicitud. -->
+            <p>Tiempos de respuesta:</p>
+
+            <!-- Elemento: Lista de plazos. -->
+            <!-- Comentario Tecnico: Enumeracion de los terminos legales de atencion. -->
+            <!-- Funcion Tecnica: Diferenciar tipos de solicitud y sus tiempos maximos. -->
+            <!-- Diccionario: 
+                ul | Lista no ordenada | Agrupa elementos sin enumeracion jerarquica 
+                li | Elemento de lista | Item individual.-->
+            <ul>
+
+                <!-- Elemento: Plazo para consultas. -->
+                <!-- Comentario Tecnico: Tiempo maximo de respuesta para solicitudes informativas. -->
+                <!-- Funcion Tecnica: Garantizar oportunidad de acceso a la informacion. -->
+                <!-- Diccionario:
+                    Consultas | Solicitud informatia | Peticion para conocer datos.
+                    dias habiles | Unidad temporaljuridica | Dias laborales excluyendo festivos. -->
+                <li><strong>Consultas:</strong> hasta 10 dias hábiles.</li>
+
+                <!-- Elemento: Plazo para reclamos. -->
+                <!-- Comentario Tecnico: Tiempo maxio de respuesta para solicitudes correctivas -->
+                <!-- Funcion Tecnica: Garantizar solucion a inconformidades del titular. -->
+                <!-- Diccionario: Reclamos | Solicitud correctiva | Peticion de correcion, eliminacion o revocatoria. -->
+                <li><strong>Reclamos:</strong> hasta 15 dias hábiles.</li>
+
+            <!-- Elemento: Cierre de lista. -->
+            <!-- Comentario Tecnico:Finaliza la enumeracion de plazos precedimentales. -->
+            <!-- Funcion Tecnica: Cerrar la estructura logica del listado. -->
+            </ul>
+
+        <!-- Elemento:Cierre del articulo -->
+        <!-- Comentario Tecnico: Finaliza la seccion autonoma de procedimiento. -->
+        <!-- Funcion Tecnica: Separa este modulo del resto de la politica. -->
+        <!-- Diccionario: </article> | Etiqueta de cierre | Termina el contenedor semantico.-->
+        </article>
+
+        <!-- Elemento: Articulo de disposiciones finales. -->
+        <!-- Comentario TEcnico: Contenedor Semantico que agrupa seguridad, vigencia y modificaciones de la politica. -->
+        <!-- Funcion Tecnica: Establecer garantias tecnicas y reglas de permanencia del tratamiento -->
+        <!-- Rol arquitectocnico:modulo de cierre normativo del documento. -->
+        <!-- Diccionario:
+            article     | Etiqueta semantica HTML5 | Contenido autonomo del documento. 
+            bloque-legal | clase CSS               | Identifica juridicas estructuradas.-->
+        <article class="bloque-legal">
+
+            <!-- Elemento: Encabezado seguridad. -->
+            <!-- Comentario Tecnico: Titulo de la seccion de proteccion de informacion -->
+            <!-- Funcion Tecnico: Introducir las medidas de proteccion de datos. -->
+            <!-- Diccionario: h2 | Heading nivel 2 | Encabezado secundario del documento -->
+            <h2>SEGURIDAD DE LA INFORMACIÓN</h2>
+
+            <!-- Elemento: Encabezado Seguridad -->
+            <!-- Comentario Tecnico: Titulo de la seccion de proteccion de informacion -->
+            <!-- Funcion Tecnica: Declarar deber de proteccion del responsable. -->
+            <!-- Rol arquitectocnico: Garantia Tecnica del tratamiento. -->
+            <!-- Diccionario:
+                medidas tecnicas       | Controles informaticos | Seguridad del sistema.
+                medidas adminitrativas | Procedimientos internos| Gestion organizacional. 
+                acceso no autorizado   | Incidente de seguridad | Acceso sin permiso.-->
+            <p>LEGALIS adopta medidas técnicas, administrativas y organizacionales razonables para proteger los datos personales contra pérdida, acceso no autorizado, alteración o uso indebido.</p>
+
+            <!-- Elemento:Encabezado vigencia -->
+            <!-- Comentario Tecnico: Titulo que regula la duracion del tratamiento. -->
+            <!-- Funcion Tecnica: Determinar tiempo de conservacion de datos. -->
+            <h2>VIGENCIA</h2>
+
+            <!-- Elemento: Clausula de conservacion  -->
+            <!-- Comentario Tecnico: Establecelimite temporal del almacenamiento. -->
+            <!-- Funcion Tecnica: Cumplir principio de tenporalidad del dato. -->
+            <!-- Diccionario:
+                conservacion | Permanencia del dato | Tiempo de almacenamiento permitido.
+                finalidad    | Proposito del tratamiento | Motivo legal de uso.  -->
+            <p>Los datos personales serán conservados únicamente durante el tiempo necesario para cumplir la finalidad del tratamiento y obligaciones legales aplicables.</p>
+
+            <!-- Elemento: Encabezado modificaciones -->
+            <!-- Comentario Tecnico: Titulo que regula cambios en la politica. -->
+            <!-- Funcion Tecnica, Permitir actualizacion normativa del documento. -->
+            <h2>MODIFICACIONES</h2>
+
+            <!-- Elemento: Clausula de actualizacion. -->
+            <!-- Comentario Tecnico: Autoriza la modificación unilateral informada. -->
+            <!-- Funcion Tecnica: Mantener vigente el documento frente a cambios legales o tecnicos. -->
+            <!-- Diccionario:
+                version vigente | Documento actual | Texto aplicable en el momento. 
+                sitio web       | Medio de publicacion | Canala oficial de informacion.-->
+            <p>LEGALIS podrá modificar la presente politica en cualquier momento. La version vigente estará publicada en el sitio web.</p>
+
+            <!-- Elemento: Fecha de entrada en vigor. -->
+            <!-- Comentario Tecnico:Indica el momento desde el cual la politica produce efectos. -->
+            <!-- Funcion Tecnica: Determinar inicio de obligatiriedad. -->
+            <!-- Diccionario:
+                strong | Enfasis semantico | Resalta informacion relevante.
+                entrada en vigor | inicio juridico | momento de aplicacion de la norma. -->
+            <p><strong>fecha de entrada en vigor</strong> [20/02/2026]</p>
+        
+        <!-- Elemento: Cierre del articulo -->
+        <!-- Comentario tecnico: finaliza el bloque de disposiciones finales. -->
+        <!-- Funcion Tecnica: Terminar la seccion normativa del documento -->
+        <!-- Diccionario: </article> | Etiqueta de cierre | Finaliza el contenedor semantico -->
+        </article>
+
+    <!-- Elemento: Cierre de seccion principal -->
+    <!-- Comentario Tecnico: Finaliza el contenedor <section> que agrupa todo el contenido de la politca de privacidad -->
+    <!-- funcion Tecnica: Delimitar estructuralmente el final del bloque tematico dentro de la pagina. -->
+    <!-- Rol arquitectocnico: Separador macro de contenido dentro del layout. -->
+    <!-- Diccionario: </section> | etiqueta de cierre | Termina un contenedor semantico de agrupacion tematica. -->
+    </section>
+
+<!-- Elemento: Cierre de bloque de plantilla -->
+<!-- Comentario Tecnico: Finaliza el bloque definido en la plantilla hija que se inserta dentro de la plantilla base. -->
+<!-- Funcion Tecnica: indicar al motod Jinja2 deonde termina el contenido reemplzable del layout. -->
+<!-- Rol arquitenctonico: Punto de integración con la plantilla principal (base.html) -->
+<!-- Diccionario:
+    endblock| Instruccion jinja2 | Marca el final de un bloque heredado.
+    block   | Estructura de plantilla | Area reemplazable dentro de la herencia de plantillas. -->
+{% endblock %}

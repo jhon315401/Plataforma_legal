@@ -205,9 +205,18 @@
                     -->
                     <div class="enlaces-legales">
 
-                        <!--Enlace a la Politica de privacidad de Legalis. Permite al usuario consultar el tratamiento de datos personales, derechos, deberes y condiciones de proteccion de informacion. incluye aria-label para accesibiliadad y mejor navegacion con lectores de pantalla.El atributo href define la ruta condiciones de proteccion de informacion. Incluye aria.label para accesibilidad y mejor navegacion con lectores de pantalla.El atributo href define la ruta interna del sistema.
-                        -->
-                        <a href="/politica-privacidad" aria-label="Ver politica de privacidad de Legalis ">Politica de privacidad</a>
+                        <!-- Elemento: Enlace interno a Politica de privacidad -->
+                        <!-- Comentario Tecnico: Hipervinculo dinamico generado mediante url_for en flask dirigr a la vista 'privacidad'. -->
+                        <!-- Funcion Tecnica: Permitir navegacion interna segura y mantenible dentro de la aplicacion -->
+                        <!-- Rol arquitectonico: Punto de acceso a documento legal dende menú, footer o seccion informativa. -->
+                        <!-- accesibilidad: aria-label mejora la experiencia para lectores de pantalla. -->
+                        <!-- Diccionario:
+                            <a>         | Anchor | Elemento HTML para enlaces.
+                            href        | Atributo | Define la URL de destino.
+                            url_for ()  | Funcion Flask | Genera rutas dinamicamente segun el nombre de la vista. 
+                            aria label  | Atributo ARTA | Describe el proposito del enlace para accesibilidad. -->
+                        <a href="{{ url_for ('privacidad') }}" aria-label="Ver politica de privacidad de Legalis ">Politica de privacidad</a>
+
                         <!-- Enlace a los Terminos y condiciones de Legalis. Define el marco contractual del uso de la plataforma. Incluye aria-label para accesibilidad y mejor navegacion con lectores de pantalla. El atributo href señala la ruta interna del sistema.
                         -->
                         <a href="/terminos-condiciones" aria-label="Ver terminos y condiciones de Legalis">Terminos y condiciones</a>

@@ -19,6 +19,22 @@
     title          | Elemento HTML | Nombre visible en la pestaña del navegado -->
 {% block titulo_pestaña %} Politica de Privacidad {% endblock %}
 
+<!-- Elemento: Bloque de estilos adicionales -->
+<!-- Comentario Tecnico: Permite inyecytar hojas de estilo especificas en la plantilla base mediante herencia Jinja2. -->
+<!-- Funcion Tecnica: CArgar archivo CSS estatico usando url_for para asegurara rutas dinamicas correctas en flask -->
+<!-- Rol Arquitectonico: Extension modular de estilos por vista sin alterar el layout principal. -->
+<!-- Diccionario:
+    block                   | Estructura Jinja2 | Area redefinible en plantilla hija.
+    estilos adicionales     | Identificador del bloque | seccion destinada a estlos especificos.
+    <link>                  | Elemento HTML | Vincula recursos externos como CSS.
+    rel="stylesheet"        | Relacion | Indica que el recurso es una hoja de estilo
+    url_for()               | Funcion Flask | Genera ruta segura hacia archivos estaticos.
+    static                  | Carpeta Flask | Directorio para archivos publicos (CSS, JS , imagenes)
+    filenam                 | Parametro | Especifica el archivo dentro de /static.-->
+{% block estilos_adicionales %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/legal.css') }}">
+{% endblock %}
+
 <!-- Elemento: Declaracion de bloque de contenido -->
 <!-- Comentario Tecnico: Define una seccion reemplazable dentro de la plantilla heredada desde base.html -->
 <!-- Funcion Tecnica : Permite insertar el contenido especifico en el area designada por la plantilla padre sin modificar su estructura global. -->

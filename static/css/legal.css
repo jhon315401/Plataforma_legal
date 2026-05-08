@@ -1,0 +1,698 @@
+/* ========================================================== */
+/* ESTILOS MODULARES PARA DOCUMENTOS LEGALES (PRIVACIDAD/TAG) */
+/* ========================================================== */
+
+/* 1. Contenedor Maestro de Lectura */
+
+/* Elemento: Selector de clase (.seccion-legal)
+Comentario Tecnico: Define una regla CSS que se aplicará a todos los elementos HTML que tengan
+Funcion Tecnica: Permitir reutilizacion del titulo en multiples vistas legales.
+Rol Arquitectonico: Contenedor estructural principal de contenido juridico.
+Diccionario: 
+- . (punto) | Selector de clase | Indica que se esta estilizando una clase.
+- seccion-legal | Identificador semantico | Nombre logico del bloque de contenido legal. */
+.seccion-legal {
+
+    /* Elemento: max-width: 800px 
+        Comentario Tecnico: Establece un ancho maximo fijo para el contenedor.
+        Funcion Tecnica: Limitar la extension horizontal del texto para mejorar legibilidad.
+        Diccionario:
+            - max-width | Propiedad CSS | Define  el ancho maximo permitido
+            - 800px     | unidad absolute | Medidad en piexeles. */
+        max-width: 800px;       /* Ancho maximo para evitar fatiga visual */
+    
+    /* Elemento: margin: 0 auto;
+        Comentario Tecnico: Aplica margen superior/inferior 0 y laterales automaticos.
+        Funcion Tecnico: Centrar horizontalmente el contenedor dentro del viewport.
+        Rol arquitectonico: Alineacion estructura central layout.
+        Diccionario:
+            - margin | Propiedad CSS | Controla espacio exterior del elemento. 
+            - 0 | Valor | Sin margen vertical.
+            - auto | Valor automatico | Distribuye espacio restante en ambos lados. */
+    margin: 0 auto;
+
+    /* Elemento: padding; 40px 20px;
+        Comentario Tecnico: Aplica espaciodo interno (arriba/abajo40px, lados 20 px). 
+        Funcion Tecnica: Separa el contenido del borde del contenedor.
+        Rol arquitectonico: Mejora de confort visual y jerarquia espacial.
+        Diccionario:
+            - padding | Propiedad CSS | Controla espacio interno.
+            - 40px    | Valor vertical| Espaciado superior e inferior.
+            - 20px    | Valor horizontal | Espaciado lateral. */
+    padding: 40px 20px;     /* Aire superior/inferior y en los bordes. */
+
+    /* Elemento: color: #333333; 
+        Comentario Tecnico: Define el color del texto dentro del contenedor.
+        Funcion Tecnica: Reducir fatiga visual frente al negro puro (#000)
+        Rol Arquitectonico: Configuracion base tipografica del modulo legal.
+        Diccionario:
+            - color | Propiedad CSS | Establece color del texto 
+            - #333333 | Codigo hexadecimal | Gris oscuro accesible. */
+    color: #333333;         /*  Gris oscuro para mejor contraste de lectura. */
+
+/* Elemento:)
+Comentario Tecnico : Cierra el bloque de declaracion CSS iniciado por el selector .seccion-legal 
+Funcion Tecnica: indicar al parser de CSS el final del conjunto de propiedad aplicables.
+Rol arquitectonico: Delimitado de alcance de estilos dentro de la hoja de estilos.
+Diccionario:
+- ) | Llave de cierre | Finaliza una regla CSS.*/
+}
+
+/* 2. Titulo Principal e imagen. */
+
+/* Elemento: Selector descendente de encabezado principal
+    Comentario Tecnico: Selecciona los elementos <h1> ubicados dentro de la seccion con clase "seccion-legal" 
+    Funcion Tecnica: Aplicar estilos tipograficos especificos unicamente al titulo principal del documento legal.
+    Rol arquitectonico: Define la jerarquia visual primaria dentro del modulo legal.
+    Diccionario:
+        - .seccion-legal | Clase CSS | Contenedor principal del documento legal.
+        - h1 | Etiquta HTML | Encabezado de nivel  1, titulo principal.
+        - selector descendente | Tipo de selector | Aplica estilos a elementos hijos dentro de otro.*/
+.seccion-legal h1  {
+
+    /*Elemento: Alineaion horizontal del texto 
+        Comentario Tecnico: Centra el contenido textual dentro del ancho disponible del contenido.
+        Funcion Tecnica: Mejorar la presentacion formal del encabezado principal.
+        Rol Arquitecnico: Establece punto focal visual del documento.
+        Diccionario:
+            - text-aling | Propiedad CSS | Define alineacion horizontal del contenido inline.
+            - center | Valor | Centrado horizontal */
+    text-align: center;
+
+    /* Elemento : Tamaño de fuente del titulo 
+        Comentario Tecnico: Define un tamaño tipografico superior al estandar del documento.
+        Funcion Tecnica: Diferenciar jeraquicamente el titulo principal del resto del contenido.
+        Rol arquitectonico: Nivel superior de jerarquia semantica visual.
+        Diccionario: 
+            - font-size | Propiedad CSS | Define el tamaño de la letra.
+            - rem       | Unidad relativa | Basada en la fuente raiz del documento.
+            - 2.2 rem   | Valor | Tamaño destacado para encabezado principal.*/
+    font-size: 2.2rem;
+
+    /* Elemento: Color tipogrfico del encabezado
+        Comentario Tecnico: Aplica un gris oscuro corporativo al titulo principal.
+        Funcion Tecnica: Garantizar legibilidad y coherencia visual institucional.
+        Rol Arquitectonico: identidad visual del modulo legal.
+        Diccionario:
+            - color | Propiedad CSS | Define el color del texto.
+            - #1d1d1f | Valor hexadecimal | Gris oscuro casi negro */
+    color: #1d1d1f;
+
+    /* Elemento: Separacion inferior del titulo
+        Comentario Tecnico: Gernera espacio entre el encabezado y el contenido posterior.
+        Funcion Tecnica: Evitar saturacion visual en la lectura juridica.
+        Rol arquitectonico: Control del ritmo vertical de lectura.
+        Diccionario:
+            - margin-bottom | Propiedad CSS | Espacio Externo inferior.
+            - rem | Unidad relativa | Basada en la raiz tipografica.
+            - 2rem | Valor | Separacion amplia para encabezados. */
+    margin-bottom: 2rem;
+
+    /* Elemento: Altura de linea del encabezado
+        Comentario Tecnico: Ajusta el interlneado para titulos de varias lineas.
+        Funcion tecnica: Mantener legibilidad en titulos largos.
+        Rol arquitectonico: Optimizacion tipografica para documentos legales extensos.
+        Diccionario:
+            - line-height | Propiedad CSS | Espacio vertical entre lineas.
+            - 1.3 | Valor relativo | Interlineado compacto para encabezados. */
+    line-height: 1.3;
+
+    /* Elemento: Cierre de bloque
+        Comentario Tecnico: Finaliza la regla de estilos del selector .seccion-legal h1.
+        Funcion Tecnica: Delimitar el alcance del conjunto de propiedades.
+        Rol arquitectonico: Limite estructural del modulo tipografico.
+        Diccionario: - ) | Llave de cierre | Finaliza la regla CSS. */
+}
+
+/* Elemento: Selector de contenedor de image legal
+    Comentario TEcnico: Selecciona el bloque que envuelve la ilustracion dentro del documento legal.
+    Funcion Tecnica: Permitir controlar la disposicion espacial de la imagen institucional.
+    Rol arquitectonico: Contenedor estructural de recurso grafico explicativo dentro del documento.
+    Diccionario:
+        - .contenedor-imagen-legal | Clase CSS | Wrapper del recurso grafica legal.
+        - Selector de clase | Tipo de selector | Aplica estilos a elementos con una clase especifico. */
+.contenedor-imagen-legal {
+
+    /*  Elemento: Alineacion del contenido
+        Comentario Tecnico: Centra horizontalmente la imagen dentro del documento legal.
+        Funcion Tecnica: Mantener equilibrio visual en la composicion del documento.
+        Rol arquitectonico: Punto de descanso visual entre bloque textuales.
+        Diccionario:
+            - text-aling | Propiedad CSS | Define alineacion horizontal del contenido inline.
+            - center | Valor | Centrado horizontal.*/
+    text-align: center;
+
+    /* Elemento: Espaciado inferior del contenedor.
+        Comentario Tecnico: Genera separacion amplia entre la imagen y el contenido posterior.
+        Funcion Tecnica: Evitar saturacion visual tras un elemento grafico.
+        Rol arquitectonico: Control del ritmo de lectura vertical del documento.
+        Diccionario:
+            - margin-bottom | Propiedad CSS | Espacio externo inferior.
+            - rem           | Unidad relativa | Basada en la fuente raiz del documento.
+            - 3rem          | Valor | Separacion grande entre secciones.*/
+    margin-bottom: 3rem;
+
+/* Elemento: Cierre de bloque
+    Comentario Tecnico: Finalia la regla del contenedor de imagen legal.
+    Funcion Tecnica: Delimitar el alcance de los estlos aplicados.
+    Rol arquitectonico: Limite estructural del modulo grafico.
+    Diccionario: - } | Llave de cierre | Finaliza un regla CSS. */
+}
+
+/* Elemento: Selector descendente de imagen 
+    Comentario Tecnico: Selecciona las etiquetas <img> contenidos dentro del contenedor de imagen legal.
+    Funcion Tecnica: Aplicar reglas de adaptacion responsiva unicamente a la ilustracion juridica
+    Rol Arquitectonico: Control de comportamiento grafico dentro del modulo visual legal.
+    Diccionario:
+        -.contenedor-imagen-legal | Clase CSS | Contenedor del recurso grafico.
+        - img | Etiqueta HTML | Elemento de imagen incrustada.
+        - Selector descendente | Tipo de selector| Aplica estilos a hijos del contenedor.*/
+.contenedor-imagen-legal img {
+
+    /* Elemento: Ancho maximo de la imagen
+        Comentario Tecnico: Limita el ancho de la imagen al tamaño disponible del contenedor.
+        Funcion Tecnica: Evitar desbordamientos horizontales en pantallas pequeñas.
+        Rol Arquitectonico: Adaptabilidad responsiva del recurso visual
+        Diccionario:
+            - max-width:  | Propiedad CSS | Define el ancho maximo permitido .
+            - %           | Unidad relativa | Basada en el ancho del contenedor padre
+            -100%         | Valor | Ocupa todo el ancho disponible sin excederlo. */
+    max-width: 100%;
+
+    /* Elemento: Altura proporcional automatica
+        Comentario Tecnico: Calcula la altura automaticamente segun la relacion de aspecto original.
+        Funcion Tecnica:display: Evitar deformacion de la imagen al escalarse.
+        Rol arquitectonico: Preservacion de intergridad visual el recurso grafico.
+        Diccioanrio:
+            - height | Propiedad CSS | Define la altura del elemento.
+            - auto   | Valor | Ajuste automatico proporcional. */
+    height: auto;
+
+/* Elemento: Cierre de bloque
+Comentario Tecnico: Finaliza la regla aplicada a las imagenes del contenedor legal.
+Funcion Tecnica: Delimitar el alcance de los estilos.
+Rol arquitectonico: Limite estructural del comportamiento responsivo grafico.
+Diccionario: - } | Llave de cierre | Finaliza una regla CSS */
+}
+
+
+/* 3. Diseño de Tarjetas para cada Articulo legal */
+
+/* Elemento: Selector de bloque legal 
+    Comentario Tecnico: Selecciona cada articulo o seccion juridica dentro del documento legal.
+    Funcion Tecnica: Permitirencapsular visualmentecada apartado normativo.
+    Rol Arquitectonico: Unidad modular de informacion juridica (equivalente a clausula o capitulo).
+    Diccionario:
+        - .bloque-legal | Clase CSS | Contenedor individual de contenido legal.
+        - Selector de clase | Tipo de selector | Aplica estlos a elementos con esa clase.*/
+.bloque-legal {
+
+    /* Elemento:Color de fondo del bloque
+        Comentario Tecnico: Aplica fondo blanco independiente del fondo general del sitio.
+        Funcion Tecnica: Crear tarjeta visual de lectura tipo documento.
+        Rol Arquitectonico: Aislamiento visual de cada seccion normativa.
+        Diccionario:
+            - background-color | Propiedad CSS | Define color de fondo.
+            - #ffffff          | Valor hexadecimal | Blanco puro. */
+    background-color: #ffffff;
+
+    /* Elemento: borde perimetral
+        Comentario Tecnico: Dibuja un contorno gris claro alrededor del bloque.
+        Funcion Tecnica: Delimitar visualmente cada seccioncada seccion legal
+        Rol arquitectonico : Separador estructural de modulos juridicos. 
+        Diccionario:
+            - border | Propiedad CSS | Define borde completo.
+            - 1px    | Unidad | Grosor del borde.
+            - solid  | Estilo | linea continua.
+            | #e5e5e5 | Color | Gris claro.*/
+        
+    border: 1px solid #e5e5e5;
+
+    /* Elemento: Redondeo de esquinas
+        Comentario Tecnico: Suaviza las esquinas del bloque para estetica moderna.
+        Funcion Tecnica: Reducir rigidez visual del documento legal digital.
+        Rol arquitectonico: identidad visual de interfaz documental.
+        Diccionario:
+            - border-radius | Propiedad CSS | Redondea esquinas del elemento.
+            - px            | Unidad Absoluta | Pixeles de pantall
+            - 8px           | Valor           | Redondeo moderado. */
+    border-radius: 8px;
+
+    /* Elemento: Espaciado interno
+        Comentario Tecnico: Genera area respirable entre borde y contenido textual
+        Funcion Tecnica: Mejorar legibilidad en lectura prolongada.
+        Rol arquitectonico: Zona segura de lectura juridica.
+        Diccionario
+            - padding | Propiedad CSS | Espacio interno del contenedor
+            - px | Unidad absoluta | Medidad fija.
+            | 30 px | Valor | Margen interno amplio */
+    padding: 30px;
+
+    /* Elemento: Separacion entre bloques 
+        Comentario Tecnico: añade espacio vertical entre articulo legales consecutivos.
+        Funcion Tecnica: Evitar continuidad visual excesiva entre secciones.
+        Rol arquitectonico: Ritmo de lectura por capitulos.
+        Diccionario:
+            -margin-bottom | Propiedad CSS| Espacio externo inferior.
+            -rem           | Unidad relativa | Basada en fuente raiz.
+            -2rem          | Valor | separacion media-alta.*/
+    margin-bottom: 2rem;        /* Separacion entre articulos */
+
+    /* Elemento: Sombra exterior
+        Comentario Tecnico: Proyecta sombra suave al rededor del bloque.
+        Funcion Tecnica: Simular elevacion tipo tarjeta documental.
+        Rol arquitectonico: Jerarquizacion perceptual de secciones.
+        Diccionario:
+            - box-shadow | Propiedad CSS | Sombra del elemento.
+            - 0 | Desplazamiento horizontal.
+            - 2px | Desplazamiento vertical.
+            - 8px | Difuminado.
+            - rgba | Modelo de color | Incluye traspariencia.
+            - 0.03 | opacidad baja. */
+    box-shadow: 0 2px 8px rgba (0,0,0,0.03); /* sombra casi invisible para dar profundidad. */
+
+/* Elemento: Cierre de bloque. 
+    Comentario Tecnico: Finaliza la definicion del modulo de bloque legal.
+    Funcion Tecnica: Delimitar alcance de estilos.
+    Rol arquitectonico: Limite estructural del componente juridico.
+    Diccionario: - } | Llave de cierre | finaliza regla CSS */
+}
+
+/* 4. Jerarquia tipografica interna. */
+
+/* Elemento: Selector de subtitulo de seccion legal
+Comentario Tecnico:Selecciona los encabezados <h2> dentro de cada bloque legal.
+Funcion Tecnica: Definirla apariencia de los titulos de cada apartado normativo
+Rol arquitectonico: nivel jerarquico secundario dentro del documento juridico.
+Diccionario:
+- .bloque-legal | Clase CSS | Contenedor del apartado legal.
+- h2 | Etiqueta HTML | encabezado de nivel 2 (subtitulo)
+- selector descendente | Tipo de selector | Aplica estilos a hijos del bloque.*/
+.bloque-legal h2  {
+
+    /* Elemento: Tamaño del subtitulo
+        Comentario Tecnico: Establece tamaño mayo que el texto normal pero menor que titulo principal.
+        Funcion Tecnica: Diferencia encabezados de seccion sin competir con el h1
+        Rol arquitectoico: Jerarquia tipografica intermedia.
+        Diccionario:
+            - font-size | Propiedad CSS | Tamaño del texto
+            - rem       | Unidad relativa | Basada en fuente raiz.
+            - 1.4rem    | Valor | Tamaño de subtitulo */
+    font-size: 1.4rem;
+
+    /* Elemento: Color tipografico del subtitulo
+        Comentario Tecnico: Aplica el color corporativo oscur a los encabezados de seccion.
+        Funcion Tecnica: Mantener coherencia visual institucional.
+        Rol arquitectonico: Identidad visual del documento legal.
+        Diccionario:
+            - color | Propiedad CSS | Define color del texto.
+            - #1d1d1f | Valor hexadecimal | Gris oscuro corporativo. */
+    color: #1d1d1f;     /* Color corporativo Legalis. */
+
+    /* Elemento: Separacion inferior del subtitulo
+        Comentario Tecnico: Genera espacio entre el subtitulo y el contenido del apartado.
+        Funcion Tecnica: Evitar proximidad excesiva entre encabezado y texto.
+        Rol arquitectonico: Ritmo vertical de lectura.
+        Diccionario: 
+            -margin-bottom | Propiedad CSS | Espacio externo inferior.
+            - rem | Unidad relativa | Basada en la raiz tipografica.
+            - 1.2 rem | Valor | Separacion media. */
+    margin-bottom: 1.2rem;
+
+    /* Elemento: Liena divisoria inferior.
+        Comentario Tecnico: Dibuja una linea horizontal debajo del subtitulo.
+        Funcion Tecnica: Separar visualemente encabezado y contenido.
+        Rol arquitectoctino: Marcador estructural de inicio de seccion.
+        Diccionario:
+            - border-bottom | Propiedad CSS | borde inferior.
+            - 2 px          | Grosor | Espesor de la linea.
+            - solid         | Estilo | Linea continua.
+            - #f0f0f0       | Color  | Gris muy claro divisorio. */
+    border-bottom: 2px solid #f0f0f0;       /* Linea divisoria debajo del subtitulo */
+
+    /* Elemento: Espacio interno inferior 
+        Comentario Tecnico: Separa el tecto del subtitulo de la linea divisoria.
+        Funcion Tecnica:    Evitar contacto visual directo entre texto y borde
+        Rol arquitectonico: Ajuste microtipogrfico de legibilidad.
+        Diccionario:
+            - padding-bottom | Propiedad CSS | Espacio interno inferior.
+            - px             | Unidad Absoluta | Mediad fija.
+            - 10px           | Valor | Separacion corta controladad. */
+    padding-bottom: 10px;
+
+    /* Elemento: Cierre de bloque
+        Comentario Tecnico: Finaliza la regla aplicada a los subtitulos de los bloques legales.
+        Funcion Tecnica: Delimitar el alcance del estilo
+        Rol arquitectonico: Limite estructural del nivel jerarquico secundario.
+        Diccionario: - ) | Llave de cierre | Finaliza regla CSS. */
+}
+
+/* Elemento: Selector de subtitulo terciario
+    Comentario Tecnico: Selecciona los encabezados <h3> dentro de cada bloque legal.
+    Funcion Tecnica: Estilizar subtitulos internos de subsecciones.
+    Rol Arquitectonico: Nivel jerarquico terciarlo dentro de la estructura normativa.
+    Diccionario:
+        - .bloque-legal | Clase CSS | Contenedor del apartado legal.
+        - h3 | Etiqueta HTML | Encabezado de nivel 3.
+        - Selector descendente | Tipo de selector | Aplica estilos a elementos hijos. */
+.bloque-legal h3 {
+
+    /* Elemento. Tamaño del subtitulo intenro
+        Comentario Tecnico: Define un tamaño intermedio entre el texto normal y el h2.
+        Funcion Tecnica: Diferenciar subapartados sin romper la jerarquia visual.
+        Rol arquitectonico: Microjerarquia de informacion juridica.
+        Diccionario:
+            -font-size | Propiedad CSS | Tamaño del texto.
+            - rem      | Unidad relativa | Basada en la fuente raiz.
+            - 1.15rem  | Valor           | Tamaño moderado de subtitulos interno. */
+    font-size: 1.15rem;
+
+    /* Elemento: color del subtitulo
+        Comentario Tecnico: Aplica el color corporativo oscuro.
+        Funcion Tecnica: Mantener coherencia tipografica institucional.
+        Rol Arquitectonico: Uniformidad visual del documento legal
+        Diccionario:
+            -color | Propiedad CSS | Define el color del texto
+            #1d1d1f | Valor hexadecimal | Gris oscuro corporativo. */
+    color: #1d1d1f;
+
+    /* Elemento: Separacion superior. 
+        Comentario Tecnico: Genera espacio antes del subtitulo interno.
+        Funcion Tecnica: indicar inicio de nueva subseccion.
+        Rol Arquitectonico: Marcador de cambio tematico dentro del apartado
+        Diccionario;
+            - margin-top| Propiedad CSS| Espacio externo superior.
+            - Rem | Unidad relativa | Basada en fuente raiz.
+            - 1.5rem | Valor | Separacion media-alta.*/
+    margin-bottom: 1.5rem;
+
+    /* Elemento: Separacion inferior.
+        Comentario Tecnico: Separa el subtitulo del contenido inmediato.
+        Funcion Tecnica: Evitar agrupacion visual excesiva.
+        Rol arquitectonico: Control del ritmo de lectura interna.
+        Diccionario:
+            - margin- bottom| Propiedad CSS | Espacio externo inferior.
+            - rem | Unidad Relativa basada en fuente raiz
+            - 0.8rem | Valor | Separacion corta. */
+    margin-bottom: 0.8rem;
+
+/* Elemento: Cierre de bloque.
+    Comentario Tecnico: Finaliza la regla de estilos del h3 dentro del bloque legal.
+    Funcion Tecnica: Delimitar el alcance de la configuracion tipografica.
+    Rol Arquitectonico: Limite estructural de la subseccion.
+    Diccionario: - } | Llave de cierre | Finaliza regla CSS. */
+}
+
+/* Elemento: Selector de parrafos dentro del bloque legal.
+    Comentario Tecnico: Selecciona todos los elementos <p> contenidos en cada bloque legal.
+    Funcion Tecnica: Establecer formato de lectura juridica para el cuerpo del texto.
+    Rol arquitectonico: Capa principal de contenido normativo descriptivo.
+    Diccionario:
+        - .bloque-legal | Clase CSS| Contenedor del apartado juridico
+        - p | Etiqueta HTML | Parrafo de texto.
+        - Selector descendente | Tipo de selector | Aplica estilos a hijos del contenedor.*/
+.bloque-legal p {
+
+    /* Elemento: interlineado del texto
+        Comentario Tecnico: Amplia la separaion vertical entre lineas del parrafo
+        Funcion Tecnica: Facilitar lectura prolongada de contenido legal.
+        Rol arquitectonico: Optimiacion de legibilidad documental.
+        Diccionario:
+            line-height | Propiedad CSS | Altura de linea del texto .
+            1.7         | valor relativo | | Interlineado amplio para lectura continua. */
+    line-height: 1.7;                   /* Interlineado amplio vituall para textos largos. */
+
+    /* Elemento: Interlineado del texto
+        Comentario Tecnico: Amplia la separacion vertical entre lienas del parrafo.
+        Funcion Tecnica: Facilitar lectura prolongada de contenido legal.
+        Rol arquitectonico: Optimizacion de legibilidad documental
+        Diccionario:
+            - line height | Propiedad CSS | Define el color del texto
+            - #555555 | Valor hexadecimal | Gris media legible.*/
+    color: #555555;
+
+    /* Elemento:Separacion entre parrafos.
+        Comentario Tecnico: Añade espacio inferior entre bloques de texto consecutivos.
+        Funcion Tecnica: Evitar saturacion de informacion.
+        Rol arquitectonico: Ritmo vertical de lectura juridica.
+        Diccionario:
+            - margin-bottom | Propiedad CSS | Espacio externo inferior.
+            - rem | Unidad relativa | basada en la raiz tipografica.
+            - 1rem | valor | Separacion estandar de parrafos. */
+    margin-bottom: 1rem;
+
+    /* Elemento: Justificacion del texto
+        Comentario Tecnico: Alinea el texto uniformemente a ambos margenes.
+        Funcion Tecnica: Simular formato tradicional de documento juridico impreso.
+        Rol arquitectonico: Formalidad documental digital.
+        Diccionario: 
+            - text-aling | Propiedad CSS | Alineacion horizontal del texto.
+            - justify | Valor | Ajusta texto a ambos margenes. */
+    text-align: justify;
+
+/* Elemento: Cierre de bloque.
+Comentario Tecnico: Finalia la regla aplicada a los parrafos del bloque legal.
+Funcion Tecnica: Delimitar el alcance del formato textual.
+Rol arquitectonico: limite estructural del cuerpo del documento.
+Diccionario.
+- ) | Llave de cierre | Finaliza regla CSS. 
+*/
+}
+
+/* 5. Listas de datos y condiciones. */
+
+/* Elemento: Selector combinado de listas
+    Comentario Tecnico: Selecciona listas no ordenads (<ul>) y ordenadas(<ol>) dentro del bloque legal. 
+    Funcion Tecnica: Unificar el estilo visual de enumeraciones juridicas.
+    Rol arquitectonico: Representacion estructurada de informacion normativa (literales y numerales).
+    Diccionario:
+        - .bloque-legal | Clase CSS | Contenedor del contenido legal.
+        - ul | Etiqueta HTML | Lista no ordenada (viñetas)
+        - ol | Etiqueta HTML | Lista ordenada (numeracion).
+        - Selector multiple | Tipo de selector | Aplica mismas reglas a varios elementos.*/
+.bloque-legal ul,
+.bloque-legal ol {
+
+    /* Elemento: Sangria de lista.
+        Comentario Tecnico: Desplaza la lista haciala derecha respecto del parrafo.
+        Funcion Tecnica: Diferenciar visualmente enumeraciones del texto corrido.
+        Rol arquitectonico: Equivalente digital de literales juridicos sangrados.
+    Diccionario
+        -margin-left | Propiedad CSS | Espacio externo izquierdo.
+        -px          | Unidad absoluta | Medidad fija.
+        -20px | Valor | Sangria estandar de lista. */
+    margin-left: 20px;
+
+    /* Elemento: Separacion inferior
+        Comentario Tecnico: Añade espacio despues de la lista.
+        Funcion Tecnica: evitar Continuidad visual con el siguiente parrafo.
+        Rol arquitectonico: control del ritmo de lectura normativa.
+        Diccionario:
+            - margin-bottom | Propiedad CSS | Espacio externo inferior.
+            - rem           | Unidad relativa | Basada en fuente raiz
+            -1rem           | Valor | Separacion media. */
+    margin-bottom: 1rem;
+
+    /* Elemento: Color del texto de lista
+        Comentario Tecnico: Mantiene coherencia cromatica con los parrafos del documento.
+        Funcion Tecnica: homogeneizar el cuerpo textual.
+        Rol arquitectonico: Uniformidad tipografica documental.
+        Diccionario: 
+            - color | Propiedad CSS | Define color de texto.
+            - #555555| Valor hexadecimal | Gris medio legible.*/
+    color: #555555;
+
+    /* Elemento; Cierre de bloque
+        Comentario Tecnico: Finaliza la regla de listas dentro del bloque legal.
+        Funcion Tecnica: Delimitar alcance del estilo
+        Rol Arquitectonico: Limite estructural de enumeraciones juridicas.
+        Diccionario: - }  | Llave de cierre | Finaliza regla CSS. */
+}
+
+/* Elemento: Selector de items de lista
+    Comentario Tecnico: Selecciona cada elemento <li> dentro de listas del bloque legal.
+    Funcion Tecnica: Ajustar la lectura de literales y numerales juridicos.
+    Rol Arquitectonico: Unidad minima de enumeracion normativa.
+    Diccionario:
+        - .bloque-legal | Clase CSS | Contenedor del contenido legal.
+        - li            | Etiqueta HTML | Elemento individual de lista.
+        - Selector descendente | tipo de selector | Aplica estilos a hijos del contenedor.*/
+.bloque-legal li {
+
+
+    /* Elemento: Separacion entre items
+        Comentario Tecnico: Genera espacio vertical entre cada literal de la lista.
+        Funcion Tecnica: Evitar que los punntos enumerados se perciban como un solo parrafo.
+        Rol arquitectonico: Clariad Estructural de obligaciones/ derechos listados.
+        Diccionario:
+            -margin-bottom | Propiedades CSS | Espacio externo inferior.
+            - rem | Unidad relativa | Basada en fuente raiz.
+            - 0.6 rem| Valor| Separacion corta controlada. */
+    margin-bottom: 0.6rem;
+
+    /*Elemento: Interlineado del item
+        Comentario Tecnico: Ajusta el espacidado interno de cada elemento de lista.
+        Funcion Tecnica: mejorar legibilidad de literales largos.
+        Rol arquitectonico: Legibilidad de enumeraciones extensas.
+        Diccionario:
+            - line-height | Propiedad CSS | Altura de linea de texto.
+            - 1.6 | Valor relativo | Interlineado medio. */
+    line-height: 1.6;
+
+/* Elemento: Cierre de bloque
+    Comentario Tecnico: Finaliza la regla aplicada a los elementos de lista.
+    Funcion Tecnica: Delimitar el alcance de la confifuracion tipogrfica.
+    Rol arquitectonico: Limite estructural de enumeraciones.
+    Diccionario: - } | Llave de cierre | Finaliza regla CSS. */
+}
+
+/* Elemento: Selector de texto enfatiado
+    Comentario Tecnico: Selecciona las etiqutas <strong> dentro del bloque legal.
+    Funcion tecnica: Resaltar terminos juridicos relevantes dentro del texto
+    Rol aruitectonico: Marcador semantico de conceptos clave (sujeto,derecho, obligacion).
+    Diccionario:
+        - .bloque-legal | Clase CSS | Contenedor del contenido legal.
+        - strong | Etiqueta HTML | Texto con enfasis semantico fuerte.
+        - Selector descendente | Tipo de selector | Aplica estilos a hijos del contenedor.*/
+.bloque-legal strong {
+
+    /* Elemento: Color del texto destacado
+        Comentario Tecnico: Aplica el color principal institucional a palabras enfatizadas.
+        Funcion Tecnica: Diferenciar conceptos juridicos relevantes del texto base.
+        Rol arquitectonico: Jerarquia semantica dentro del parrafo.
+        Diccionario:
+            - color | Propiedad CSS | Define el color del texto.
+            - #1d1d1f | Valor hexadecimal | Gris oscuro corporativo. */
+    color: #1d1d1f;
+
+/* Elemento: Cierre de bloque
+Comentario Tecnico: Finaliza la regla de resaltado semantico
+Funcion tecnica: Delimitar alcance del estilo aplicado al enfasis.
+Rol Arquitectonico: Limite estructural del marcado conceptual.
+Diccionario: - } | Llave de cierre | Finaliza regla CSS. */
+}
+
+/* 6. Adaptabilidad movil (Responsividad) */
+
+/* Elemento: Media query respnsiva
+    Comentario Tecnico: Aplica reglas CSS unicamente cuando el ancho del viewport sea igual o menor a 768 pixeles.
+    Funcion Tecnica: Adaptar el diseño a dispositivos del sistema de estilos.
+    Rol arquitectonico: Capa de responsividad del sistema de estilos.
+    Diccionario:
+        @media | Regla CSS | Permite aplicar estilos condicionales.
+        max-width | Condicion | Define ancho maximo del viewport.
+        768px     | Breakpoint | Punto estandar para dispositivos moviles/tablets. */
+@media (max-width: 768px) {
+
+    /* Elemento: Contenedor principal de la seccion legal
+        Comentario Tecnico: Selecciona el contenedor raiz donde se renderiza todo el documento juridico.
+        Funcion Tecnica: Definir el marco visual del documento (ancho,margenes,tipogrfia base).
+        Rol Arquitectonico: Layout principal del modulo documental legal.
+        Diccionario:
+            -.seccion-legal | Clase CSS | Wrapper general del contenido legal.
+            - Selector de clase | Tipo de selector | Aplica estilos al contenedor identificado. */
+    .seccion-legal {
+
+        /* Elemento: Espaciado interno reducido
+            Comentario Tecnico: Disminuye padding respectoa escritorio.
+            Funcion Tecnica: Aprovechar mejor el ancho limitado en movil.
+            Rol arquitectonico: compresion controlada del layout.
+            Diccionario:
+                - padding | Propiedad CSS| Espacio interno.
+                - 20px    | Valor vertical | Reduce separacion superior/inferior.
+                - 15px    | Valor horizontal | Ajusta margenes laterales. */
+    padding: 20px 15px;
+
+    /* Elemento: Cierre del contenedor principal legal
+        Comentario Tecnico: Finaliza la definicion de estilos aplicada al wrapper general del documento juridico.
+        Funcion tecnica: Delimitar el alcance de la s reglas visuales del modulo legal
+        Rol arquitectonico: Limite estructural de layout documentla.
+        Diccionario: - } | Llave de cierre | Termina la regla CSS asociada al selector .seccion-legal. */
+    }
+
+    /* Elemento: Titulo principal del documento legal
+        Comentario Tecnico: Selecciona el encabezado <h1> contenido dentro del contenedor de la seccion legal.
+        Funcion Tecnica: aplicar la configuracion tipografica principal del documento juridico.
+        Rol Arquitectonico: Nivel jerarquico superuir de la estructura normativa digital.
+        Diccionario:
+            -.seccion-legal | Clase CSS |  Contenedor principal del documento.
+            - h1            | Etiqueta HTML | Encabezado principal del contenido.
+            - Selector descendente | Tipo de selector | Aplica estilos al hijo dentro del contenedor. */
+    .seccion-legal h1 {
+
+        /* Elemento: Tamaño tipografico del titulo principal
+            Comentario Tecnico: Establece el tamaño del encabezado principal dentro de la seccion legal.
+            Funcion Tecnica: Mantener jerarquia visual clara sin ocupar exceso de espacio en pantallas reducidad. 
+            Rol arquitectonico: Escalamiento tipografico del nivel jerarquico superior.
+            Diccionario:
+                font-size | Propiedad CSS | Define el tamaño del texto.
+                rem       | Unidad relativa | Basada en el tamaño de fuente raiz del documento.
+                1.8 rem   | Valor | Tamaño optimizado para visualizacion compacta.*/
+            font-size: 1.8rem;
+
+        /* Elemento: cierre del bloque .seccion-legal
+            Comentario Tecnico: Llave de cierre que finaliza el bloque de declaraciones CSS asociado al selector .seccion-legal.
+            Funcion Tecnica: Indicar al motor de renderizado que han incluido las reglas aplicables a la clase .seccion-legal.
+            Rol Arquitectonico: Delimitador estructural de bloque dentro de la hoja de estilos.
+            diccionario:
+                - } | Delimitador de cierre | Marca el final de un bloque de reglas CSS.
+                - bloque CSS | Estructura | Conjunto de declaraciones contenidas entre llaves.*/
+    }
+
+    /* 
+        Elemento: Contenedor de bloque juridico (.bloque-legal)
+        Comentario Tecnico: Define un espaciado interno reducido para el contenedor legal,
+        Generalemente Aplicado en contexto responsive (ej. media query).
+        Funcion Tecnica: Optimizar la distribucion del contenido en pantallas pequeñas,
+        evitando la saturacion visual y mejorando la legibilidad.
+        Rol arquitectonico: Ajuste adaptatvio del componenete leal dentro del sistema
+        de diseño responsivo
+        Diccionario:
+            bloque-legal | Clase CSS | Identificador del contenedor de contenido juridico.
+            padding | propiedad CSS| Controla el espacio interno entre el borde y el contenido.
+            20px    | Unidad absoluta | Valor fijo de espaciado en pixeles.
+             { }    | Delimitadores | Definene el inicio y fin del bloque de reglas. */
+    .bloque-legal {
+        padding: 20px;
+    }
+
+    /* Elemento: Parrafos internos del bloque juridico (.bloque-legal p)
+    
+        Comentario Tecnico: Sobrescribe la alineacion general del texto para los parrafos
+        Contenidos dentro del bloques legal, estableciendo alineacion a la izquierda.
+        
+        Funcion Tecnica: Mejorar la legibilidad en pantallas pequeñas o contextos dondes
+        legal en el sistema responsivo.
+
+        Rol Arquitectonico: Ajuste tipografico contextual dentro del componente
+        legal en el sistema responsive.
+        
+        Diccionario:
+            .bloque-legal | Clase CSS | Contenedor del contenido normativo.
+            p             | Elemento HTML | Representa un parrafo de texto.
+            texto-aling   | Propiedad CSS | Define la alineacion horizontal del texto.
+            left          | Valor | Alineacion del texto al margen izquierda.
+            { }           | Delimitadores | Encapsulan las declaraciones CSS.*/
+    .bloque-legal p {
+        text-align: left;       /* En celulares es mejor alinear a la izquierda que justificar. */
+    }
+
+/*
+    Elemento: Cierre de regla condicional @media
+    
+    Comentario Tecnico: Llave de cierre que fianliza el bloque de estilos
+    condicionales por el ancho maximo de 768px.
+    
+    Funcion Tecnica: indicar el fin del conjunto de reglas CSS aplicables.
+    Exclusivamente a dispositivos con ancho igual o inferior  a 768 pixeles.
+    
+    Rol Arquitectonico: Delimitador estructural del modulo responsivedentro de la arquitectura adaptativa del sistema de estilos.
+    
+    Diccionario:
+        @media | Regla condicional CSS | Permite aplicar estilos segun caracteritsticas del dispositivo.
+        {max-width: 768px | Condicion | Se activa cuando el ancho de la pantalla es < 768px 
+        } | Delimitador de cierre | Finaliza el bloque de reglas condicionales.  */
+}
+
+
+

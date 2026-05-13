@@ -217,10 +217,26 @@
                             aria label  | Atributo ARTA | Describe el proposito del enlace para accesibilidad. -->
                         <a href="{{ url_for ('privacidad') }}" aria-label="Ver politica de privacidad de Legalis ">Politica de privacidad</a>
 
-                        <!-- Enlace a los Terminos y condiciones de Legalis. Define el marco contractual del uso de la plataforma. Incluye aria-label para accesibilidad y mejor navegacion con lectores de pantalla. El atributo href señala la ruta interna del sistema.
-                        -->
-                        <a href="/terminos-condiciones" aria-label="Ver terminos y condiciones de Legalis">Terminos y condiciones</a>
-
+                        <!-- 
+                            Elemento: Etiqeute <a> con atributo href dinamico y aria-label
+                                
+                            Comentario Tecnico: Enlae hipertectual que redirige a la vista "terminos" mediante generacion dinamica de URL con Jinja2/flask. incluye atributo aria-label para mejorar accesibilidad.
+                            
+                            Funcion Tecnica:
+                                - genera la URL de forma dinamica usando url_for().
+                                - Permite navegacion interna hacia la pagina de Terminos y Condiciones.
+                                - Mejora la accesibilidad para lectores de pantalla mediante aria-label.
+                                
+                                Rol Arquitectonico: Componente de navegacion interna dentro de la capa de presentacion. Actua como punto de acceso contractual desde cualquier seccion del sitio.
+                                
+                                Diccionario:
+                                    a       | Anchor | Crea un enlace hipertextual
+                                    href    | Atributo HTML | define el destino de enlace.
+                                    url_for | funcion de flask | Genera URLs dinamacas basdadas en el nombre de la vista
+                                    aria-label | Atributo de accesibilidad | Proporciona descripcion | proporciona descripccion alternativa para tecnologais asistivas.
+                                    -->
+                        <a href="{{ url_for ('terminos') }}" aria-label="Ver terminos y condiciones de Legalis">Terminos y condiciones</a>
+                        
                     <!-- Cierre del contenedor de enlaces legales del footer. Finaliza el bloque que agrupa los accesos a politicas y terminos del sistema legalis.
                     -->
                     </div>

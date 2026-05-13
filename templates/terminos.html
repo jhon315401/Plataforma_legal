@@ -1,0 +1,737 @@
+
+<!-- 
+    Elemento: Directiva de herencia de plantilla (Jinja2)
+    
+    Comentario Tecnico: Indica que esta plantilla hereda la estructura base definida en "base.html". Permite reutilizar el layout principal del sitio (header, footer, script globales)
+    
+    Funcion Tecnica: Aplicar el sistema de herencia de plantillas de Jinja2 para evitar duplicacion de codigo y mantener coherencia estructural entodas las vistas.
+    
+    Rol arquitectonico: Componenete de la capa View dentro del patron MVC. Actua como mecanismo de composicion estructural del frontend.
+    
+    Diccionario:
+        - { } → Delimitadores de logica Jinja2
+        - exteds → Directiva de herencia.
+        - base.html → Plantilla padre que contiene la estrucutura global del sistema .
+        - Template inheritance → Patron de reutilizacion estrucutal.
+-->
+{% extends "base.html" %}
+
+<!-- 
+    Elemento: Bloque de titulo dinamico de la pestaña del navegador.
+
+    Comentario tecnico: Define el contenido que sera inyectado en el bloque "titulo_pestaña"
+    de la platnilla base (base,html) . Permite personalizar el <title> de cada vista sin modificar la estructura global.
+    
+    Funcion Tecnica: Asignar el texto que aparecera en la pestaña dek naegador y en los resultados de motores de busqueda (SEO basico)
+
+    Rol arquitectonico: Extension espectfica de un bloque heredado dentro del sistema de herencia de plantillas (template inheritance- Jinja2). Pertenece a la viwe del patron MVC->
+
+    Dicionario:
+        - { block } → Declaracion de bloque en Jinja2.
+        - titulo_pestaña → identificador del bloque definidio en la plantilla base.
+        - { enblock } → Cierre del bloque
+        - Template inheritance → Sistema de reutilizacion estructural de vistas. 
+-->
+{% block titulo_pestana %} Términos y Condiciones {% endblock %}
+
+<!-- Elemento: Bloque de estilos adicionales (CSS especifico por vista) 
+    
+    Comentario tecnico: define un bloque sobrescribible que permite agregar hojas de estilo adicionales desde esta plantilla hija hacia la plantilla 
+    
+    Funcion Tecnica: Inyectar archivos CSS especificos para esta vista sin alterar la estructura global definida en base.html.
+    
+    Rol arquitectonico: Extension modular de la capa View dentro del sistema de herencia de plantaillas (Template inheritance- Jinja2). Permite
+    especializacion visual sin romper el layout global.
+    
+    Diccionario:
+        - { block } → Declaracion de bloque en Jinja2.
+        - estilos_adicionales → Identificador del bloque definidio en la plantilla base.
+        - CSS → Hoja de estilos en casdada.
+        - Herencia de plantillas → Mecanismo de reutilizacion estructural.
+-->
+{% block estilos_adicionales %}
+
+    <!-- 
+        Elemento: Enlace a hoja de estilos especifica del modulo legal
+        
+        Comentario Tecnico: Etiqueta HTML <link> que carga el archivo CSS "legal.css" ubicado en el directorio estatico del proyecto Flask. Utiliza la funcion url_for() para generar dinamicamente la ruta correcta al recurso.
+        
+        Funcion Tecnica: Incorporar estilos personalizados para la vista de Terminos y Condiciones sin afectar otras paginas.
+        
+        Rol arquitectonico: Integracion de recurso estatico dentro de la capa View. Conecta el sistema de plantillas (Jinja2) con el modulo de archivos estaticos gesticos gestionado por Flask.
+        
+        Diccionario:
+            - <link> → Etiqueta HTML para vincular recursos externos.
+            - rel="stylesheets" → indica que el recurso es una hoja de estilos CSS 
+            - href → Atributo que define la ubicacion del archivo.
+            - {} → Delimitadores de expresion en Jinja2.
+            - url for{} → funcion De flask que genera URLS dinamicamente.
+            - 'static' → Endpoint interno para archivos estaticos.
+            - filename= 'ccs/legal.css' → Ruta relativa dentro del directorio /static.  
+    -->
+    <link rel="stylesheet" href="{{ url_for('static' , filename='css/legal.css') }}">
+
+<!-- 
+    Elemento: Cierre de blque de plantilla (Jinja2)
+    
+    Comentario Tecnico: Delimitar el alcance del contenido inyectado en la plantilla hija,
+    permitiendo que el sistema de herencia funcione correctamente.
+
+    Funcion Tecnica: Delimitar el alcance del contenido inyectado en la plantilla hija,
+    permitiendo que el sistema de herencia funcione correctamente.
+
+    Rol Arquitectonico: Marcador estructural dentro del sistema de Template Inheritance.
+    Garantiza integridad sintetica en la capa View (Vista) del patron MVC (modelo-vista-controlador) modelo (datos y logica de negocio), } Vista (interfaz de usuario) Y controlador (intermediario.).
+    
+    Diccionario:
+        - {} → Delimitadores de logica en Jinja2.
+        - endblock → instruccion de cierre de bloque.
+        - bloque → Seccion sobreescribilibre definida en la plantilla base.
+        - Template Inheritence → Sistema de herencia estructural de vistas.
+-->
+{% endblock %}
+
+<!-- 
+    Elemento: Bloque principal de contenido de la vista
+    
+    Comentario Tecnico: Define la seccion que reemplazara el bloque "contenido" (declarado en la plantilla base.). Todo el HTML incluido dentro de este bloque sera inyectado en la estructura principal del layout global.
+    
+    Funcion Tecnica: Permitir que cada vista defina su contenido especifico sin modificar la plantilla,  base, manteniendo separacion entre estructura global y contenido particula.
+    
+    Rol Arquitectonico: Componente centra de la capa view dentro del patron MVC (modelo-vista-controlador). Representa la zona dinamica del documento que cambia segun la ruta solicitada.
+    
+    Diccionario:
+        - { block } → Declaracion de bloque en Jinja2.
+        - Contenido → Identificador del blqoue definido en base.html
+        - Herencia de plantillas → Mecanismo que permite sobrescribir secciones.
+        - layout base → Estructura general reutilizable del sistema.
+-->
+{% block contenido %}
+
+    <!-- 
+        Elemento: Seccion estructural de contenido legal
+    
+        Comentario Tecnico: Etiueta semantica <section> que agrupa el contenido principal
+        Relacion con documentos juridicos (terminos y condiciones, Politica de privacidad, Avisos legales, etc.)
+        
+        Funcion Tecnica: delimitar un bloque tematico dentro del documento HTML, permitiendo aplicar estilos especificos mediante la clase "section-legal" y Facilitando organizacion semantica.
+    
+        Rol arquitectonico: Contenedor principal del modulo legal detro de la capa view. Actua como nodo estructural macro en la jerarquia del DOM (Documento objecto model o modelo de objetos del documento es una interfaz de programacion (API) que permite a los lenguajes de scripting(como JavaScript) acceder y manipular el contenido de un documento web.)
+    
+        Diccionario:
+            - <section> → Elemento semántico HTML5 para agrupar contenido temático.
+            - class → Atributo HTML que permite asociar estilos CSS.
+            - seccion-legal → Identificador semántico del módulo juridico.
+            - DOM → Modelo de objetos del documento.
+    -->
+    <section class="seccion-legal">
+
+        <!-- 
+            Elemento: Encabezado principal del documento legal
+            
+            Comentario Tecnico: Etiqueta <h1> que define el titulo principal de la seccion 
+            de terminos y condiciones. Representa el nivel jerarquico mas alto dentro de esta vista.
+            
+            Funcion Tecnica: Establecer la jerarquia semantica del documento, mejorar accesibilidad y optmizar posicionamiento Seo.
+            
+            Rol Arquitectonico: Modo jerarquico superio dentro del contenedor " seccion-legal" en la capa View.
+            
+            Diccionario:
+                - <h1> → Encabezado de nivel 1 en HTML.
+                - Jerarquia semántica → Organización estructural del contenido.
+                - SEO →Optimización para motores de búsqueda.
+                - Accesibilidad → Mejora en la interpretación por lectores de pantalla.
+        -->
+        <h1>Términos y condiciones de uso</h1>
+
+        <!-- 
+            Elemento: Contenedor estructural para imagen asociada al contenido legal
+            
+            Comentario Tecnico: Etiqueta <div> utilizada como contenedor de maquetacion para alojar una imagen relacionada con el modulo juridico (ej.
+            
+            Funcion Tecnica: Permitir control independiente de estilos (alienacion, margene, tamaño, responsividad) sin afectar otros elementors del documento. 
+            
+            Rol arquitectonico: Componente auxiliar dentro de la seccion ".seccion-legal".
+            Actua coomo nodo de presentacion visual en la capa view.
+            
+            Diccionario:
+                - <div> → Contenedor genérico de bloque en HTML.
+                - class → Atributo que permite aplicar estilos CSS.
+                - contenedor → imagen-legal Identificador semántico del módulo visual.
+                - Maquetación → Organización estructural del contenido en la interfaz.
+        -->
+        <div class="contenedor-imagel-legal">
+
+            <!--  
+                Elemento: Imagen ilustrativa del moduo de terminos y condiciones
+
+                Comentario Tecnico: Etiqueta <img> que carga un recurso grafico almacenado
+                en el directorio estatico del proyeto flask. La ruta se genera dinamicamente mediante la funcion Url_for ().
+
+                Funcion tecnica: Incorporar un elemento visual de apoyo el contenido legal,
+                mejorando experiencia de usuario sin afectar la estructura semantica.
+
+                Rol arquitectonico: Recurso estatico integrado en capa View. Conecta el sistema de plantllas (jinja2) con la gestion de archivos estaticos de flask.
+
+                Accesibilidad:El atributo "alt" proporciona descripcion textual para lectores de pantalla y mejora el SEO.
+
+                Diccionario:
+                    - <img> → Etiqueta HTML para insertar imágenes.
+                    - src →  Atributo que define la fuente del archivo.
+                    - { }→ Delimitadores de expresión Jinja2.
+                    - url for()→  Función Flask que genera URLs dinámicamente.
+                    - 'static'→  Endpoint interno para recursos estáticos.
+                    - filename → Parámetro que indica la ruta relativa dentro de /static.
+                    - alt→  Texto alternativo descriptivo.
+            -->
+            <img src="{{ url_for('static' , filename='img/terminos/terminos.svg') }}" 
+            alt="Ilustracion de Terminos y Condiciones Legalis">
+
+        <!-- 
+            Elemento: Cierre de contenedor de imagen legal
+            
+            Comentario Tecnico: Etiqueta de cierre correspondiente al <div class="contenedor-imagen-legal">. Finaliza el bloque estructural destinado a alojar la imagen ilustrativa.
+                
+            Funcion Tecnica: Delimitar correctamente el alcance del contenedor visual, mamteniendo integridad en la jerarquia del DOM.
+            
+            Rol Arquitectonico: Marcador de cierre dentro de la capa View. Garantiza coherencia estructural y evita errores de maquetacion.
+            
+            Diccionario:
+                - </div> → Etiqueta de cierre de contenedor genérico.
+                - Contenedor → Elemento estructural que agrupa contenido.
+                - DOM →  Modelo de Objetos del Documento.
+                - Jerarquia estructural → Organización anidada de elementos HTML.
+        -->
+        </div>
+
+        <!-- 
+            Elemento: Articulo introductorio del modulo legal
+            
+            Comentario Tecnico: Etiqueta semantica <article> utilziada para contener informacion autonoma dentro de la seccion legal. incluye identificacion del servicio y fecha de actualizacion. 
+                
+            Funcion Tecnica: Presentar encabezado informativo del documento juridico, estableciendo identidad del servicio y vigencia normativa.
+            
+            Rol Arquitectonico: Subcomponente dentro de ".seccion-legal". Actua como bloque informativo inicial dentro de la capa view.
+            
+            
+            Diccionario:
+                - <article> →Elemento semantico HTML5 para contenido independiente.
+                - class="bloque-legal"→ Clase que aplica estilos modulares definidos en CSS.
+                - <p> → Párrafo de texto.
+                - <strong> →Elemento de énfasis fuerte (importancia semántica).
+                - Fecha de última actualización →Indicador de vigencia documental.
+        -->
+        <article class="bloque-legal">
+
+            <!-- 
+                Elemento: Identificacion del servicio
+                funcion: Resaltar el nombre comercial del modulo juridico.
+            -->
+            <p><strong>LEGALIS - Plantillas de Acciones de Tutela</strong></p>
+            <p>Fecha de última actualizacion: 02/03/2026</p>
+        </article>
+
+        <!-- 
+            Elemento: Etiqueta <article< con clase "bloque-legal"
+            Comentario Tecnico: Define una unidad de contenido autonoma dentro del documento HTML, destinada a contener una clausula especifica de los terminos y condiciones.
+            Funcion Tecnica: Agrupa estructural y semanticamente la clasula "Aceptacion de los terminos", permitiendo su estilizacion uniforme mediante CSS y su posible reutilizacion modular.
+            
+            Rol arquitectonico: Componente documental dentro de la capa de presentacion (Frontend - Vista) . Representa una clasuala normativa digital estructurada como bloque independiente.
+            Diccionario:
+                article         | Etiquete semantica HTML5  | Representa contenido autonomo e independiente
+                clases          | Atributo HTML             | Permite asignar estilos o comportamientos
+                bloque-legal    | Identificador CSS         | Clase destinada a estandarizar bloques juridicos.
+        -->
+        <article class="bloque-legal">
+            <!-- 
+                Elemento: Etiqueta <h2>
+                Comentario Tecnico: Encabezado de segundo nivel que identifica el titulo de la clausula
+
+                Funcion Tecnica: Establece jerarquia estructural dentro del documento mejora la accesibilidad y posicionamiento SEO.
+
+                Rol Arquitectónico: Nodo jerárquico dentro de la arquitectura documental; define la segmentación normativa interna del texto.
+                
+                Diccionario: h2|Heading nivel 2 | Subtitulo jerárquico dentro del documento
+            -->
+            <h2> 1. Aceptación de los Términos</h2>
+
+                <!-- Elemento: Etiqueta <p> 
+                
+                Cometario Tecnico: Parrafos de texto descriptivo que desarrollan el contenido normativo de la clausula.
+                
+                Funcion Tecnica: Presentan informacion en formato legible, estructurando el contenido textual conforme a estandares HTML.
+
+                Rol arquitectonico: Unidad basica de contenido normativo digital ; materializa la regla juridica en formato web.
+                
+                Diccionario: p | Paragraph| Unidad basica de texto en HTML.
+            -->
+            <p>El acceso y uso del sitio web Legalis implica la aceptación plena e incondicial de los presentaes Términos y Condiciones.</p>
+            <p>Si el usuario no está de acuerda con ellos, deberá abstenerse de utilizar el sitio web y adquirir los productos ofrecidos.</p>
+
+        </article>
+
+        <!-- 
+            Elemento: Articulo normativo - Clasula de aceptacion
+            
+            Comentario Tecnico: bloque semantico <article> que contiene una clasula especifica dentro del documento de Terminos y Condiciones. Incluye encabezado jerarquico (<h2>) y desarrollo normativo en parrafos.
+            
+            Funcion Tecnica: Formalizar la aceptacion contractual por uso del sitio web,
+            estableciendo consentimiento tacito mediante conducta. 
+            
+            Rol arquitectonico: submodulo normativo dentro de ".seccion-legal.". Representa una unidad logica autonoma del documento juridico.
+            
+            Diccionario:
+                - <article> → Contenedor semantico para contenido independiente.
+                - class="bloque-leagl" → Clase de estilo modular.
+                - <h2> → Encabezado de segundo nivel (subtitulo jerarquico) .
+                - <p> → Parrafo descriptivo.
+                - Aceptacion tacita → Consentimiento derivado del uso del servicio.
+                
+        -->
+        <article class="bloque-legal">
+            <h2>2. Naturaleza del producto</h2>
+            <p><strong>2.1.</strong> Legalis comerciliza exclusivamente plantillas digitales de acciones de tutela en Colombia.</p>
+            <p><strong>2.2.</strong> Las plantillas son documentos modelo de carácter general, diseñados con fines informativos y educativos.</p>
+            <p><strong>2.3.</strong> La compra de una plantilla NO constituye asesoria juridica, concepto egal, representación judicial ni sustitución del servicio profesional de un abogado.</p>
+            <p><strong>2.4.</strong> Legalis no analiza casos concretos ni adapta documentos a situaciones particulares.</p>
+        </article>
+
+        <!-- 
+            Elemento: Etiqueta <article> con clase "bloque-legal"
+            
+            Comentario Tecnico: Contenedor semantico que encapsula una clasula especifica de los terminos y condiciones estructurada como unidad normativa    
+            
+            Rol contenido: modulo normativo dentro de la arquitectura documentla del sitio web ; representa una clasula de delimitacion responsabilidad.
+
+            Diccionario:
+                - article | Etiqueta semántica HTML5 | Contenido independiente dentro del documento
+                - bloque-legal |Clase CSS | Estandariza visualmente cláusulas juridicas
+            -->
+            
+        <article class="bloque-legal">
+
+                <!-- 
+                    Elemento: Etiqueta <h2>
+                    
+                    Comentario Tecnico: Encabezado de segundo nivel que identifica la seccion "Responsabilidad del usuario."
+
+                    Funcion Tecnica: Establece jerarquia estructural y facilita navegacion, indexacion y accesibilidad.
+
+                    Rol arquitectonico: Nodo jerarquico de sementacion normativa dentro del documento.
+
+                    Diccioario: h2 | Heading nivel 2 | Titulo de seccion secundario.
+                    -->
+            <h2>3. Responsabilidad del usuario.</h2>
+
+                    <!-- 
+                        Elemento: Etiquetas <p> con <strong>
+                        
+                        Comentario Tecnico: Parrafos que introducen subnumerales (3.1, 3.2 , 3.3), destacado su numeracion mediante la etiqueta <strong>  
+                            
+                        Funcion Tecnica: Estructura internamene la clausula mediante numeracio visible y resaltada.
+                        
+                        Rol Arquitectonico: Submodulos normaticos dentro del articulo; permiten desomponer obligaciones y limites de responsabilidad.
+                        
+                        Diccionario:
+                            p | Paragraph | Unidad basica de texto
+                            strong | Enfasis fuerte | Resalta texto con importancia semantica.
+                    -->
+            <p><strong>3.1.</strong> El usuario es el único responsable de:</p>
+                
+                <!-- 
+                    Elemento: Lista no ordenada <ul> con items <li>
+                    
+                    Comentario Tecnico: Lista estructurada que detalla obligaciones especificas atribuidas al usuario.
+                    
+                    Funcion Tecnica: Presenta obligaciones en formato claro y legible, mejorando comprension y escaneabilidad.
+                    
+                    Rol arquitectonico: Desglose operativo de responsabilidades, traduce la clausla general en acciones concretas atriuibles al usuario.
+                    
+                    Diccionario:
+                        ul | unordere List | Lista sin numeracion automatica
+                        li | List item     | Elemento individual de la lista.
+                -->
+            <ul>
+                <li>Determinar si la acción de tutela es procedente en su caso.</li>
+                <li>Completar y adaptar correctamente la plantilla.</li>
+                <li>Verificar hechos, pruebas y fundamentos juridicos.</li>
+                <li>Presentar el documento ante la autoridad competente.</li>
+            </ul>
+            <p><strong>3.2.</strong>Legalis no garantiza resultado judiciales, admisiones, fallos favorables ni tiempos de respuesta por parte de los jueces.</p>
+            <p><strong>3.3.</strong>El uso inadecuado de la plantilla es resposabilidad exclusiva del usuario.</p>
+        </article>
+        <!-- 
+            Elemento: Etiqueta <article> con clase " bloque-legal"
+            
+            Comentario Tecnico: Contenedor semantico que encapsula la clausula relativa el proceso contractual de compra y entrega digital del producto.
+            
+            Funcion Tecnica: Agrupa las reglas que determinan el momento de cumplimiento y laas condiciones de entrega del bien digital.
+            
+            Rol arquitectonico: Modulo normtaivo contractual dentro de la arquitectura documentla del sitio; regula la fase de ejecucion del contrato electronico.
+            
+            Diccionario:
+                article        | Etiqueta semantica HTML5  | Contenido autonomo e independiente
+                bloque-legal   | clase CSS                 | Estandar visual para clauslas juridicas
+        -->
+        <article class="bloque-legal">
+
+                    <!--
+                Elemento: Etiqueta <h2>
+
+                Comentario Técnico: Encabezado jerárquico que identifica la sección relacionada con la ejecución contractual.
+
+                Función Técnica: Define estructura organizativa y facilita navegación y accesibilidad.
+
+                Rol Arquitectónico: Nodo de clasificación dentro del sistema de Términos y Condiciones.
+
+                Diccionario: h2 | Heading nivel 2 | Subtitulo estructural
+            -->
+            <h2>4. Proceso de compra y entrega</h2>
+
+            <!--
+                Elemento: Etiquetas <p> con <strong> (Subnumerales 4.1, 4.2, 4.3)
+                Comentario Técnico: Párrafos numerados que desarrollan reglas especificas sobre modalidad de entrega, momento de cumplimiento y deberes de
+                verificación del usuario.
+
+                Función Técnica: Estructuran internamente la cláusula mediante numeración destacada para claridad normativa.
+
+                Rol Arquitectónico: Submódulos de ejecución contractual digital; delimitan:
+                    - Naturaleza del bien (digital descargable)
+                    - Momento jurídico de entrega
+                    - Deber de diligencia del usuario
+
+                Diccionario:
+                    p     | Paragraph | Unidad básica de texto normativo
+                    strong| Énfasis fuerte | Resalta numeración o contenido relevante
+            -->
+            <p><strong>4.1.</strong> Las plantillas se entregan en formato digital descargable.</p>
+            <p><strong>4.2.</strong> La entrega se entiende realizada una vez el archivo esté disponible para descarga tras la confirmación del pago.</p>
+            <p><strong>4.3.</strong> Es responsabilidad del usuario verificar que el correo electrónico y los datos suministrados sean correctos.</p>
+        </article>
+
+        <!--
+            Elemento: Etiqueta <article> con clase "bloque-legal"
+
+            Comentario Técnico: Contenedor semántico que encapsula la cláusula relativa a la política de reembolsos aplicable a productos digitales
+            descargables.
+
+            Función Técnica: Agrupa las condiciones bajo las cuales procede o no la devolución del dinero, delimitando el alcance de la garantía comercial.
+
+            Rol Arquitectónico: Módulo normativo de limitación de responsabilidad económica dentro del contrato electrónico.
+
+            Diccionario:
+                article     | Etiqueta semántica HTML5 | Contenido independiente dentro del documento
+                bloque-legal| Clase CSS                | Estándar visual para cláusulas jurídicas
+        -->
+        <article class="bloque-legal">
+
+            <!--
+                Elemento: Etiqueta <h2>
+
+                Comentario Técnico: Encabezado jerárquico que identifica la sección dedicada a la política de reembolsos.
+
+                Función Técnica: Estructura el documento y facilita su navegación y comprensión.
+
+                Rol Arquitectónico: Nodo de clasificación temática dentro del sistema de Términos y Condiciones.
+
+                Diccionario: h2 | Heading nivel 2 | Titulo estructural de sección
+            -->
+            <h2>5. Política de reembolsos</h2>
+
+            <!--
+                Elemento: Etiquetas <p> con <strong> (Subnumerales 5.1 y 5.2)
+
+                Comentario Técnico: Párrafos numerados que establecen la regla general de no reembolso y las excepciones aplicables.
+
+                Función Técnica: Delimitan la política comercial mediante una regla base y supuestos excepcionales claramente definidos.
+
+                Rol Arquitectónico: Submódulos normativos de excepción; estructuran la lógica condicional del derecho al reembolso.
+
+                Diccionario:
+                    p     | Paragraph | Unidad textual normativa
+                    strong| Énfasis fuerte | Resalta numeración o contenido relevante
+            -->
+            <p><strong>5.1.</strong> Debido a que se trata de productos digitales descargables, no se realizan devoluciones ni reembolsos una vez el archivo haya sido descargado.</p>
+            <p><strong>5.2.</strong> Solo procederá reembolso en caso de:</p>
+
+            <!--
+                Elemento: Lista no ordenada <ul> con <li>
+
+                Comentario Técnico: Lista que detalla supuestos especificos en los cuales procede el reembolso.
+
+                Función Técnica: Desglosa condiciones técnicas verificables que habilitan la excepción a la regla general.
+
+                Rol Arquitectónico: Componente de validación condicional; define eventos técnicos que activan responsabilidad económica.
+
+                Diccionario:
+                    ul | Unordered List | Lista estructural sin numeración automática
+                    li | List Item      | Condición especifica dentro de la excepción
+            -->
+            <ul>
+                <li>Fallo técnico atribuible al sistema que impida la descarga.</li>
+                <li>Archivo defectuoso o corrupto.</li>
+            </ul>
+        </article>
+
+        <!--
+            Elemento: Etiqueta <article> con clase "bloque-legal"
+
+            Comentario Técnico: Contenedor semántico que agrupa la cláusula relativa a la titularidad de derechos de autor y condiciones de licencia de
+            uso.
+
+            Función Técnica: Centraliza las disposiciones sobre propiedad intelectual y delimita el alcance de la autorización otorgada al usuario.
+
+            Rol Arquitectónico: Módulo normativo de protección de activos intangibles dentro del contrato electrónico.
+
+            Diccionario:
+                article     | Etiqueta semántica HTML5 | Contenido autónomo dentro del documento
+                bloque-legal| Clase CSS                | Estándar visual para cláusulas jurídicas
+        -->
+        <article class="bloque-legal">
+
+            <!--
+                Elemento: Etiqueta <h2>
+
+                Comentario Técnico: Encabezado jerárquico que identifica la sección dedicada a la propiedad intelectual.
+
+                Función Técnica: Estructura y segmenta temáticamente el documento.
+
+                Rol Arquitectónico: Nodo clasificatorio dentro del sistema contractual digital.
+
+                Diccionario: h2 | Heading nivel 2 | Titulo estructural de sección
+            -->
+            <h2>6. Propiedad intelectual</h2>
+
+            <!--
+                Elemento: Etiquetas <p> con <strong> (Subnumerales 6.1, 6.2, 6.3)
+                Comentario Técnico: Párrafos numerados que establecen:
+                    - Titularidad exclusiva (6.1)
+                    - Naturaleza de la autorización (6.2)
+                    - Introducción a prohibiciones especificas (6.3)
+
+                Función Técnica: Delimitan jurídicamente la relación entre propiedad y licencia, diferenciando dominio del titular y uso autorizado.
+
+                Rol Arquitectónico: Submódulos normativos que estructuran la arquitectura de control sobre el activo digital.
+
+                Diccionario:
+                    p     | Paragraph | Unidad textual normativa
+                    strong| Énfasis fuerte | Resalta numeración o elemento clave
+            -->
+            <p><strong>6.1.</strong> Todas las plantillas y contenidos del sitio web son propiedad exclusiva de Legalis y están protegidos por la normativa sobre derechos de autor.</p>
+            <p><strong>6.2.</strong> La compra otorga al usuario una licencia de uso personal e intransferible.</p>
+            <p><strong>6.3.</strong> Está prohibido:</p>
+
+            <!--
+                Elemento: Lista no ordenada <ul> con <li>
+
+                Comentario Técnico: Enumeración de conductas prohibidas relacionadas con la explotación no autorizada del contenido.
+
+                Función Técnica: Desglosa restricciones especificas para evitar redistribución, comunicación pública o explotación comercial indebida.
+
+                Rol Arquitectónico: Componente de restricción operativa; define limites concretos a la licencia otorgada.
+
+                Diccionario:
+                    ul | Unordered List | Lista estructural sin numeración automática
+                    li | List Item      | Prohibición especifica dentro del sistema de restricciones
+            -->
+            <ul>
+                <li>Revender o redistribuir las plantillas.</li>
+                <li>Compartir los archivos con terceros.</li>
+                <li>Publicar el contenido en otras plataformas.</li>
+                <li>Utilizar las plantillas con fines comerciales sin autorización expresa.</li>
+            </ul>
+        </article>
+
+        <!--
+            Elemento: Etiqueta <article> con clase "bloque-legal"
+
+            Comentario Técnico: Contenedor semántico que encapsula la cláusula general de limitación de responsabilidad contractual.
+
+            Función Técnica: Agrupa las hipótesis de exclusión de responsabilidad del proveedor frente a resultados judiciales o actuaciones del usuario.
+
+            Rol Arquitectónico: Módulo de blindaje contractual dentro del sistema de Términos y Condiciones; delimita el alcance del riesgo asumido por el
+            proveedor.
+
+            Diccionario:
+                article     | Etiqueta semántica HTML5 | Contenido autónomo dentro del documento
+                bloque-legal| Clase CSS                | Estandariza visualmente cláusulas jurídicas
+        -->
+        <article class="bloque-legal">
+
+            <!--
+                Elemento: Etiqueta <h2>
+
+                Comentario Técnico: Encabezado jerárquico que identifica la sección de limitación de responsabilidad.
+
+                Función Técnica: Segmenta temáticamente el documento y establece orden estructural.
+
+                Rol Arquitectónico: Nodo de clasificación normativa dentro del contrato electrónico.
+
+                Diccionario: h2 | Heading nivel 2 | Titulo estructural de sección
+            -->
+            <h2>7. Limitación de responsabilidad</h2>
+
+            <!--
+                Elemento: Párrafo introductorio <p>
+
+                Comentario Técnico: Declaración general que introduce la enumeración de supuestos excluidos de responsabilidad.
+
+                Función Técnica: Formula la regla base de exclusión antes del desglose especifico.
+
+                Rol Arquitectónico: Cláusula marco de exoneración; activa el listado condicional posterior.
+
+                Diccionario: p | Paragraph | Unidad básica de texto normativo
+            -->
+            <p>Legalis no será responsable por:</p>
+
+            <!--
+                Elemento: Lista no ordenada <ul> con <li>
+
+                Comentario Técnico: Enumeración de eventos o resultados que quedan expresamente fuera del ámbito de responsabilidad del proveedor.
+
+                Función Técnica: Detalla de manera concreta los riesgos asumidos por el usuario.
+
+                Rol Arquitectónico: Componente de delimitación de riesgo; distribuye cargas entre proveedor y comprador.
+
+                Diccionario:
+                    ul | Unordered List | Lista estructural sin numeración automática
+                    li | List Item      | Supuesto especifico excluido de responsabilidad
+            -->
+            <ul>
+                <li>Decisiones judiciales desfavorables.</li>
+                <li>Errores cometidos por el usuario al diligenciar la plantilla.</li>
+                <li>Pérdida de términos procesales.</li>
+                <li>Interpretaciones jurídicas incorrectas realizadas por el usuario.</li>
+            </ul>
+
+            <!--
+                Elemento: Párrafo final <p>
+
+                Comentario Técnico: Declaración de cierre que reafirma que el uso del producto se realiza bajo responsabilidad exclusiva del comprador.
+
+                Función Técnica: Refuerza la asignación de riesgo y consolida la interpretación sistemática de la cláusula.
+
+                Rol Arquitectónico: Cláusula de consolidación de exoneración; sintetiza la distribución contractual de riesgos.
+
+                Diccionario: p | Paragraph | Unidad textual conclusiva
+            -->
+            <p>El uso del producto es bajo la exclusiva responsabilidad del comprador.</p>
+        </article>
+
+        <!--
+            Elemento: Etiqueta <article> con clase "bloque-legal"
+
+            Comentario Técnico: Contenedor semántico que agrupa la cláusula relativa al tratamiento de datos personales del usuario.
+
+            Función Técnica: Centraliza la declaración de cumplimiento normativo en materia de protección de datos dentro del contrato electrónico.
+
+            Rol Arquitectónico: Módulo de cumplimiento regulatorio externo; conecta el sistema contractual con el régimen legal obligatorio aplicable.
+
+            Diccionario:
+                article     | Etiqueta semántica HTML5 | Contenido autónomo dentro del documento
+                bloque-legal| Clase CSS                | Estándar visual para cláusulas jurídicas
+        -->
+        <article class="bloque-legal">
+
+            <!--
+                Elemento: Etiqueta <h2>
+
+                Comentario Técnico: Encabezado jerárquico que identifica la sección dedicada a la protección de datos.
+
+                Función Técnica: Segmenta el documento y facilita la localización temática de la cláusula.
+
+                Rol Arquitectónico: Nodo de cumplimiento normativo dentro de la arquitectura contractual.
+
+                Diccionario: h2 | Heading nivel 2 | Titulo estructural de sección
+            -->
+            <h2>8. Protección de datos</h2>
+
+            <!--
+                Elemento: Párrafo <p>
+
+                Comentario Técnico: Declaración normativa que establece:
+                    - Sujeción a la legislación colombiana de protección de datos.
+                    - Finalidad especifica del tratamiento.
+
+                Función Técnica: Define el marco legal aplicable y limita la finalidad del uso de la información recolectada.
+
+                Rol Arquitectónico: Cláusula de garantía regulatoria; delimita la base jurídica y la finalidad del tratamiento de datos personales.
+
+                Diccionario: p | Paragraph | Unidad textual normativa
+            -->
+            <p>La información suministrada por el usuario será tratada conforme a la normativa colombiana de protección de datos personales y utilizada únicamente para la gestión de la compra y entrega del producto digital.</p>
+        </article>
+
+        <!--
+            Elemento: Etiqueta <article> con clase "bloque-legal"
+
+            Comentario Técnico: Contenedor semántico que encapsula la cláusula de determinación del marco legal aplicable a los Términos y Condiciones.
+
+            Función Técnica: Centraliza la disposición jurídica que establece que la legislación colombiana regula la interpretación, cumplimiento y
+            resolución de conflictos contractuales.
+
+            Rol Arquitectónico: Módulo normativo de jurisdicción; conecta el contrato digital con el sistema legal estatal competente.
+
+            Diccionario:
+                article     | Etiqueta semántica HTML5 | Contenido autónomo dentro del documento
+                bloque-legal| Clase CSS                | Estándar visual para cláusulas jurídicas
+        -->
+        <article class="bloque-legal">
+
+            <!--
+                Elemento: Etiqueta <h2>
+
+                Comentario Técnico: Encabezado jerárquico que identifica la sección dedicada a la ley aplicable.
+
+                Función Técnica: Segmenta el documento y facilita su localización para interpretación jurídica.
+
+                Rol Arquitectónico: Nodo de referencia normativa dentro del sistema contractual digital.
+
+                Diccionario: h2 | Heading nivel 2 | Titulo estructural de sección
+            -->
+            <h2>9. Ley aplicable</h2>
+
+            <!--
+                Elemento: Párrafo <p>
+
+                Comentario Técnico: Declaración normativa que establece la legislación que rige los Términos y Condiciones.
+
+                Función Técnica: Determina el marco jurídico obligatorio y la autoridad estatal competente en caso de conflicto.
+
+                Rol Arquitectónico: Cláusula de gobernanza legal; asegura que todas las disposiciones contractuales se interpreten según el derecho
+                colombiano.
+
+                Diccionario: p | Paragraph | Unidad textual normativa
+            -->
+            <p>Estos Términos se rigen por las leyes de la República de Colombia.</p>
+        </article>
+
+    <!--
+        Elemento: Etiqueta de cierre </section>
+
+        Comentario Técnico: Marca el final del contenedor semántico que agrupa todas las cláusulas de Términos y Condiciones.
+
+        Función Técnica: Señala la terminación de la sección estructural, cerrando correctamente el nodo padre para mantener la validez del HTML.
+
+        Rol Arquitectónico: Delimita el alcance del contenedor de nivel superior en la arquitectura de la página; garantiza integridad semántica y visual.
+
+        Diccionario: section | Etiqueta semántica HTML5 | Contenedor de nivel superior para agrupar bloques relacionados de contenido
+    -->
+    </section>
+
+<!--
+    Elemento: Directiva de cierre { endblock }
+
+    Comentario Técnico: Marca el final del bloque de contenido definido en la plantilla Jinja2. Permite insertar contenido especifico en la sección
+    correspondiente de la plantilla base.
+
+    Función Técnica: Cierra el bloque que fue abierto con {block contenido}, asegurando que el contenido se integre correctamente en la plantilla heredada.
+
+    Rol Arquitectónico: Nodo de integración dentro del patrón de herencia de plantillas (MVC:Modelo-Vista-Controlador); conecta la vista especifica con la
+    plantilla maestra.
+
+    Diccionario:
+        block   | Directiva de Jinja2 | Define un bloque de contenido reemplazable en la plantilla base
+        endblock| Directiva de cierre | Señala el final del bloque de contenido
+-->
+{% endblock %}

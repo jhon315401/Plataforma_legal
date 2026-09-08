@@ -163,7 +163,42 @@ def terminos ():
     """
     return render_template('terminos.html')
 
+# ================================================================================
+# ZONA DE ACESSO
+# ================================================================================
+
+@app.route('/registro')
+
+def registro ():
+
+    """
+        Elemento: renderizar vista de la seccion"""
+
+    return render_template('registro.html')
+
+@app.route('/ingreso')
+
+def ingreso ():
+
+    """
+        Elemento: renderizar vista de la seccion"""
+
+    return render_template('base.html')
+
 #==================================================================================
+
+# =================================================================================
+# RECUPERACION
+# =================================================================================
+
+@app.route('/recuperar')
+
+def recuperar ():
+
+    """
+        Elemento: renderizar vista de la seccion"""
+
+    return render_template('base.html')
 
 #elemento: Condicional de ejecucion principal (Bollerplate)
 #Comentario Tecnico: Evalua la variable especial '__name__' para determinar si el script se esta ejecutando como el programa principal o si esta siendo importado como un modulo.

@@ -103,7 +103,7 @@
                         - class="enlace-,menu": clase base de estilo del menu.
                         - {% if request, endpoint == 'inicio' %}activo{% endif %}: Logica jinja que agrega la clase "activo" Cuando la vista actial coincide con 'inicio' , resaltado visualmente la opcion seleccionada. Esto permite mostrar al usuario en que seccion del sistema Legalis se encuentra.
                     -->
-                    <a href="/" class="enlace-menu {% if request.endpoint == 'inicio' %}activo {% endif %}">Tienda</a>
+                    <a href="{{ url_for('inicio') }}" class="enlace-menu {% if request.endpoint == 'inicio' %}activo {% endif %}">Tienda</a>
 
                     <!-- Elemento: enlace de navegacion dinamico (HTML + jinja2).-->
                     <!-- Comentario Tecnico: Crea un enlace que lleva a la pagina de preguntas usando Flask y ademas detecta si el usuario ya esta en esa pagina.-->
@@ -123,7 +123,7 @@
                         - {% if request.endpoint == 'nosotros' %}activo{% endif %}: agrega la clase "activo" cuando
                         la vista actual es "nosotros", resaltando la opcion seleccionada.Permite identificar visualemten la seccion activa del sistema.
                     -->
-                    <a href="/nosotros" class="enlace-menu {% if request.endpoint == 'nosotros' %}activo{% endif %}">Quienes somos</a>
+                    <a href="{{ url_for ('nosotros') }}" class="enlace-menu {% if request.endpoint == 'nosotros' %}activo{% endif %}">Quienes somos</a>
 
                 <!-- Cierre de la seccion de navegacion principal del menu de visitantes-->
                 </nav>
@@ -138,7 +138,7 @@
                         - {% if request.endpoint == 'registro' %}activo{% endif %}: agrega la clase "activo" cuando la pagina actual correponde al endpoint "registro", resaltando el enlace.
                         forma parte del modulo de autenticacion del sistema Legalis.
                         -->
-                        <a href="/registro" class="enlace-menu {% if request.endpoint == 'registro' %}activo{% endif %}">Registrarse</a>
+                        <a href="{{ url_for ('registro') }}" class="enlace-menu {% if request.endpoint == 'registro' %}activo{% endif %}">Registrarse</a>
 
                         <!-- Enalce de la zona de acceso que dirige a la vista de inicio de sesion(login)
                             -href="/ingreso": apunta al endpoint de autenticacion de usuarios

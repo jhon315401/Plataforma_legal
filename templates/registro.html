@@ -1,0 +1,311 @@
+<!-- Se reutilzia la plantilla base "base.html" para manetener una estructura común -->
+{% extends 'base.html' %}
+
+<!-- Este bloque sobreescribe el titulo de la pestaña definido en la plantilla base -->
+<!-- En este caso, el titulo sera "Registrar Cliente" -->
+{% block titulo_pestaña %} Registrar cliente {% endblock %}
+
+<!-- Este bloque permite agregar estilos propios sin modificar la plantilla base -->
+{% block estilos_adicionales %}
+
+<!-- Se carga el archivo CSS "registro.css" para aplicar estilos al formulario -->
+<!-- Flask usa url for para ubicar correctamente el archivo estatico -->
+<link rel="stylesheet" href="{{ url_for ('static', filename='css/registro.css') }}">
+{% endblock %}
+
+<!-- Este bloque el contenido especifico de esta vista -->
+<!-- Reemplaza la seccion correspondiente definida en "base.html" -->
+{% block contenido %}
+
+<!-- ======================================================== -->
+<!-- CONTENEDOR PRINCIPAL DEL FORMULARIO DE REGISTRO          -->
+<!-- ======================================================== -->
+
+<!-- Agrupa y organiza visualmente el formulario de registro -->
+<div class="contenedor-formulario">
+
+    <!-- Encabezado que indica al usuario la accion que realizara: registrar un cliente -->
+    <h2 class="titulo-formulario"> Registrar cliente </h2>
+
+    <!-- 
+        Se define el formulario de registro:
+        - action: ruta del servidor que procesara los datos ("registro")
+        - method: POST, usado para enviar informacion de forma segura
+        - "id": permite identificar el formulario desde Javascript
+        - "novalidate": desactiva la validacion nativa del navegador para usar validaciones personalizadas
+    -->
+    
+    <form action="{{ url_for('registro') }}" method="POST" id="formulario-registro" novalidate>
+
+        <div class="grupo-campo">
+
+            <!-- 
+                Etiqueta asociada al campo de nombre completo
+                El atributo "for" conecta esta etiqueta con el input correspondiente
+                El asterisco (*) indica que es un campo obligatorio
+            -->
+            <label for="nombre_completo" class="etiqueta-campo">
+                Nombre completo *
+            </label>
+
+            <!-- 
+                Input de texto donde el usuario ingresa su nombre completo
+                
+                Atributos:
+                    - type="text": permite ingresar texto
+                    - id: identifica el campo para Javascript y label
+                    - name: nombre con el que se enviara el dato al servidor
+                    - class: permite aplicar estilos y validaciones
+                    - placeholder: guia visual para el usuario
+                    
+            -->
+            <input type="text" id="nombre_completo"
+                name="nombre_completo" class="input-campo"
+                placeholder="Ingrese su nombre completo">
+            <!--
+                Elemento destinado a mostrar mensajes de error asociados al campo "nombre_completo". Su contenido se llena dinamicamente desde Javascript
+            -->
+            <span class="error-campo" id="error-nombre_completo"></span>
+        
+        <!-- Cerramos el bloque que agrupa el label, input y mensaje de erorr -->
+        </div>
+
+        <!-- Campo: correo electronico -->
+        <!-- Agrupa los elementos de un campo (label,input y error) -->
+        <div class="grupo-campo">
+
+            <!-- 
+                etiqueta asociada al campo de correo electronico
+                El atributo"for" conecta con el input correspondiente
+                El asterisco (*) indica que es un campo obligatorio
+            -->
+            <label for="correo_electronico" class="etiqueta-campo">
+                Correo electronico*
+            </label>
+        
+
+            <!-- input para ingresar el correo electronico
+            atributos:
+                -type="email: permite ingrsar corrreos (valdacion basica del navegador)"
+                -id: identifica el campo para Javascript y label
+                -name: clave con la que se envia el dato al servidor
+                -class: permite plicar estilos y validaciones
+                -plaveholder: ejemplo de formato esperado
+            -->
+
+            <input type="email" id="correo_electronico"
+            name="correo_electronico" class="input-campo"
+            placeholder="ejemplo@correo.com">
+
+            <!-- 
+            Elemento donde se mostrara el error del correo electronico. El contenido se inseta dinamicamente Javascript.    
+            -->
+            <span class="error-campo" id="error-correo_electronico"></span>
+        <!-- Cerramos el contenedor que agrupa label, input y mensaje de error del correo. -->
+        </div>
+
+        <!-- Campo: Confirmar correo -->
+        <!-- Agrupa los elementos del campo (label,input y mensaje de error) -->
+        <div class="grupo-campo">
+
+            <!-- 
+                - Etiqueta asociada al campo de confirmacion de correo
+                - El atributo "for" conecta con el input correspondiente
+                - El asterisco (*) indica que es obligatorio
+            -->
+            <label for="confirmar_correo" class="etiqueta-campo">
+                Confirmar correo electronico *
+            </label>
+
+        <!-- 
+            input donde el usuario repite su correo electronico
+            
+            Atributos:
+                type="email": tipo de dato estructurado (correo)
+                id: identifica el campo para JavaScript
+                name: clave con la que se envia al servidor
+                class: permite aplicar estilos y validaciones
+                placeholder: guia paralos usuario
+        -->
+            <input type="email" id="confirmar_correo" name="confirmar_correo"
+                class="input-campo"
+                placeholder="Repita su correo">
+            <!--
+                Elemento donde se mostrara el error de coincidencia de correo. El contenido se inserta dianmicamente desde JavaScript
+            -->
+            <span class="error-campo" id="error-confirmar_correo"></span>
+
+        <!--  Cerramos el contenedor que agrupa label, input y error de confirmacion de correo -->
+        </div>
+        <!-- Campo: Contraseña - los caracteres se ocultan (RNF02) -->
+        <!-- Agrupa los elementos del campo de contraseña (label, input y error) -->
+        <div class="grupo-campo">
+            <!--
+                - Etiqueta asociada al campo de contraseña
+                - El atributo "for" conecta con el input correspondiente
+                - El asterisco (*) indica que es un campo obligatorio
+            -->
+            <label for="contrasena" class="etiqueta-campo">
+                Contraseña *
+            </label>
+
+            <!--
+                Input para ingresar la contraseña
+
+                Atributos:
+                    - type="password": oculta los caracteres ingresados
+                    - id: identifica el campo para JavaScript y label
+                    - name: clave con la que se envía el dato al servidor
+                    - class: permite aplicar estilos y validaciones
+                    - placeholder: indica el requisito mínimo
+            -->
+            <input type="password" id="contrasena"
+                name="contrasena" class="input-campo"
+                placeholder="Mínimo 8 caracteres">
+
+            <!--
+                Elemento donde se mostrará el error de la contraseña
+                El contenido se inserta dinámicamente desde JavaScript
+            -->
+            <span class="error-campo" id="error-contrasena"></span>
+        <!-- Cerramos el contenedor que agrupa label, input y error de la contraseña -->
+        </div>
+
+        <!-- Campo: Confirmar contraseña -->
+
+        <!-- Agrupa los elementos del campo de confirmación (label, input y error) -->
+        <div class="grupo-campo">
+
+            <!--
+                Etiqueta asociada al campo de confirmación de contraseña
+                El atributo "for" conecta con el input correspondiente
+                El asterisco (*) indica que es obligatorio
+            -->
+            <label for="confirmar_contrasena" class="etiqueta-campo">
+                Confirmar contraseña *
+            </label>
+
+            <!--
+                Input donde el usuario repite su contraseña
+
+                Atributos:
+                    - type="password": oculta los caracteres ingresados
+                    - id: identifica el campo para validaciones en JavaScript
+                    - name: clave con la que se envía al servidor
+                    - class: permite aplicar estilos y control de errores
+                    - placeholder: guía al usuario para repetir la contraseña
+            -->
+            <input type="password" id="confirmar_contrasena" name="confirmar_contrasena"
+                class="input-campo"
+                placeholder="Repita su contraseña">
+
+            <!-- Elemento donde se mostrará el error de coincidencia de contraseña. El contenido se inserta dinámicamente desde JavaScript -->
+            <span class="error-campo" id="error-confirmar_contrasena"></span>
+        <!-- Cerramos el contenedor que agrupa label, input y error de confirmación de contraseña -->
+        </div>
+
+        <!-- Casilla: Aceptación de términos y políticas (RF05) -->
+
+        <!--
+            Agrupa el checkbox de términos y su etiqueta. Incluye una clase adicional para estilos específicos de este tipo de campo
+        -->
+        <div class="grupo-campo casilla-terminos">
+
+            <!--
+                Checkbox que permite al usuario aceptar los términos y condiciones
+
+                Atributos:
+                    - type="checkbox": permite marcar o desmarcar la opción
+                    - id: identifica el campo para JavaScript y label
+                    - name: clave con la que se envía el dato al servidor
+            -->
+            <input type="checkbox" id="aceptacion_terminos"
+                name="aceptacion_terminos">
+
+            <!--
+                Etiqueta del checkbox de aceptación
+
+                - for="aceptacion_terminos": vincula el texto con la casilla
+                - Incluye enlaces a términos y políticas
+                - target="_blank": abre los documentos en una nueva pestaña
+            -->
+            <label for="aceptacion_terminos">
+                Acepto los
+                <a href="{{ url_for('terminos') }}" target="_blank">
+                    términos 
+                </a> y
+                <a href="{{ url_for('privacidad') }}" target="_blank">
+                    políticas
+                </a>
+            </label>
+
+            <!--
+                Elemento donde se mostrará el error si el usuario no acepta los términos
+                Se actualiza dinámicamente desde JavaScript (mensaje y visibilidad)
+            -->
+            <span class="error-campo" id="error-aceptacion_terminos"></span>
+        </div>
+
+        <!-- Botón de envío - dispara las validaciones JavaScript -->
+        <!--
+            Botón de envío del formulario
+
+            Atributos:
+                - type="submit": ejecuta el envío del formulario
+                - id: permite manipulación desde JavaScript
+                - class: aplica estilos visuales
+
+            Al hacer clic, se activan las validaciones y el envío al servidor
+        -->
+        <button type="submit" id="boton-registro"
+                class="boton-registro">
+            Registrarse
+        </button>
+
+    <!-- Cerramos el formulario que contiene todos los campos y validaciones -->
+    </form>
+
+    <!-- Enlaces secundarios de navegación (RF03) -->
+
+    <!--
+        Enlace alternativo para usuarios ya registrados
+
+        - url_for('ingreso'): genera la ruta hacia la vista de login
+        - class: permite aplicar estilos secundarios
+        - Permite cambiar de flujo: de registro → inicio de sesión
+    -->
+    <a href="{{ url_for('ingreso') }}" class="enlace-secundario">
+        ¿Ya tiene cuenta? Iniciar sesión
+    </a>
+
+    <!--
+        Enlace para usuarios que no recuerdan su contraseña
+
+        - url_for('recuperar'): genera la ruta hacia la vista de recuperación
+        - class: permite aplicar estilos secundarios
+        - Permite iniciar el proceso de restablecimiento de credenciales
+    -->
+    <a href="{{ url_for('recuperar') }}" class="enlace-secundario">
+        ¿Olvidó su contraseña?
+    </a>
+
+<!-- Cerramos el contenedor que agrupa todo el formulario y sus elementos -->
+</div>
+
+<!-- Vincula las validaciones JavaScript al final del contenido -->
+
+<!--
+    Se carga el archivo JavaScript encargado de validar el formulario
+
+    - url_for('static', ...): genera la ruta correcta al archivo estático
+    - El script contiene la lógica de validación y control de errores
+-->
+<script src="{{ url_for('static', filename='js/registro_validaciones.js') }}">
+</script>
+
+{% endblock %}
+
+
+
+
+

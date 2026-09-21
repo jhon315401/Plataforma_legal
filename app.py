@@ -4,13 +4,456 @@
 # Descripccion: Punto de entrada de la aplicacion flask.
 # ======================================================
 
-# Importa la clase Flask para crear la aplicacion web y la funcíon render_template para cargar y renderizar plantillas html con jinja2.
-#Permite inicializar la app y mostrar vistas HTML dinamicas dentro de las rutas del proyecto
-from flask import Flask,render_template # type:ignore
+# ========================================================
+# ARCHIVO: app.py
+# FUNCION: importacion de librerias base del framework
+# ========================================================
 
-# Crea la instancia principal de la aplicacion flask, usando el nombre del módulo para ubivar recursos y plantillas correctamente.
-#inicializa el servidorweb y configura el contexto de la aplicacion para manejar rutas, vistas y archivos estaticos.
+# Elemento: Librerias principales de Flask
+# Funcion:
+# - Flask: crea la aplicacion web.
+# - render_template: renderiza vistas HTML.
+# - request: captura datos enviados por el cliente.
+# - redirect y url_for: gestionan redirecciones entre rutas.
+# - flash: muestra mensajes temporales al usuario.
+# - session: administra la sesión del usuario autenticado. //ESTUDIAR
+from flask import Flask,render_template, request, redirect, url_for, flash, session # type: ignore
+
+# =============================================================
+# IMPORTS - INCREMENTO: REGISTRAR CLIENTE
+# =============================================================
+
+# Elemento: Configuración de Base de Datos
+# Función: Importa las rutas necesarias para acceder a la base
+# de datos y al esquema SQL utilizado durante la
+# inicialización del sistema.
+from database.config import RUTA_BD, RUTA_SCHEMA
+
+# Elemento: inicializar_bd
+# Función: Ejecuta la creación de la estructura inicial de la
+# base de datos a partir del esquema SQL definido por
+# el sistema, garantizando la disponibilidad de las
+# tablas requeridas para la operación de Legalis.
+from database.conexion import inicializar_bd
+
+# Elemento: Usuario
+# Función: Importa la entidad de lógica de negocio responsable
+# de encapsular los procesos relacionados con la gestión
+# de usuarios, tales como registro, inicio de sesión,
+# validaciones de datos, verificación de credenciales y
+# carga de información del perfil.
+from logic.usuario import Usuario
+
+# Elemento: app
+# Funcion: Instancia principal del framework Flask. Representa
+# la aplicacion web Legalis y centraliza la configuracion.
+# definicion de rutas, gestion de peticiones y ejecucion del servidor web.
 app = Flask (__name__)
+
+# Elemento: secret_key
+# Función: Define la clave secreta utilizada por Flask para
+# proteger la integridad de las sesiones de usuario,
+# firmar cookies y garantizar la seguridad de los datos
+# almacenados durante la navegación.
+# Observación técnica: En un entorno de producción, esta clave no debería estar escrita
+# directamente en el código fuente. Lo recomendable es almacenarla en variables de entorno o # archivos de configuración protegidos.
+app.secret_key = 'Legalis@SENA@2026#PMV'
+
+# Elemento: Inicialización de la Base de Datos
+# Función: Al iniciar la aplicación, se crea un contexto de
+#          Flask para ejecutar la configuración inicial de la
+#          base de datos, garantizando la existencia de las
+#          tablas y estructuras necesarias para la operación
+#          del sistema.
+with app.app_context():
+    inicializar_bd()
+
+# =============================================================
+# RUTAS - INCREMENTO: REGISTRAR CLIENTE
+# =============================================================
+
+# Elemento: Decorador de Ruta Flask
+# Función:
+# - '/registro': URL asociada al proceso de registro de usuarios.
+# - "GET": Renderiza el formulario de registro.
+# - "POST": Recibe, valida y procesa los datos enviados por el
+#         usuario para crear una nueva cuenta en el sistema.
+# - "@app.route()": Vincula la función que sigue al endpoint
+#         correspondiente dentro de la aplicación Flask. // ESTUDIAR
+@app.route('/registro', methods=['GET', 'POST'])
+
+# "def": Palabra reservada de Python utilizada para definir una función.
+# "registro": Nombre o identificador de la función.
+#         Al estar asociada al decorador @app.route('/registro'),
+#         también corresponde al nombre del endpoint que Flask
+#         utiliza para identificar esta ruta.
+# "()"": Paréntesis que indican los parámetros de la función.
+#      En este caso están vacíos porque la función no recibe
+#      argumentos directamente desde la URL.
+# ":" (dos puntos): Indica el inicio del bloque de instrucciones
+#                pertenecientes a la función.
+# La instrucción define la función "registro", que contiene la
+# lógica encargada de procesar las solicitudes realizadas sobre
+# la ruta "'/registro'".
+def registro ():
+
+    # "request": Objeto de Flask que contiene la información de la
+    # solicitud "HTTP" enviada por el cliente.
+    # "method": Atributo del objeto "Request" que indica el método HTTP
+    # utilizado para realizar la petición ("GET", "POST", "PUT", "DELETE", etc.).
+    # "GET": Método HTTP utilizado para solicitar recursos o páginas
+    # al servidor sin enviar información para su procesamiento.
+    # La instrucción verifica si la solicitud recibida corresponde
+    # a una petición HTTP de tipo GET para ejecutar la lógica
+    # asociada a la visualización inicial de la página o formulario.
+    if request.method == 'GET':
+        return render_template('registro.html')
+
+    # "request": Objeto de Flask que encapsula toda la información
+    # asociada a la solicitud "HTTP" recibida por el servidor.
+    # "method": Atributo que identifica el método "HTTP" utilizado
+    # por el cliente para realizar la petición.
+    # "POST": Método "HTTP" empleado para enviar datos al servidor
+    # con el propósito de ser procesados o almacenados.
+    # La instrucción verifica si la solicitud recibida corresponde
+    # a una petición "HTTP" de tipo POST, lo que indica que el usuario
+    # ha enviado información desde un formulario u otro mecanismo de captura de datos.
+    if request.method == 'POST':
+
+        # "Usuario": Clase importada desde el módulo logic.usuario que
+        #         representa el modelo de usuario dentro del sistema.
+        # "()": Constructor de la clase Usuario utilizado para crear una
+        #     nueva instancia de la clase.
+        # "usuario": Variable que almacena la referencia al objeto Usuario
+        #         creado en memoria.
+        # La instrucción instancia la clase Usuario, inicializa sus
+        # atributos definidos en "__init__()" y permite utilizar sus
+        # métodos y propiedades durante el proceso de registro.
+        usuario=Usuario()
+
+        # usuario: Objeto instanciado de la clase Usuario que almacena
+        # y gestiona la información relacionada con el usuario.
+        # "nombre_completo": Atributo del objeto Usuario destinado a
+        # almacenar el nombre completo del usuario.
+        # "request.form": Colección de datos enviados mediante un formulario
+        # HTML utilizando el método "HTTP POST".
+        # get(): Método que recupera el valor asociado a una clave dentro
+        # del formulario. Si la clave no existe, retorna el valor
+        # por defecto especificado como segundo parámetro.
+        # "('nombre_completo', '')": # Busca el campo 'nombre_completo' dentro de los datos
+        # enviados por el formulario. Si el campo no existe, retorna una cadena
+        # vacia ('') para evitar errores durante el procesamiento.
+        # strip(): Método de cadena que elimina espacios en blanco al
+        # inicio y al final del texto.
+        # upper(): Método de cadena que convierte todos los
+        # caracteres alfabéticos a mayúsculas.
+        # La instrucción obtiene el nombre completo enviado desde el
+        # formulario, elimina espacios innecesarios, lo convierte a
+        # mayúsculas y lo asigna al atributo nombre_completo del usuario.
+        usuario.nombre_completo      = request.form.get('nombre_completo','').strip().upper()
+        usuario.correo_electronico   = request.form.get('correo_electronico','').strip().upper()
+        usuario.confirmar_correo     = request.form.get('confirmar_correo','').strip().upper()
+        usuario.contrasena_plana     = request.form.get('contrasena','')
+        usuario.confirmar_contrasena = request.form.get('confirmar_contrasena','')
+        usuario.rol="CLIENTE"
+
+        # Se mantiene su lógica original que aprovecha el 'on' / None de HTML.
+        usuario.aceptacion_terminos = request.form.get('aceptacion_terminos')
+
+        # usuario: Instancia de la clase Usuario que contiene los datos
+        #         capturados desde el formulario de registro.
+        # validar_obligatoriedad(): Método que verifica que los campos
+        #             obligatorios del objeto Usuario contengan información
+        #             válida y no se encuentren vacíos.
+        # obligatorio: Variable que recibe el resultado de la validación.
+        #                 Generalmente contiene un valor booleano:
+        #                 True si la validación es exitosa, False en caso contrario.
+        # vacio: Variable que recibe el mensaje asociado al resultado de
+        #         la validación, normalmente indicando qué campo obligatorio
+        #         no cumple la condición requerida.
+        # La instrucción ejecuta la validación de obligatoriedad y almacena
+        # el resultado y el mensaje retornados por el método.
+        obligatorio, vacio= usuario.validar_obligatoriedad()
+
+        # not: Operador lógico de negación que invierte el valor de una
+        #     expresión booleana. Convierte True en False y False en True.
+        # obligatorio: Variable booleana que contiene el resultado de la
+        #                 validación de obligatoriedad realizada previamente.
+        # La instrucción verifica si la validación de campos obligatorios
+        # ha fallado. Si obligatorio es False, la condición se evalúa
+        # como True y se ejecuta el bloque condicional.
+        if not obligatorio:
+
+            # "flash()": Función de Flask que almacena mensajes temporales
+            # en la sesión para ser mostrados al usuario en la siguiente respuesta HTTP.
+            # vacio: Variable que contiene el mensaje generado por el proceso de validación.
+            # "'excepcion'": Categoría o tipo del mensaje flash utilizada por la interfaz
+            # para aplicar formato visual o comportamiento específico.
+            # La instrucción registra un mensaje temporal de error para
+            # informar al usuario el resultado de la validación.
+            flash(vacio, 'excepcion')
+
+            # "return": Palabra reservada de Python utilizada para finalizar
+            #         la ejecución de la función actual y devolver un valor
+            #         o una respuesta al código que realizó la llamada.
+            # "redirect()": Función de Flask que genera una respuesta HTTP de
+            #             redirección para enviar al navegador hacia otra URL.
+            # "url_for()": Función de Flask que genera dinámicamente la URL
+            #             correspondiente a un endpoint registrado.
+            # "'registro'": Nombre del endpoint asociado a la función "registro()".
+            # La instrucción genera la URL del endpoint "'registro'", crea una
+            # respuesta de redirección HTTP y la devuelve al navegador.
+            # Como resultado, el usuario es enviado nuevamente a la ruta
+            # "'/registro'".
+            return redirect(url_for('registro'))
+
+        # usuario: Instancia de la clase Usuario que contiene los datos
+        #         capturados desde el formulario de registro.
+        # "validar_formato_correo()": Método de la clase Usuario que verifica
+        #         si el correo electrónico cumple el formato básico
+        #         requerido por el sistema. En la implementación actual,
+        #         comprueba la presencia del carácter '@'.
+        # formato: Variable que recibe el resultado booleano retornado por el método.
+        #         - True → el formato del correo es válido.
+        #         - False → el formato del correo no es válido.
+        # "no_valido": Variable que recibe el segundo valor retornado por el método.
+        #             - None → cuando la validación es correcta.
+        #             - Mensaje de error → cuando la validación falla.
+        # "formato, no_valido": Utilizan asignación múltiple para
+        #     desempaquetar los dos valores retornados por validar_formato_correo().
+        # La instrucción ejecuta la validación del formato del correo y
+        # almacena por separado el resultado de la validación y el mensaje correspondiente.
+        formato, no_valido = usuario.validar_formato_correo()
+
+        # not: Operador lógico de negación que invierte un valor booleano.
+        # formato: Variable que contiene el resultado de la validación.
+        # La instrucción verifica si el resultado de la validación es False.
+        # Si formato es False, "not formato" se evalúa como True y se
+        # ejecuta el bloque condicional.
+        if not formato:
+
+            # "flash()"": Función de "Flask" que almacena temporalmente un
+            #  mensaje en la sesión para ser recuperado posteriormente por la plantilla.
+            # "no_valido": Variable que contiene el mensaje de error retornado
+            #             por "validar_formato_correo()".
+            # "'excepcion'": Categoría asignada al mensaje flash para
+            #                 identificarlo como una notificación de error.
+            # La instrucción almacena temporalmente el mensaje de validación
+            # para mostrarlo al usuario en la interfaz.
+            flash(no_valido,'excepcion')
+
+            # "flash()": Función de Flask que almacena temporalmente un
+            #  mensaje en la sesión para ser recuperado posteriormente por la plantilla.
+            # "no_valido": Variable que contiene el mensaje de error retornado
+            #         por "validar_formato_correo()".
+            # "'excepcion'": Categoría asignada al mensaje "flash" para
+            #                 identificarlo como una notificación de error.
+            # La instrucción almacena temporalmente el mensaje de validación
+            # para mostrarlo al usuario en la interfaz.
+            return redirect(url_for('registro'))
+
+        # usuario: Instancia de la clase Usuario que contiene los datos
+        #         capturados desde el formulario de registro.
+        # "validar_coincidencia()": Método de la clase Usuario que compara
+        # el correo electrónico con su confirmación y la contraseña
+        #         con su respectiva confirmación.
+        # coincidencia: Variable que recibe el resultado booleano retornado
+        #     por el método.
+        #                 - True  → los valores comparados coinciden.
+        #                 - False → al menos uno de los valores no coincide.
+        # "no_coinciden": Variable que recibe el segundo valor retornado
+        #                 por el método.
+        #                 - None → cuando las comparaciones son correctas.
+        #                 - Mensaje de error → cuando existe una diferencia.
+        # "coincidencia, no_coinciden": Utilizan asignación múltiple para
+        #     desempaquetar los dos valores retornados por el método.
+        # La instrucción ejecuta la validación de coincidencia y almacena
+        # por separado el resultado de la comparación y el mensaje asociado.
+        coincidencia, no_coinciden = usuario.validar_coincidencia()
+
+        # not: Operador lógico de negación que invierte el valor booleano
+        #     de la expresión evaluada.
+        # coincidencia: Variable que contiene el resultado de la validación.
+        # La instrucción verifica si la comparación falló. Si coincidencia
+        # es False, "not coincidencia" se evalúa como True y se ejecuta
+        # el bloque condicional.
+        if not coincidencia:
+
+            # "flash()": Función de Flask que almacena temporalmente un
+            #         mensaje en la sesión para recuperarlo posteriormente.
+            # "no_coinciden": Variable que contiene el mensaje retornado por
+            #                 validar_coincidencia() cuando existe una diferencia.
+            # "'excepcion'": Categoría asignada al mensaje flash para
+            #                 identificarlo como una notificación de error.
+            # La instrucción almacena temporalmente el mensaje de validación
+            # para que pueda ser mostrado al usuario.
+            flash(no_coinciden, 'excepcion')
+
+            # "redirect()": Función de Flask que genera una respuesta HTTP
+            #             de redirección hacia otra ruta.
+            # "url_for()": Función que genera dinámicamente la URL asociada
+            #             al endpoint indicado.
+            # "'registro'": Nombre del endpoint correspondiente a la "registro()".
+            # "return": Finaliza la ejecución de la función actual y devuelve
+            #         la respuesta de redirección.
+            # La instrucción redirige al usuario nuevamente al formulario
+            # de registro para corregir los datos que no coinciden.
+            return redirect(url_for('registro'))
+
+                # usuario: Instancia de la clase Usuario que contiene los datos
+        #         capturados desde el formulario de registro.
+        # "validar_long_contrasena()": Método de la clase Usuario que verifica
+        #             la longitud de la contraseña almacenada en contrasena_plana.
+        #             La validación comprueba que tenga al menos 8 caracteres.
+        # longitud: Variable que recibe el primer valor retornado por el método.
+        #                 - True  → la contraseña cumple la longitud mínima.
+        #                 - False → la contraseña tiene menos de 8 caracteres.
+        # muy_corta: Variable que recibe el segundo valor retornado por el método.
+        #         - None → cuando la validación es correcta.
+        #         - Mensaje de error → cuando la contraseña no cumple la longitud minima.
+        # longitud, muy_corta: Utilizan asignación múltiple para
+        #         desempaquetar los dos valores retornados por el método.
+        # La instrucción ejecuta la validación de longitud de la contraseña
+        # y almacena por separado el resultado de la validación y el mensaje asociado.
+        longitud, muy_corta = usuario.validar_long_contrasena()
+
+        # not: Operador lógico de negación que invierte el valor booleano
+        #     de la expresión evaluada.
+        # longitud: Variable que contiene el resultado de la validación.
+        # La instrucción verifica si la contraseña NO cumple la longitud
+        # minima requerida. Si longitud es False, "not longitud" se evalúa
+        # como True y se ejecuta el bloque condicional.
+        if not longitud:
+
+            # flash(): Función de Flask que almacena temporalmente un
+            #         mensaje en la sesión para que pueda ser recuperado
+            #         posteriormente por la plantilla.
+            # "muy_corta": Variable que contiene el mensaje de error retornado
+            #             por "validar_long_contrasena()".
+            # "'excepcion'": Categoría asignada al mensaje flash para
+            #                 identificarlo como una notificación de error.
+            # La instrucción almacena temporalmente el mensaje generado
+            # por la validación para mostrarlo al usuario.
+            flash(muy_corta, 'excepcion')
+
+            # "redirect()": Función de Flask que genera una respuesta HTTP
+            #             de redirección hacia otra ruta.
+            # "url_for()": Función de Flask que genera dinámicamente la URL
+            #             correspondiente al endpoint indicado.
+            # "'registro'": Nombre del endpoint asociado a la función registro().
+            # "return": Finaliza la ejecución de la función actual y devuelve
+            #         la respuesta de redirección.
+            # La instrucción redirige nuevamente al formulario de registro
+            # para que el usuario pueda corregir la contraseña.
+            return redirect(url_for('registro'))
+
+        # validar_unicidad_correo(): Método que ejecuta una consulta SQL
+        # sobre la tabla de usuarios para comprobar la existencia previa del
+        # correo electrónico registrado en el objeto Usuario.
+        # existe: Variable booleana que almacena el resultado retornado por el método.
+        # La instrucción invoca el método de validación y almacena el
+        # resultado de la consulta para su posterior evaluación en una estructura condicional.// ESTUDIAR
+        existe = usuario.validar_unicidad_correo()
+
+        # if: Estructura condicional que ejecuta el bloque de código
+        #     únicamente cuando la expresión evaluada es True.
+        # La instrucción verifica si el correo electrónico ya existe
+        # en el sistema para impedir la creación de cuentas duplicadas.
+        # existe: Variable booleana que contiene el resultado de la
+        #                 validación de unicidad del correo electrónico.
+        #                 True indica que el correo ya se encuentra registrado
+        #                 en la base de datos; False indica que está disponible. //ESTUDIAR
+        if existe:
+
+            # flash(): Función de Flask que almacena mensajes temporales
+            #             en la sesión del usuario para ser mostrados en la
+            #             siguiente respuesta HTTP.
+            # 'El Correo electrónico ya se encuentra registrado...':
+            #             Mensaje informativo que será presentado al usuario.
+            # 'excepcion': Categoría asociada al mensaje flash, utilizada
+            #                 por la interfaz para aplicar estilos visuales
+            #                 o identificar el tipo de notificación.
+            # La instrucción registra un mensaje de alerta indicando que
+            # el correo electrónico ya está registrado en el sistema. //ESTUDIAR
+            flash('El correo electrónico ya se encuentra registrado, ingrese uno diferente', 'excepcion')
+
+            # "redirect()": Función que genera una respuesta HTTP de
+            #             redirección hacia otra ruta de la aplicación.
+            # "url_for()": Función que construye dinámicamente la URL de
+            #             un endpoint registrado en Flask.
+            # "'registro'": Nombre del endpoint asociado al formulario de
+            #             registro de usuarios.
+            # "return": Finaliza la ejecución de la función actual y
+            #         devuelve la respuesta de redirección al cliente.
+            # La instrucción redirige al usuario nuevamente al formulario
+            # de registro para que ingrese un correo diferente. //ESTUDIAR
+            return redirect(url_for('registro'))
+
+        # else: Bloque alternativo de una estructura condicional.
+        #     Se ejecuta únicamente cuando la condición evaluada
+        #     en el if anterior resulta False.
+        # En este caso, significa que el correo electrónico no existe
+        # en la base de datos y el proceso de registro puede continuar. //ESTUDIAR
+        else:
+
+            # usuario: Instancia de la clase Usuario que contiene los
+            #         datos validados del formulario.
+            # "registrar_usuario()"": Método que inserta un nuevo registro
+            #                 en la tabla usuarios de la base de datos.
+            #                 El método retorna:
+            #                 - True  → registro exitoso.
+            #                 - False → error durante la inserción.
+            # exito: Variable booleana que almacena el resultado del
+            #         proceso de registro.
+            # La instrucción ejecuta el proceso de persistencia del
+            # usuario y almacena el resultado de la operación.
+            exito = usuario.registrar_usuario()
+
+            # not: Operador lógico que invierte el valor booleano
+            #     de la expresión evaluada.
+            # exito: Variable que contiene el resultado retornado
+            #         por registrar_usuario().
+            # La instrucción verifica si ocurrió un error durante
+            # el proceso de inserción en la base de datos.
+            if not exito:
+
+                # "flash()": Función de Flask que almacena mensajes
+                #             temporales en la sesión para mostrarlos
+                #             en la siguiente respuesta HTTP.
+                # "'excepcion'"": Categoría asociada al mensaje.
+                # La instrucción registra una notificación de error
+                # para informar que el registro no pudo completarse.
+                flash('Error de conexíon con el servidor. Por favor intente más tarde','excepcion')
+
+                # "redirect()": Genera una respuesta HTTP de redirección.
+                # "url_for()": Construye la URL asociada al endpoint indicado.
+                # "'registro'": Endpoint correspondiente al formulario de registro.
+                # "return": Finaliza la ejecución de la función actual y devuelve
+                #         la respuesta de redirección al cliente.
+                # La instrucción envía nuevamente al usuario a la página
+                # de registro para intentar el proceso más tarde.
+                return redirect (url_for('registro'))
+
+            # else: Se ejecuta cuando exito contiene el valor True,
+            #     indicando que el usuario fue registrado correctamente
+            #     en la base de datos.
+            else:
+
+                # "flash()": Almacena un mensaje temporal de confirmación.
+                # "'exito'"": Categoría utilizada para identificar mensajes
+                #             de operación exitosa en la interfaz.
+                # La instrucción registra una notificación informando que
+                # el usuario fue creado correctamente.
+                flash("!Regitro Exitoso Ya puedes iniciar sesión.", 'exito')
+
+                # "flash()": Almacena un mensaje temporal de confirmación.
+                # "'exito'"": Categoría utilizada para identificar mensajes
+                #             de operación exitosa en la interfaz.
+                # La instrucción registra una notificación informando que
+                # el usuario fue creado correctamente.
+                return render_template('registro.html')
+
+#==================================================================================
 
 #===========================================================
 # RUTA;INICIO-INDEX
@@ -163,29 +606,46 @@ def terminos ():
     """
     return render_template('terminos.html')
 
-# ================================================================================
-# ZONA DE ACESSO
-# ================================================================================
+# =============================================================
+# RUTAS TEMPORALES
+# =============================================================
 
-@app.route('/registro')
-
-def registro ():
-
-    """
-        Elemento: renderizar vista de la seccion"""
-
-    return render_template('registro.html')
-
+# "@app.route()": Decorador de Flask encargado de registrar una
+#                 regla de enrutamiento (URL Rule) dentro del mapa
+#                 de rutas de la aplicación.
+# "'/ingreso'": Ruta o URL asociada al proceso de autenticación
+#                 de usuarios dentro del sistema.
+# "methods": Parámetro del decorador que define los métodos HTTP
+#         permitidos para acceder a esta ruta.
+# "GET": Método HTTP utilizado para solicitar y visualizar recursos
+#     sin modificar información en el servidor. Generalmente se
+#     emplea para mostrar el formulario de ingreso.
+# "POST": Método HTTP utilizado para enviar datos al servidor con
+#         el fin de procesarlos. Generalmente se utiliza para enviar
+#         las credenciales capturadas en el formulario de ingreso.
+# "['GET', 'POST']": Lista de métodos HTTP autorizados para esta ruta.
+# La instrucción registra la URL '/ingreso' y configura la función
+# asociada para atender solicitudes de visualización (GET) y
+# procesamiento de credenciales (POST).
 @app.route('/ingreso')
+
+# "def": Palabra reservada de Python utilizada para definir una función.
+# "ingreso": Nombre o identificador de la función.
+#         Cuando la función está asociada a un decorador @app.route(),
+#         Flask utiliza este nombre como endpoint para referenciar
+#         la ruta mediante la función url_for().
+# "()": Lista de parámetros de la función.
+#     En este caso está vacía porque la función no recibe
+#     argumentos de forma directa.
+# : (dos puntos): Indica el inicio del bloque de código que
+#                 pertenece a la función.
+# La instrucción declara una función denominada 'ingreso',
+# encargada de procesar las solicitudes HTTP enviadas a la
+# ruta asociada por el decorador @app.route().
 
 def ingreso ():
 
-    """
-        Elemento: renderizar vista de la seccion"""
-
     return render_template('base.html')
-
-#==================================================================================
 
 # =================================================================================
 # RECUPERACION

@@ -28,6 +28,110 @@
     <h2 class="titulo-formulario"> Registrar cliente </h2>
 
     <!-- 
+        Proposito: Recuperar mensajes temporales (flash) generados en el backend
+        
+        Entrada: Mensajes almacenados en la sesion por Flask (flash)
+        
+        Proceso:
+            - get_flashed_menssages(with_categories=true) obtiene los mensajes junto con su categoria
+            - Se asignan a la variable temporal "mensajes" dentro del bloque with
+            
+        Categorias posibles
+            -"exito"    → operacipon exitosa
+            -"error"    → error de validacion del usuario
+            -"excepcion"→ error del sistema
+            
+        Resultado: Disponibilidad de los mensajes en la plantilla para su renderizacion dinamica.
+    -->
+    <!-- with: Directiva de control de Jinja2 que permite crear un
+        contexto temporal dentro de la plantilla y asignar el
+        resultado de una expresión a una variable.
+        mensajes: Variable temporal que almacenará los mensajes
+        recuperados desde el sistema de mensajes flash.
+        get_flashed_messages(): Función disponible en Jinja2/Flask que recupera los mensajes almacenados previamente mediante flash().
+        "with categories=true": Parámetro que indica que, además del contenido del mensaje, también se debe recuperar la categoría asociada a cada mensaje.
+        true: Valor booleano que activa la inclusión de categorías.
+        La instrucción obtiene los mensajes flash junto con sus
+        respectivas categorías y los almacena temporalmente en la
+        variable "mensajes".
+    -->
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+
+        <!-- Si la categoria del mensaje es "exito", se aplicara un estilo positivo -->
+        {% if mensajes %}
+
+            <!-- for: Estructura de repetición de Jinja2 utilizada para recorrer
+                secuencialmente los elementos de una colección.
+                categoria: Variable que recibe el primer valor de cada elemento,
+                correspondiente a la categoría del mensaje flash.
+                mensaje: Variable que recibe el segundo valor de cada elemento,
+                correspondiente al contenido del mensaje.
+                in: Operador de Jinja2 que indica que las variables deben
+                tomar sus valores a partir de los elementos de la colección.
+                mensajes: Variable temporal creada anteriormente mediante
+                "get_flashed_messages(with_categories=true)". Contiene
+                los mensajes flash junto con sus respectivas categorías.
+                La instrucción recorre cada elemento de "mensajes" y desempaqueta
+                sus dos valores en las variables "categoria" y "mensaje".
+            -->
+            {% for categoria, mensaje in mensajes %}
+
+                <!-- Si la categoria del mensaje es "exito", se aplicara un estilo positivo -->
+                {% if categoria == 'exito' %}
+
+                    <!-- Contenedor visual para mensajes exitosos -->
+                    <!-- {{ mensaje}} imprime el contenido enviado desde el backend -->
+                    <div class="mensaje-exito">{{ mensaje }}</div>
+
+                    <!-- elif: Estructura condicional de Jinja2 que permite evaluar
+                        una segunda condición cuando la condición anterior de un
+                        bloque if o elif no se cumplió.
+                        categoria: Variable que contiene la categoría asociada al
+                        mensaje flash que se está procesando.
+                        ==: Operador de comparación que verifica si dos valores son iguales.
+                        "'error'": Cadena de texto utilizada como valor de comparación
+                        para identificar mensajes clasificados con esta categoría.
+                        La instrucción verifica si la categoría del mensaje actual corresponde exactamente al valor 'error'. Si la condición es
+                        verdadera, se ejecuta el bloque HTML ubicado debajo de esta instrucción
+                    ESTUDIAR-->
+                    {% elif categoria == 'error' %}
+
+                        <!-- Contenedor para mostrar errores en los datos ingresados -->
+                        <!-- {{ mensaje }} imprime el texto enviado desde el backend -->
+                        <div class="error-campo">{{mensaje}}</div>
+                    
+                    <!-- Si la categoria es "excepcion", se trata de un error del sistema, ESTUDIAR -->
+                    {% elif categoria == 'excepcion' %}
+
+                        <!-- Contenedor para mostrar errores en los datos ingresados -->
+                        <!-- {{ mensaje }} imprime el texto enviado desde el backend ESTUDIAR -->
+                        <div class="mensaje-exception">{{mensaje}}</div>
+
+                    <!-- Cerramos la estructura condicional iniciada con if / elif ESTUDIAR-->
+                    {% endif %}
+
+                <!--  Cerramos el ciclo que recorreo cada mensaje ESTUDIAR -->
+                {% endfor %}
+
+            <!-- Cerramos el bloque que valida si hay mensajes para mostrar ESTUDIAR -->
+            {% endif %}
+
+        <!--
+            Propósito: Finalizar el bloque de gestión de mensajes flash
+
+            Proceso:
+                - Se cierra el contexto creado por "with"
+                - La variable temporal "mensajes" deja de estar disponible
+
+            Resultado:
+                - Se delimita correctamente el alcance de los mensajes en la plantilla
+                - Se evita el uso indebido de variables fuera de su contexto
+
+            Nota: Este cierre corresponde a la recuperación de mensajes desde el backend
+        ESTUDIAR-->
+    {% endwith %}
+
+    <!-- 
         Se define el formulario de registro:
         - action: ruta del servidor que procesara los datos ("registro")
         - method: POST, usado para enviar informacion de forma segura
@@ -303,6 +407,81 @@
 <script src="{{ url_for('static', filename='js/registro_validaciones.js') }}">
 </script>
 
+<!-- Directiva de control de Jinja2 que crea un contexto temporal y permite
+    asignar el resultado de una expresión a una variable local.
+    mensajes: Variable temporal que almacenará los mensajes recuperados mediante "get_flashed_messages()".
+    "get_flashed_messages()": Función de Flask disponible en las
+                    plantillas Jinja2 que recupera los
+                    mensajes almacenados previamente con "flash()".
+    "category_filter": Parámetro utilizado para filtrar los mensajes
+                    recuperados según su categoria.
+    "['exito']"": Lista que contiene la categoria que se desea
+                    recuperar. En este caso, solamente se obtienen
+                    mensajes cuya categoria sea "exito".
+    La instrucción recupera exclusivamente los mensajes flash
+    clasificados como "exito" y los asigna temporalmente a la
+    variable "mensajes". ESTUDIAR -->
+    {% with mensajes = get_flashed_messages(category_filter=['exito']) %}
+
+        <!-- Estructura condicional de Jinja2 que permite ejecutar un bloque
+        de código únicamente cuando la expresión evaluada resulta verdadera.
+        mensajes: Variable que contiene los mensajes flash recuperados
+                    mediante "get_flashed_messages".
+        La instrucción verifica si la variable "mensajes" contiene
+        al menos un elemento. Si contiene uno o más mensajes, la
+        condición se evalúa como True y se ejecuta el bloque interno.
+        ESTUDIAR-->
+        {% if mensajes %}
+
+            <!-- meta: Elemento HTML utilizado para proporcionar metadatos
+            o instrucciones al navegador.
+            "http-equiv="refresh"": Indica que el navegador debe realizar una actualización
+            o redirección automática después de un intervalo de tiempo.
+            content="3;url=...":
+                - 3: Tiempo de espera expresado en segundos.
+                - url: Dirección hacia la cual se realizará la redirección.
+            "url_for('ingreso')": Función de Flask/Jinja2 que genera
+                    dinámicamente la URL correspondiente al endpoint "ingreso".
+            La instrucción establece una redirección automática hacia
+            la página de ingreso después de 3 segundos.
+            -->
+            <meta http-equiv="refresh" content="3;url={{ url_for('ingreso') }}">
+
+        <!-- script: Elemento HTML utilizado para incorporar código
+            JavaScript dentro del documento.
+            "setTimeout()"": Función de JavaScript que programa la ejecución de
+                    una función después de un intervalo determinado.
+            "function()": Función anónima que contiene la instrucción
+                    que se ejecutará después del tiempo establecido.
+            "window.location.href"": Propiedad utilizada para modificar la URL actual
+                    del navegador y provocar una navegación hacia otra página.
+            "url_for('ingreso')": Genera dinámicamente la URL del endpoint "ingreso"
+                    desde Flask.
+            1000: Tiempo de espera expresado en milisegundos. 1000 ms equivalen a 1 segundo.
+            La instrucción programa una redirección mediante JavaScript
+            hacia la ruta de ingreso después de 1 segundo.
+            -->
+            <script>
+                setTimeout(function() {
+                    window.location.href = "{{ url_for('ingreso') }}";
+                }, 1000);
+            </script>
+
+        <!-- endif: Directiva de Jinja2 que indica el final del bloque
+                condicional inciado mediante "% if mensajes %".
+        -->
+        {% endif %}
+    
+    <!-- Directiva de jinja2 que finaliza el contexto temporal
+        creado mediante with mensajes = ... .
+        A partir de este punto, la variable temporal "mensajes"
+        de de estar disponible dentro de ese contexto.
+    -->
+    {% endwith %}
+
+<!-- 
+    Cerramos el bloque "contenido" definido en la plantilla. Este bloque reemplaza la seccion correspondiente en base.html
+-->
 {% endblock %}
 
 

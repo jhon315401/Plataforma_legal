@@ -418,3 +418,192 @@ class Usuario:
             # - True → el usuario fue registrado correctamente.
             # - False → ocurrio un error durante el registro.
         return exito
+
+    # Definimos el método "validar_campos_ingreso".
+    # Su función es verificar que el Cliente haya escrito
+    # tanto el Correo electrónico como la Contraseña
+    # antes de continuar con el proceso de inicio de sesión. ESTUDIAR
+    def validar_campos_ingreso(self):
+
+        # Verificamos que el campo "correo_electronico" no esté vacio,
+        # "strip()" elimina espacios en blanco al inicio y al final,
+        # para que un usuario no engañe la validación escribiendo solo espacios.
+        if len(self.correo_electronico.strip()) == 0 :
+
+            # Si está vacio, devolvemos:
+            #   - False → la validación falló.
+            #   - Un mensaje explicando el error.
+            return False, "[ALERTA] Bloqueado: El correo electronico es obligatorio"
+
+        # Verificamos que el campo "contrasena_plana" no este vacio.
+        if len(self.contrasena_plana.strip()) == 0:
+
+            # Si está vacia, devolvemos el mismo tipo de respuesta.
+            return False, "[ALERTA] Bloqueado: la contraseña es obligatoria"
+
+        # Si ambos campos tienen contenido, devolvemos:
+        #   - True → la validación fue exitosa.
+        #   - None → no existe ningún mensaje de error.
+        return True, None
+
+    # Definimos el método "validar_contrasena".
+    # Su función es comparar la contraseña que el Cliente escribió
+    # en el formulario contra el hash guardado en la base de datos.
+    def validar_contrasena(self):
+
+        # Importamos la funcion "obtener_conexion" dentro del metodo
+        # para evitar problemas de importacion circular.
+        from database.conexion import obtener_conexion
+
+        # Creamos una conexion activa con la base de datos.
+        conexion = obtener_conexion()
+
+        # Inicializamos la variabale "coincide" en False.
+        # Por defecto asumimos que la contraseña NO coincide.
+        coincide = False
+
+        # Inicializamos un bloque "try" para manejar posibles errores.
+        try:
+
+            # Creamos un cursor para ejecutar instrucciones SQL.
+            cursor = conexion.cursor()
+
+            # Consultamos el hash guardado para el correo insgresado.
+            cursor.execute('SELECT contrasena_hash FROM usuarios WHERE correo_electronico = ?',(self.correo_electronico,))
+
+            # Obtenemos el primer resultado de la consulta.
+            resultado= cursor.fetchone()
+
+            # Si se encontró un registro con ese correo...
+            if resultado:
+
+                # Extraemos el hash guardado del resultado.
+                hash_guardado = resultado ['contrasena_hash']
+
+                # "check_password_hash" compara el hash guardado
+                # contra la contraseña en texto plano escrita por el Cliente.
+                # Nunca se descifra el hash: se vuelve a cifrar la contraseña
+                # ingresada y se comparan ambos resultados.
+                if check_password_hash(hash_guardado, self.contrasena_plana):
+
+                    # Si coinciden, cambiamos la variable a True.
+                    coincide = True
+
+        # Capturamos cualquier error relacionado con SQLite.
+        except sqlite3.Error as error_db:
+
+            # Mostramos el detalle del error en consola.
+            print(f'# Error al validar contraseña: {error_db}')
+
+        # El bloque "finally" se ejecuta siempre, ocurra o no un error.
+        finally:
+
+            # Cerramos la conexión activa con la base de datos.
+            conexion.close ()
+
+        # Devolvemos el valor de la variable "coincide".
+        #   - True  → la contraseña ingresada es correcta.
+        #   - False → la contraseña ingresada es incorrecta.
+        return coincide
+
+    # Definimos el método "verificar_estado_cuenta".
+    # Su función es consultar si la cuenta del Cliente
+    # se encuentra en estado "ACTIVO" en la base de datos.
+    def verificar_estado_cuenta(self):
+
+        # Importamos la función "obtener_conexion":
+        from database.conexion import obtener_conexion
+
+        # Creamos una conexion activa con la base de datos
+        conexion = obtener_conexion()
+
+        # Inicializamos la variable "activa" en False.
+        # Por defecto asumimos que la cuenta NO está activa.
+        activa = False
+
+        # Iniciamos un bloque "try" para manejar posibles errores.
+        try:
+
+            # Creamos un cursor para ejecutar instrucciones SQL
+            cursor = conexion.cursor ()
+
+            # Consultamos el estado guardado para el correo ingresado.
+            cursor.exceute('SELECT estado FROM usuarios WHERE correo_electronico = ?',
+                            (self.correo_electronico))
+
+            # Obtenemos el primer resultado de la consulta
+            resultado = cursor.fetchone ()
+
+            # Si se encontró un registro y su estado es "ACTIVO"...
+            if resultado and resultado ['estado'] == 'ACTIVO':
+
+                # Cambiamos la variable a True.
+                activa = True
+
+        # Capturamos cualquier error relacionado con SQLite.
+        except sqlite3.Error as error_db:
+
+            # Mostramos el detalle del error en consola.
+            print(f'# Error al verificar estado de la cuenta: {error_db}')
+
+        # El bloque "finally" se ejecuta siempre, ocurra o no un error.
+        finally:
+
+            # Cerramos la conexion activa con la base de datos.
+            conexion.close ()
+
+        # Devolvemos el valor de la variable "activa"
+        #   - True  → la cuenta está activa y puede acceder.
+        #   - False → la cuenta está inactiva y se bloquea el acceso.
+        return activa
+
+    # Definimos el método "cargar_perfil".
+    # Su función es consultar la base de datos y cargar en el
+    # objeto los datos que el Controlador necesita para crear
+    # la sesión: id, nombre_completo y rol.
+    def cargar_perfil(self):
+
+        #Importamos la funcion "obtener_conexion".
+        from database.conexion import obtener_conexion
+
+        # Creamos una conexion activa con la base de datos.
+        conexion =  obtener_conexion
+
+        # Iniciamos un bloque "try" para manejar posibles errores.
+        try: 
+
+            # Creamos un cursor para ejecutar instrucciones SQL.
+            cursor = conexion.cursor ()
+
+            # Consultamos id, nombre_completo y rol para el
+            # correo ingresado. En este punto del flujo del
+            # Controlador, ya se confirmó que el correo existe,
+            # la contraseña coincide y la cuenta está activa.
+            cursor.execute(
+                'SELECT id, nombre_completo, rol FROM usuarios WHERE correo_eelctronico = ?',
+                (self.correo_electronico))
+
+            resultado = cursor.fetchone ()
+
+            # Si se encontró el registro, cargamos sus datos
+            # directamente en los atributos del objeto.
+            if resultado:
+                self.id = resultado['id']
+                self.nombre_completo= resultado ['nombre_completo']
+                self.rol = resultado
+
+        # Capturamos cualquier error relacionado con SQLite.
+        except sqlite3.Error as error_db:
+
+            # Mostramos el detalle del error en consola.
+            print(f'# Error al cargar el perfil: {error_db}')
+
+        finally:
+
+            # Cerramos la conexion activa con la base de datos.
+            conexion.close()
+
+# ==========================================================
+# NOTA PARA EL APRENDIZ: Este modelo es el corazón de la seguridad del usuario.
+# Nunca guardamos la contraseña original, siempre el "hash_seguro".
+# ==========================================================

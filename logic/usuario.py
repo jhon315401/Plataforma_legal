@@ -43,7 +43,7 @@ class Usuario:
         # Guardamos el identificador único del usuario.
         # inicaliza en None porque este valor no lo asigna
         # el aprendiz- lo genera automaticamente. la base de datos
-        # (AUTOINCREMENTE) y solo se conoce después de una consulta.
+        # (AUTOINCREMENT) y solo se conoce después de una consulta.
         self.id = None
 
         # Guardamos el correo electronico del usuario.

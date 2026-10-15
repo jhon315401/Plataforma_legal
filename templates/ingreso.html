@@ -1,0 +1,322 @@
+<!-- Se reutiliza la plantilla base para mantener la estructura común -->
+<!-- extends: Directiva de herencia de plantillas de Jinja2 que
+permite utilizar otra plantilla como estructura base del documento actual.
+'base.html': Nombre de la plantilla que contiene la estructura
+general del sitio, incluyendo encabezado, menú,
+contenido principal y pie de página.
+La instrucción indica que "ingreso.html" hereda la estructura
+definida en "base.html" y podrá sobrescribir los bloques definidos en dicha plantilla.
+-->
+{% extends 'base.html' %}
+
+<!-- Título de la pestaña del navegador -->
+<!-- block: Directiva de Jinja2 utilizada para definir un bloque
+    de contenido que puede ser sobrescrito por una plantilla hija.
+    titulo_pestana: Nombre identificador del bloque definido en
+    "base.html" para controlar dinámicamente el contenido de la
+    etiqueta <title> del documento HTML.
+    "Iniciar Sesión": Contenido que será insertado dentro del bloque
+    cuando se renderice la plantilla "ingreso.html".
+    endblock: Directiva que indica el cierre del bloque de Jinja2.
+    La instrucción reemplaza el contenido predeterminado del bloque
+    "titulo_pestana" definido en "base.html" por el texto "Iniciar Sesión".
+-->
+{% block titulo_pestana %} Iniciar Sesión {% endblock %}
+
+<!-- Se enlazan dos hojas de estilo: registro.css (clases genéricas reutilizadas) -->
+<!-- e ingreso.css (únicamente la clase nueva del botón) -->
+<!-- block: Directiva de Jinja2 utilizada para definir un bloque
+    de contenido que puede ser sobrescrito por una plantilla hija.
+    estilos_adicionales: Nombre del bloque definido en "base.html"
+    destinado a recibir hojas de estilo CSS específicas de cada plantilla.
+    La instrucción permite que "ingreso.html" agregue sus propios
+    archivos CSS sin modificar directamente la plantilla base.
+-->
+{% block estilos_adicionales %}
+
+    <!-- link: Elemento HTML utilizado para establecer una relación entre
+        el documento actual y un recurso externo.
+        rel="stylesheet": Indica que el recurso enlazado es una hoja de estilos CSS.
+        href: Atributo que especifica la ubicación del recurso.
+        {{ url_for }}: Expresión Jinja2 que invoca la función
+        url_for() de Flask para generar
+        dinámicamente la ruta del archivo estático.
+        'static': Endpoint utilizado por Flask para acceder al directorio de recursos estáticos.
+        filename: Parámetro de url_for() que especifica el archivo concreto que se desea cargar.
+        'css/registro.css': Ruta relativa del archivo CSS dentro del directorio "static".
+        La instrucción enlaza la hoja de estilos "registro.css" con la plantilla actual.
+    -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/registro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ingreso.css') }}">
+
+<!-- end block: Directiva de Jinja2 que marca el final del bloque "estilos_adicionales".
+    Todo el contenido definido entre block y end block será
+    insertado en la posición correspondiente de la plantilla "base.html".
+-->
+{% endblock %}
+
+<!-- Directiva de Jinja2 utilizada para definir un bloque
+    de contenido que puede ser sobrescrito por una plantilla hija.
+    contenido: Nombre identificador del bloque definido en
+    "base.html" destinado a contener la información específica de cada vista.
+    La instrucción indica el inicio del bloque donde la plantilla
+    "ingreso.html" incorporará su contenido propio -->
+{% block contenido %}
+
+    <!-- div: Elemento contenedor de HTML utilizado para agrupar y
+        organizar otros elementos dentro de la estructura del documento.
+        class: Atributo HTML utilizado para asociar una o varias clases CSS al elemento.
+        "contenedor-formulario": Clase CSS asignada al elemento para aplicar estilos relacionados con la estructura, tamaño, posición y apariencia del formulario.
+        La instrucción crea el contenedor principal que agrupa los
+        elementos visuales correspondientes al formulario de inicio de sesión.
+    -->
+    <div class="contenedor-formulario">
+
+
+        <h2 class="titulo-formulario">Iniciar Sesión</h2>
+
+        <!-- Zona de mensajes Flask — mismo patrón exacto que registro.html -->
+
+        <!-- Directiva de Jinja2 que crea un contexto temporal y
+        permite asignar el resultado de una expresión a una variable.
+        mensajes: Variable temporal que almacenará los mensajes flash
+        recuperados desde Flask.
+        "get_flashed_messages()": Función disponible en Flask/Jinja2 que recupera los mensajes almacenados previamente mediante "flash()".
+        "with_categories=true": Indica que cada mensaje debe recuperarse junto con su categoría.
+        La instrucción obtiene los mensajes flash junto con su categoría y los almacena temporalmente en "mensajes".
+        -->
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+
+            <!-- Estructura condicional de Jinja2.
+            mensajes: Variable que contiene los mensajes recuperados.
+            La condición verifica si la colección "mensajes"
+            contiene uno o más elementos. Si contiene mensajes, se ejecuta el bloque interno.
+            -->
+            {% if mensajes %}
+
+                <!--Estructura de iteración de Jinja2 utilizada para
+                    recorrer cada elemento de la colección "mensajes".
+                    categoria: Variable que recibe la categoría del mensaje.
+                    mensaje: Variable que recibe el contenido del mensaje.
+                    in: Indica que los valores serán obtenidos desde la colección "mensajes".
+                    La instrucción recorre los mensajes y separa cada elemento en sus dos valores: categoria y contenido.
+                -->
+                {% for categoria, mensaje in mensajes %}
+
+
+                    <!-- Evalúa una condición.
+                        categoria: Variable que contiene la categoría del mensaje actual.
+                        ==: Operador de comparación de igualdad.
+                        'exito': Valor utilizado para identificar mensajes correspondientes a una operación exitosa.
+                        Si la categoría coincide con "exito", se ejecuta el bloque siguiente.
+                    -->
+                    {% if categoria == 'exito' %}
+
+                        <!-- div: Elemento HTML utilizado como contenedor.
+                            class="mensaje-exito": Clase CSS utilizada para
+                            aplicar el estilo correspondiente a un mensaje exitoso.
+                            "{{ mensaje }}": Expresión de Jinja2 que inserta
+                            dinámicamente el contenido del mensaje dentro del HTML.
+                            La instrucción muestra visualmente el mensaje
+                            cuando su categoría es "exito".
+                        -->
+                        <div class="mensaje-exito">{{ mensaje }} </div>
+
+                        <!-- Directiva condicional que permite evaluar una
+                            condición alternativa si la condición anterior resultó falsa.
+                            categoria == 'error': Comprueba si la categoría del mensaje corresponde a "error".
+                        -->
+                        {% elif categoria == 'error' %}
+
+                            <!-- div: Contenedor HTML.
+                                class="error-campo": Clase CSS utilizada para
+                                aplicar el estilo visual de error.
+                                {{ mensaje }}: Inserta dinámicamente el texto
+                                almacenado en la variable "mensaje".
+                                La instrucción muestra el mensaje cuando la categoría es "error".
+                            -->
+                            <div class="error-campo">{{ mensaje }}</div>
+                        
+                        <!-- Segunda condición alternativa.
+                            categoria == 'excepcion': Comprueba si la categoría
+                            del mensaje corresponde a "excepcion".
+                        -->
+                        {% elif categoria == 'excepcion' %}
+
+                            <!-- div: Contenedor HTML.
+                                class="mensaje-excepcion": Clase CSS utilizada
+                                para aplicar el estilo correspondiente a una
+                                excepción o error generado por el backend.
+                                {{ mensaje }}: Expresión Jinja2 que inserta el
+                                contenido del mensaje dentro del elemento.
+                                La instrucción muestra el mensaje cuando la
+                                categoría es "excepcion".
+                            -->
+                            <div class="mensaje-excepcion"> {{ mensaje }} </div>
+                        <!-- Finaliza la estructura condicional iniciada con "% if categoria == 'exito' %".
+                        -->
+                        {% endif %}
+
+                    <!-- end for: Finaliza el ciclo de iteración iniciado con "% for categoria, mensaje in mensajes %."
+                    -->
+                    {% endfor %}
+                
+                <!-- endif: Finaliza la condición que comprueba si la colección "mensajes" contiene elementos.
+                -->
+                {% endif %}
+            
+            {% endwith %}
+
+        <!-- form: Elemento HTML utilizado para crear un formulario y
+            agrupar los controles que permiten capturar y enviar datos al servidor.
+            action: Atributo que define la URL a la que serán enviados los datos cuando el formulario sea procesado.
+            "{{ url_for('ingreso') }}": Expresión Jinja2 que ejecuta la función "url_for()" de Flask para generar dinámicamente la URL asociada al endpoint "ingreso".
+            method="POST": Define el método HTTP utilizado para enviar los datos del formulario al servidor.
+            id="formulario-ingreso": Identificador único del formulario, utilizado para localizarlo desde JavaScript.
+            novalidate: Atributo booleano de HTML que desactiva la validación automática del navegador, permitiendo que las validaciones sean controladas por la aplicación mediante JavaScript.
+            La instrucción define el formulario utilizado para capturar
+            las credenciales de inicio de sesión y enviarlas al endpoint "ingreso".
+        -->
+        <form action="{{ url_for('ingreso') }}" method="POST" id="formulario-ingreso" novalidate>
+
+            <!-- Campo: Correo electrónico -->
+            <!-- div: Elemento contenedor utilizado para agrupar los elementos relacionados
+                con un campo del formulario.
+                class="grupo-campo": Clase CSS utilizada para aplicar estilos y organizar visualmente el grupo correspondiente al campo de correo
+                electrónico.
+            -->
+            <div class="grupo-campo">
+                <!-- label: Elemento HTML utilizado para definir la etiqueta descriptiva de
+                    un campo de formulario.
+                    for="correo_electronico": Vincula la etiqueta con el elemento cuyo id es "correo_electronico".
+                    class="etiqueta-campo": Clase CSS utilizada para aplicar el estilo visual de la etiqueta.
+                    El carácter "*" indica visualmente que el campo es obligatorio.
+                -->
+                <label for="correo_electronico" class="etiqueta-campo">
+                    Correo electrónico *
+                </label>
+
+                <!-- input: Elemento HTML utilizado para capturar datos introducidos por
+                    el usuario.
+                    type="email": Define el control como un campo destinado a contener una dirección de correo electrónico.
+                    id="correo_electronico": Identificador único utilizado para asociar el label, localizar el elemento mediante JavaScript y acceder a su
+                    valor.
+                    name="correo_electronico": Nombre de la variable enviada al servidor cuando se procesa el formulario.
+                    class="input-campo": Clase CSS utilizada para aplicar estilos al campo.
+                    placeholder: Texto de referencia mostrado mientras el campo no contiene información.
+                    La instrucción crea el campo donde el usuario introduce su correo electrónico.
+                -->
+                <input type="email" id="correo_electronico" name="correo_electronico" class="input-campo"
+                placeholder="ejemplo@correo.com">
+
+                <!-- span: Elemento HTML utilizado como contenedor en línea.
+                    class="error-campo": Clase CSS utilizada para aplicar el estilo correspondiente a los mensajes de error.
+                    id="error-correo_electronico": Identificador utilizado por JavaScript
+                    para localizar este elemento y mostrar el mensaje de validación correspondiente.
+                    Inicialmente no contiene texto; su contenido puede ser modificado dinámicamente por JavaScript.
+                -->
+                <span class="error-campo" id="error-correo_electronico"></span>
+            </div>
+
+            <!-- Campo: Contraseña -->
+            <!-- div: Contenedor HTML utilizado para agrupar los elementos
+                relacionados con el campo de contraseña.
+                class="grupo-campo": Clase CSS utilizada para aplicar la estructura y estilos del grupo.
+            -->
+            <div class="grupo-campo">
+
+                <!-- label: Etiqueta descriptiva asociada al campo de contraseña.
+                    for="contrasena": Vincula la etiqueta con el elemento cuyo id es "contrasena".
+                    class="etiqueta-campo": Clase CSS aplicada a la etiqueta.
+                    "*" indica visualmente que el campo es obligatorio.
+                -->
+                <label for="contrasena" class="etiqueta-campo">
+                    Contraseña *
+                </label>
+
+                <!-- input: Elemento HTML para capturar la contraseña.
+                    type="password": Oculta visualmente los caracteres introducidos por el usuario.
+                    id="contrasena": Identificador único del campo.
+                    name="contrasena": Nombre con el que el valor será enviado al servidor.
+                    class="input-campo": Clase CSS aplicada al campo.
+                    placeholder: Texto de orientación visible mientras el campo está vacío.
+                    La instrucción crea el campo destinado a capturar la contraseña del usuario.
+                -->
+                <input type="password" id="contrasena" name="contrasena" class="input-campo"
+                placeholder="Ingrese su contraseña">
+
+                <!-- span: Elemento utilizado para contener el mensaje d error
+                    correspondiente al campo de contraseña.
+                    class="error-campo": Clase CSS utilizada para el estilo visual del mensaje.
+                    id="error-contrasena": Identificador que permite a JavaScript localizar el element y colocar dinámicamente el mensaje de error.
+                -->
+                <span class="error-campo" id="error-contrasena"></span>
+            </div>
+
+            <!-- Botón de envío - usa la clase NUEVA boton-ingreso, no boton-registro -->
+            <!-- button: Elemento HTML utilizado para crear un botón interactivo.
+                type="submit": Indica que el botón ejecuta el envío del formulario asociado.
+                id="boton-ingreso": Identificador único utilizado para localizar el botón desde CSS o JavaScript.
+                class="boton-ingreso": Clase CSS utilizada para aplicar los estilos visuales específicos del botón de inicio de sesión.
+                La instrucción crea el control que inicia el proceso de validación y posterior envío del formulario.
+            -->
+            <button type="submit" id="boton-ingreso" class="boton-ingreso">
+                Ingresar
+            </button>
+        
+        <!-- Cierre del elemento form. Marca el final del conjunto de controles que forman el
+            formulario de inicio de sesión.
+        -->
+        </form>
+
+        <!-- Enlaces secundarios (RF01) -->
+        <!-- a: Elemento HTML utilizado para crear enlaces de navegación dentro de
+            la interfaz.
+            href: Atributo que define la URL de destino del enlace.
+                    url_for('registro'): Expresión Jinja2 que invoca la función
+                    url_for() de Flask para generar dinámicamente la URL correspondiente
+            al endpoint "registro".
+            class="enlace-secundario": Clase CSS utilizada para aplicar el estilo visual definido para los enlaces secundarios.
+            La instrucción crea un enlace que permite al usuario acceder
+            desde la vista de ingreso a la página de registro.
+        -->
+        <a href="{{ url_for('registro') }}" class="enlace-secundario">
+            ¿No tiene cuenta? Regístrese
+        </a>
+
+        <!-- a: Elemento HTML utilizado para crear un enlace de navegación.
+            href: Atributo que define la URL de destino.
+            "url_for('recuperar')": Expresión Jinja2 que ejecuta url_for() para generar dinámicamente la URL asociada al endpoint "recuperar".
+            class="enlace-secundario": Clase CSS utilizada para mantener
+            el mismo estilo visual de los enlaces secundarios.
+            La instrucción crea un enlace que permite acceder a la vista
+            destinada al proceso de recuperación de acceso o contraseña. 
+        -->
+        <a href="{{ url_for('recuperar') }}" class="enlace-secundario">
+            ¿Olvidó su contraseña?
+        </a>
+    <!-- Cierre del contenedor principal utilizado para agrupar el contenido de
+        la vista de inicio de sesión.
+    -->
+    </div>
+
+    <!-- Validaciones JavaScript de este incremento -->
+    <!-- script: Elemento HTML utilizado para incorporar y ejecutar
+        código JavaScript dentro del documento.
+        src: Atributo que especifica la ubicación del archivo JavaScript
+        que será cargado por el navegador.
+        "url_for": Expresión Jinja2 que ejecuta la función
+        url_for de Flask para generar dinámicamente la URL del recurso estático.
+        'static': Endpoint de Flask utilizado para servir archivos estáticos de la aplicación.
+        filename: Parámetro de url_for() que indica el nombre y la ubicación del archivo que se desea cargar.
+        'js/ingreso_validaciones.js': Ruta relativa del archivo JavaScript dentro del directorio "static".
+        La instrucción carga el archivo JavaScript encargado de las
+        validaciones del formulario de inicio de sesión. -->
+    <script src="{{ url_for('static', filename='js/ingreso_validaciones.js') }}"></script>
+
+<!-- end block: Directiva de Jinja2 que indica el final del bloque
+    "contenido" iniciado anteriormente con  block contenido .
+    Todo el contenido definido entre ambas directivas forma
+    parte de la vista específica de "ingreso".
+-->
+{% endblock %}

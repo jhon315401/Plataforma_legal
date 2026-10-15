@@ -627,7 +627,7 @@ def terminos ():
 # La instrucción registra la URL '/ingreso' y configura la función
 # asociada para atender solicitudes de visualización (GET) y
 # procesamiento de credenciales (POST).
-@app.route('/ingreso')
+@app.route('/ingreso') 
 
 # "def": Palabra reservada de Python utilizada para definir una función.
 # "ingreso": Nombre o identificador de la función.
@@ -645,7 +645,7 @@ def terminos ():
 
 def ingreso ():
 
-    return render_template('base.html')
+    return render_template('ingreso.html') 
 
 # =================================================================================
 # RECUPERACION

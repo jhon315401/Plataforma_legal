@@ -132,22 +132,179 @@
                 -->
                 <div class="zona-acceso">
 
-                    <!-- Enlace de la zona de acceso que dirige al formulario de regitro de usuarios.
-                        -href="/registro":apunta a la vista de creacion de cuenta.
-                        -class="enlace-menu": clase base de estilos del header.
-                        - {% if request.endpoint == 'registro' %}activo{% endif %}: agrega la clase "activo" cuando la pagina actual correponde al endpoint "registro", resaltando el enlace.
-                        forma parte del modulo de autenticacion del sistema Legalis.
+                    <!-- Si: Estructura condicional de Jinja2 utilizada para ejecutar
+                        un bloque de código cuando la expresión evaluada resulta verdadera.
+
+                        session: Objeto de sesión disponible en Flask/Jinja2 que
+                        permite almacenar y recuperar información asociada
+                        al usuario entre diferentes solicitudes HTTP.
+
+                        get(): Método utilizado para recuperar el valor asociado a
+                        una clave especifica dentro del objeto session.
+                        Si la clave no existe, retorna None.
+
+                        'cliente_id': Clave utilizada por la aplicación para almacenar
+                        el identificador del usuario autenticado.
+
+                        La instrucción consulta el valor de 'cliente_id' dentro de la
+                        sesión actual. Si existe un valor válido, la condición se
+                        evalúa como verdadera y Jinja2 ejecuta el bloque de código
+                        correspondiente al usuario autenticado.
+                    -->
+                    {% if session.get('cliente_id') %}
+
+                        <!-- div: Elemento HTML de tipo contenedor utilizado para agrupar
+                            otros elementos y estructurar visualmente la interfaz.
+                            class="menu-usuario": Clase CSS utilizada para aplicar los
+                            estilos y definir el comportamiento visual del contenedor
+                            correspondiente al menú del usuario autenticado.
+                            La instrucción crea el contenedor principal que agrupa el
+                            botón del usuario y el menú desplegable.
                         -->
-                        <a href="{{ url_for ('registro') }}" class="enlace-menu {% if request.endpoint == 'registro' %}activo{% endif %}">Registrarse</a>
+                        <div class="menu-usuario">
 
-                        <!-- Enalce de la zona de acceso que dirige a la vista de inicio de sesion(login)
-                            -href="/ingreso": apunta al endpoint de autenticacion de usuarios
-                            -class="enlace-menu": clade de estilosde header.
-                            -{% if request.endopoint == 'ingreso'%}activo{% endif %}: agrega la clase "activo" cuando la pagina actual corresponde al endpoint "ingreso", resaltando visualmente el enlace.
-                            Forma parte del modulo de control de acceso del sistema legalis.
+                            <!-- Botón circular que abre/cierra el menú (Momento 5) -->
+
+
+                            <!-- button: Elemento HTML utilizado para crear un botón interactivo.
+                                type="button": Especifica que el botón es de tipo general
+                                y evita que actúe como botón de envio de un formulario.
+                                id="boton-menu-usuario": Identificador único utilizado
+                                para localizar este elemento desde CSS o JavaScript.
+                                class="icono-usuario": Clase CSS utilizada para aplicar el diseño visual del botón.
+                                aria-label="Menú de usuario": Atributo de accesibilidad
+                                que proporciona una descripción del propósito del botón a tecnologias asistivas como lectores de
+                                pantalla.
+                                La instrucción crea el botón que permite interactuar con el menú desplegable del usuario.
                             -->
-                            <a href="/ingreso" class="enlace-menu {% if request.endpoint == 'ingreso' %}activo{% endif %}">Ingresar</a>
+                            <button tupe="button" id="boton-menu-usuario" class="icono-usuario" aria-label="Menú de usuario">
+                            
+                                <!-- svg: Elemento HTML utilizado para representar gráficos
+                                    vectoriales directamente dentro del documento.
+                                    viewBox="0 0 24 24": Define el sistema de coordenadas
+                                    utilizado para representar el gráfico.
+                                    width="20": Establece un ancho de 20 pixeles.
+                                    height="20": Establece una altura de 20 pixeles.
+                                    fill="white": Define el color de relleno de las figuras.
+                                    La instrucción genera el área gráfica utilizada para
+                                    representar visualmente el icono del usuario.
+                                -->
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="white">
 
+                                    <!-- circle: Elemento SVG utilizado para dibujar un circulo.
+                                        cx="12": Coordenada horizontal del centro.
+                                        cy="8": Coordenada vertical del centro.
+                                        r="4": Radio del circulo.
+                                        La instrucción representa gráficamente la cabeza del icono del usuario.
+                                    -->
+                                    <circle cx="12" cy="8" r="4" />
+
+                                    <!-- path: Elemento SVG utilizado para dibujar una figura
+                                        mediante una ruta geométrica.
+                                        d: Atributo que contiene las instrucciones geométricas
+                                        utilizadas para construir la figura.
+                                        La instrucción representa gráficamente el cuerpo del icono del usuario.
+                                    -->
+                                    <path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8" />
+                                </svg>
+                            </button>
+                            <!-- Menú desplegable - oculto por defecto, la clase 'abierto' lo muestra (ver Momento 5) -->
+                            <!-- div: Contenedor HTML utilizado para agrupar los elementos
+                                que conforman el menú desplegable.
+                                id="menu-desplegable-usuario": Identificador único utilizado
+                                para localizar el menú desde CSS o JavaScript.
+                                class="menu-desplegable": Clase CSS que define el estilo
+                                y el estado visual del menú desplegable.
+                                La instrucción crea el contenedor donde se mostrará la
+                                información y las opciones disponibles para el usuario.
+                            -->
+                            <div id="menu-desplegable-usuario" class="menu-desplegable">
+                                
+                                <!-- span: Elemento HTML utilizado para contener texto en linea.
+                                    class="saludo-usuario": Clase CSS utilizada para
+                                    aplicar el estilo visual del mensaje de bienvenida.
+                                -->
+                                <span class="saludo-usuario">
+
+                                    <!-- Sintaxis de expresión de Jinja2 utilizada
+                                        para evaluar una expresión y mostrar su resultado dentro del HTML.
+                                        session: Objeto de sesión proporcionado por Flask y disponible en la plantilla.
+                                        "get()": Método que recupera el valor asociado a una clave dentro de la sesión.
+                                        'cliente_nombre': Clave de sesión que contiene el
+                                        nombre del usuario autenticado.
+                                        La expresión recupera el nombre almacenado en la sesión y lo inserta dinámicamente dentro
+                                        del contenido HTML.
+                                    -->
+                                    ¡Hola, {{ session.get('cliente_nombre') }}!
+
+                                </span>
+                                <!-- Ruta final - se conecta a /cerrar-sesion en la guia de la Capa Controlador -->
+                                <!-- a: Elemento HTML utilizado para crear un enlace de navegación.
+                                    href: Atributo que define la dirección de destino.
+                                    {{ url_for('cerrar_sesion') }}: Expresión Jinja2 que
+                                    invoca la función url_for() de Flask para generar
+                                    dinámicamente la URL correspondiente al endpoint "cerrar_sesion".
+                                    id="enlace-cerrar-sesion": Identificador único del enlace para su localización desde CSS o
+                                    JavaScript.
+                                    class="enlace-menu-desplegable": Clase CSS utilizada
+                                    para aplicar el estilo visual del enlace dentro del menú desplegable.
+                                    La instrucción crea el enlace que permite ejecutar
+                                    el proceso de cierre de sesión.
+                                -->
+                                <a href="{{ url_for('cerrar_sesion') }}"                            id="enlace-cerrar-sesion"
+                                class="enlace-menu-desplegable">
+                                Cerrar sesion
+                                </a>
+                            </div>
+                        </div>
+
+                    <!-- Si NO hay sesión activa: el código original, sin ningún cambio -->
+                    <!-- else: Directiva condicional de Jinja2 que define el bloque
+                        alternativo de una estructura { if }.
+                        Este bloque se ejecuta cuando la condición anterior:
+                        "% if session.get('cliente_id') %" resulta falsa.
+                        En este caso, significa que no existe un identificador de
+                        usuario activo en la sesión y, por lo tanto, el usuario no está autenticado.
+                    -->
+                    {% else %}
+
+                        <!-- a: Elemento HTML utilizado para crear un enlace de navegación.
+                            href: Atributo que define la URL de destino del enlace.
+                            "{{ url_for('registro') }}": Expresión Jinja2 que ejecuta
+                            la función url_for() de Flask para generar dinámicamente
+                            la URL asociada al endpoint "registro".
+                            class: Atributo HTML utilizado para asignar clases CSS.
+                            "enlace-menu": Clase base utilizada para aplicar el estilo general de los enlaces del menú.
+                            "{% if request.endpoint == 'registro' %}activo{% endif %}":
+                            Condición Jinja2 que comprueba si el endpoint actualmente
+                            ejecutado es "registro". Si coincide, agrega la clase CSS "activo".
+                            La instrucción crea el enlace "Registrarse" y resalta
+                            visualmente la opción cuando el usuario se encuentra en dicha vista.
+                        -->
+                        <a href="{{ url_for ('registro') }}" 
+                        class="enlace-menu {% if request.endpoint == 'registro' %}activo{% endif %}">Registrarse</a>
+
+                        <!-- a: Elemento HTML utilizado para crear un enlace de navegación.
+                            href: Atributo que define la URL de destino.
+                            "{{ url_for('ingreso') }}": Expresión Jinja2 que genera
+                            dinámicamente la URL asociada al endpoint "ingreso".
+                            class="enlace-menu": Clase CSS base aplicada al enlace.
+                            "{% if request.endpoint == 'ingreso' %}activo{% endif %}":
+                            Condición Jinja2 que agrega la clase "activo" cuando el
+                            endpoint actual corresponde a "ingreso".
+                            La instrucción crea el enlace "Ingresar" y permite
+                            resaltarlo visualmente cuando el usuario se encuentra en la página de autenticación.
+                        -->
+                        <a href="{{ url_for('ingreso') }}" 
+                        class="enlace-menu {% if request.endpoint == 'ingreso' %}activo{% endif %}">Ingresar</a>
+
+                        <!-- endif: Directiva de Jinja2 que marca el final de la
+                            estructura condicional iniciada anteriormente con
+                            "% if session.get('cliente_id')".
+                            Después de esta instrucción finaliza la selección entre
+                            el menú del usuario autenticado y el menú del usuario no autenticado.
+                        -->
+                    {% endif %}
                 <!-- Cierre del contenedo de la zona de acceso de usuarios del encabezado -->
                 </div>
 

@@ -648,3 +648,324 @@ body {
 /* Actua como el limite logico del entorno condicional, permitiendo que el navegador retome el procesamiento de estilos globales fuera de esta regla. */
 /* Cierre de At-rule | Evita errores fatales de sintaxis que invalidarian el resto de la hoja de estilos | verifique siempre que cada @media abierto tenga su pareja de cierre al final de la seccion responsiva. */
 }
+
+/* =============================================================================== */
+/* SECCION NUEVA: Menu de usuario autenticado - CU-02                              */
+/* No modifica ninguna regla anterior de este archivo                              */
+/* =============================================================================== */
+
+/* Contenedor relativo - permite posicionar el mneu
+    desplegable justo debajo del icono */
+
+/* .menu usuario: Selecotr de clase CSS que identifica todos los 
+    elementos HTML que tienen asignada la clase "menu-usuario".
+    position: Propiedad CSS que define el tipo de posicioneamiento
+            que utlizara el elemento dentro del documento.
+    relative: Valor de position que mantiene el elemento dento del flujo
+        normal del documento, pero estable al propio elemento como referecia para el posicionamiento
+        absoluto de sus elementos descendientes.
+    La instruccion para poscionar correctamente el ".menu-usuario" como contenedor de 
+    referencia para posicionar correctamente el menu desplegable 
+    asociado al susuario
+    */
+.menu-usuario{
+    position: relative;
+}
+
+/* Icono circular que abre/cierra el menú */
+/* 
+    .icono-usuario: Selector de clase CSS que identifica el boton
+    utilizado como icono de acceso al menú del usuario
+*/
+.icono-usuario {
+
+    /*  
+        width: Propiedad CSS que define el ancho del elemento.
+        36px: Establece un ancho fijo de 36 pixeles.
+    */
+    width: 36px;
+
+    /* 
+        height: Propiedad CSS que define la altura del elemento.
+        36px: Establece una altura fija de 36 pixeles.
+    */
+    height: 36px;
+
+    /* 
+        border-radius: Propiedad que defiene el nivel de redondeo de las esquinas del elemento.
+        50%: redondea las esquinas hasta formar un elemento circular
+        cuando el ancho y la altura tienen la misma dimension.
+    */
+    border-radius: 50%;
+
+    /* 
+        background-color: Propiedad que define el color de fondo del elemento.
+        #1F4E79: Valor hexadecimal correpondiente al color azil utilizado para el boton
+    */
+    
+    background-color: #1F4E79;
+
+    /* 
+        border: Propiedad abreviada utilizada para definir el bordel del elemento.
+        none: Elimina cualquier borde visible.
+    */
+    border:none;
+
+    /*
+        display: Propiedad que define el modelo de visualización utilizado por el elemento.
+        flex: Convierte el botón en un contenedor Flexbox.
+    */
+    display:flex;
+
+    /*
+        align-items: Propiedad de Flexbox que controla la alineación
+        de los elementos hijos en el eje transversal.
+        center: Centra verticalmente el contenido del botón.
+    */
+    align-items:center;
+
+    /*
+        justify-content: Propiedad de Flexbox que controla la distribución de los elementos hijos en el eje principal.
+        center: Centra horizontalmente el contenido del botón.
+    */
+    justify-content: center;
+
+    /*
+        cursor: Propiedad que define la apariencia del puntero del mouse cuando se encuentra sobre el elemento.
+        pointer: Muestra un puntero indicando que el elemento es interactivo.
+    */  
+    cursor: pointer;
+
+    /*
+        transition: Propiedad que define una transición gradual entre diferentes estados visuales del elemento.
+        background-color: Indica que la transición se aplicará al color de fondo.
+        0.2s: Establece una duración de 0,2 segundos.
+        ease: Define una curva de aceleración y desaceleración suave para la transición.
+    */
+    transition: background-color 0.2s ease;
+}
+
+/*
+    .icono-usuario: Selector de clase CSS que identifica el botón
+    utilizado para mostrar o controlar el menú del usuario.
+    :hover: Pseudo-clase CSS que se activa cuando el puntero del
+    mouse se encuentra sobre el elemento seleccionado.
+    Permite modificar temporalmente su apariencia durante la interacción del usuario.
+
+    La instrucción completa cambia el color de fondo del botón
+    ".icono-usuario" durante el estado hover para proporcionar una respuesta visual de interacción al usuario.
+*/
+.icono-usuario :hover{
+
+    /*
+        background-color: Propiedad CSS que define el color de fondo del elemento.
+        #163A5C: Valor hexadecimal que define el color de fondo que tendrá el botón
+        mientras el usuario mantiene el puntero sobre él.
+    */
+    background-color: #163a5c;
+}
+
+/* Menú desplegable – oculto por defecto */
+/* .menu-desplegable: Selector de clase CSS que identifica el
+    contenedor HTML donde se encuentran las opciones del menú desplegable del usuario autenticado.
+    La instrucción completa define el aspecto, posición, dimensiones y comportamiento inicial del menú desplegable del usuario.
+*/
+.menu-desplegable{
+
+    /* 
+        display: Propiedad que determina cómo se representa un elemento dentro del documento.
+        none: Hace que el elemento no se muestre y no ocupe espacio dentro del flujo normal del documento.
+        La instrucción mantiene el menú oculto inicialmente.
+    */
+    display:none;
+
+    /* position: Propiedad que define el sistema de posicionamiento utilizado
+        por el elemento.
+        absolute: Permite posicionar el elemento de forma independiente
+        del flujo normal y tomando como referencia el ancestro posicionado más cercano.
+        La instrucción permite ubicar el menú en una posición específica
+        respecto al contenedor ".menu-usuario".
+    */
+    position: absolute;
+
+    /* right: Propiedad de posicionamiento que define la distancia
+        entre el borde derecho del elemento y el elemento de referencia.
+        0: Establece una separación de cero píxeles respecto al borde derecho del contenedor de referencia.
+    */
+    right: 0;
+
+    /* top: Propiedad de posicionamiento que define la distancia
+        entre la parte superior del elemento y el elemento de referencia.
+        46px: Desplaza el menú 46 píxeles desde la parte superior,
+        permitiendo colocarlo debajo del botón del usuario.
+    */
+    top:46 px;
+
+    /* background-color: Propiedad que define el color de fondo del elemento.
+        #FFFFFF: Establece un fondo blanco
+    */
+    border: #FFFFFF;
+
+    /* border: Propiedad abreviada que define grosor, estilo y color del borde.
+        1px: Grosor del borde.
+        solid: Tipo de línea continua.
+        #E5E5E5: Color gris claro utilizado para el borde.
+    */
+    border: 1px solid #E5E5E5;
+
+    /* border-radius: Propiedad que redondea las esquinas del elemento.
+    8px: Define un radio de redondeo de 8 píxeles.
+    */
+    border-radius: 8px;
+
+    /*
+        box-shadow: Propiedad que agrega una sombra alrededor del elemento.
+        0: Desplazamiento horizontal.
+        2px: Desplazamiento vertical.
+        8px: Radio de desenfoque de la sombra.
+        rgba(0,0,0,0.08): Color negro con una opacidad del 8%.
+        La instrucción genera una sombra suave para separar visualmente el menú del fondo de la página.
+    */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    
+    /*
+        min-width: Propiedad que establece el ancho mínimo permitido para el elemento.
+        180px: Define un ancho mínimo de 180 píxeles.
+    */
+    min-width: 180px;
+
+    /*
+        padding: Propiedad que define el espacio interno entre el contenido y los bordes del elemento.
+        12px: Aplica 12 píxeles de espacio interno en los cuatro lados.
+    */
+    padding: 12px;
+
+    /*
+        flex-direction: Propiedad de Flexbox que define la dirección en la que se organizan los elementos hijos.
+        column: Dispone los elementos hijos verticalmente, de arriba hacia abajo.
+    */
+    flex-direction: column;
+
+    /*
+        gap: Propiedad que define el espacio entre los elementos hijos de un contenedor Flexbox o Grid.
+        8px: Establece una separación de 8 píxeles entre los elementos.
+    */
+    gap: 8px;
+
+    /*
+        z-index: Propiedad que controla el orden de apilamiento de los elementos cuando existen elementos superpuestos.
+        10: Asigna un nivel de apilamiento superior al de elementos con valores inferiores.
+    */
+    z-index: 10;
+}
+
+
+/*
+    .menu-desplegable.abierto: Selector de clase compuesto que
+    identifica los elementos que poseen simultáneamente las clases "menu-desplegable" y "abierto".
+    .menu-desplegable: Clase base que define las características generales del menú desplegable.
+    .abierto: Clase adicional que representa el estado visible del menú y que puede ser agregada o eliminada dinámicamente mediante
+    JavaScript.
+
+    display: Propiedad CSS que determina cómo se representa el elemento dentro de la página.
+
+    flex: Valor de display que convierte el elemento en un contenedor Flexbox y hace que sus elementos hijos puedan organizarse mediante
+    propiedades como flex-direction y gap.
+
+    La instrucción modifica el estado del menú para hacerlo visible cuando el elemento contiene simultáneamente las clases
+    "menu-desplegable" y "abierto".
+*/
+.menu-desplegable.abierto{
+    display: flex;
+}
+
+/*
+    .saludo-usuario: Selector de clase CSS que identifica el elemento HTML utilizado para mostrar el saludo al usuario autenticado.
+
+    La instrucción completa define el tamaño, grosor y color del
+    texto utilizado para mostrar el saludo del usuario autenticado.
+*/
+.saludo-usuario {
+
+    /*
+        font-size: Propiedad CSS que define el tamaño de la fuente.
+        0.9rem: Establece el tamaño del texto en 0.9 veces el tamaño de fuente definido en el elemento raíz del documento.
+    */
+    font-size: 0.9 rem;
+
+    /*
+        font-weight: Propiedad CSS que define el grosor de los caracteres.
+        600: Establece un peso de fuente seminegrita (semi-bold).
+    */
+    font-weight: 600;
+
+    /*
+        color: Propiedad CSS que define el color del texto.
+        #333333: Valor hexadecimal que establece un color gris oscuro.
+    */
+    color: #333333;
+
+    /* .enlace-menu-desplegable: Selector de clase CSS que identifica los enlaces
+        contenidos dentro del menú desplegable del usuario.
+        La instrucción completa define la apariencia tipográfica y visual de los enlaces que se encuentran dentro del menú desplegable del usuario.
+    */
+    /* text-decoration: Propiedad CSS utilizada para definir decoraciones aplicadas al
+        texto de los elementos.
+        none: Elimina la decoración predeterminada del enlace, como el subrayado.
+    */
+    text-decoration:none;
+
+    /* color: Propiedad CSS que define el color del texto del enlace.
+        #666666: Valor hexadecimal que establece un color gris medio.
+    */
+    color: #666666;
+
+    /*
+        font-size: Propiedad CSS que define el tamaño de la fuente.
+        0.9rem: Establece el tamaño del texto en 0.9 veces el tamaño de fuente definido en el elemento raíz del documento.
+    */
+    font-size: 0.9rem;
+}
+
+/* .enlace-menu-desplegable: Selector de clase CSS que identifica los enlaces
+    contenidos dentro del menú desplegable del usuario.
+    
+    La instruccion completa define la apariencia tipografica y visual de los enlaces que se encuentran dentro del menú despleable del usuario.
+*/
+.enlace-menu-desplegable{
+
+    /* text-decoration: Propiedad CSS utilizada para definir decoraciones aplicadas al
+        texto de los elementos.
+        none: Elimina la decoración predeterminada del enlace, como el subrayado.
+    */
+    text-decoration: none;
+
+    /* color: Propiedad CSS que define el color del texto del enlace.
+        #666666: Valor hexadecimal que establece un color gris medio.
+    */
+    color:#666666;
+
+    /*
+    font-size: Propiedad CSS que define el tamaño de la fuente.
+    0.9rem: Establece el tamaño del texto en 0.9 veces el tamaño de fuente definido en el elemento raíz del documento.
+    */
+    font-size:0.9rem;
+}
+/* .enlace-menu-desplegable: Selector de clase CSS que identifica
+    los enlaces ubicados dentro del menú desplegable del usuario.
+
+    La instrucción cambia el color del texto del enlace a negro
+    mientras el usuario mantiene el puntero sobre el elemento.
+    */
+
+    /*
+        :hover: Pseudo-clase CSS que se activa cuando el puntero del mouse se encuentra sobre el elemento.
+        Permite modificar temporalmente la apariencia del enlace durante la interacción del usuario.
+    */
+    .enlace-menu-desplegable:hover{
+
+    /* color: Propiedad CSS utilizada para definir el color del texto.
+    #000000: Valor hexadecimal que representa el color negro.
+    */
+    color: #000000
+}

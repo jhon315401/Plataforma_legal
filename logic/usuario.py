@@ -528,8 +528,8 @@ class Usuario:
             cursor = conexion.cursor ()
 
             # Consultamos el estado guardado para el correo ingresado.
-            cursor.exceute('SELECT estado FROM usuarios WHERE correo_electronico = ?',
-                            (self.correo_electronico))
+            cursor.execute('SELECT estado FROM usuarios WHERE correo_electronico = ?',
+                            (self.correo_electronico,))
 
             # Obtenemos el primer resultado de la consulta
             resultado = cursor.fetchone ()
@@ -567,7 +567,7 @@ class Usuario:
         from database.conexion import obtener_conexion
 
         # Creamos una conexion activa con la base de datos.
-        conexion =  obtener_conexion
+        conexion =  obtener_conexion ()
 
         # Iniciamos un bloque "try" para manejar posibles errores.
         try: 
@@ -580,8 +580,8 @@ class Usuario:
             # Controlador, ya se confirmó que el correo existe,
             # la contraseña coincide y la cuenta está activa.
             cursor.execute(
-                'SELECT id, nombre_completo, rol FROM usuarios WHERE correo_eelctronico = ?',
-                (self.correo_electronico))
+                'SELECT id, nombre_completo, rol FROM usuarios WHERE correo_electronico = ?',
+                (self.correo_electronico,))
 
             resultado = cursor.fetchone ()
 
@@ -590,7 +590,7 @@ class Usuario:
             if resultado:
                 self.id = resultado['id']
                 self.nombre_completo= resultado ['nombre_completo']
-                self.rol = resultado
+                self.rol = resultado['rol']
 
         # Capturamos cualquier error relacionado con SQLite.
         except sqlite3.Error as error_db:

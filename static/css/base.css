@@ -755,7 +755,7 @@ body {
     La instrucción completa cambia el color de fondo del botón
     ".icono-usuario" durante el estado hover para proporcionar una respuesta visual de interacción al usuario.
 */
-.icono-usuario :hover{
+.icono-usuario:hover{
 
     /*
         background-color: Propiedad CSS que define el color de fondo del elemento.
@@ -799,12 +799,12 @@ body {
         46px: Desplaza el menú 46 píxeles desde la parte superior,
         permitiendo colocarlo debajo del botón del usuario.
     */
-    top:46 px;
+    top: 46px;
 
     /* background-color: Propiedad que define el color de fondo del elemento.
         #FFFFFF: Establece un fondo blanco
     */
-    border: #FFFFFF;
+    background-color: #FFFFFF;
 
     /* border: Propiedad abreviada que define grosor, estilo y color del borde.
         1px: Grosor del borde.

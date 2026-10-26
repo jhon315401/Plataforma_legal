@@ -17,7 +17,7 @@
 # - redirect y url_for: gestionan redirecciones entre rutas.
 # - flash: muestra mensajes temporales al usuario.
 # - session: administra la sesión del usuario autenticado. //ESTUDIAR
-from flask import Flask,render_template, request, redirect, url_for, flash, session # type: ignore
+from flask import Flask,render_template, request, redirect, url_for, flash, session # type:ignore
 
 # =============================================================
 # IMPORTS - INCREMENTO: REGISTRAR CLIENTE
@@ -318,7 +318,7 @@ def registro ():
         longitud, muy_corta = usuario.validar_long_contrasena()
 
         # not: Operador lógico de negación que invierte el valor booleano
-        #     de la expresión evaluada.
+        # de la expresión evaluada.
         # longitud: Variable que contiene el resultado de la validación.
         # La instrucción verifica si la contraseña NO cumple la longitud
         # minima requerida. Si longitud es False, "not longitud" se evalúa
@@ -627,7 +627,7 @@ def terminos ():
 # La instrucción registra la URL '/ingreso' y configura la función
 # asociada para atender solicitudes de visualización (GET) y
 # procesamiento de credenciales (POST).
-@app.route('/ingreso') 
+@app.route('/ingreso', methods={'GET', 'POST'}) 
 
 # "def": Palabra reservada de Python utilizada para definir una función.
 # "ingreso": Nombre o identificador de la función.
@@ -645,19 +645,447 @@ def terminos ():
 
 def ingreso ():
 
-    return render_template('ingreso.html') 
+    # Si ya existe una sesión activa, no tiene sentido mostrar
+    # el formulario de nuevo — se redirige a la página principal.
+    # "session": Objeto de Flask que administra los datos de sesión
+    #          asociados al usuario actual entre diferentes solicitudes HTTP.
+    # "get()"": Método que recupera el valor almacenado para una clave
+    #        específica dentro de la sesión. Si la clave no existe,
+    #        retorna None en lugar de generar una excepción.
+    # "'cliente_id'"": Clave utilizada para almacenar el identificador
+    #               único del usuario autenticado.
+    # La instrucción verifica si existe un identificador de usuario
+    # almacenado en la sesión activa. Si existe, significa que el
+    # usuario ya inició sesión en el sistema.
+    if session.get('cliente_id'):
+
+        # redirect(): Función de Flask que genera una respuesta HTTP
+        #             de redirección hacia otra ruta de la aplicación.
+        # "url_for()": Función que localiza un endpoint registrado y
+        #            construye dinámicamente su URL correspondiente.
+        # "'inicio'": Nombre del endpoint asociado a la función inicio().
+        # "return": Finaliza la ejecución de la función actual y devuelve
+        #         la respuesta HTTP generada.
+        # La instrucción redirige al usuario autenticado hacia la
+        # página principal del sistema, evitando que acceda nuevamente
+        # a la vista de ingreso.
+        return redirect(url_for('inicio'))
+
+    # "request": Objeto de Flask que encapsula la información de la
+    #          solicitud HTTP enviada por el cliente al servidor.
+    # "method": Atributo del objeto Request que identifica el método
+    #         HTTP utilizado en la petición actual.
+    # "GET": Método HTTP empleado para solicitar recursos o visualizar
+    #      páginas sin enviar datos para procesamiento.
+    # La instrucción verifica si la solicitud recibida corresponde
+    # a una petición HTTP de tipo GET, lo que normalmente ocurre
+    # cuando el usuario accede inicialmente a la URL de ingreso.
+    if request.method =='GET':
+
+        # "render_template()": Función de Flask que carga una plantilla
+        #                    HTML desde el directorio templates,
+        #                    procesa su contenido y genera la respuesta
+        #                    que será enviada al navegador.
+        # "'ingreso.html'": Nombre de la plantilla HTML que contiene
+        #                 la interfaz de inicio de sesión.
+        # "return": Finaliza la ejecución de la función actual y devuelve
+        #         la respuesta HTTP generada por Flask.
+        # La instrucción renderiza la vista de ingreso y la envía al
+        # navegador para que el usuario pueda visualizar el formulario de autenticación.
+        return render_template ('ingreso.html')
+
+    # "request": Objeto de Flask que contiene la información de la
+    #          solicitud HTTP enviada por el cliente.
+    # "method": Atributo que indica el método HTTP utilizado en la petición.
+    # "POST": Método HTTP empleado para enviar datos al servidor para su procesamiento.
+    # La instrucción verifica si la solicitud recibida corresponde
+    # a una petición POST, indicando que el usuario envió el
+    # formulario de inicio de sesión.
+    if request.method == 'POST':
+
+        # "Usuario": Clase que encapsula los atributos y métodos
+        #          relacionados con la gestión y validación de usuarios.
+        # "Usuario()": Constructor de la clase que crea una nueva
+        #            instancia de Usuario e inicializa sus atributos.
+        # "usuario": Variable que almacena la referencia al objeto creado.
+        # La instrucción instancia un objeto Usuario para almacenar
+        # y procesar los datos recibidos desde el formulario.
+        usuario = Usuario ()
+
+        # "request.form": Colección que contiene los datos enviados
+        #               desde un formulario HTML mediante POST.
+        # "get()": Método que recupera el valor asociado a una clave.
+        #        Si la clave no existe, retorna el valor por defecto.
+        # "'correo_electronico'": Nombre del campo HTML que contiene
+        #                       el correo ingresado por el usuario.
+        # "''": Valor por defecto retornado si el campo no existe.
+        # "strip()": Elimina espacios en blanco al inicio y al final.
+        # "upper()": Convierte todos los caracteres alfabéticos a mayúsculas.
+        # correo_electronico: Atributo del objeto Usuario destinado a
+        #                   almacenar el correo electrónico.
+        # La instrucción obtiene el correo enviado desde el formulario,
+        # normaliza su formato y lo asigna al atributo correspondiente.
+        usuario.correo_electronico = request.form.get(
+            'correo_electronico','').strip() .upper()
+        usuario.contrasena_plana = request.form.get('contrasena', '')
+
+        # "usuario": Instancia de la clase Usuario que contiene los datos
+        #          capturados desde el formulario de ingreso.
+        # validar_campos_ingreso(): Método que verifica que los campos
+        #                         obligatorios para la autenticación
+        #                         (correo electrónico y contraseña)
+        #                         contengan información válida.
+        # "campos_ok": Variable booleana que recibe el resultado de la validación.
+        #            - True  → los campos cumplen la validación.
+        #            - False → existe al menos un campo inválido o vacío.
+        # "mensaje_campos": Variable que recibe el mensaje retornado por
+        #                 el método de validación.
+        #                 - Contiene None cuando la validación es exitosa.
+        #                 - Contiene un mensaje descriptivo cuando ocurre
+        #                   un error de validación.
+        # campos_ok, mensaje_campos: Utilizan asignación múltiple para
+        #                          desempaquetar los valores retornados por el método.
+        # La instrucción ejecuta la validación de los campos de ingreso
+        # y almacena por separado el estado de la validación y el mensaje asociado al resultado.
+        campos_ok, mensaje_campos = usuario.validar_campos_ingreso()
+
+        # "not": Operador lógico que invierte el valor booleano de la expresión evaluada.
+        # "campos_ok": Variable que contiene el resultado de la validación.
+        # La instrucción verifica si la validación de los campos falló.
+        if not campos_ok:
+
+            # "flash()": Función de Flask que almacena mensajes temporales
+            #          en la sesión para ser mostrados en la siguiente respuesta HTTP.
+            # "mensaje_campos": Texto retornado por el método de validación
+            #                 describiendo el error encontrado.
+            # "'excepcion'": Categoría asociada al mensaje flash.
+            # La instrucción registra una notificación de error para
+            # informar al usuario sobre el problema detectado.
+            flash(mensaje_campos, 'excepcion')
+
+            # "redirect()": Genera una respuesta HTTP de redirección.
+            # "url_for()": Construye dinámicamente la URL asociada a un
+            #            endpoint registrado en Flask.
+            # "'ingreso'": Endpoint correspondiente a la vista de inicio de sesión.
+            # "return": Finaliza la ejecución de la función actual y
+            #         devuelve la respuesta HTTP generada.
+            # La instrucción redirige al usuario nuevamente al formulario
+            # de ingreso para corregir la información suministrada.
+            return redirect (url_for('ingreso'))
+
+                # "usuario": Instancia de la clase Usuario que contiene los datos
+        #          capturados desde el formulario de ingreso.
+        # "validar_formato_correo()": Método que verifica que el valor
+        #          almacenado en correo_electronico tenga un formato
+        #          básico válido, comprobando la presencia del carácter '@'.
+        # "formato_ok": Variable booleana que recibe el resultado de la validación.
+        #            - True  → el correo cumple la validación.
+        #            - False → el correo no cumple el formato requerido.
+        # "mensaje_formato": Variable que recibe el mensaje retornado po el método.
+        #                  - Contiene None cuando la validación es correcta.
+        #                  - Contiene el mensaje de error cuando la
+        #                    validación falla.
+        # formato_ok, mensaje_formato: Utilizan asignación múltiple para
+        #          desempaquetar los dos valores retornados por el método.
+        # La instrucción ejecuta la validación del formato del correo y
+        # almacena por separado el estado de la validación y el mensaje asociado.
+        formato_ok, mensaje_formato = usuario.validar_formato_correo()
+
+        # "not": Operador lógico de negación que invierte el valor
+        # booleano de la expresión evaluada.
+        # formato_ok: Variable que contiene el resultado de la validación.
+        # La instrucción verifica si la validación del formato del correo resultó incorrecta.
+        if not formato_ok:
+
+            # "flash()": Función de Flask que almacena un mensaje temporal
+            #    en la sesión para ser recuperado y mostrado en una respuesta posterior.
+            # "mensaje_formato": Contiene el mensaje generado por el método
+            #                  de validación cuando se detecta un error.
+            # "'excepcion'": Categoría asignada al mensaje flash para que
+            #              la plantilla pueda identificarlo y mostrarlo
+            #              como una notificación de error.
+            # La instrucción almacena temporalmente el mensaje de error
+            # para que sea mostrado al usuario.
+            flash(mensaje_formato, 'excepcion')
+
+            # "redirect()": Función de Flask que genera una respuesta HTTP
+            #             de redirección hacia otra ruta.
+            # "url_for()": Función que obtiene dinámicamente la URL asociada
+            #            al endpoint indicado.
+            # 'ingreso': Endpoint correspondiente a la función ingreso().
+            # return: Finaliza la ejecución de la función actual y devuelve
+            #         la respuesta de redirección al navegador.
+            # La instrucción redirige al usuario nuevamente al formulario
+            # de ingreso para corregir el correo electrónico.
+            return redirect (url_for ('ingreso'))
+
+        # usuario: Instancia de la clase Usuario que contiene los datos
+        #          del usuario capturados desde el formulario.
+        # "validar_unicidad_correo()": Método que consulta la base de datos
+        #          SQLite para determinar si el correo electrónico ya
+        #          está registrado en la tabla usuarios.
+        # existe: Variable booleana que recibe el resultado retornado por el método.
+        #         - True  → el correo electrónico ya existe en la base de datos.
+        #         - False → el correo electrónico no se encuentra registrado.
+        # La instrucción ejecuta la validación de existencia del correo
+        # y almacena el resultado en la variable "existe".
+        existe= usuario.validar_unicidad_correo()
+
+        # "not": Operador lógico de negación que invierte el valor booleano
+        #      de la expresión evaluada.
+        # existe: Variable que contiene el resultado de la consulta
+        #         realizada por "validar_unicidad_correo()".
+        # La instrucción verifica si el correo NO se encuentra registrado.
+        # Si "existe" es False, "not existe" se evalúa como True y se
+        # ejecuta el bloque condicional.
+        if not existe:
+
+            # flash(): Función de Flask que almacena temporalmente un
+            #          mensaje en la sesión para que pueda ser recuperado
+            #          y mostrado posteriormente en la interfaz.
+            # mensaje: Texto que informa al usuario que el correo ingresado
+            #          no se encuentra registrado.
+            # "'excepcion'": Categoría asignada al mensaje flash para
+            #              identificarlo como una notificación de error.
+            # La instrucción almacena el mensaje de validación para mostrarlo al usuario.
+            flash('El correo electronico no se encuentra registrado, por favor verifique el correo ingresado', 'excepcion')
+
+            # redirect(): Función de Flask que genera una respuesta HTTP
+            #             de redirección hacia otra ruta.
+            # "url_for()": Función que obtiene dinámicamente la URL asociada
+            #            al endpoint indicado.
+            # "'ingreso'": Nombre del endpoint correspondiente a la función "ingreso()".
+            # "return": Finaliza la ejecución de la función actual y devuelve
+            #         la respuesta al navegador.
+            # La instrucción redirige al usuario nuevamente a la ruta
+            # de ingreso para que pueda verificar o corregir el correo.
+            return redirect (url_for('ingreso'))
+
+        # usuario: Instancia de la clase Usuario que contiene los datos
+        #          ingresados por el usuario durante el inicio de sesión.
+        # "validar_contrasena()": Método que consulta el hash de la contraseña
+        #          almacenada en la base de datos y compara dicho hash con
+        #          la contraseña ingresada utilizando "check_password_hash()".
+        # coincide: Variable booleana que recibe el resultado retornado por el método.
+        #          - True  → la contraseña ingresada coincide con el hash almacenado.
+        #          - False → la contraseña ingresada no coincide o no se
+        #                    pudo validar correctamente.
+        # La instrucción ejecuta la validación de la contraseña y almacena
+        # el resultado booleano para su posterior evaluación.
+        coincide = usuario.validar_contrasena()
+
+        # not: Operador lógico de negación que invierte el valor booleano
+        #      de la expresión evaluada.
+        # coincide: Variable que contiene el resultado de la validación de la contraseña.
+        # La instrucción verifica si la contraseña NO coincide con el hash
+        # almacenado en la base de datos. Si "coincide" es False, "not
+        # coincide" se evalúa como True y se ejecuta el bloque condicional.
+        if not coincide:
+
+            # "flash()": Función de Flask que almacena temporalmente un
+            #          mensaje en la sesión para que pueda ser recuperado
+            #          y mostrado posteriormente en la plantilla.
+            # mensaje: Texto que informa al usuario que la contraseña
+            #          ingresada no es correcta.
+            # "'excepcion'": Categoría asignada al mensaje flash para
+            #              identificarlo como una notificación de error.
+            # La instrucción almacena el mensaje que será mostrado al
+            # usuario cuando la validación de la contraseña falle.
+            flash('contraseña incorrecta, por favor verifique la contraseña ingresada', 'excepcion')
+
+            # "redirect()": Función de Flask que genera una respuesta HTTP
+            #             de redirección hacia otra ruta de la aplicación.
+            # "url_for()": Función que construye dinámicamente la URL
+            #            correspondiente al endpoint indicado.
+            # "'ingreso'": Nombre del endpoint asociado a la función ingreso().
+            # "return": Finaliza la ejecución de la función actual y devuelve
+            #         la respuesta HTTP generada por la redirección.
+            # La instrucción redirige al usuario nuevamente al formulario
+            # de ingreso para que pueda volver a introducir sus credenciales.
+            return redirect(url_for('ingreso'))
+
+        # usuario: Instancia de la clase Usuario que contiene los datos
+        #          utilizados durante el proceso de autenticación.
+        # "verificar_estado_cuenta()": Método que consulta en la base de
+        #          datos el estado de la cuenta asociada al correo
+        #          electrónico del usuario.
+        # activa: Variable booleana que se recibe el resultado retornado por el método.
+        #         - True  → la cuenta se encuentra en estado "ACTIVO".
+        #         - False → la cuenta no se encuentra activa o no pudo
+        #           ser validada correctamente.
+        # La instrucción ejecuta la consulta del estado de la cuenta y
+        # almacena el resultado en la variable "activa".
+        activa = usuario.verificar_estado_cuenta()
+
+        # not: Operador lógico de negación que invierte el valor
+        #      booleano de la expresión evaluada.
+        # activa: Variable que contiene el resultado de la verificación
+        #         del estado de la cuenta.
+        # La instrucción verifica si la cuenta NO se encuentra activa.
+        # Si "activa" es False, "not activa" se evalúa como True y se
+        # ejecuta el bloque condicional.
+        if not activa:
+
+            # "flash()": Función de Flask que almacena temporalmente un
+            #          mensaje en la sesión para que pueda ser recuperado
+            #          y mostrado posteriormente en la interfaz.
+            # "mensaje": Texto que informa al usuario que su cuenta se
+            #           encuentra desactivada.
+            # "'excepcion'": Categoría asignada al mensaje flash para
+            #              identificarlo como una notificación de error.
+            # La instrucción almacena temporalmente el mensaje que será
+            # mostrado al usuario cuando la cuenta no esté activa.
+            flash ('La cuenta se encuentra desactiva. Para más informacion, comuniquese con el area de soporte.' , 'excepcion')
+
+            # "redirect()": Función de Flask que genera una respuesta HTTP
+            #             de redirección hacia otra ruta de la aplicación.
+            # "url_for()": Función que construye dinámicamente la URL
+            #            correspondiente al endpoint indicado.
+            # "'ingreso'": Nombre del endpoint asociado a la función ingreso().
+            # "return": Finaliza la ejecución de la función actual y devuelve
+            #         la respuesta HTTP generada por la redirección.
+            # La instrucción redirige al usuario nuevamente al formulario
+            # de ingreso para impedir que continúe con la autenticación.
+            return redirect (url_for('ingreso'))
+
+        # "usuario.cargar_perfil()": Ejecuta el método encargado de
+        #  consultar en la base de datos la información del perfil del usuario.
+        # El método carga en el objeto "usuario" los atributos:
+        # - "id": identificador único del usuario.
+        # - "nombre_completo": nombre registrado del usuario.
+        # - "rol": rol asignado dentro del sistema.
+        # La instrucción actualiza el objeto "usuario" con los datos
+        # necesarios para crear posteriormente la sesión del usuario.
+        usuario.cargar_perfil()
+
+        # "session": Objeto de Flask utilizado para almacenar información
+        #          asociada a la sesión del usuario entre diferentes solicitudes HTTP.
+        # "['cliente_id']": Clave de sesión utilizada para almacenar el
+        #                 identificador único del usuario autenticado.
+        # "usuario.id": Valor del atributo "id" previamente cargado mediante
+        #             el método "cargar_perfil()".
+        # La instrucción almacena el identificador del usuario dentro de la sesión actual.
+        session['cliente_id'] = usuario.id
+
+        # "session": Objeto de Flask utilizado para almacenar información
+        #          asociada a la sesión del usuario entre diferentes solicitudes HTTP.
+        # "['cliente_id']": Clave de sesión utilizada para almacenar el
+        #                 identificador único del usuario autenticado.
+        # "usuario.id": Valor del atributo "id" previamente cargado mediante
+        #             el método "cargar_perfil()".
+        # La instrucción almacena el identificador del usuario dentro de la sesión actual.
+        session['cliente_nombre'] = usuario.nombre_completo
+
+        # "['rol']": Clave de sesión utilizada para almacenar el rol
+        #          asignado al usuario autenticado.
+        # "usuario.rol": Valor del atributo que contiene el rol del usuario,
+        #              previamente cargado desde la base de datos.
+        # La instrucción almacena el rol dentro de la sesión para que
+        # pueda ser consultado posteriormente durante la navegación
+        # y el control de acceso.
+        session['rol'] = usuario.rol
+
+        # "f-string": Cadena de texto formateada de Python que permite
+        #          insertar valores de variables o expresiones dentro
+        #          del texto utilizando llaves "{ }".
+        # "flash()": Función de Flask que almacena temporalmente un mensaje
+        #          en la sesión para que pueda ser recuperado y mostrado
+        #          posteriormente en una plantilla.
+        # "usuario.nombre_completo": Atributo del objeto Usuario que contiene
+        #    el nombre completo recuperado previamente desde la base de datos.
+        # "'exito'": Categoría asignada al mensaje flash para identificarlo
+        #          como una notificación de operación exitosa.
+        # La instrucción construye un mensaje de bienvenida utilizando el
+        # nombre del usuario y lo almacena temporalmente en la sesión.
+        flash(f'¡Bienvenido, {usuario.nombre_completo}!' , 'exito')
+
+        # "redirect()": Función de Flask que genera una respuesta HTTP de
+        #             redirección hacia otra ruta de la aplicación.
+        # "url_for()": Función que localiza el endpoint especificado y
+        #            construye dinámicamente su URL.
+        # "'inicio'": Nombre del endpoint asociado a la función inicio().
+        # "return": Finaliza la ejecución de la función actual y devuelve
+        #         la respuesta HTTP generada por la redirección.
+        # La instrucción redirige al usuario hacia la página principal
+        # después de completar correctamente el proceso de autenticación.
+        return redirect(url_for('inicio'))
+
+# Elemento: "@app.route('/cerrar-sesion')"
+# "@app.route()"": Decorador de Flask utilizado para registrar una
+#               ruta dentro del sistema de enrutamiento de la aplicación.
+# "'/cerrar-sesion'": Ruta o URL asociada al proceso de cierre de
+#                   sesión del usuario autenticado.
+# La instrucción vincula la URL "'/cerrar-sesion'" con la función
+# "cerrar_sesion()", que será ejecutada cuando el servidor reciba
+# una solicitud HTTP dirigida a esta ruta.
+@app.route('/cerrar-sesion')
+
+# Elemento: "@app.route('/cerrar-sesion')"
+# "@app.route()"": Decorador de Flask utilizado para registrar una
+#               ruta dentro del sistema de enrutamiento de la aplicación.
+# "'/cerrar-sesion'": Ruta o URL asociada al proceso de cierre de
+#                   sesión del usuario autenticado.
+# La instrucción vincula la URL "'/cerrar-sesion'" con la función
+# "cerrar_sesion()", que será ejecutada cuando el servidor reciba
+# una solicitud HTTP dirigida a esta ruta.
+def cerrar_sesion():
+
+    # Elemento: "session"
+    # Tipo: "SecureCookieSession" de Flask.
+    # Función: Objeto utilizado para almacenar y recuperar datos
+    #          asociados a la sesión del usuario entre solicitudes HTTP.
+    # "clear()": Método utilizado para eliminar todos los elementos
+    #          almacenados en el objeto session.
+    # La instrucción elimina completamente los datos de la sesión
+    # actual, incluyendo las claves "cliente_id", "cliente_nombre" y "rol".
+    session.clear()
+
+    # "redirect()": Función de Flask que genera una respuesta HTTP
+    #             de redirección hacia otra ruta de la aplicación.
+    # "url_for()": Función que localiza el endpoint especificado y
+    #            construye dinámicamente su URL.
+    # "'inicio'": Nombre del endpoint asociado a la función inicio().
+    # "return": Finaliza la ejecución de la función y devuelve al
+    #         navegador la respuesta HTTP generada por redirect().
+    # La instrucción redirige al usuario hacia la página principal
+    # después de eliminar los datos de su sesión.
+    return redirect (url_for('inicio'))
 
 # =================================================================================
 # RECUPERACION
 # =================================================================================
 
+# Element: "@app.route('/recuperar')"
+# "@app.route()": Decorador de Flask utilizado para registrar una
+#               regla de enrutamiento dentro de la aplicación.
+# "'/recuperar'": Ruta o URL asociada al proceso de recuperación
+#               de acceso o contraseña del usuario.
+# La instrucción vincula la URL "'/recuperar'" con la función
+# "recuperar()", que será ejecutada cuando Flask reciba una
+# solicitud HTTP dirigida a esta ruta.
 @app.route('/recuperar')
 
+# Elemento: def "recuperar()"
+# "def": Palabra reservada de Python utilizada para definir una función.
+# recuperar: Nombre de la función que actúa como endpoint de la
+#            ruta "'/recuperar'".
+# "()": Indica que la función no recibe parámetros directamente.
+# La función contiene las instrucciones necesarias para procesar
+# la solicitud realizada sobre la ruta de recuperación.
 def recuperar ():
 
-    """
-        Elemento: renderizar vista de la seccion"""
-
+    # "render_template()": Función de Flask que localiza una plantilla
+    #                    HTML dentro del directorio "templates",
+    #                    procesa su contenido mediante Jinja2 y
+    #                    genera la respuesta HTML que será enviada
+    #                    al navegador.
+    # "'recuperar.html'": Nombre del archivo de plantilla que contiene
+    #                   la interfaz correspondiente al proceso
+    #                   de recuperación.
+    # "return": Finaliza la ejecución de la función y devuelve como
+    #         respuesta HTTP el contenido generado por la plantilla.
+    # La instrucción carga y muestra la plantilla "recuperar.html"
+    # cuando el usuario accede a la ruta "'/recuperar'".
     return render_template('base.html')
 
 #elemento: Condicional de ejecucion principal (Bollerplate)

@@ -40,7 +40,7 @@
         <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo/logo.svg') }}">
 
         <!-- Titulo dinamico de la pestaña. Usa un bloque de jinja para que cada pagina defina su nombre manteniendo la marca de legalis-->
-        <title> {%block titulo_pestaña %} Base {%endblock %} - Legalis </title>
+        <title> {%block titulo_pestana %} Base {%endblock %} - Legalis </title>
 
         <!-- Vincula la hoja de estilos principal usando url_foor de Flask para generar la ruta correcta al archivo estatico -->
         <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
@@ -177,7 +177,7 @@
                                 pantalla.
                                 La instrucción crea el botón que permite interactuar con el menú desplegable del usuario.
                             -->
-                            <button tupe="button" id="boton-menu-usuario" class="icono-usuario" aria-label="Menú de usuario">
+                            <button type="button" id="boton-menu-usuario" class="icono-usuario" aria-label="Menú de usuario">
                             
                                 <!-- svg: Elemento HTML utilizado para representar gráficos
                                     vectoriales directamente dentro del documento.
@@ -416,6 +416,8 @@
             <!--Cierre del elemento semantico <footer>. Marca el final del pie de pagina que contiene informacion legal, institutcional y de sopor del sistema Legalis-->
         </footer>
 
+        <script src="{{ url_for('static', filename='js/menu_usuario.js') }}"></script>
+        
     <!-- Cierre del elemento <body>. Fializa todo el contenido visible e interactivo del documento HTML de la plataforma legalis-->
     </body>
 

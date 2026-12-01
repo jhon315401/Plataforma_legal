@@ -1,0 +1,82 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.1 Chrome/142.0.7444.265 Electron/39.8.0 Safari/537.36" version="29.6.1">
+  <diagram name="Modelo físico" id="d1">
+    <mxGraphModel dx="975" dy="488" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c3" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#7F7F7F;fontColor=#FFFFFF;strokeColor=#7F7F7F;fontSize=13;whiteSpace=wrap;html=1;" value="usuarios (existente)" vertex="1">
+          <mxGeometry height="212" width="350" x="30" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="c3" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontStyle=1;" value="PK  id  INTEGER  AUTOINCREMENT" vertex="1">
+          <mxGeometry height="26" width="350" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="c3" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;" value="nombre_completo  TEXT  NOT NULL" vertex="1">
+          <mxGeometry height="26" width="350" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="c3" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;" value="correo_electronico  TEXT  NOT NULL  UNIQUE" vertex="1">
+          <mxGeometry height="26" width="350" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="c3" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;" value="contrasena_hash  TEXT  NOT NULL" vertex="1">
+          <mxGeometry height="26" width="350" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="c3" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;" value="rol  TEXT  NOT NULL  DEFAULT &#39;CLIENTE&#39;" vertex="1">
+          <mxGeometry height="26" width="350" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="c3" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;" value="estado  TEXT  NOT NULL  DEFAULT &#39;ACTIVO&#39;" vertex="1">
+          <mxGeometry height="26" width="350" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="c3" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;" value="aceptacion_terminos  INTEGER  NOT NULL" vertex="1">
+          <mxGeometry height="26" width="350" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#1F4E79;fontColor=#FFFFFF;strokeColor=#1F4E79;fontSize=13;whiteSpace=wrap;html=1;" value="plantillas (nueva)" vertex="1">
+          <mxGeometry height="316" width="480" x="560" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="c11" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontStyle=1;" value="PK  id  INTEGER  AUTOINCREMENT" vertex="1">
+          <mxGeometry height="26" width="480" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="c11" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;" value="nombre  TEXT  NOT NULL" vertex="1">
+          <mxGeometry height="26" width="480" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="c11" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;" value="version  TEXT  NOT NULL" vertex="1">
+          <mxGeometry height="26" width="480" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="c11" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;" value="descripcion  TEXT  NOT NULL" vertex="1">
+          <mxGeometry height="26" width="480" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="c11" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;" value="categoria  TEXT  NOT NULL" vertex="1">
+          <mxGeometry height="26" width="480" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="c11" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;" value="precio  INTEGER  NOT NULL" vertex="1">
+          <mxGeometry height="26" width="480" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="c11" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;" value="estado  TEXT  NOT NULL   (sin DEFAULT)" vertex="1">
+          <mxGeometry height="26" width="480" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="c11" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;" value="archivo_word  TEXT  NOT NULL" vertex="1">
+          <mxGeometry height="26" width="480" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="c11" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;" value="portada  TEXT  NOT NULL" vertex="1">
+          <mxGeometry height="26" width="480" y="238" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="c11" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;" value="fecha_registro  TEXT  NOT NULL  DEFAULT (datetime(&#39;now&#39;,&#39;localtime&#39;))" vertex="1">
+          <mxGeometry height="26" width="480" y="264" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="c11" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;" value="FK  registrado_por  INTEGER  NOT NULL  → usuarios(id)" vertex="1">
+          <mxGeometry height="26" width="480" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" edge="1" parent="1" source="c3" style="edgeStyle=entityRelationEdgeStyle;endArrow=ERmany;startArrow=ERmandOne;endFill=0;startFill=0;html=1;strokeColor=#1F4E79;strokeWidth=2;" target="c11" value="registrado_por">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;fontColor=#333333;" value="Restricciones de tabla (plantillas):&lt;br&gt;• UNIQUE (nombre COLLATE NOCASE, version COLLATE NOCASE): evita repetir nombre + versión; NOCASE ignora mayúsculas solo en letras sin tilde, por eso &quot;Educación&quot; y &quot;EDUCACIÓN&quot; son distintos.&lt;br&gt;• FOREIGN KEY (registrado_por) REFERENCES usuarios(id).&lt;br&gt;• Motor: SQLite, archivo database/plataforma_legal.db. Se crea con CREATE TABLE IF NOT EXISTS en schema.sql, después de usuarios.&lt;br&gt;• Importante: SQLite solo aplica la llave foránea si la conexión ejecuta PRAGMA foreign_keys = ON (pendiente para el Paso 4)." vertex="1">
+          <mxGeometry height="150" width="1010" x="30" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=18;fontColor=#1F4E79;fontStyle=1;" value="Modelo físico — Gestionar catálogo (Incremento 4)" vertex="1">
+          <mxGeometry height="30" width="900" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#666666;" value="Implementación en SQLite: tipos, restricciones y llaves tal como se escribirán en schema.sql." vertex="1">
+          <mxGeometry height="36" width="900" x="40" y="52" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

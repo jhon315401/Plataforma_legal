@@ -62,7 +62,7 @@
 /* Comentario Tecnico: Define las reglas de estilo para el parrafo descriptivo ubicado dentro de la seccion de bienvenida */
 /* Funcion Tecnica Corta: Establece la apariencia del texto de soporte que complemena el estilo principal. */
 /* DICCIONARIO: Selector de Parrafo | Permite diferencia el cuerpo de texto del titulo | Use selectores especificos para evitar cambios globales no deseados. */
-.bienvenido p {
+.bienvenida p {
 
     /* Elemento: Propiedad de tamañao de fuente con unidad relativa rem */
     /* Comentario Tecnico: ajusta el tamaño del texto a 1 unidad rem, equivalente generalmente al tamaño base del navegador (16px) */
@@ -307,3 +307,345 @@
 /* Funcion Tecnica Corta: Actua como el cierre definitivo del sistema de adapatacion movil para este archivo, */
 /* DICCIONARIO: Cierre de At-rule | Es la pieza final que encapsula toda la logica de diseño movil| Verifique siempre que esta llave exista para no invalidar el resto de la cascada de estilos.*/
 }
+
+
+/* >>> INICIO ADENDO INCREMENTO 5 — CU-05 Página Principal (filtros y tarjetas verticales) */
+
+/* ───────────────────────────────────────────────────────────
+   Elemento:           .panel-filtros-tienda y controles de búsqueda/categoría
+   Comentario técnico: Estiliza la caja blanca compacta de filtros encima del listado vertical con los dos controles oficiales (RN12–RN14).
+   Función técnica:    Alinear la barra de búsqueda de texto y el selector de Categoría con la paleta oficial (#FFFFFF, #E5E5E5, foco #0066CC).
+   Rol arquitectónico: Estilos del panel de filtros en la Vista de la Página Principal.
+   Diccionario:
+     - border-radius: 8px: curvatura estándar de tarjetas, paneles e inputs en Legalis.
+     - #0066CC: azul de acento secundario para el borde en foco de búsqueda y categoría.
+     - .etiqueta-oculta-visual: mantiene la etiqueta legible para lectores de pantalla sin alterar el diseño visual.
+   ─────────────────────────────────────────────────────────── */
+.panel-filtros-tienda {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.etiqueta-oculta-visual {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.contenedor-busqueda-tienda {
+    position: relative;
+    width: 100%;
+}
+
+.input-busqueda-tienda {
+    width: 100%;
+    height: 44px;
+    padding: 0 46px 0 16px;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #333333;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-busqueda-tienda:focus {
+    border-color: #0066CC;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.grupo-categoria-tienda {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.etiqueta-categoria-filtro {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #333333;
+    white-space: nowrap;
+}
+
+.select-categoria-tienda {
+    flex: 1;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #333333;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.select-categoria-tienda:focus {
+    border-color: #0066CC;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Elemento:           .listado-tutelas y .tarjeta-plantilla (una sola columna)
+   Comentario técnico: Organiza las tarjetas de plantillas activas en una sola columna vertical con separación uniforme de 16px.
+   Función técnica:    Cumplir RN06 presentando portada vertical 3:4 a la izquierda e información y metadatos a la derecha.
+   Rol arquitectónico: Estructura visual del catálogo público en la Página Principal.
+   Diccionario:
+     - flex-direction: column: apila todas las tarjetas una debajo de otra en una sola columna.
+     - aspect-ratio: 3 / 4: mantiene la proporción vertical oficial 3:4 de cada portada.
+     - object-fit: cover: ajusta la imagen al recuadro 3:4 sin deformarla.
+     - #F0F0F0: gris divisor interno y fondo del recuadro "Sin portada".
+     - #1F4E79: azul institucional usado en el precio destacado.
+   ─────────────────────────────────────────────────────────── */
+.listado-tutelas {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tarjeta-plantilla {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.columna-portada-tarjeta {
+    flex: 0 0 120px;
+    width: 120px;
+}
+
+.portada-tarjeta {
+    width: 120px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+    border: 1px solid #E5E5E5;
+    border-radius: 4px;
+    background-color: #F0F0F0;
+}
+
+.sin-portada-tarjeta {
+    width: 120px;
+    aspect-ratio: 3 / 4;
+    background-color: #F0F0F0;
+    color: #666666;
+    border: 1px solid #E5E5E5;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+}
+
+.columna-info-tarjeta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cabecera-tarjeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.etiqueta-categoria-tarjeta {
+    display: inline-block;
+    background-color: #E8EEF4;
+    color: #1F4E79;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.version-tarjeta {
+    font-size: 0.85rem;
+    color: #666666;
+}
+
+.nombre-tarjeta {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1D1D1F;
+    margin: 0;
+    word-wrap: break-word;
+}
+
+.descripcion-tarjeta {
+    font-size: 0.95rem;
+    color: #555555;
+    line-height: 1.5;
+    margin: 0;
+    word-wrap: break-word;
+}
+
+.pie-tarjeta {
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #F0F0F0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.metadatos-pie-tarjeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 16px;
+}
+
+.precio-tarjeta {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1F4E79;
+    white-space: nowrap;
+}
+
+.fecha-tarjeta {
+    font-size: 0.85rem;
+    color: #666666;
+    white-space: nowrap;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Elemento:           .mensaje-sin-plantillas
+   Comentario técnico: Caja blanca con borde punteado que muestra el aviso exacto "No se encontraron plantillas".
+   Función técnica:    Cumplir flujos alternos 9.2, 22.1 y 25.1 sin borrar los filtros escritos.
+   Rol arquitectónico: Estado vacío informativo del listado público.
+   Diccionario:
+     - 1px dashed #E5E5E5: borde discontinuo gris definido en diseno_pagina_principal.md.
+     - text-align: center: centra el mensaje dentro de la caja.
+   ─────────────────────────────────────────────────────────── */
+.mensaje-sin-plantillas {
+    background-color: #FFFFFF;
+    border: 1px dashed #E5E5E5;
+    border-radius: 8px;
+    padding: 32px 20px;
+    text-align: center;
+    color: #666666;
+    font-size: 0.95rem;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Elemento:           @media (max-width: 768px) — Adaptación móvil de filtros y tarjetas
+   Comentario técnico: Reorganiza cada tarjeta verticalmente y ajusta controles a 1rem en pantallas de 768px o menos.
+   Función técnica:    Cumplir RNF06 evitando desbordamiento horizontal y zoom automático en móviles.
+   Rol arquitectónico: Adaptación responsiva de la Página Principal.
+   Diccionario:
+     - font-size: 1rem: evita que navegadores móviles hagan zoom automático al tocar inputs y selects.
+     - flex-direction: column: apila la portada arriba y la información debajo en pantallas estrechas.
+   ─────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .input-busqueda-tienda,
+    .select-categoria-tienda {
+        font-size: 1rem;
+    }
+
+    .grupo-categoria-tienda {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+
+    .tarjeta-plantilla {
+        flex-direction: column;
+        padding: 16px;
+        gap: 14px;
+    }
+
+    .columna-portada-tarjeta {
+        width: 120px;
+        margin: 0 auto;
+    }
+
+    .pie-tarjeta {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .acciones-tarjeta {
+        width: 100%;
+    }
+
+    .boton-comprar-plantilla {
+        width: 100%;
+        min-height: 44px;
+    }
+}
+
+/* ───────────────────────────────────────────────────────────
+   Elemento:           .zona-avisos-tienda, .acciones-tarjeta y .boton-comprar-plantilla (RN11, RN15–RN18)
+   Comentario técnico: Estiliza la zona superior de avisos flash y el botón principal "Comprar plantilla" con la paleta oficial de Legalis.
+   Función técnica:    Dar jerarquía visual clara al botón de compra (#1F4E79, hover #163A5C, texto #FFFFFF, radio 8px) y garantizar accesibilidad en foco y móvil.
+   Rol arquitectónico: Estilos del componente de acción de compra en la Vista.
+   Diccionario:
+     - #1F4E79: azul principal institucional para acciones primarias.
+     - #163A5C: azul oscuro institucional para el estado :hover.
+     - :focus-visible: resalta el botón al navegar con teclado sin mostrar contorno innecesario al hacer clic.
+     - min-height: 44px: altura mínima táctil en pantallas de 768px o menos (RNF06).
+   ─────────────────────────────────────────────────────────── */
+.zona-avisos-tienda {
+    margin-bottom: 20px;
+}
+
+.acciones-tarjeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.boton-comprar-plantilla {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1F4E79;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+}
+
+.boton-comprar-plantilla:hover {
+    background-color: #163A5C;
+}
+
+.boton-comprar-plantilla:focus-visible {
+    outline: 2px solid #1F4E79;
+    outline-offset: 2px;
+}
+
+/* <<< FIN ADENDO INCREMENTO 5 */

@@ -712,3 +712,25 @@
         padding: 16px;
     }
 }
+
+/* >>> INICIO ADENDO INCREMENTO 4 — Compatibilidad de clase .mensaje-excepcion (CU-04) */
+/*
+    Elemento: .mensaje-excepcion
+    Comentario técnico: Alias en español de .mensaje-exception utilizado por gestionar_catalogo.html (CU-04).
+    Función técnica: Aplicar el fondo naranja suave (#FFF3E0) y borde lateral (#E65100) a los avisos de excepción del catálogo sin alterar las vistas anteriores que emplean .mensaje-exception.
+    Rol arquitectónico: Consistencia visual de notificaciones flash entre incrementos (capa Vista).
+    Diccionario:
+        - .mensaje-excepcion: selector de clase CSS para mensajes temporales de advertencia o falla técnica.
+        - #FFF3E0 / #E65100: colores institucionales de fondo y texto/borde para excepciones.
+*/
+.mensaje-excepcion {
+    background-color: #FFF3E0;
+    color: #E65100;
+    border-left: 4px solid #E65100;
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+/* <<< FIN ADENDO INCREMENTO 4 */

@@ -1,0 +1,1047 @@
+{# ═══════════════════════════════════════════════════════════
+   ARCHIVO:    gestionar_catalogo.html
+   FUNCIÓN:    Vista del listado y de la ventana de registro y edición del catálogo (CU-04)
+   PROYECTO:   PMV Plataforma Legalis — SENA ADSO
+   VERSIÓN:    1.6 (Incremento 4, comentado en lenguaje sencillo para aprendizaje)
+
+   ¿Qué es este archivo?
+   Es la pantalla del catálogo que ve el Administrador. Es un archivo HTML con
+   instrucciones especiales de Jinja2 (el motor de moldes de Flask) que se
+   reconocen porque van entre llaves: {% ... %} para órdenes y {{ ... }} para
+   mostrar datos. El Controlador (controllers/catalogo.py) le entrega los datos
+   y este archivo los convierte en la página que se ve en el navegador.
+
+   Palabras que se repiten en este archivo:
+   - Vista: la parte del programa que se ve en pantalla (en MVC: Modelo, Vista, Controlador).
+   - HTML: lenguaje con el que se escriben las páginas web.
+   - Jinja2: herramienta que permite poner datos y decisiones dentro de un molde HTML.
+   - etiqueta HTML: marca entre < > que define un elemento. Ejemplo: <button> es un botón.
+   - clase CSS (class): nombre que une un elemento con su estilo en la hoja de estilos.
+   - CSS: lenguaje que define cómo se ve una página (colores, tamaños, posición).
+   - id: nombre único de un elemento; lo usa el JavaScript para encontrarlo.
+   - JavaScript: lenguaje que hace que la página reaccione en el navegador.
+   - Comentarios Jinja2: este tipo de comentario, entre llaves y almohadilla, no llega al navegador.
+   ═══════════════════════════════════════════════════════════ #}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           Herencia de plantilla base: {% extends 'base.html' %}
+   Comentario técnico: Indica que esta pantalla usa base.html como estructura general.
+   Función técnica:    Reutilizar el encabezado, el menú y el pie de página de todo el sitio, sin repetirlos aquí.
+   Rol arquitectónico: Plantilla hija de la Vista en la arquitectura MVC.
+   Diccionario:
+     - extends: orden de Jinja2 que dice "esta página hereda la estructura de otra".
+     - base.html: pantalla principal con el encabezado, el menú de sesión y el pie de página.
+     - plantilla hija: página que solo rellena los espacios que la plantilla base deja libres.
+     - {% ... %}: encierra una orden de Jinja2.
+     - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+     - MVC: forma de organizar un programa en Modelo, Vista y Controlador.
+   ─────────────────────────────────────────────────────────── #}
+{% extends 'base.html' %}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           Bloque titulo_pestana
+   Comentario técnico: Pone el texto "Gestionar catálogo" en la pestaña del navegador.
+   Función técnica:    Que el usuario sepa en qué módulo está al mirar la pestaña.
+   Rol arquitectónico: Identificación de la pantalla.
+   Diccionario:
+     - block ... endblock: espacio de la plantilla base que la hija puede llenar con su propio contenido.
+     - titulo_pestana: nombre del espacio, definido en base.html para el título de la página.
+     - pestaña: parte superior del navegador donde se ve el nombre de la página.
+     - {% ... %}: encierra una orden de Jinja2.
+     - navegador: programa para ver páginas web, como Chrome o Edge.
+     - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+   ─────────────────────────────────────────────────────────── #}
+{% block titulo_pestana %}Gestionar catálogo{% endblock %}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           Bloque estilos_adicionales
+   Comentario técnico: Enlaza dos hojas de estilo CSS, en este orden: primero registro.css y luego catalogo.css.
+   Función técnica:    Cargar los estilos compartidos de botones, campos y avisos, y después los propios del catálogo.
+   Rol arquitectónico: Carga de los recursos de diseño de la Vista.
+   Diccionario:
+     - <link rel="stylesheet">: etiqueta que enlaza una hoja de estilos.
+     - href: dirección del archivo que se enlaza.
+     - url_for('static', filename=...): calcula la dirección de un archivo de la carpeta static.
+     - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+     - registro.css: estilos compartidos para botones, campos y avisos de éxito y de error.
+     - catalogo.css: estilos propios de la tabla, los filtros y la ventana emergente.
+     - Orden: el segundo archivo puede cambiar lo que definió el primero, por eso el orden importa.
+     - block: abre un espacio de la plantilla base para llenarlo.
+     - estilos_adicionales: nombre de un espacio de la plantilla base.
+     - endblock: cierra el espacio abierto con block.
+     - {% ... %}: encierra una orden de Jinja2.
+     - CSS: lenguaje que define cómo se ve una página.
+     - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+   ─────────────────────────────────────────────────────────── #}
+{% block estilos_adicionales %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/registro.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/catalogo.css') }}">
+{% endblock %}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           Bloque contenido
+   Comentario técnico: Contiene todo lo que se ve en el cuerpo de la página: título, avisos, filtros, tabla y ventana emergente.
+   Función técnica:    Mostrar el catálogo al Administrador.
+   Rol arquitectónico: Contenido propio de esta Vista dentro de la estructura general.
+   Diccionario:
+     - <section>: etiqueta HTML que agrupa un tema de la página.
+     - contenedor-catalogo: clase CSS de esa sección; la hoja catalogo.css le da el estilo.
+     - Administrador: usuario con permiso para gestionar el catálogo; el Controlador ya lo comprobó antes de mostrar la página.
+     - atributo class: clases CSS que dan estilo al elemento.
+     - block: abre un espacio de la plantilla base para llenarlo.
+     - contenido: nombre de un espacio de la plantilla base.
+     - {% ... %}: encierra una orden de Jinja2.
+     - Controlador: parte del programa que recibe las peticiones y entrega los datos a la pantalla.
+     - CSS: lenguaje que define cómo se ve una página.
+     - HTML: lenguaje con el que se escriben las páginas web.
+     - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+   ─────────────────────────────────────────────────────────── #}
+{% block contenido %}
+<section class="contenedor-catalogo">
+
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           Barra de título y botón "Nueva plantilla"
+       Comentario técnico: Muestra el título de la página y un botón para registrar una plantilla nueva.
+       Función técnica:    Dar al Administrador el encabezado del módulo y el botón que abre la ventana de registro (RN24, RN25).
+       Rol arquitectónico: Cabecera de la Vista.
+       Diccionario:
+         - <div>: etiqueta HTML que agrupa elementos en una caja.
+         - <h1>: etiqueta del título principal de la página.
+         - <button type="button">: botón que no envía formularios por sí solo; el JavaScript le da la acción.
+         - id="boton-nueva-plantilla": nombre único con el que catalogo_ventana.js encuentra el botón.
+         - botón primario: botón de la acción principal de la pantalla.
+         - atributo class: clases CSS que dan estilo al elemento.
+         - RN24: regla de negocio (norma que el sistema debe cumplir) número 24. El botón "Nueva plantilla" debe estar visible en el módulo en todo momento, incluso con el listado vacío o filtrado.
+         - RN25: regla de negocio (norma que el sistema debe cumplir) número 25. Al pulsar "Nueva plantilla", el formulario debe aparecer como ventana emergente sobre el listado, sin recargar ni cambiar de página, con el fondo atenuado.
+         - JavaScript: lenguaje que hace que la página reaccione en el navegador.
+         - CSS: lenguaje que define cómo se ve una página.
+         - HTML: lenguaje con el que se escriben las páginas web.
+       ─────────────────────────────────────────────────────────── #}
+    <div class="barra-titulo-catalogo">
+        <h1 class="titulo-catalogo">Gestionar catálogo</h1>
+        <button type="button" id="boton-nueva-plantilla" class="boton-primario">Nueva plantilla</button>
+    </div>
+
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           Zona de avisos
+       Comentario técnico: Muestra los avisos guardados con flash y el error del listado, si lo hay.
+       Función técnica:    Informar al usuario si la última acción salió bien (verde) o mal (naranja).
+       Rol arquitectónico: Mensajes para el usuario en la Vista.
+       Diccionario:
+         - get_flashed_messages(with_categories=true): trae los avisos que el Controlador guardó con flash, junto con su tipo.
+         - for ... in ... endfor: ciclo de Jinja2 que repite lo de adentro por cada aviso.
+         - categoria: tipo del aviso; puede ser 'exito' o 'excepcion'.
+         - if / else / endif: decisión de Jinja2: "si pasa esto, muestra esto; si no, muestra lo otro".
+         - mensaje-exito: clase CSS con fondo verde para confirmaciones.
+         - mensaje-excepcion: clase CSS con fondo naranja para errores.
+         - error_listado: variable con el texto de error si falló la consulta de las plantillas.
+         - flash: aviso temporal que se guarda en una pantalla y se muestra en la siguiente.
+         - <div>: etiqueta que agrupa elementos en una caja.
+         - atributo class: clases CSS que dan estilo al elemento.
+         - mensaje: texto del aviso.
+         - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+         - {% ... %}: encierra una orden de Jinja2.
+         - Controlador: parte del programa que recibe las peticiones y entrega los datos a la pantalla.
+         - CSS: lenguaje que define cómo se ve una página.
+       ─────────────────────────────────────────────────────────── #}
+    <div class="zona-avisos-catalogo">
+        {% for categoria, mensaje in get_flashed_messages(with_categories=true) %}
+            {% if categoria == 'exito' %}
+                <div class="mensaje-exito">{{ mensaje }}</div>
+            {% else %}
+                <div class="mensaje-excepcion">{{ mensaje }}</div>
+            {% endif %}
+        {% endfor %}
+
+        {% if error_listado %}
+            <div class="mensaje-excepcion">{{ error_listado }}</div>
+        {% endif %}
+    </div>
+
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           Formulario de filtros
+       Comentario técnico: Formulario con tres campos (nombre, categoría y estado) y dos botones: Filtrar y Limpiar filtros.
+       Función técnica:    Permitir buscar plantillas por parte del nombre, por categoría y por estado.
+       Rol arquitectónico: Búsqueda y filtrado del catálogo en la Vista.
+       Diccionario:
+         - <form method="get" action="...">: formulario que envía lo escrito a la dirección indicada, con el método GET.
+         - GET: los datos viajan dentro de la dirección web, como ?nombre=contrato&estado=ACTIVO.
+         - url_for('catalogo.listado'): calcula la dirección de la acción listado del Controlador.
+         - <label for="...">: texto que describe un campo; el "for" lo une con el campo que tiene ese id.
+         - <input type="text">: caja donde se escribe texto.
+         - name="nombre": nombre con el que el Controlador recibe el dato.
+         - value="{{ filtros.nombre }}": vuelve a escribir en la caja lo que el usuario había buscado.
+         - <select> y <option>: lista desplegable y sus opciones.
+         - selected: atributo que deja marcada una opción; aquí marca la que coincide con el filtro activo.
+         - Todas / Todos: opción con valor vacío; significa "sin filtro".
+         - Limpiar filtros: enlace que vuelve al listado sin parámetros.
+         - etiqueta-campo, input-campo: clases CSS reutilizadas de registro.css.
+         - <div>: etiqueta que agrupa elementos en una caja.
+         - <button>: etiqueta de botón.
+         - <a>: etiqueta de enlace.
+         - atributo class: clases CSS que dan estilo al elemento.
+         - atributo id: nombre único del elemento en la página.
+         - atributo href: dirección a la que lleva o que se enlaza.
+         - if: decisión: muestra su contenido solo si la condición es verdadera.
+         - not: invierte una condición.
+         - categoria: tipo de aviso o nombre de un filtro, según el lugar.
+         - endif: cierra la decisión if.
+         - cat: cada categoría del ciclo.
+         - in: indica la lista que se recorre.
+         - categorias: lista de categorías permitidas.
+         - endfor: cierra el ciclo for.
+         - estado: dato con el estado.
+         - est: cada estado del ciclo.
+         - estados: lista de estados permitidos.
+         - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+         - {% ... %}: encierra una orden de Jinja2.
+         - Controlador: parte del programa que recibe las peticiones y entrega los datos a la pantalla.
+         - CSS: lenguaje que define cómo se ve una página.
+         - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+       ─────────────────────────────────────────────────────────── #}
+    <form method="get" action="{{ url_for('catalogo.listado') }}" class="filtros-catalogo">
+        <div class="grupo-filtro">
+            <label for="filtro-nombre" class="etiqueta-campo">Nombre</label>
+            <input type="text" id="filtro-nombre" name="nombre" class="input-campo" value="{{ filtros.nombre }}">
+        </div>
+
+        <div class="grupo-filtro">
+            <label for="filtro-categoria" class="etiqueta-campo">Categoría</label>
+            <select id="filtro-categoria" name="categoria" class="input-campo">
+                <option value="" {% if not filtros.categoria %}selected{% endif %}>Todas</option>
+                {% for cat in categorias %}
+                    <option value="{{ cat }}" {% if filtros.categoria == cat %}selected{% endif %}>{{ cat }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="grupo-filtro">
+            <label for="filtro-estado" class="etiqueta-campo">Estado</label>
+            <select id="filtro-estado" name="estado" class="input-campo">
+                <option value="" {% if not filtros.estado %}selected{% endif %}>Todos</option>
+                {% for est in estados %}
+                    <option value="{{ est }}" {% if filtros.estado == est %}selected{% endif %}>{{ est }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="acciones-filtros">
+            <button type="submit" class="boton-primario">Filtrar</button>
+            <a href="{{ url_for('catalogo.listado') }}" class="boton-secundario">Limpiar filtros</a>
+        </div>
+    </form>
+
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           Zona de resultados (cuatro casos, en orden de prioridad)
+       Comentario técnico: Decide qué mostrar según lo que pasó: 1) error, 2) catálogo vacío, 3) filtros sin resultados, 4) tabla con datos.
+       Función técnica:    Mostrar siempre el mensaje o la tabla que corresponde, nunca los dos.
+       Rol arquitectónico: Despliegue de resultados en la Vista.
+       Diccionario:
+         - if / elif / else / endif: decisión en cadena: se ejecuta el primer caso que se cumpla.
+         - elif: significa "si no, y si además se cumple esto".
+         - not: palabra que invierte una condición; "not plantillas" es verdadero si la lista está vacía.
+         - and: palabra que significa "y": deben cumplirse las dos condiciones.
+         - plantillas: lista de plantillas que entrega el Controlador.
+         - hay_filtros: verdadero si el usuario escribió o escogió algún filtro.
+         - mensaje-vacio: clase CSS del párrafo informativo cuando no hay nada que mostrar.
+         - Caso 1: si hubo error, no se dibuja la tabla ni el mensaje de vacío.
+         - <p>: etiqueta de párrafo.
+         - atributo class: clases CSS que dan estilo al elemento.
+         - error_listado: texto de error si falló la consulta.
+         - {% ... %}: encierra una orden de Jinja2.
+         - Controlador: parte del programa que recibe las peticiones y entrega los datos a la pantalla.
+         - CSS: lenguaje que define cómo se ve una página.
+         - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+       ─────────────────────────────────────────────────────────── #}
+    {% if error_listado %}
+        {# Prioridad 1: Si hay error en el listado, no se dibuja tabla ni mensaje de vacío #}
+    {% elif not plantillas and not hay_filtros %}
+        {# Prioridad 2: Listado vacío sin filtros activos #}
+        <p class="mensaje-vacio">Aún no hay plantillas registradas. Pulse "Nueva plantilla" para agregar la primera</p>
+    {% elif not plantillas and hay_filtros %}
+        {# Prioridad 3: Listado vacío con filtros activos aplicados #}
+        <p class="mensaje-vacio">No se encontraron plantillas con los filtros indicados</p>
+    {% else %}
+        {# Prioridad 4: Tabla con las plantillas recuperadas #}
+        {# ───────────────────────────────────────────────────────────
+           Elemento:           Tabla del catálogo (encabezado)
+           Comentario técnico: Dibuja la tabla con ocho columnas y sus títulos.
+           Función técnica:    Mostrar cada plantilla en una fila con: portada, nombre, versión, categoría, precio, estado, fecha y acciones.
+           Rol arquitectónico: Listado tabular de la Vista.
+           Diccionario:
+             - <table>: tabla. <thead>: encabezado. <tbody>: cuerpo. <tr>: fila. <th>: celda de título. <td>: celda de dato.
+             - scope="col": indica al lector de pantalla que el título aplica a toda la columna (accesibilidad).
+             - accesibilidad: hacer la página usable para personas con discapacidad, por ejemplo con lectores de pantalla.
+             - caja-tabla, tabla-catalogo, celda-centro: clases CSS para el aspecto.
+             - <div>: etiqueta que agrupa elementos en una caja.
+             - atributo class: clases CSS que dan estilo al elemento.
+             - CSS: lenguaje que define cómo se ve una página.
+             - lector de pantalla: programa que lee en voz alta lo que hay en la página.
+           ─────────────────────────────────────────────────────────── #}
+        <div class="caja-tabla">
+            <table class="tabla-catalogo">
+                <thead>
+                    <tr>
+                        <th scope="col">Portada</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col" class="celda-centro">Versión</th>
+                        <th scope="col">Categoría</th>
+                        <th scope="col">Precio</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col" class="celda-centro">Fecha de registro</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {# ───────────────────────────────────────────────────────────
+                       Elemento:           Ciclo de filas: for fila in plantillas
+                       Comentario técnico: Repite una fila de la tabla por cada plantilla de la lista.
+                       Función técnica:    Mostrar cada plantilla en sus ocho columnas (siete datos y los botones de acción).
+                       Rol arquitectónico: Generación de filas de la Vista.
+                       Diccionario:
+                         - for fila in plantillas: "por cada plantilla de la lista, llámala fila y repite".
+                         - fila.nombre: dato "nombre" de esa plantilla.
+                         - data-label: texto que el CSS usa como título de la celda cuando la tabla se ve en pantallas pequeñas.
+                         - <tr>: fila de la tabla.
+                         - {% ... %}: encierra una orden de Jinja2.
+                         - CSS: lenguaje que define cómo se ve una página.
+                         - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+                       ─────────────────────────────────────────────────────────── #}
+                    {% for fila in plantillas %}
+                        <tr>
+                            {# ───────────────────────────────────────────────────────────
+                               Elemento:           Columna 1: Portada
+                               Comentario técnico: Muestra la imagen de la plantilla o, si el archivo no existe, el texto "Sin portada".
+                               Función técnica:    Presentar la miniatura sin dejar imágenes rotas.
+                               Rol arquitectónico: Celda de imagen del listado.
+                               Diccionario:
+                                 - img: etiqueta de imagen.
+                                 - src: dirección de la imagen.
+                                 - alt: texto alternativo para lectores de pantalla o si la imagen no carga.
+                                 - portada_existe: dato que el Controlador calculó con os.path.isfile, que pregunta si el archivo existe.
+                                 - width y height: tamaño de la miniatura en píxeles.
+                                 - <td>: celda de dato.
+                                 - <img>: etiqueta de imagen.
+                                 - <span>: etiqueta que marca un trozo de texto dentro de una línea.
+                                 - atributo data-label: título que el CSS muestra junto al dato en pantallas pequeñas.
+                                 - atributo class: clases CSS que dan estilo al elemento.
+                                 - if: decisión: muestra su contenido solo si la condición es verdadera.
+                                 - fila: cada plantilla del ciclo.
+                                 - url_for: calcula la dirección de un archivo o de una acción.
+                                 - filename: nombre y ubicación del archivo dentro de static.
+                                 - portada: nombre del archivo de la imagen.
+                                 - nombre: dato con el nombre.
+                                 - else: lo que se muestra si no se cumplió ninguna condición.
+                                 - endif: cierra la decisión if.
+                                 - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+                                 - {% ... %}: encierra una orden de Jinja2.
+                                 - Controlador: parte del programa que recibe las peticiones y entrega los datos a la pantalla.
+                                 - CSS: lenguaje que define cómo se ve una página.
+                                 - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+                                 - lector de pantalla: programa que lee en voz alta lo que hay en la página.
+                               ─────────────────────────────────────────────────────────── #}
+                            <td data-label="Portada">
+                                {% if fila.portada_existe %}
+                                    <img class="miniatura-portada" width="54" height="72" src="{{ url_for('static', filename='plantillas/' ~ fila.portada) }}" alt="Portada de {{ fila.nombre }}">
+                                {% else %}
+                                    <span class="sin-portada">Sin portada</span>
+                                {% endif %}
+                            </td>
+
+                            {# ───────────────────────────────────────────────────────────
+                               Elemento:           Columna 2: Nombre
+                               Comentario técnico: Escribe el nombre de la plantilla.
+                               Función técnica:    Mostrar el dato sin permitir que se ejecute código escrito dentro de él.
+                               Rol arquitectónico: Celda de texto del listado.
+                               Diccionario:
+                                 - escapar: convertir símbolos como < en texto inofensivo; Jinja2 lo hace para evitar código malicioso.
+                                 - <td>: celda de dato.
+                                 - atributo data-label: título que el CSS muestra junto al dato en pantallas pequeñas.
+                                 - fila: cada plantilla del ciclo.
+                                 - nombre: dato con el nombre.
+                                 - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+                                 - CSS: lenguaje que define cómo se ve una página.
+                                 - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+                               ─────────────────────────────────────────────────────────── #}
+                            <td data-label="Nombre">{{ fila.nombre }}</td>
+
+                            {# ───────────────────────────────────────────────────────────
+                               Elemento:           Columna 3: Versión
+                               Comentario técnico: Escribe la versión de la plantilla.
+                               Función técnica:    Mostrar el número de edición del documento.
+                               Rol arquitectónico: Celda centrada del listado.
+                               Diccionario:
+                                 - versión: número que indica la edición del documento, como 1.0.
+                                 - <td>: celda de dato.
+                                 - atributo data-label: título que el CSS muestra junto al dato en pantallas pequeñas.
+                                 - atributo class: clases CSS que dan estilo al elemento.
+                                 - fila: cada plantilla del ciclo.
+                                 - version: dato con la versión.
+                                 - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+                                 - CSS: lenguaje que define cómo se ve una página.
+                                 - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+                               ─────────────────────────────────────────────────────────── #}
+                            <td data-label="Versión" class="celda-centro">{{ fila.version }}</td>
+
+                            {# ───────────────────────────────────────────────────────────
+                               Elemento:           Columna 4: Categoría
+                               Comentario técnico: Escribe el tema de la plantilla.
+                               Función técnica:    Mostrar a qué grupo pertenece.
+                               Rol arquitectónico: Celda de texto del listado.
+                               Diccionario:
+                                 - categoría: grupo temático, como Salud o Laboral.
+                                 - <td>: celda de dato.
+                                 - atributo data-label: título que el CSS muestra junto al dato en pantallas pequeñas.
+                                 - fila: cada plantilla del ciclo.
+                                 - categoria: tipo de aviso o nombre de un filtro, según el lugar.
+                                 - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+                                 - CSS: lenguaje que define cómo se ve una página.
+                                 - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+                               ─────────────────────────────────────────────────────────── #}
+                            <td data-label="Categoría">{{ fila.categoria }}</td>
+
+                            {# ───────────────────────────────────────────────────────────
+                               Elemento:           Columna 5: Precio
+                               Comentario técnico: Escribe el precio ya preparado para leerlo.
+                               Función técnica:    Mostrar un valor como "$ 5.000", formado por el Controlador.
+                               Rol arquitectónico: Celda de dinero del listado.
+                               Diccionario:
+                                 - precio_texto: precio ya convertido en texto con símbolo $ y separador de miles.
+                                 - <td>: celda de dato.
+                                 - atributo data-label: título que el CSS muestra junto al dato en pantallas pequeñas.
+                                 - atributo class: clases CSS que dan estilo al elemento.
+                                 - fila: cada plantilla del ciclo.
+                                 - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+                                 - Controlador: parte del programa que recibe las peticiones y entrega los datos a la pantalla.
+                                 - CSS: lenguaje que define cómo se ve una página.
+                                 - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+                               ─────────────────────────────────────────────────────────── #}
+                            <td data-label="Precio" class="celda-precio">{{ fila.precio_texto }}</td>
+
+                            {# ───────────────────────────────────────────────────────────
+                               Elemento:           Columna 6: Estado
+                               Comentario técnico: Muestra ACTIVO o INACTIVO con un color distinto para cada uno.
+                               Función técnica:    Distinguir de un vistazo las plantillas activas.
+                               Rol arquitectónico: Indicador visual del listado.
+                               Diccionario:
+                                 - indicador-activo e indicador-inactivo: clases CSS con colores diferentes.
+                                 - span: etiqueta que marca un trozo de texto dentro de una línea.
+                                 - <td>: celda de dato.
+                                 - <span>: etiqueta que marca un trozo de texto dentro de una línea.
+                                 - atributo data-label: título que el CSS muestra junto al dato en pantallas pequeñas.
+                                 - atributo class: clases CSS que dan estilo al elemento.
+                                 - if: decisión: muestra su contenido solo si la condición es verdadera.
+                                 - fila: cada plantilla del ciclo.
+                                 - estado: dato con el estado.
+                                 - else: lo que se muestra si no se cumplió ninguna condición.
+                                 - endif: cierra la decisión if.
+                                 - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+                                 - {% ... %}: encierra una orden de Jinja2.
+                                 - CSS: lenguaje que define cómo se ve una página.
+                                 - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+                               ─────────────────────────────────────────────────────────── #}
+                            <td data-label="Estado">
+                                {% if fila.estado == 'ACTIVO' %}
+                                    <span class="indicador-estado indicador-activo">{{ fila.estado }}</span>
+                                {% else %}
+                                    <span class="indicador-estado indicador-inactivo">{{ fila.estado }}</span>
+                                {% endif %}
+                            </td>
+
+                            {# ───────────────────────────────────────────────────────────
+                               Elemento:           Columna 7: Fecha de registro
+                               Comentario técnico: Escribe la fecha en que se registró la plantilla.
+                               Función técnica:    Mostrar la fecha como DD/MM/AAAA, formada por el Controlador.
+                               Rol arquitectónico: Celda centrada del listado.
+                               Diccionario:
+                                 - fecha_texto: fecha ya convertida en texto con día, mes y año.
+                                 - <td>: celda de dato.
+                                 - atributo data-label: título que el CSS muestra junto al dato en pantallas pequeñas.
+                                 - atributo class: clases CSS que dan estilo al elemento.
+                                 - fila: cada plantilla del ciclo.
+                                 - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+                                 - Controlador: parte del programa que recibe las peticiones y entrega los datos a la pantalla.
+                                 - CSS: lenguaje que define cómo se ve una página.
+                                 - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+                               ─────────────────────────────────────────────────────────── #}
+                            <td data-label="Fecha de registro" class="celda-centro">{{ fila.fecha_texto }}</td>
+
+                            {# ───────────────────────────────────────────────────────────
+                               Elemento:           Columna 8: Acciones
+                               Comentario técnico: Ofrece los botones Editar, Activar o Inactivar, y Eliminar deshabilitado.
+                               Función técnica:    Permitir actuar sobre una plantilla; Eliminar se activará en el incremento de compras (RN57).
+                               Rol arquitectónico: Controles de administración del listado.
+                               Diccionario:
+                                 - Editar: enlace que pide, con el método GET, la acción abrir_edicion del Controlador con el id de la plantilla.
+                                 - Activar / Inactivar: formulario con método POST; el texto del botón depende del estado actual.
+                                 - url_for('catalogo.abrir_edicion', id_texto=fila.id): calcula la dirección /gestionar-catalogo/editar/<id>.
+                                 - method="post": los datos se envían dentro de la petición y no en la dirección; se usa para acciones que cambian datos.
+                                 - aria-disabled="true": avisa a los lectores de pantalla que el botón está deshabilitado.
+                                 - title: texto que aparece al dejar el cursor sobre el botón.
+                                 - <td>: celda de dato.
+                                 - <div>: etiqueta que agrupa elementos en una caja.
+                                 - <a>: etiqueta de enlace.
+                                 - <form>: etiqueta de formulario, un conjunto de campos que se envían juntos.
+                                 - <button>: etiqueta de botón.
+                                 - atributo data-label: título que el CSS muestra junto al dato en pantallas pequeñas.
+                                 - atributo class: clases CSS que dan estilo al elemento.
+                                 - atributo href: dirección a la que lleva o que se enlaza.
+                                 - atributo action: dirección a la que se envía el formulario.
+                                 - atributo type: clase de campo o de botón.
+                                 - url_for: calcula la dirección de un archivo o de una acción.
+                                 - if: decisión: muestra su contenido solo si la condición es verdadera.
+                                 - estado: dato con el estado.
+                                 - else: lo que se muestra si no se cumplió ninguna condición.
+                                 - endif: cierra la decisión if.
+                                 - endfor: cierra el ciclo for.
+                                 - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+                                 - {% ... %}: encierra una orden de Jinja2.
+                                 - RN57: regla de negocio (norma que el sistema debe cumplir) número 57. Solo podrán eliminarse las plantillas que no hayan sido vendidas. Una plantilla vendida solo podrá cambiar de estado. Esta regla se aplicará en el incremento de compras. En este incremento ninguna plantilla se elimina.
+                                 - Controlador: parte del programa que recibe las peticiones y entrega los datos a la pantalla.
+                                 - CSS: lenguaje que define cómo se ve una página.
+                                 - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+                                 - lector de pantalla: programa que lee en voz alta lo que hay en la página.
+                               ─────────────────────────────────────────────────────────── #}
+                            <td data-label="Acciones" class="celda-acciones">
+                                <div class="grupo-acciones">
+                                    <a href="{{ url_for('catalogo.abrir_edicion', id_texto=fila.id) }}" class="boton-fila">Editar</a>
+                                    <form method="post" action="{{ url_for('catalogo.cambiar_estado', id_texto=fila.id) }}" class="formulario-en-linea">
+                                        <button type="submit" class="boton-fila">{% if fila.estado == 'ACTIVO' %}Inactivar{% else %}Activar{% endif %}</button>
+                                    </form>
+                                    <button type="button" class="boton-fila boton-deshabilitado" aria-disabled="true" title="Disponible en el incremento de compras">Eliminar</button>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           Ventana emergente (dialog) de registro y edición
+       Comentario técnico: Ventana modal nativa del navegador que contiene el formulario para crear o editar una plantilla.
+       Función técnica:    Mostrar el formulario encima de la página; se abre sola cuando el Controlador envía el dato popup.
+       Rol arquitectónico: Contenedor del formulario del CU-04 en la Vista.
+       Diccionario:
+         - <dialog>: etiqueta HTML5 de una ventana emergente.
+         - ventana modal: ventana que bloquea lo que hay detrás hasta cerrarse.
+         - aria-labelledby: une la ventana con el título que la describe, para lectores de pantalla.
+         - data-abrir-al-cargar="si": marca que catalogo_ventana.js lee para abrir la ventana apenas carga la página.
+         - {% if popup %}: el atributo solo se escribe si el Controlador envió popup ('nueva' o 'editar').
+         - popup: variable del Controlador; vale 'nueva', 'editar' o nada.
+         - atributo id: nombre único del elemento en la página.
+         - atributo class: clases CSS que dan estilo al elemento.
+         - endif: cierra la decisión if.
+         - {% ... %}: encierra una orden de Jinja2.
+         - Controlador: parte del programa que recibe las peticiones y entrega los datos a la pantalla.
+         - navegador: programa para ver páginas web, como Chrome o Edge.
+         - CSS: lenguaje que define cómo se ve una página.
+         - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+         - lector de pantalla: programa que lee en voz alta lo que hay en la página.
+         - CU-04: caso de uso número 4, Gestionar catálogo.
+       ─────────────────────────────────────────────────────────── #}
+    <dialog id="ventana-plantilla" class="ventana-plantilla" aria-labelledby="titulo-ventana"{% if popup %} data-abrir-al-cargar="si"{% endif %}>
+
+        {# ───────────────────────────────────────────────────────────
+           Elemento:           Encabezado de la ventana
+           Comentario técnico: Muestra el título ("Editar plantilla" o "Nueva plantilla") y un enlace "X" para cerrar.
+           Función técnica:    Indicar si se está creando o editando, y permitir volver al listado.
+           Rol arquitectónico: Cabecera de la ventana emergente.
+           Diccionario:
+             - <h2>: título de segundo nivel.
+             - {% if popup == 'editar' %}...{% else %}...{% endif %}: escribe un texto u otro según el modo.
+             - <a href="...">: enlace; aquí lleva al listado sin parámetros.
+             - aria-label: texto que leen los lectores de pantalla en lugar de la "X".
+             - cerrar-ventana: clase CSS que le da apariencia de cruz.
+             - <div>: etiqueta que agrupa elementos en una caja.
+             - atributo class: clases CSS que dan estilo al elemento.
+             - atributo id: nombre único del elemento en la página.
+             - if: decisión: muestra su contenido solo si la condición es verdadera.
+             - popup: indica qué ventana abrir: nueva, editar o ninguna.
+             - url_for: calcula la dirección de un archivo o de una acción.
+             - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+             - {% ... %}: encierra una orden de Jinja2.
+             - CSS: lenguaje que define cómo se ve una página.
+             - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+             - lector de pantalla: programa que lee en voz alta lo que hay en la página.
+           ─────────────────────────────────────────────────────────── #}
+        <div class="encabezado-ventana">
+            <h2 id="titulo-ventana" class="titulo-ventana">{% if popup == 'editar' %}Editar plantilla{% else %}Nueva plantilla{% endif %}</h2>
+            <a id="enlace-cerrar-ventana" class="cerrar-ventana" aria-label="Cerrar la ventana y volver al listado" href="{{ url_for('catalogo.listado') }}">X</a>
+        </div>
+
+        {# ───────────────────────────────────────────────────────────
+           Elemento:           Error general del servidor
+           Comentario técnico: Caja que muestra el error técnico que no pertenece a un campo en particular.
+           Función técnica:    Mostrar, por ejemplo, "No fue posible guardar la plantilla".
+           Rol arquitectónico: Aviso de falla general dentro de la ventana.
+           Diccionario:
+             - errores.get('servidor', ''): busca la clave 'servidor' en el diccionario de errores; si no está, entrega texto vacío.
+             - diccionario: colección de pares "clave: valor".
+             - :empty (en el CSS): regla que oculta la caja cuando no tiene texto.
+             - error-servidor: id y clase de la caja; el JavaScript también la usa para limpiarla.
+             - <div>: etiqueta que agrupa elementos en una caja.
+             - atributo id: nombre único del elemento en la página.
+             - atributo class: clases CSS que dan estilo al elemento.
+             - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+             - JavaScript: lenguaje que hace que la página reaccione en el navegador.
+             - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+           ─────────────────────────────────────────────────────────── #}
+        <div id="error-servidor" class="mensaje-excepcion error-servidor">{{ errores.get('servidor', '') }}</div>
+
+        {# ───────────────────────────────────────────────────────────
+           Elemento:           Formulario de registro y edición
+           Comentario técnico: Formulario que envía los datos y los archivos; su dirección cambia según se cree o se edite.
+           Función técnica:    Enviar al Controlador los datos a la acción registrar (plantilla nueva) o guardar_edicion (plantilla existente).
+           Rol arquitectónico: Entrada de datos del CU-04 en la Vista.
+           Diccionario:
+             - method="post": los datos viajan dentro de la petición.
+             - enctype="multipart/form-data": forma de envío necesaria para poder enviar archivos.
+             - novalidate: apaga las validaciones automáticas del navegador; la revisión la hace catalogo_validaciones.js.
+             - data-modo: dato de apoyo que le dice al JavaScript si el modo es "editar" o "nueva".
+             - action: dirección a donde se envía el formulario; se elige con if según popup.
+             - edicion.id: id de la plantilla que se edita.
+             - <form>: etiqueta de formulario, un conjunto de campos que se envían juntos.
+             - if: decisión: muestra su contenido solo si la condición es verdadera.
+             - popup: indica qué ventana abrir: nueva, editar o ninguna.
+             - else: lo que se muestra si no se cumplió ninguna condición.
+             - endif: cierra la decisión if.
+             - url_for: calcula la dirección de un archivo o de una acción.
+             - id_texto: nombre del dato con el que se envía el id en la dirección.
+             - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+             - {% ... %}: encierra una orden de Jinja2.
+             - Controlador: parte del programa que recibe las peticiones y entrega los datos a la pantalla.
+             - navegador: programa para ver páginas web, como Chrome o Edge.
+             - JavaScript: lenguaje que hace que la página reaccione en el navegador.
+             - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+             - CU-04: caso de uso número 4, Gestionar catálogo.
+           ─────────────────────────────────────────────────────────── #}
+        <form id="formulario-plantilla" method="post" enctype="multipart/form-data" novalidate data-modo="{% if popup == 'editar' %}editar{% else %}nueva{% endif %}" action="{% if popup == 'editar' %}{{ url_for('catalogo.guardar_edicion', id_texto=edicion.id) }}{% else %}{{ url_for('catalogo.registrar') }}{% endif %}">
+
+            {# ───────────────────────────────────────────────────────────
+               Elemento:           Campo 1: Nombre
+               Comentario técnico: Caja de texto de hasta 100 caracteres, con el valor anterior si el formulario fue rechazado.
+               Función técnica:    Capturar el nombre comercial de la plantilla y mostrar debajo su mensaje de error.
+               Rol arquitectónico: Campo de entrada del formulario.
+               Diccionario:
+                 - maxlength="100": el navegador no deja escribir más de 100 caracteres.
+                 - placeholder: texto gris de ejemplo que desaparece al escribir.
+                 - value="{{ datos.get('nombre', '') }}": vuelve a escribir lo que el usuario había puesto, o nada si no hay.
+                 - input-error: clase CSS que marca el campo en rojo; solo se agrega si ese campo tiene error.
+                 - aria-describedby: une el campo con el párrafo del error, para lectores de pantalla.
+                 - <p id="error-nombre">: párrafo donde se muestra el error de este campo; el CSS lo oculta si está vacío.
+                 - datos: diccionario con lo que el usuario escribió. errores: diccionario con el error de cada campo.
+                 - <div>: etiqueta que agrupa elementos en una caja.
+                 - <label>: texto que describe un campo.
+                 - <input>: campo de entrada.
+                 - atributo class: clases CSS que dan estilo al elemento.
+                 - atributo for: id del campo que describe la etiqueta label.
+                 - atributo type: clase de campo o de botón.
+                 - atributo name: nombre con el que el Controlador recibe el dato.
+                 - if: decisión: muestra su contenido solo si la condición es verdadera.
+                 - endif: cierra la decisión if.
+                 - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+                 - {% ... %}: encierra una orden de Jinja2.
+                 - Controlador: parte del programa que recibe las peticiones y entrega los datos a la pantalla.
+                 - navegador: programa para ver páginas web, como Chrome o Edge.
+                 - CSS: lenguaje que define cómo se ve una página.
+                 - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+                 - lector de pantalla: programa que lee en voz alta lo que hay en la página.
+               ─────────────────────────────────────────────────────────── #}
+            <div class="grupo-campo">
+                <label class="etiqueta-campo" for="campo-nombre">Nombre *</label>
+                <input type="text" id="campo-nombre" name="nombre" class="input-campo{% if errores.get('nombre') %} input-error{% endif %}" maxlength="100" placeholder="Ej: Tutela por derecho a la salud" value="{{ datos.get('nombre', '') }}" aria-describedby="error-nombre">
+                <p id="error-nombre" class="error-campo error-campo-visible">{{ errores.get('nombre', '') }}</p>
+            </div>
+
+            {# ───────────────────────────────────────────────────────────
+               Elemento:           Campo 2: Versión
+               Comentario técnico: Caja de texto de hasta 5 caracteres, con el ejemplo "1.0".
+               Función técnica:    Capturar la versión; su formato número.número lo revisan el Modelo y el JavaScript.
+               Rol arquitectónico: Campo de entrada del formulario.
+               Diccionario:
+                 - formato número.número: uno o dos dígitos, un punto y uno o dos dígitos.
+                 - <div>: etiqueta que agrupa elementos en una caja.
+                 - <label>: texto que describe un campo.
+                 - <input>: campo de entrada.
+                 - <p>: etiqueta de párrafo.
+                 - atributo class: clases CSS que dan estilo al elemento.
+                 - atributo for: id del campo que describe la etiqueta label.
+                 - atributo type: clase de campo o de botón.
+                 - atributo id: nombre único del elemento en la página.
+                 - atributo name: nombre con el que el Controlador recibe el dato.
+                 - atributo maxlength: máximo de caracteres que se pueden escribir.
+                 - atributo placeholder: ejemplo en gris dentro del campo vacío.
+                 - atributo value: valor que tiene el campo o la opción.
+                 - atributo aria-describedby: une el campo con el texto que explica su error.
+                 - if: decisión: muestra su contenido solo si la condición es verdadera.
+                 - errores: diccionario con el mensaje de error de cada campo.
+                 - get: busca una clave en un diccionario y, si no está, entrega el valor indicado.
+                 - endif: cierra la decisión if.
+                 - datos: diccionario con lo que se escribió en el formulario.
+                 - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+                 - {% ... %}: encierra una orden de Jinja2.
+                 - Controlador: parte del programa que recibe las peticiones y entrega los datos a la pantalla.
+                 - Modelo: parte del programa que maneja los datos y las reglas del negocio.
+                 - JavaScript: lenguaje que hace que la página reaccione en el navegador.
+                 - CSS: lenguaje que define cómo se ve una página.
+                 - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+               ─────────────────────────────────────────────────────────── #}
+            <div class="grupo-campo">
+                <label class="etiqueta-campo" for="campo-version">Versión *</label>
+                <input type="text" id="campo-version" name="version" class="input-campo{% if errores.get('version') %} input-error{% endif %}" maxlength="5" placeholder="Ej: 1.0" value="{{ datos.get('version', '') }}" aria-describedby="error-version">
+                <p id="error-version" class="error-campo error-campo-visible">{{ errores.get('version', '') }}</p>
+            </div>
+
+            {# ───────────────────────────────────────────────────────────
+               Elemento:           Campo 3: Categoría
+               Comentario técnico: Lista desplegable con la opción vacía "Seleccione una categoría" y las seis categorías permitidas.
+               Función técnica:    Escoger el tema y dejar marcado el que ya se había escogido.
+               Rol arquitectónico: Campo de selección del formulario.
+               Diccionario:
+                 - lista desplegable: campo en el que se escoge una opción.
+                 - <div>: etiqueta que agrupa elementos en una caja.
+                 - <label>: texto que describe un campo.
+                 - <select>: lista desplegable.
+                 - <option>: una opción de la lista desplegable.
+                 - <p>: etiqueta de párrafo.
+                 - atributo class: clases CSS que dan estilo al elemento.
+                 - atributo for: id del campo que describe la etiqueta label.
+                 - atributo id: nombre único del elemento en la página.
+                 - atributo name: nombre con el que el Controlador recibe el dato.
+                 - atributo aria-describedby: une el campo con el texto que explica su error.
+                 - atributo value: valor que tiene el campo o la opción.
+                 - atributo selected: deja marcada una opción.
+                 - if: decisión: muestra su contenido solo si la condición es verdadera.
+                 - errores: diccionario con el mensaje de error de cada campo.
+                 - get: busca una clave en un diccionario y, si no está, entrega el valor indicado.
+                 - endif: cierra la decisión if.
+                 - cat: cada categoría del ciclo.
+                 - in: indica la lista que se recorre.
+                 - categorias: lista de categorías permitidas.
+                 - datos: diccionario con lo que se escribió en el formulario.
+                 - endfor: cierra el ciclo for.
+                 - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+                 - {% ... %}: encierra una orden de Jinja2.
+                 - Controlador: parte del programa que recibe las peticiones y entrega los datos a la pantalla.
+                 - CSS: lenguaje que define cómo se ve una página.
+                 - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+               ─────────────────────────────────────────────────────────── #}
+            <div class="grupo-campo">
+                <label class="etiqueta-campo" for="campo-categoria">Categoría *</label>
+                <select id="campo-categoria" name="categoria" class="input-campo{% if errores.get('categoria') %} input-error{% endif %}" aria-describedby="error-categoria">
+                    <option value="">Seleccione una categoría</option>
+                    {% for cat in categorias %}
+                        <option value="{{ cat }}" {% if datos.get('categoria', '') == cat %}selected{% endif %}>{{ cat }}</option>
+                    {% endfor %}
+                </select>
+                <p id="error-categoria" class="error-campo error-campo-visible">{{ errores.get('categoria', '') }}</p>
+            </div>
+
+            {# ───────────────────────────────────────────────────────────
+               Elemento:           Campo 4: Estado
+               Comentario técnico: Lista desplegable con la opción vacía "Seleccione un estado" y las opciones ACTIVO e INACTIVO.
+               Función técnica:    Obligar a escoger el estado; no hay ninguno marcado por defecto (RN40).
+               Rol arquitectónico: Campo de selección del formulario.
+               Diccionario:
+                 - por defecto: valor que quedaría escogido sin que nadie lo elija.
+                 - <div>: etiqueta que agrupa elementos en una caja.
+                 - <label>: texto que describe un campo.
+                 - <select>: lista desplegable.
+                 - <option>: una opción de la lista desplegable.
+                 - <p>: etiqueta de párrafo.
+                 - atributo class: clases CSS que dan estilo al elemento.
+                 - atributo for: id del campo que describe la etiqueta label.
+                 - atributo id: nombre único del elemento en la página.
+                 - atributo name: nombre con el que el Controlador recibe el dato.
+                 - atributo aria-describedby: une el campo con el texto que explica su error.
+                 - atributo value: valor que tiene el campo o la opción.
+                 - atributo selected: deja marcada una opción.
+                 - if: decisión: muestra su contenido solo si la condición es verdadera.
+                 - errores: diccionario con el mensaje de error de cada campo.
+                 - get: busca una clave en un diccionario y, si no está, entrega el valor indicado.
+                 - endif: cierra la decisión if.
+                 - est: cada estado del ciclo.
+                 - in: indica la lista que se recorre.
+                 - estados: lista de estados permitidos.
+                 - datos: diccionario con lo que se escribió en el formulario.
+                 - endfor: cierra el ciclo for.
+                 - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+                 - {% ... %}: encierra una orden de Jinja2.
+                 - RN40: regla de negocio (norma que el sistema debe cumplir) número 40. El Estado debe ser exactamente ACTIVO o INACTIVO. El Sistema nunca asigna un estado por su cuenta.
+                 - Controlador: parte del programa que recibe las peticiones y entrega los datos a la pantalla.
+                 - CSS: lenguaje que define cómo se ve una página.
+                 - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+               ─────────────────────────────────────────────────────────── #}
+            <div class="grupo-campo">
+                <label class="etiqueta-campo" for="campo-estado">Estado *</label>
+                <select id="campo-estado" name="estado" class="input-campo{% if errores.get('estado') %} input-error{% endif %}" aria-describedby="error-estado">
+                    <option value="">Seleccione un estado</option>
+                    {% for est in estados %}
+                        <option value="{{ est }}" {% if datos.get('estado', '') == est %}selected{% endif %}>{{ est }}</option>
+                    {% endfor %}
+                </select>
+                <p id="error-estado" class="error-campo error-campo-visible">{{ errores.get('estado', '') }}</p>
+            </div>
+
+            {# ───────────────────────────────────────────────────────────
+               Elemento:           Campo 5: Precio
+               Comentario técnico: Caja de texto pensada para escribir números.
+               Función técnica:    Capturar el precio; el Modelo revisa que tenga solo dígitos, sea mayor que 0 y no pase de 1.000.000.
+               Rol arquitectónico: Campo de entrada del formulario.
+               Diccionario:
+                 - inputmode="numeric": pide al celular mostrar el teclado de números.
+                 - <div>: etiqueta que agrupa elementos en una caja.
+                 - <label>: texto que describe un campo.
+                 - <input>: campo de entrada.
+                 - <p>: etiqueta de párrafo.
+                 - atributo class: clases CSS que dan estilo al elemento.
+                 - atributo for: id del campo que describe la etiqueta label.
+                 - atributo type: clase de campo o de botón.
+                 - atributo id: nombre único del elemento en la página.
+                 - atributo name: nombre con el que el Controlador recibe el dato.
+                 - atributo placeholder: ejemplo en gris dentro del campo vacío.
+                 - atributo value: valor que tiene el campo o la opción.
+                 - atributo aria-describedby: une el campo con el texto que explica su error.
+                 - if: decisión: muestra su contenido solo si la condición es verdadera.
+                 - errores: diccionario con el mensaje de error de cada campo.
+                 - get: busca una clave en un diccionario y, si no está, entrega el valor indicado.
+                 - endif: cierra la decisión if.
+                 - datos: diccionario con lo que se escribió en el formulario.
+                 - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+                 - {% ... %}: encierra una orden de Jinja2.
+                 - Controlador: parte del programa que recibe las peticiones y entrega los datos a la pantalla.
+                 - Modelo: parte del programa que maneja los datos y las reglas del negocio.
+                 - CSS: lenguaje que define cómo se ve una página.
+                 - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+               ─────────────────────────────────────────────────────────── #}
+            <div class="grupo-campo">
+                <label class="etiqueta-campo" for="campo-precio">Precio *</label>
+                <input type="text" inputmode="numeric" id="campo-precio" name="precio" class="input-campo{% if errores.get('precio') %} input-error{% endif %}" placeholder="Ej: 25000" value="{{ datos.get('precio', '') }}" aria-describedby="error-precio">
+                <p id="error-precio" class="error-campo error-campo-visible">{{ errores.get('precio', '') }}</p>
+            </div>
+
+            {# ───────────────────────────────────────────────────────────
+               Elemento:           Campo 6: Descripción
+               Comentario técnico: Área de texto de 5 líneas y hasta 500 caracteres.
+               Función técnica:    Capturar la descripción; el Modelo exige entre 20 y 500 caracteres.
+               Rol arquitectónico: Campo de entrada del formulario.
+               Diccionario:
+                 - textarea: campo de varias líneas; su contenido se escribe entre las etiquetas y no en value.
+                 - <div>: etiqueta que agrupa elementos en una caja.
+                 - <label>: texto que describe un campo.
+                 - <textarea>: campo de texto de varias líneas.
+                 - <p>: etiqueta de párrafo.
+                 - atributo class: clases CSS que dan estilo al elemento.
+                 - atributo for: id del campo que describe la etiqueta label.
+                 - atributo id: nombre único del elemento en la página.
+                 - atributo name: nombre con el que el Controlador recibe el dato.
+                 - atributo maxlength: máximo de caracteres que se pueden escribir.
+                 - atributo rows: cantidad de líneas visibles.
+                 - atributo placeholder: ejemplo en gris dentro del campo vacío.
+                 - atributo aria-describedby: une el campo con el texto que explica su error.
+                 - if: decisión: muestra su contenido solo si la condición es verdadera.
+                 - errores: diccionario con el mensaje de error de cada campo.
+                 - get: busca una clave en un diccionario y, si no está, entrega el valor indicado.
+                 - endif: cierra la decisión if.
+                 - datos: diccionario con lo que se escribió en el formulario.
+                 - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+                 - {% ... %}: encierra una orden de Jinja2.
+                 - Controlador: parte del programa que recibe las peticiones y entrega los datos a la pantalla.
+                 - Modelo: parte del programa que maneja los datos y las reglas del negocio.
+                 - CSS: lenguaje que define cómo se ve una página.
+                 - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+               ─────────────────────────────────────────────────────────── #}
+            <div class="grupo-campo">
+                <label class="etiqueta-campo" for="campo-descripcion">Descripción *</label>
+                <textarea id="campo-descripcion" name="descripcion" class="input-campo{% if errores.get('descripcion') %} input-error{% endif %}" maxlength="500" rows="5" placeholder="Ej: Plantilla para solicitar la protección del derecho a la salud ante la EPS" aria-describedby="error-descripcion">{{ datos.get('descripcion', '') }}</textarea>
+                <p id="error-descripcion" class="error-campo error-campo-visible">{{ errores.get('descripcion', '') }}</p>
+            </div>
+
+            {# ───────────────────────────────────────────────────────────
+               Elemento:           Campo 7: Archivo Word
+               Comentario técnico: Selector de archivo para el .docx; al editar es opcional y se muestra que ya hay uno cargado.
+               Función técnica:    Subir el documento editable de la plantilla (máximo 5 MB).
+               Rol arquitectónico: Campo de archivo del formulario.
+               Diccionario:
+                 - <input type="file">: botón para escoger un archivo del computador.
+                 - accept=".docx": el selector solo ofrece archivos .docx (ayuda, no es seguridad; el Modelo vuelve a revisar).
+                 - * en la etiqueta: marca "obligatorio"; al editar no se pone porque se puede conservar el archivo actual.
+                 - ayuda-archivo: clase CSS de los textos de ayuda.
+                 - aviso-archivo-word: párrafo con el aviso "Vuelva a seleccionar el archivo" cuando el formulario fue rechazado; el navegador no conserva los archivos.
+                 - aviso_archivo or '': usa el aviso; si no hay, texto vacío.
+                 - or: palabra que significa "o".
+                 - <div>: etiqueta que agrupa elementos en una caja.
+                 - <label>: texto que describe un campo.
+                 - <p>: etiqueta de párrafo.
+                 - atributo class: clases CSS que dan estilo al elemento.
+                 - atributo for: id del campo que describe la etiqueta label.
+                 - atributo id: nombre único del elemento en la página.
+                 - atributo name: nombre con el que el Controlador recibe el dato.
+                 - atributo aria-describedby: une el campo con el texto que explica su error.
+                 - if: decisión: muestra su contenido solo si la condición es verdadera.
+                 - popup: indica qué ventana abrir: nueva, editar o ninguna.
+                 - endif: cierra la decisión if.
+                 - errores: diccionario con el mensaje de error de cada campo.
+                 - get: busca una clave en un diccionario y, si no está, entrega el valor indicado.
+                 - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+                 - {% ... %}: encierra una orden de Jinja2.
+                 - Controlador: parte del programa que recibe las peticiones y entrega los datos a la pantalla.
+                 - Modelo: parte del programa que maneja los datos y las reglas del negocio.
+                 - navegador: programa para ver páginas web, como Chrome o Edge.
+                 - CSS: lenguaje que define cómo se ve una página.
+                 - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+               ─────────────────────────────────────────────────────────── #}
+            <div class="grupo-campo">
+                <label class="etiqueta-campo" for="campo-archivo-word">Archivo Word{% if popup != 'editar' %} *{% endif %}</label>
+                {% if popup == 'editar' %}
+                    <p class="archivo-actual">Archivo Word actual: cargado</p>
+                {% endif %}
+                <input type="file" id="campo-archivo-word" name="archivo_word" class="input-campo{% if errores.get('archivo_word') %} input-error{% endif %}" accept=".docx" aria-describedby="error-archivo-word">
+                <p class="ayuda-archivo">Formato permitido: .docx. Tamaño máximo: 5 MB</p>
+                {% if popup == 'editar' %}
+                    <p class="ayuda-archivo">Si no selecciona un archivo, se conserva el actual</p>
+                {% endif %}
+                <p id="aviso-archivo-word" class="aviso-archivo">{{ aviso_archivo or '' }}</p>
+                <p id="error-archivo-word" class="error-campo error-campo-visible">{{ errores.get('archivo_word', '') }}</p>
+            </div>
+
+            {# ───────────────────────────────────────────────────────────
+               Elemento:           Campo 8: Portada
+               Comentario técnico: Selector de archivo para la imagen; al editar es opcional y se muestra la portada actual en miniatura.
+               Función técnica:    Subir la imagen de portada (JPG o PNG, máximo 2 MB, proporción recomendada 3:4).
+               Rol arquitectónico: Campo de archivo del formulario.
+               Diccionario:
+                 - accept=".jpg,.jpeg,.png": el selector solo ofrece esos tipos de imagen.
+                 - for fila in plantillas con if: busca en la lista la plantilla que se edita (el id coincide) y, si su portada existe, muestra la miniatura.
+                 - fila.id|string: convierte el id a texto con el filtro "string" para poder compararlo con edicion.id.
+                 - filtro: en Jinja2, forma de transformar un dato con la barra vertical |.
+                 - proporción 3:4: la imagen debe ser un poco más alta que ancha.
+                 - Observación: la miniatura solo aparece si la plantilla está en la lista que se está mostrando.
+                 - <div>: etiqueta que agrupa elementos en una caja.
+                 - <label>: texto que describe un campo.
+                 - <span>: etiqueta que marca un trozo de texto dentro de una línea.
+                 - <img>: etiqueta de imagen.
+                 - <input>: campo de entrada.
+                 - <p>: etiqueta de párrafo.
+                 - atributo class: clases CSS que dan estilo al elemento.
+                 - atributo width: ancho en píxeles.
+                 - atributo height: alto en píxeles.
+                 - atributo src: dirección del archivo que se carga.
+                 - atributo alt: texto alternativo de una imagen.
+                 - atributo type: clase de campo o de botón.
+                 - atributo name: nombre con el que el Controlador recibe el dato.
+                 - atributo aria-describedby: une el campo con el texto que explica su error.
+                 - popup: indica qué ventana abrir: nueva, editar o ninguna.
+                 - endif: cierra la decisión if.
+                 - edicion: datos de la plantilla que se edita.
+                 - and: exige que se cumplan las dos condiciones.
+                 - portada_existe: verdadero si el archivo de la imagen existe.
+                 - url_for: calcula la dirección de un archivo o de una acción.
+                 - filename: nombre y ubicación del archivo dentro de static.
+                 - portada: nombre del archivo de la imagen.
+                 - endfor: cierra el ciclo for.
+                 - errores: diccionario con el mensaje de error de cada campo.
+                 - get: busca una clave en un diccionario y, si no está, entrega el valor indicado.
+                 - aviso_archivo: aviso para volver a seleccionar los archivos.
+                 - or: entrega el primer valor que no esté vacío.
+                 - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+                 - {% ... %}: encierra una orden de Jinja2.
+                 - Controlador: parte del programa que recibe las peticiones y entrega los datos a la pantalla.
+                 - CSS: lenguaje que define cómo se ve una página.
+                 - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+               ─────────────────────────────────────────────────────────── #}
+            <div class="grupo-campo">
+                <label class="etiqueta-campo" for="campo-portada">Portada{% if popup != 'editar' %} *{% endif %}</label>
+                {% if popup == 'editar' %}
+                    <div class="archivo-actual">
+                        <span>Portada actual: cargada</span>
+                        {% for fila in plantillas %}
+                            {% if fila.id|string == edicion.id|string and fila.portada_existe %}
+                                <img class="miniatura-portada" width="54" height="72" src="{{ url_for('static', filename='plantillas/' ~ fila.portada) }}" alt="Portada actual">
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                <input type="file" id="campo-portada" name="portada" class="input-campo{% if errores.get('portada') %} input-error{% endif %}" accept=".jpg,.jpeg,.png" aria-describedby="error-portada">
+                <p class="ayuda-archivo">Formatos permitidos: JPG o PNG. Proporción recomendada: 3:4. Tamaño máximo: 2 MB</p>
+                {% if popup == 'editar' %}
+                    <p class="ayuda-archivo">Si no selecciona un archivo, se conserva el actual</p>
+                {% endif %}
+                <p id="aviso-portada" class="aviso-archivo">{{ aviso_archivo or '' }}</p>
+                <p id="error-portada" class="error-campo error-campo-visible">{{ errores.get('portada', '') }}</p>
+            </div>
+
+            {# ───────────────────────────────────────────────────────────
+               Elemento:           Botones de la ventana
+               Comentario técnico: Muestra "Cancelar" y "Guardar".
+               Función técnica:    Volver al listado sin guardar o enviar el formulario.
+               Rol arquitectónico: Pie del formulario.
+               Diccionario:
+                 - Cancelar: enlace que lleva al listado.
+                 - type="submit": tipo de botón que envía el formulario.
+                 - <div>: etiqueta que agrupa elementos en una caja.
+                 - <a>: etiqueta de enlace.
+                 - <button>: etiqueta de botón.
+                 - atributo class: clases CSS que dan estilo al elemento.
+                 - atributo id: nombre único del elemento en la página.
+                 - atributo href: dirección a la que lleva o que se enlaza.
+                 - url_for: calcula la dirección de un archivo o de una acción.
+                 - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+                 - CSS: lenguaje que define cómo se ve una página.
+                 - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+               ─────────────────────────────────────────────────────────── #}
+            <div class="acciones-ventana">
+                <a id="enlace-cancelar" class="boton-secundario" href="{{ url_for('catalogo.listado') }}">Cancelar</a>
+                <button type="submit" class="boton-primario">Guardar</button>
+            </div>
+
+        </form>
+
+    </dialog>
+
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           Script catalogo_ventana.js
+       Comentario técnico: Enlaza el archivo JavaScript que controla la ventana emergente.
+       Función técnica:    Abrir la ventana con el botón "Nueva plantilla", abrirla sola cuando hay popup, limpiar el formulario y manejar el cierre.
+       Rol arquitectónico: Comportamiento de la ventana en el navegador (lado del cliente).
+       Diccionario:
+         - <script src="...">: etiqueta que carga un archivo de JavaScript.
+         - lado del cliente: lo que se ejecuta en el navegador del usuario, no en el servidor.
+         - Observación: va al final del contenido para que los elementos de la página ya existan cuando el script corra.
+         - url_for: calcula la dirección de un archivo o de una acción.
+         - filename: nombre y ubicación del archivo dentro de static.
+         - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+         - navegador: programa para ver páginas web, como Chrome o Edge.
+         - servidor: computador donde corre el sistema.
+         - JavaScript: lenguaje que hace que la página reaccione en el navegador.
+         - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+       ─────────────────────────────────────────────────────────── #}
+    <script src="{{ url_for('static', filename='js/catalogo_ventana.js') }}"></script>
+
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           Script catalogo_validaciones.js
+       Comentario técnico: Enlaza el archivo JavaScript que revisa el formulario antes de enviarlo.
+       Función técnica:    Comprobar campos obligatorios, formatos y tamaños de archivos en el navegador, para avisar rápido al usuario.
+       Rol arquitectónico: Validación en la interfaz (lado del cliente), que no reemplaza la validación del Modelo.
+       Diccionario:
+         - validación del lado del cliente: revisión hecha en el navegador antes de enviar los datos.
+         - Importante: el servidor vuelve a validar todo con el Modelo Plantilla, porque la revisión del navegador se puede saltar.
+         - <script>: etiqueta que carga código JavaScript.
+         - atributo src: dirección del archivo que se carga.
+         - url_for: calcula la dirección de un archivo o de una acción.
+         - filename: nombre y ubicación del archivo dentro de static.
+         - endblock: cierra el espacio abierto con block.
+         - {{ ... }}: Jinja2 reemplaza esto por el resultado de la expresión.
+         - {% ... %}: encierra una orden de Jinja2.
+         - Modelo: parte del programa que maneja los datos y las reglas del negocio.
+         - navegador: programa para ver páginas web, como Chrome o Edge.
+         - servidor: computador donde corre el sistema.
+         - JavaScript: lenguaje que hace que la página reaccione en el navegador.
+         - Jinja2: herramienta que pone datos y decisiones dentro de un molde HTML.
+       ─────────────────────────────────────────────────────────── #}
+    <script src="{{ url_for('static', filename='js/catalogo_validaciones.js') }}"></script>
+
+</section>
+{% endblock %}

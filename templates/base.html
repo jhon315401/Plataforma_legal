@@ -1,426 +1,496 @@
-<!-- Declara el documento como HTML5 para que el navegador use el modo estándar-->
+<!-- Declara el documento como HTML5 para que el navegador use el modo estándar -->
 <!DOCTYPE html>
-<!--
-    ================================================
+<!-- 
+    ============================================================
     ARCHIVO: base.html
     PROYECTO: Legalis
-    TIPO:Plantilla base (Layout Maestro)
-    
-    FUNCION:
+    TIPO: Plantilla base (Layout Maestro)
+
+    FUNCIÓN:
     Este archivo define la estructura general del sitio web:
     - Encabezado
     - Menú
-    - Contenido dinamico
-    - Pie de pagina
-    
-    Usa jinja2 junto con flask para que otras paginas
-    hereden esta estructura sin repetir codigo
-    
-    En términos simples: es el "esquleto del sistema"
-    ================================================
+    - Contenido dinámico
+    - Pie de página
+
+    Usa Jinja2 junto con Flask para que otras páginas
+    hereden esta estructura sin repetir código.
+
+    En términos simples: es el "esqueleto" del sistema.
+    ============================================================
 -->
-<!--Etiqueta raiz del documento HTML. Defien el idioma principal del contenido (español).-->
+<!-- Etiqueta raíz del documento HTML. Define el idioma principal del contenido (español). -->
 <html lang="es">
 
-    <!-- Cabecera del documento: contiene metadatos , titulo, estilos y configuracion general de la pagina-->
-    <head>
+<!-- Cabecera del documento: contiene metadatos, título, estilos y configuración general de la página -->
 
-        <!-- =============================== CONFIGURACION DEL DOCUMENTO===========================-->
+<head>
 
-        <!-- Define la codificacion de caracteres. Permite usar tildes, ñ y simbolo sin errores. -->
-        <meta charset="UTF-8">
+    <!-- ================= CONFIGURACIÓN DEL DOCUMENTO ================= -->
 
-        <!-- Configura la visualizacion responsive: adapta el ancho al dispositivo y evita zoom inicial -->
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Define la codificación de caracteres. Permite usar tildes, ñ y símbolos sin errores.-->
+    <meta charset="UTF-8">
 
-        <!-- afine la favicon del sistema Lealis.
-                - rel="icon": Indica que es el icono del sitio.
-                - usa url_for de Flask para apuntar al logo ubicado en /static/img/logo/logo.svg. Garatizando una ruta correcta en cualquie entorno.
+    <!-- Configura la visualización responsive: adapta el ancho al dispositivo y evita zoom inicial -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Define el favicon del sistema Legalis.
+                - rel="icon": indica que es el ícono del sitio.
+                - href: usa url_for de Flask para apuntar al logo ubicado en /static/img/logo/logo.svg,garantizando una ruta correcta en cualquier entorno.
         -->
-        <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo/logo.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo/logo.svg') }}">
 
-        <!-- Titulo dinamico de la pestaña. Usa un bloque de jinja para que cada pagina defina su nombre manteniendo la marca de legalis-->
-        <title> {%block titulo_pestana %} Base {%endblock %} - Legalis </title>
+    <!-- Título dinámico de la pestaña. Usa un bloque Jinja para que cada página defina su nombre manteniendo la marca Legalis -->
+    <title>{% block titulo_pestana %} Base {% endblock %} - Legalis</title>
 
-        <!-- Vincula la hoja de estilos principal usando url_foor de Flask para generar la ruta correcta al archivo estatico -->
-        <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <!-- Vincula la hoja de estilos principal usando url_for de Flask para generar la ruta correcta al archivo estático -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
 
-        <!-- Bloque opcional para inyectar estilos de CSS adicionales desde la plantillas hijas sin alterar la estructura de la plantilla base -->
-        
-        {% block estilos_adicionales %} {% endblock %}
-        <!--Cierre de la cabecera del documento. A partir de aqui inicia el contenido visible del sitio-->
-    </head>
+    {# >>> INICIO ADENDO INCREMENTO 5 — Estilos del botón hamburguesa solo en móvil (<= 768px, RN02) #}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/menu_movil.css') }}">
+    {# <<< FIN ADENDO INCREMENTO 5 #}
 
-    <!-- Cuerpo del documento: Contiene todo el contenido visible e interactivo del sistema legalis-->
-    <body>
+    <!-- Bloque opcional para inyectar estilos CSS adicionales desde las plantillas hijas sin alterar la estructura de la plantilla base -->
 
-        <!--Encabezado principal del sitio. Contiene logo, navegacion y elementos superiores del sistema legalis-->
-        <header class="encabezado-principal">
+    {% block estilos_adicionales %}{% endblock %}
 
-            <!--Contenedor estructural de la zona de navegacion. Agrupa logo, menu y accesos del encabezado -->
-            <div class="contenedor-navegacion">
+    <!-- Cierre de la cabecera del documento. A partir de aquí inicia el contenido visible del sitio -->
+</head>
 
-                <!-- Bloque de identidad visual del sitio. Contiene el logo y nombre del sistema Legalis -->
-                <div class="bloque-logo">
+<!-- Cuerpo del documento: contiene todo el contenido visible e interactivo del sistema Legalis -->
 
-                <!-- Etiqueta <a> (anchor) que crea un enñace de navegacion. Atributos:
-                    - href="/": define la ruta de destino (pagina principal de Legalis).
-                    - aria-label= Ir al inicio de Legalis": Descripccion accesible Para lectores de pantalla.
-                    Puede incluir ademas: targer (pestaña) rel (seguridad/SEO), title (tooltip), dowload (descarga).
-                    Este enlace normalmente envuelve el logo para permitir volver al inicio del sistema -->
-                    <a href="/" aria-label="Ir al inicio de Legalis" title="Ir al inicio">
-                        
-                        <!-- Etiqueta <img> qeue inserta el logo del sistema Legalis. Atributos:
-                            - src: ruta dinamica generada con url_for hacia el archivo SVG del logo en static/img/logo.
-                            - alt: texto alternativo para accesibilidad y SEO ("logo de Legalis")
-                            - class: Clase CSS para controlar tamaño y estilo del logo.
-                            El logo normalmente va dentro de un <a> para permitir navegacion al inicio
+<body>
+
+    <!-- Encabezado principal del sitio. Contiene logo, navegación y elementos superiores del sistema Legalis -->
+    <header class="encabezado-principal">
+
+        <!-- Contenedor estructural de la zona de navegación. Agrupa logo, menú y accesos del encabezado -->
+        <div class="contenedor-navegacion">
+
+            <!-- Bloque de identidad visual del sitio. Contiene el logo y nombre del sistema Legalis -->
+            <div class="bloque-logo">
+
+                <!-- 
+                        Elemento: Etiqueta <a> con href dinámico, aria-label y title
+                        Comentario Técnico: Enlace hipertextual que redirige a la vista     "inicio" mediante generación dinámica de URL con Flask (url_for). Incluye atributos de accesibilidad (aria-label) y ayuda contextual (title).
+                        Función Técnica:
+                            - Genera dinámicamente la URL hacia la página de inicio.
+                            - Permite navegación directa al home del sitio.
+                            - Mejora accesibilidad mediante aria-label para lectores de pantalla.
+                            - Proporciona información adicional al usuario mediante tooltip (title).
+                        Rol Arquitectónico: Componente de navegación global dentro de la interfaz. Funciona como punto de retorno al estado inicial del sistema (home).
+                        Diccionario:
+                            a           | Crea un enlace de navegación
+                            href        | Atributo HTML | Define el destino del enlace
+                            url_for()   | Función de Flask | Genera URLs dinámicas basadas en rutas del backend
+                            inicio      | Endpoint Flask | Vista asociada a la página principal
+                            aria-label  | Atributo de accesibilidad | Describe el propósito del enlace para tecnologías asistivas
+                            title       | Atributo HTML | Muestra información emergente al pasar el cursor
+                    -->
+                <a href="{{ url_for('inicio') }}" aria-label="Ir al inicio de Legalis" title="Ir al inicio">
+
+                    <!-- Etiqueta <img> que inserta el logo del sistema Legalis. Atributos:
+                            - src: ruta dinámica generada con url_for hacia el archivo SVG del logo en static/img/logo.
+                            - alt: texto alternativo para accesibilidad y SEO ("Logo de Legalis").
+                            - class: clase CSS para controlar tamaño y estilo del logo.
+                            El logo normalmente va dentro de un <a> para permitir navegación al inicio.
                         -->
-                        <img
-                            src="{{ url_for('static' , filename='img/logo/logo.svg') }}"
-                            alt="Logo de Legalis"
-                            class="imagen-logo"
-                        >
+                    <img src="{{ url_for('static', filename='img/logo/logo.svg') }}" alt="Logo de Legalis"
+                        class="imagen-logo">
 
-                        <!-- Etiqueta <span> que muestra el nombre del sistema ("Legalis") justo al logo.
-                            Se usa como texto de marca y estabiliza mediante la clase CSS "texto-marca
-                            para controlar tipografia, tamaño y color sin romper el flujo del layout"
+                    <!-- Etiqueta <span> que muestra el nombre del sistema ("Legalis") junto al logo.
+                            Se usa como texto de marca y se estiliza mediante la clase CSS "texto-marca" 
+                            para controlar tipografía, tamaño y color sin romper el flujo del layout.
                         -->
-                        <span class="texto-marca"> Legalis </span>
-                    
+                    <span class="texto-marca">Legalis</span>
+
                     <!-- Cierre del enlace <a> que envuelve el logo y el texto de marca, finalizando la zona clickeable hacia el inicio de Legalis -->
-                    </a>
-                    
+                </a>
+
                 <!-- Cierre del contenedor del bloque de logo e identidad visual -->
-                </div>
-                
-                <!-- Etiqueta <nav> que define la seccion de navegacion principal. La clase "menu-visitante" Identifica el menu mostrado a usuarios no autenticados
-                permitiendo aplicar estilos y logica diferenciada dentro del sistema Leagalis.-->
-                <nav class="menu-visitante">
+            </div>
 
-                    <!-- Enlace del menu principal hacia la seccion "Tienda". Atributos y logica:
-                        - href"/": dirige a la ruta principal (vista inicio de flask)
-                        - class="enlace-,menu": clase base de estilo del menu.
-                        - {% if request, endpoint == 'inicio' %}activo{% endif %}: Logica jinja que agrega la clase "activo" Cuando la vista actial coincide con 'inicio' , resaltado visualmente la opcion seleccionada. Esto permite mostrar al usuario en que seccion del sistema Legalis se encuentra.
+            <!-- Etiqueta <nav> que define la sección de navegación principal. La clase "menu-visitante" identifica el menú mostrado a usuarios no autenticados,
+                permitiendo aplicar estilos y lógica diferenciada dentro del sistema Legalis. -->
+            {# >>> INICIO ADENDO INCREMENTO 5 — Botón hamburguesa móvil (<= 768px, RN02) #}
+            <button type="button" id="boton-menu-movil" class="boton-menu-movil" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="menu-navegacion-principal">&#9776;</button>
+            <nav id="menu-navegacion-principal" class="menu-visitante">
+            {# <<< FIN ADENDO INCREMENTO 5 #}
+
+                <!-- 
+                        Elemento: Etiqueta <a> con href dinámico y clase condicional
+                        Comentario Técnico: Enlace de navegación que dirige a la vista "inicio" mediante url_for(). Incorpora una clase CSS dinámica que se activa cuando el endpoint actual coincide con "inicio".
+                        Función Técnica:
+                            - Genera la URL de forma dinámica (Flask).
+                            - Permite navegación hacia la página principal (tienda).
+                            - Evalúa el endpoint actual (request.endpoint).
+                            - Aplica la clase "activo" para resaltar visualmente el enlace en el menú.
+
+                        Rol Arquitectónico: 
+                            Componente de navegación contextual dentro del menú principal.Implementa control de estado visual (active state) en la interfaz de usuario.
+                        Diccionario:
+                            a                | Anchor | Elemento de enlace de navegación
+                            href             | Atributo HTML | Define el destino del enlace
+                            url_for()        | Función de Flask | Genera rutas dinámicas del backend
+                            class            | Atributo HTML | Permite aplicar estilos CSS
+                            enlace-menu      | Clase CSS | Estilo base para enlaces del menú
+                            activo           | Clase CSS | Indica visualmente el enlace seleccionado
+                            request.endpoint | Variable de Flask | Identifica la vista actual en ejecución
+                            if               | Estructura Jinja2 | Permite lógica condicional en plantillas
+                            endif            | Cierre de condición | Finaliza la evaluación lógica
                     -->
-                    <a href="{{ url_for('inicio') }}" class="enlace-menu {% if request.endpoint == 'inicio' %}activo {% endif %}">Tienda</a>
+                <a href="{{ url_for('inicio') }}"
+                    class="enlace-menu {% if request.endpoint == 'inicio' %}activo{% endif %}">Tienda</a>
 
-                    <!-- Elemento: enlace de navegacion dinamico (HTML + jinja2).-->
-                    <!-- Comentario Tecnico: Crea un enlace que lleva a la pagina de preguntas usando Flask y ademas detecta si el usuario ya esta en esa pagina.-->
-                    <!-- Funcion Tecnica:
-                    1) url  for ('preguntas') genera automaticamente la direccion correcta de la pagina.
-                    2) request.endpoint verifica que vista esta actualmente abierta.
-                    3) Si coincide con "preguntas", agrega la clase CSS "activo" para resaltar el menú-->
-                    <!-- Diccionario:
-                    url_for        | construye la URL desde el nombre de la funcion Flask | Evita errores al cambiar rutas.
-                    request.endpoint | Nombre interno de la vista actual | Permite saber en que pagina esta el usuario.
-                    activo         | Clase CSS  de estado | Sirve para marcar la opcion del menu selecionada.-->
-                    <a href="{{ url_for('preguntas') }}" class="enlace-menu {% if request.endpoint == 'preguntas'%}activo{% endif %}"> Preguntas Frecuentes </a>
+                <!-- Elemento: Enlace de navegación dinámico (HTML + Jinja2). -->
+                <!-- Comentario Técnico: Crea un enlace que lleva a la página de preguntas usando Flask y además detecta si el usuario ya está en esa página. -->
+                <!-- Función Técnica : 
+                    1) url_for('preguntas') genera automáticamente la dirección correcta de la página.
+                    2) request.endpoint verifica qué vista está actualmente abierta.
+                    3) Si coincide con "preguntas", agrega la clase CSS "activo" para resaltar el menú. -->
+                <!-- Diccionario: 
+                    url_for        | Construye la URL desde el nombre de la función Flask | Evita errores al cambiar rutas.
+                    request.endpoint | Nombre interno de la vista actual | Permite saber en qué página está el usuario.
+                    activo         | Clase CSS de estado | Sirve para marcar la opción del menú seleccionada. -->
+                <a href="{{ url_for('preguntas') }}"
+                    class="enlace-menu {% if request.endpoint == 'preguntas'%}activo{% endif %}">Preguntas
+                    Frecuentes</a>
 
-                    <!-- Enlace del menu principal haci la seccion institucional "quienes somos".
-                        - href= "/nosotros": dirige a la vista nosotros del sistema Legalis
-                        - class="enlace-menu": clase base de estilos de menu.
-                        - {% if request.endpoint == 'nosotros' %}activo{% endif %}: agrega la clase "activo" cuando
-                        la vista actual es "nosotros", resaltando la opcion seleccionada.Permite identificar visualemten la seccion activa del sistema.
-                    -->
-                    <a href="{{ url_for ('nosotros') }}" class="enlace-menu {% if request.endpoint == 'nosotros' %}activo{% endif %}">Quienes somos</a>
+                <!-- 
+                        ENLACE DE NAVEGACIÓN: "Quiénes Somos"
 
-                <!-- Cierre de la seccion de navegacion principal del menu de visitantes-->
-                </nav>
+                        Este enlace dirige a la vista 'nosotros' utilizando Flask y Jinja2.
 
-                <!-- Contenedor de la zona de acceso de usuarios. Agrupa los elementos relacionados con registro e ingreso dentro del encabeazado del sistema de lagalis
+                        1. href="{{ url_for('nosotros') }}"
+                            - Genera dinámicamente la URL asociada al endpoint 'nosotros'.
+                            - Evita escribir rutas manuales y facilita el mantenimiento.
+
+                        2. class="enlace-menu {% if request.endpoint == 'nosotros' %}activo{% endif %}"
+                            - "enlace-menu": clase base para estilos generales del menú.
+                            - Lógica condicional con Jinja2:
+                                * request.endpoint: indica la vista actual.
+                                * Si el usuario está en 'nosotros', se agrega la clase "activo".
+                                * Esto permite resaltar visualmente el enlace activo en el menú.
+
+                        3. Texto visible:
+                                - "Quiénes Somos": contenido que verá el usuario.
+
+                        Función general: Implementa un enlace dinámico con resaltado automático según la página actual.
+-->
+                <a href="{{ url_for('nosotros') }}"
+                    class="enlace-menu {% if request.endpoint == 'nosotros' %}activo{% endif %}">Quiénes Somos</a>
+
+                <!-- Cierre de la sección de navegación principal del menú de visitantes -->
+            </nav>
+
+            <!-- Contenedor de la zona de acceso de usuarios. Agrupa los elementos relacionados con registro e ingreso dentro del encabezado del sistema Legalis.
                 -->
-                <div class="zona-acceso">
+            <div class="zona-acceso">
 
-                    <!-- Si: Estructura condicional de Jinja2 utilizada para ejecutar
-                        un bloque de código cuando la expresión evaluada resulta verdadera.
+                <!-- Si: Estructura condicional de Jinja2 utilizada para ejecutar
+                    un bloque de código cuando la expresión evaluada resulta verdadera.
 
-                        session: Objeto de sesión disponible en Flask/Jinja2 que
-                        permite almacenar y recuperar información asociada
-                        al usuario entre diferentes solicitudes HTTP.
+                    session: Objeto de sesión disponible en Flask/Jinja2 que
+                    permite almacenar y recuperar información asociada
+                    al usuario entre diferentes solicitudes HTTP.
 
-                        get(): Método utilizado para recuperar el valor asociado a
-                        una clave especifica dentro del objeto session.
-                        Si la clave no existe, retorna None.
+                    get(): Método utilizado para recuperar el valor asociado a
+                    una clave específica dentro del objeto session.
+                    Si la clave no existe, retorna None.
 
-                        'cliente_id': Clave utilizada por la aplicación para almacenar
-                        el identificador del usuario autenticado.
+                    'cliente_id': Clave utilizada por la aplicación para almacenar
+                    el identificador del usuario autenticado.
 
-                        La instrucción consulta el valor de 'cliente_id' dentro de la
-                        sesión actual. Si existe un valor válido, la condición se
-                        evalúa como verdadera y Jinja2 ejecuta el bloque de código
-                        correspondiente al usuario autenticado.
+                    La instrucción consulta el valor de 'cliente_id' dentro de la
+                    sesión actual. Si existe un valor válido, la condición se
+                    evalúa como verdadera y Jinja2 ejecuta el bloque de código
+                    correspondiente al usuario autenticado. 
+                -->
+                {% if session.get('cliente_id') %}
+
+                    <!-- div: Elemento HTML de tipo contenedor utilizado para agrupar
+                        otros elementos y estructurar visualmente la interfaz.
+                        class="menu-usuario": Clase CSS utilizada para aplicar los
+                        estilos y definir el comportamiento visual del contenedor
+                        correspondiente al menú del usuario autenticado.
+                        La instrucción crea el contenedor principal que agrupa el
+                        botón del usuario y el menú desplegable. 
                     -->
-                    {% if session.get('cliente_id') %}
+                    <div class="menu-usuario">
 
-                        <!-- div: Elemento HTML de tipo contenedor utilizado para agrupar
-                            otros elementos y estructurar visualmente la interfaz.
-                            class="menu-usuario": Clase CSS utilizada para aplicar los
-                            estilos y definir el comportamiento visual del contenedor
-                            correspondiente al menú del usuario autenticado.
-                            La instrucción crea el contenedor principal que agrupa el
-                            botón del usuario y el menú desplegable.
+                        <!-- Botón circular que abre/cierra el menú (Momento 5) -->
+
+                        <!-- button: Elemento HTML utilizado para crear un botón interactivo.
+                            type="button": Especifica que el botón es de tipo general
+                            y evita que actúe como botón de envío de un formulario.
+                            id="boton-menu-usuario": Identificador único utilizado
+                            para localizar este elemento desde CSS o JavaScript.
+                            class="icono-usuario": Clase CSS utilizada para aplicar el diseño visual del botón.
+                            aria-label="Menú de usuario": Atributo de accesibilidad
+                            que proporciona una descripción del propósito del botón a tecnologías asistivas como lectores de pantalla.
+                            La instrucción crea el botón que permite interactuar con el menú desplegable del usuario. 
                         -->
-                        <div class="menu-usuario">
-
-                            <!-- Botón circular que abre/cierra el menú (Momento 5) -->
-
-
-                            <!-- button: Elemento HTML utilizado para crear un botón interactivo.
-                                type="button": Especifica que el botón es de tipo general
-                                y evita que actúe como botón de envio de un formulario.
-                                id="boton-menu-usuario": Identificador único utilizado
-                                para localizar este elemento desde CSS o JavaScript.
-                                class="icono-usuario": Clase CSS utilizada para aplicar el diseño visual del botón.
-                                aria-label="Menú de usuario": Atributo de accesibilidad
-                                que proporciona una descripción del propósito del botón a tecnologias asistivas como lectores de
-                                pantalla.
-                                La instrucción crea el botón que permite interactuar con el menú desplegable del usuario.
+                        <button type="button" id="boton-menu-usuario" class="icono-usuario" aria-label="Menú de usuario">
+                        
+                            <!-- svg: Elemento HTML utilizado para representar gráficos
+                                vectoriales directamente dentro del documento.
+                                viewBox="0 0 24 24": Define el sistema de coordenadas
+                                utilizado para representar el gráfico.
+                                width="20": Establece un ancho de 20 píxeles.
+                                height="20": Establece una altura de 20 píxeles.
+                                fill="white": Define el color de relleno de las figuras.
+                                La instrucción genera el área gráfica utilizada para
+                                representar visualmente el icono del usuario. 
                             -->
-                            <button type="button" id="boton-menu-usuario" class="icono-usuario" aria-label="Menú de usuario">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="white">
                             
-                                <!-- svg: Elemento HTML utilizado para representar gráficos
-                                    vectoriales directamente dentro del documento.
-                                    viewBox="0 0 24 24": Define el sistema de coordenadas
-                                    utilizado para representar el gráfico.
-                                    width="20": Establece un ancho de 20 pixeles.
-                                    height="20": Establece una altura de 20 pixeles.
-                                    fill="white": Define el color de relleno de las figuras.
-                                    La instrucción genera el área gráfica utilizada para
-                                    representar visualmente el icono del usuario.
+                                <!-- circle: Elemento SVG utilizado para dibujar un círculo.
+                                    cx="12": Coordenada horizontal del centro.
+                                    cy="8": Coordenada vertical del centro.
+                                    r="4": Radio del círculo.
+                                    La instrucción representa gráficamente la cabeza del icono del usuario. 
                                 -->
-                                <svg viewBox="0 0 24 24" width="20" height="20" fill="white">
 
-                                    <!-- circle: Elemento SVG utilizado para dibujar un circulo.
-                                        cx="12": Coordenada horizontal del centro.
-                                        cy="8": Coordenada vertical del centro.
-                                        r="4": Radio del circulo.
-                                        La instrucción representa gráficamente la cabeza del icono del usuario.
-                                    -->
-                                    <circle cx="12" cy="8" r="4" />
+                                <circle cx="12" cy="8" r="4" />
 
-                                    <!-- path: Elemento SVG utilizado para dibujar una figura
-                                        mediante una ruta geométrica.
-                                        d: Atributo que contiene las instrucciones geométricas
-                                        utilizadas para construir la figura.
-                                        La instrucción representa gráficamente el cuerpo del icono del usuario.
-                                    -->
-                                    <path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8" />
-                                </svg>
-                            </button>
-                            <!-- Menú desplegable - oculto por defecto, la clase 'abierto' lo muestra (ver Momento 5) -->
-                            <!-- div: Contenedor HTML utilizado para agrupar los elementos
-                                que conforman el menú desplegable.
-                                id="menu-desplegable-usuario": Identificador único utilizado
-                                para localizar el menú desde CSS o JavaScript.
-                                class="menu-desplegable": Clase CSS que define el estilo
-                                y el estado visual del menú desplegable.
-                                La instrucción crea el contenedor donde se mostrará la
-                                información y las opciones disponibles para el usuario.
+                                <!-- path: Elemento SVG utilizado para dibujar una figura
+                                    mediante una ruta geométrica.
+                                    d: Atributo que contiene las instrucciones geométricas
+                                    utilizadas para construir la figura.
+                                    La instrucción representa gráficamente el cuerpo del icono del usuario. 
+                                -->
+                                <path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8" />
+                            </svg>
+                        </button>
+
+                        <!-- Menú desplegable — oculto por defecto, la clase 'abierto' lo muestra (ver Momento 5) -->
+                        <!-- div: Contenedor HTML utilizado para agrupar los elementos 
+                            que conforman el menú desplegable.
+                            id="menu-desplegable-usuario": Identificador único utilizado
+                            para localizar el menú desde CSS o JavaScript.
+                            class="menu-desplegable": Clase CSS que define el estilo
+                            y el estado visual del menú desplegable.
+                            La instrucción crea el contenedor donde se mostrará la
+                            información y las opciones disponibles para el usuario. 
+                        -->
+                        <div id="menu-desplegable-usuario" class="menu-desplegable">
+
+                            <!-- span: Elemento HTML utilizado para contener texto en línea.
+                                class="saludo-usuario": Clase CSS utilizada para
+                                aplicar el estilo visual del mensaje de bienvenida. 
                             -->
-                            <div id="menu-desplegable-usuario" class="menu-desplegable">
-                                
-                                <!-- span: Elemento HTML utilizado para contener texto en linea.
-                                    class="saludo-usuario": Clase CSS utilizada para
-                                    aplicar el estilo visual del mensaje de bienvenida.
-                                -->
-                                <span class="saludo-usuario">
+                            <span class="saludo-usuario">
 
-                                    <!-- Sintaxis de expresión de Jinja2 utilizada
-                                        para evaluar una expresión y mostrar su resultado dentro del HTML.
-                                        session: Objeto de sesión proporcionado por Flask y disponible en la plantilla.
-                                        "get()": Método que recupera el valor asociado a una clave dentro de la sesión.
-                                        'cliente_nombre': Clave de sesión que contiene el
-                                        nombre del usuario autenticado.
-                                        La expresión recupera el nombre almacenado en la sesión y lo inserta dinámicamente dentro
-                                        del contenido HTML.
-                                    -->
-                                    ¡Hola, {{ session.get('cliente_nombre') }}!
-
-                                </span>
-                                <!-- Ruta final - se conecta a /cerrar-sesion en la guia de la Capa Controlador -->
-                                <!-- a: Elemento HTML utilizado para crear un enlace de navegación.
-                                    href: Atributo que define la dirección de destino.
-                                    {{ url_for('cerrar_sesion') }}: Expresión Jinja2 que
-                                    invoca la función url_for() de Flask para generar
-                                    dinámicamente la URL correspondiente al endpoint "cerrar_sesion".
-                                    id="enlace-cerrar-sesion": Identificador único del enlace para su localización desde CSS o
-                                    JavaScript.
-                                    class="enlace-menu-desplegable": Clase CSS utilizada
-                                    para aplicar el estilo visual del enlace dentro del menú desplegable.
-                                    La instrucción crea el enlace que permite ejecutar
-                                    el proceso de cierre de sesión.
+                                <!-- Sintaxis de expresión de Jinja2 utilizada
+                                    para evaluar una expresión y mostrar su resultado dentro del HTML.
+                                    session: Objeto de sesión proporcionado por Flask y disponible en la plantilla.
+                                    "get()": Método que recupera el valor asociado a una clave dentro de la sesión.
+                                    'cliente_nombre': Clave de sesión que contiene el
+                                    nombre del usuario autenticado.
+                                    La expresión recupera el nombre almacenado en la sesión y lo inserta dinámicamente dentro del contenido HTML. 
                                 -->
-                                <a href="{{ url_for('cerrar_sesion') }}"                            id="enlace-cerrar-sesion"
-                                class="enlace-menu-desplegable">
-                                Cerrar sesion
-                                </a>
-                            </div>
+                                ¡Hola, {{ session.get('cliente_nombre') }}!
+                            </span>
+
+                            {# ADENDA Incremento 4 (CU-04): opción de menú solo para ADMINISTRADOR. Fecha: 03/11/2026 #}
+                            {% if session.get('rol') == 'ADMINISTRADOR' %}
+                            <a href="{{ url_for('catalogo.listado') }}" class="enlace-menu-desplegable">Gestionar catálogo</a>
+                            {% endif %}
+
+                            <!-- Ruta final — se conecta a /cerrar-sesion en la guía de la Capa Controlador -->
+                            <!-- a: Elemento HTML utilizado para crear un enlace de navegación.
+                                href: Atributo que define la dirección de destino.
+                                {{ url_for('cerrar_sesion') }}: Expresión Jinja2 que
+                                invoca la función url_for() de Flask para generar
+                                dinámicamente la URL correspondiente al endpoint "cerrar_sesion".
+                                id="enlace-cerrar-sesion": Identificador único del enlace para su localización desde CSS o JavaScript.
+                                class="enlace-menu-desplegable": Clase CSS utilizada
+                                para aplicar el estilo visual del enlace dentro del menú desplegable.
+                                La instrucción crea el enlace que permite ejecutar
+                                el proceso de cierre de sesión. 
+                            -->
+                            <a href="{{ url_for('cerrar_sesion') }}"                    id="enlace-cerrar-sesion"
+                            class="enlace-menu-desplegable">
+                                Cerrar sesión
+                            </a>
+
                         </div>
+                    </div>
 
                     <!-- Si NO hay sesión activa: el código original, sin ningún cambio -->
                     <!-- else: Directiva condicional de Jinja2 que define el bloque
-                        alternativo de una estructura { if }.
-                        Este bloque se ejecuta cuando la condición anterior:
+                            alternativo de una estructura { if }.
+                            Este bloque se ejecuta cuando la condición anterior:
                         "% if session.get('cliente_id') %" resulta falsa.
                         En este caso, significa que no existe un identificador de
                         usuario activo en la sesión y, por lo tanto, el usuario no está autenticado.
                     -->
-                    {% else %}
+                {% else %}
 
-                        <!-- a: Elemento HTML utilizado para crear un enlace de navegación.
-                            href: Atributo que define la URL de destino del enlace.
-                            "{{ url_for('registro') }}": Expresión Jinja2 que ejecuta
-                            la función url_for() de Flask para generar dinámicamente
-                            la URL asociada al endpoint "registro".
-                            class: Atributo HTML utilizado para asignar clases CSS.
-                            "enlace-menu": Clase base utilizada para aplicar el estilo general de los enlaces del menú.
-                            "{% if request.endpoint == 'registro' %}activo{% endif %}":
-                            Condición Jinja2 que comprueba si el endpoint actualmente
-                            ejecutado es "registro". Si coincide, agrega la clase CSS "activo".
-                            La instrucción crea el enlace "Registrarse" y resalta
-                            visualmente la opción cuando el usuario se encuentra en dicha vista.
-                        -->
-                        <a href="{{ url_for ('registro') }}" 
-                        class="enlace-menu {% if request.endpoint == 'registro' %}activo{% endif %}">Registrarse</a>
+                    <!-- a: Elemento HTML utilizado para crear un enlace de navegación.
+                        href: Atributo que define la URL de destino del enlace.
+                        "{{ url_for('registro') }}": Expresión Jinja2 que ejecuta
+                        la función url_for() de Flask para generar dinámicamente
+                        la URL asociada al endpoint "registro".
+                        class: Atributo HTML utilizado para asignar clases CSS.
+                        "enlace-menu": Clase base utilizada para aplicar el estilo general de los enlaces del menú.
+                        "{% if request.endpoint == 'registro' %}activo{% endif %}":
+                        Condición Jinja2 que comprueba si el endpoint actualmente
+                        ejecutado es "registro". Si coincide, agrega la clase CSS "activo".
+                        La instrucción crea el enlace "Registrarse" y resalta
+                        visualmente la opción cuando el usuario se encuentra en dicha vista.
+                    -->
+                    <a href="{{ url_for('registro') }}"
+                    class="enlace-menu {% if request.endpoint == 'registro' %}activo{% endif %}">Registrarse</a>
 
-                        <!-- a: Elemento HTML utilizado para crear un enlace de navegación.
-                            href: Atributo que define la URL de destino.
-                            "{{ url_for('ingreso') }}": Expresión Jinja2 que genera
-                            dinámicamente la URL asociada al endpoint "ingreso".
-                            class="enlace-menu": Clase CSS base aplicada al enlace.
-                            "{% if request.endpoint == 'ingreso' %}activo{% endif %}":
-                            Condición Jinja2 que agrega la clase "activo" cuando el
-                            endpoint actual corresponde a "ingreso".
-                            La instrucción crea el enlace "Ingresar" y permite
-                            resaltarlo visualmente cuando el usuario se encuentra en la página de autenticación.
-                        -->
-                        <a href="{{ url_for('ingreso') }}" 
-                        class="enlace-menu {% if request.endpoint == 'ingreso' %}activo{% endif %}">Ingresar</a>
+                    <!-- a: Elemento HTML utilizado para crear un enlace de navegación.
+                        href: Atributo que define la URL de destino.
+                        "{{ url_for('ingreso') }}": Expresión Jinja2 que genera
+                        dinámicamente la URL asociada al endpoint "ingreso".
+                        class="enlace-menu": Clase CSS base aplicada al enlace.
+                        "{% if request.endpoint == 'ingreso' %}activo{% endif %}":
+                        Condición Jinja2 que agrega la clase "activo" cuando el
+                        endpoint actual corresponde a "ingreso".
+                        La instrucción crea el enlace "Ingresar" y permite
+                        resaltarlo visualmente cuando el usuario se encuentra en la página de autenticación. 
+                    -->
+                    <a href={{ url_for('ingreso') }}
+                    class="enlace-menu {% if request.endpoint == 'ingreso' %}activo{% endif %}">Ingresar</a>
 
-                        <!-- endif: Directiva de Jinja2 que marca el final de la
-                            estructura condicional iniciada anteriormente con
-                            "% if session.get('cliente_id')".
-                            Después de esta instrucción finaliza la selección entre
-                            el menú del usuario autenticado y el menú del usuario no autenticado.
-                        -->
-                    {% endif %}
-                <!-- Cierre del contenedo de la zona de acceso de usuarios del encabezado -->
-                </div>
+                <!-- endif: Directiva de Jinja2 que marca el final de la
+                        estructura condicional iniciada anteriormente con
+                        "% if session.get('cliente_id')".
+                        Después de esta instrucción finaliza la selección entre
+                        el menú del usuario autenticado y el menú del usuario no autenticado. 
+                -->
+                {% endif %}
 
-            <!-- cierre del encabezado principal de navegacion del encabezado-->
             </div>
 
+            <!-- Cierre del contenedor principal de navegación del encabezado -->
+        </div>
+
         <!-- Cierre del encabezado principal del sitio Legalis -->
-        </header>
+    </header>
 
-        <!-- Separador horizontal que delimita el encabezado del contenido principal del sistema-->
-        <hr>
+    <!-- Separador horizontal que delimita el encabezado del contenido principal del sistema -->
+    <hr>
 
-        <!-- =========================CONTENIDO PRINCIPAL============================= -->
-        
-        <!-- Contenedor semantico principal del documento. Aqui se renderiza el contenido dinamico de cada vista del sistema Legalis(tienda, formularios,paginas informaticas, etc.). La clase "seccion principal" controla el layout , espacidado y comportamiento visual
+    <!-- ================= CONTENIDO PRINCIPAL ================= -->
+
+    <!-- Contenedor semántico principal del documento. Aquí se renderiza el contenido dinámico de cada vista del sistema Legalis (tienda, formularios, páginas informativas, etc.). La clase "seccion-principal" controla el layout, espaciado y comportamiento visual.
         -->
-        <main class="seccion-principal">
+    <main class="seccion-principal">
 
-            <!-- Bloque dinamico de jinja2 para inyeccion de contenido, Las plantillas hijas que extienden de este archivo reemplazan este bloque con su propio contenido, permitiendo reutilizr la estructura base del sistema Legalis. -->
-            {% block contenido %}
+        <!-- Bloque dinámico de Jinja2 para inyección de contenido. Las plantillas hijas que extienden de este archivo reemplazan este bloque con su propio contenido, permitiendo reutilizar la estructura base del sistema Legalis. -->
+        {% block contenido %}
 
 
-            <!-- Cierre del bloque dinamico de jinja denominado "contenido". Marca el final de la seccion que sera reemplazada por las plantillas hijas que extienden la estructura base del sistema Legalis. -->
-            {% endblock %}
+        <!-- Cierre del bloque dinámico de Jinja2 denominado "contenido".Marca el final de la sección que será reemplazada por las plantillas hijas que extienden la estructura base del sistema Legalis. -->
+        {% endblock %}
 
-            <!-- Cierre del contenedor semantico principal donde se renderisa el contenido dinamico-->
-        </main>
+        <!-- Cierre del contenedor semántico principal donde se renderiza el contenido dinámico -->
+    </main>
 
-        <!-- Separador horizontal que delimita el contenido principal del pie de pagina del sistema -->
-        <hr>
+    <!-- Separador horizontal que delimita el contenido principal del pie de página del sistema -->
+    <hr>
 
-        <!-- ====================PIE DE PAGINA========================= -->
-        <!-- Contenedor semantico del pie de pagina del sistema Legalis. Incluye informacion instuticiona, legal y enlaces secundarios. La clase "pie-Pagina" controla la presentacion visual footer.
+    <!-- ================= PIE DE PÁGINA ================= -->
+    <!-- Contenedor semántico del pie de página del sistema Legalis. Incluye información institucional, legal y enlaces secundarios. La clase "pie-pagina" controla la presentación visual del footer.
         -->
-        <footer class="pie-pagina">
+    <footer class="pie-pagina">
 
-            <!-- Contenedor interno del pie de pagina. Agrupa y organiza los elementos del footer del sistema Legalis, permitiendo controlar ancho, alineacion y diseño responsivo mediante CSS.
+        <!-- Contenedor interno del pie de página. Agrupa y organiza los elementos del footer del sistema Legalis, permitiendo controlar ancho, alineación y diseño responsivo mediante CSS.
             -->
-            <div class="contenedor-footer">
+        <div class="contenedor-footer">
 
-                <!-- Bloque de derechos de autor de pie de pagina. Contiene la informacion legal de titularidad y proteccion del sistema Legalis. La clase "copyright" controla el estilo del texto institucional.-->
-                <div class="copyright">
+            <!-- Bloque de derechos de autor del pie de página. Contiene la información legal de titularidad y protección del sistema Legalis. La clase "copyright" controla el estilo del texto institucional.-->
+            <div class="copyright">
 
-                    <!-- Parrafo de derechos de autor del sistema.
-                        -&copy;: entidad HTML  que muestra el simbolo @.
-                        -2026: año de referencia de la proteccion.
-                        -Legalis: titulas de los derechos.
-                        -"Todos los derechos reservados": declaracion legal de protecion del contenido.
-                        -->
-                        <p>&copy; 2026 Legalis. Todos los derechos reservados.</p>
-
-                    </div>
-
-                    <!-- Contenedor de enlaces legales del pie de pagina. Agrupa acceso a politicos, terminos, avisos legales y otra informacion juridica relevante del sistema Legalis. La clase "enalces-legales" controla la presentacion y distribucion visual.
+                <!-- Párrafo de derechos de autor del sistema.
+                        - &copy;: entidad HTML que muestra el símbolo ©.
+                        - 2026: año de referencia de la protección.
+                        - Legalis: titular de los derechos.
+                        - "Todos los derechos reservados": declaración legal de protección del contenido.
                     -->
-                    <div class="enlaces-legales">
+                <p>&copy; 2026 Legalis. Todos los derechos reservados.</p>
 
-                        <!-- Elemento: Enlace interno a Politica de privacidad -->
-                        <!-- Comentario Tecnico: Hipervinculo dinamico generado mediante url_for en flask dirigr a la vista 'privacidad'. -->
-                        <!-- Funcion Tecnica: Permitir navegacion interna segura y mantenible dentro de la aplicacion -->
-                        <!-- Rol arquitectonico: Punto de acceso a documento legal dende menú, footer o seccion informativa. -->
-                        <!-- accesibilidad: aria-label mejora la experiencia para lectores de pantalla. -->
-                        <!-- Diccionario:
-                            <a>         | Anchor | Elemento HTML para enlaces.
-                            href        | Atributo | Define la URL de destino.
-                            url_for ()  | Funcion Flask | Genera rutas dinamicamente segun el nombre de la vista. 
-                            aria label  | Atributo ARTA | Describe el proposito del enlace para accesibilidad. -->
-                        <a href="{{ url_for ('privacidad') }}" aria-label="Ver politica de privacidad de Legalis ">Politica de privacidad</a>
+            </div>
 
-                        <!-- 
-                            Elemento: Etiqeute <a> con atributo href dinamico y aria-label
-                                
-                            Comentario Tecnico: Enlae hipertectual que redirige a la vista "terminos" mediante generacion dinamica de URL con Jinja2/flask. incluye atributo aria-label para mejorar accesibilidad.
-                            
-                            Funcion Tecnica:
-                                - genera la URL de forma dinamica usando url_for().
-                                - Permite navegacion interna hacia la pagina de Terminos y Condiciones.
-                                - Mejora la accesibilidad para lectores de pantalla mediante aria-label.
-                                
-                                Rol Arquitectonico: Componente de navegacion interna dentro de la capa de presentacion. Actua como punto de acceso contractual desde cualquier seccion del sitio.
-                                
-                                Diccionario:
-                                    a       | Anchor | Crea un enlace hipertextual
-                                    href    | Atributo HTML | define el destino de enlace.
-                                    url_for | funcion de flask | Genera URLs dinamacas basdadas en el nombre de la vista
-                                    aria-label | Atributo de accesibilidad | Proporciona descripcion | proporciona descripccion alternativa para tecnologais asistivas.
-                                    -->
-                        <a href="{{ url_for ('terminos') }}" aria-label="Ver terminos y condiciones de Legalis">Terminos y condiciones</a>
-                        
-                    <!-- Cierre del contenedor de enlaces legales del footer. Finaliza el bloque que agrupa los accesos a politicas y terminos del sistema legalis.
+            <!-- Contenedor de enlaces legales del pie de página. Agrupa accesos a políticas, términos, avisos legales y otra información jurídica relevante del sistema Legalis. La clase "enlaces-legales" controla la presentación y distribución visual.
+                -->
+            <div class="enlaces-legales">
+
+                <!-- Elemento: Enlace interno a Política de Privacidad -->
+                <!-- Comentario Técnico: Hipervínculo dinámico generado mediante url_for en Flask para dirigir a la vista 'privacidad'. -->
+                <!-- Función Técnica: Permitir navegación interna segura y mantenible dentro de la aplicación. -->
+                <!-- Rol Arquitectónico: Punto de acceso a documento legal desde menú, footer o sección informativa. -->
+                <!-- Accesibilidad: aria-label mejora la experiencia para lectores de pantalla. -->
+                <!-- Diccionario:
+                        <a>           | Anchor | Elemento HTML para enlaces.
+                        href          | Atributo | Define la URL de destino.
+                        url_for()     | Función Flask | Genera rutas dinámicamente según el nombre de la vista.
+                        aria-label    | Atributo ARIA | Describe el propósito del enlace para accesibilidad. -->
+                <a href="{{ url_for('privacidad') }}" aria-label="Ver política de privacidad de Legalis">Política de
+                    Privacidad</a>
+
+                <!-- 
+                        Elemento: Etiqueta <a> con atributo href dinámico y aria-label
+
+                        Comentario Técnico: Enlace hipertextual que redirige a la vista "terminos" mediante generación dinámica de URL con Jinja2/Flask. Incluye atributo aria-label para mejorar accesibilidad.
+
+                        Función Técnica:
+                            - Genera la URL de forma dinámica usando url_for().
+                            - Permite navegación interna hacia la página de Términos y Condiciones.
+                            - Mejora la accesibilidad para lectores de pantalla mediante aria-label.
+
+                            Rol Arquitectónico: Componente de navegación interna dentro de la capa de presentación. Actúa como punto de acceso contractual desde cualquier sección del sitio.
+
+                            Diccionario:
+                                a          | Anchor | Crea un enlace hipertextual
+                                href       | Atributo HTML | Define el destino del enlace
+                                url_for()  | Función de Flask | Genera URLs dinámicas basadas en el nombre de la vista
+                                aria-label | Atributo de accesibilidad | Proporciona descripción alternativa para tecnologías asistivas
                     -->
-                    </div>
+                <a href="{{ url_for('terminos') }}" aria-label="Ver términos y condiciones de Legalis">Términos y
+                    Condiciones</a>
 
-                    <!-- contenedor de contacto y soporte del pie de pagina. Agrupa los anales oficionales de atencion al usuario de Legalis, como correos, enlaces de ayuda o informacion instutocional. La clase "contacto-soporte" controla su presentacion visual.
+                <!-- Cierre del contenedor de enlaces legales del footer. Finaliza el bloque que agrupa los accesos a políticas y términos del sistema Legalis.-->
+            </div>
+
+            <!-- Contenedor de contacto y soporte del pie de página. Agrupa los canales oficiales de atención al usuario de Legalis,como correos, enlaces de ayuda o información institucional.La clase "contacto-soporte" controla su presentación visual.
+                -->
+            <div class="contacto-soporte">
+
+                <!-- Párrafo de información de atención al usuario (PQR). Muestra el canal oficial de soporte de Legalis para peticiones, quejas y reclamos. El correo se resalta con <strong> para mejorar la visibilidad del dato de contacto.
                     -->
-                    <div class="contacto-soporte">
+                <p>Atención al usuario (PQR): <strong>soporte@legalis.com</strong></p>
 
-                        <!-- Parrafo de informacionde atencion al usuario (PQR). Muestra el canal oficial de soporte de Legalis para peticiones, quejas y reclamos. El correo se resalta con <strong> para mejorar la visibilidad del dato de contacto.
-                        -->
-                        <p>Atencion al usuario (PQR): <strong>soporte@legalis.com</strong></p>
-                    
-                    <!-- Cierre de contenedor de contacto y soporte del footer. Finaliza el bloque que representa los canales oficiales de atencion al usuario del sistema legalis.
-                    -->
-                    </div>
+                <!-- Cierre del contenedor de contacto y soporte del footer. Finaliza el bloque que presenta los canales oficiales de atención al usuario del sistema Legalis.
+                -->
+            </div>
 
-                <!--cierre del contenedor principal del footer. Finaliza la agrupacion de los modulos: copyright, enlaces legales y contacto-soporte del sistema Legalis-->
-                </div>
+            <!-- Cierre del contenedor principal del footer. Finaliza la agrupación de los módulos: copyright, enlaces legales y contacto-soporte del sistema Legalis. -->
+        </div>
 
-            <!--Cierre del elemento semantico <footer>. Marca el final del pie de pagina que contiene informacion legal, institutcional y de sopor del sistema Legalis-->
-        </footer>
+        <!-- Cierre del elemento semántico <footer>. Marca el final del pie de página que contiene información legal, institucional y de soporte del sistema Legalis. -->
+    </footer>
 
-        <script src="{{ url_for('static', filename='js/menu_usuario.js') }}"></script>
-        
-    <!-- Cierre del elemento <body>. Fializa todo el contenido visible e interactivo del documento HTML de la plataforma legalis-->
-    </body>
+    <!-- Cierre del elemento <body>. Finaliza todo el contenido visible e interactivo del documento HTML de la plataforma Legalis.-->
 
-<!-- Cierre del elemento raiz <html>. marca el final completo del documento HTML que estructura
-la interfaz base del sistema legalis. -->
+    <!-- Controla el ícono y menú desplegable del usuario autenticado -->
+    <!-- Se carga aquí (no en cada vista) porque el menú vive en el encabezado,
+        presente en todas las páginas
+    -->
+    <script src="{{ url_for('static', filename='js/menu_usuario.js') }}"></script>
+
+    {# >>> INICIO ADENDO INCREMENTO 5 — Script del menú hamburguesa móvil (<= 768px, RN02) #}
+    <script src="{{ url_for('static', filename='js/menu_movil.js') }}"></script>
+    {# <<< FIN ADENDO INCREMENTO 5 #}
+
+</body>
+
+<!-- Cierre del elemento raíz <html>. Marca el final completo del documento HTML que estructura
+la interfaz base del sistema Legalis. -->
+
 </html>

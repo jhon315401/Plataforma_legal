@@ -1,0 +1,92 @@
+/* ═══════════════════════════════════════════════════════════
+   ARCHIVO:    menu_movil.css
+   FUNCIÓN:    Estilos del botón hamburguesa y menú de navegación colapsable en pantallas <= 768px (RN02)
+   PROYECTO:   PMV Plataforma Legalis — SENA ADSO
+   VERSIÓN:    1.0 (Incremento 5 — Adendo sin modificar base.css)
+   ═══════════════════════════════════════════════════════════ */
+
+/* ───────────────────────────────────────────────────────────
+   Elemento:           .boton-menu-movil (estado por defecto en escritorio)
+   Comentario técnico: Oculta por completo el botón hamburguesa cuando la pantalla mide más de 768px.
+   Función técnica:    Garantizar que en escritorio la barra de navegación permanezca horizontal sin botón hamburguesa (RN02).
+   Rol arquitectónico: Regla responsiva de visibilidad en la Vista.
+   Diccionario:
+     - display: none: oculta el elemento y evita que ocupe espacio en pantalla.
+     - escritorio: pantallas con ancho mayor a 768 píxeles.
+     - RN02: regla de negocio que ordena colapsar el menú únicamente en pantallas de 768px o menos.
+   ─────────────────────────────────────────────────────────── */
+.boton-menu-movil {
+    display: none;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Elemento:           @media (max-width: 768px) — Menú adaptativo móvil
+   Comentario técnico: Activa el botón hamburguesa y colapsa la barra de navegación .menu-visitante solo en pantallas de 768px o menos.
+   Función técnica:    Permitir al usuario abrir y cerrar los enlaces de navegación (Tienda, Preguntas Frecuentes, Quiénes Somos) en dispositivos móviles (RN02, flujo alterno 3.1).
+   Rol arquitectónico: Adaptación móvil de la cabecera sin modificar base.css.
+   Diccionario:
+     - @media (max-width: 768px): bloque de estilos que solo aplica cuando el ancho de la ventana es de 768px o menor.
+     - flex-wrap: wrap: permite que el menú desplegado pase a la línea inferior ocupando todo el ancho.
+     - order: cambia el orden visual de los bloques dentro de un contenedor flex.
+     - 44px: altura y ancho mínimos recomendados para interacción táctil cómoda en celular.
+     - .menu-movil-abierto: clase CSS que agrega o quita menu_movil.js al presionar el botón.
+   ─────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .contenedor-navegacion {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 0 20px;
+    }
+
+    .bloque-logo {
+        order: 1;
+    }
+
+    .boton-menu-movil {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        order: 2;
+        width: 44px;
+        height: 44px;
+        background-color: #FFFFFF;
+        color: #1F4E79;
+        border: 1px solid #E5E5E5;
+        border-radius: 8px;
+        font-size: 1.4rem;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .boton-menu-movil:hover {
+        background-color: #E8EEF4;
+    }
+
+    .boton-menu-movil:focus-visible {
+        outline: 2px solid #1F4E79;
+        outline-offset: 2px;
+    }
+
+    .zona-acceso {
+        order: 3;
+        gap: 14px;
+    }
+
+    .menu-visitante {
+        display: none;
+        order: 4;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #E5E5E5;
+    }
+
+    .menu-visitante.menu-movil-abierto {
+        display: flex;
+    }
+}

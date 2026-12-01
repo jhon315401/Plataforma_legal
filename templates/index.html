@@ -1,77 +1,190 @@
+{# ═══════════════════════════════════════════════════════════
+   ARCHIVO:    index.html
+   FUNCIÓN:    Vista de la Página Principal (Tienda) con listado vertical de plantillas activas y filtros en tiempo real (CU-05 — Parte 1)
+   PROYECTO:   PMV Plataforma Legalis — SENA ADSO
+   VERSIÓN:    2.0 (Incremento 5 — Listado activo, filtros en tiempo real y comentarios en 5 partes)
+   ═══════════════════════════════════════════════════════════ #}
 
-<!-- Establece la herencia de plantillas en jinja2, perminitendo que este archivo se reutilice la estructura principa l y solo redefina los bloque necesarios (por ejemplo, contenido , titulo o estilos adicionales) -->
-<!-- Indica que esta plantilla hereda la estructura de base.html, reutilizando su diseño general(menú, puede de pagina y bloques definidos) -->
+{# ───────────────────────────────────────────────────────────
+   Elemento:           Herencia de plantilla base {% extends "base.html" %}
+   Comentario técnico: Indica que la Página Principal hereda el encabezado, la barra de navegación, el menú de usuario y el pie de página definidos en base.html.
+   Función técnica:    Reutilizar la estructura común del sitio sin duplicar código HTML (RN01, RN02, RN04).
+   Rol arquitectónico: Plantilla hija de la Vista dentro de la arquitectura MVC.
+   Diccionario:
+     - extends: instrucción de Jinja2 que hereda la estructura de otra plantilla.
+     - base.html: plantilla maestra con el encabezado, el menú y el pie de página de toda la plataforma.
+     - Jinja2: motor de plantillas que usa Flask para insertar datos del servidor en el HTML.
+     - MVC: arquitectura que separa Modelo, Vista y Controlador.
+   ─────────────────────────────────────────────────────────── #}
 {% extends "base.html" %}
 
-<!-- Sobreescribe el bloque titulo_pestaña de base.html para establece el nombre especifico de esta página (por ejemplo: inicio - Legalis). -->
-<!-- Define el titulo que se mostrara en la pestaña del navegador, reemplazando el bloque correspondiente en la plantilla base -->
-{%block titulo_pestaña %} inicio {% endblock %}
+{# ───────────────────────────────────────────────────────────
+   Elemento:           Bloque titulo_pestana
+   Comentario técnico: Define el texto "Inicio" en la pestaña del navegador, usando el nombre exacto del bloque de base.html.
+   Función técnica:    Mostrar "Inicio - Legalis" en la pestaña del navegador al visitar la ruta raíz "/".
+   Rol arquitectónico: Identificación de la pantalla principal en la Vista.
+   Diccionario:
+     - block / endblock: marcas de Jinja2 que abren y cierran un espacio reemplazable de base.html.
+     - titulo_pestana: nombre exacto del bloque del título en base.html (sin ñ).
+   ─────────────────────────────────────────────────────────── #}
+{% block titulo_pestana %}Inicio{% endblock %}
 
-<!-- Permite inyectar reglas de estilos propias de la vista actual, mateniendo separada la presentacion general definida en base.htnl -->
-<!-- inicia el bloque donde se pueden agregar estilos CSS especificos de esta pagina sin afectala plantilla -->
-{%block estilos_adicionales%}
-
-    <!-- Carga el archivos CSS especifico de esta vista utilizando url_for ('static', ...), lo que permite que flask construya la URL adecuada hacia los archivos estaticos, garantizando compatibilida y buena practica en la gestion de recursos.-->
-    <!-- Vincula la hoja de estilos tienda.css ubicada en la carpeta static/css mediante url_for para genera dinamicamente la ruta correcta -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/tienda.css') }}">
-
-<!-- Finaliza un bloque de jinja (block) y señala hasta donde llega el conteido que reemplaza o complementa el definido en base.html, manteniendo la correcta herencia de plantillas. -->
-<!-- Cierra el bloque definido previmente, indicando el final de la seccion personalizable dentro de la plantilla -->
+{# ───────────────────────────────────────────────────────────
+   Elemento:           Bloque estilos_adicionales
+   Comentario técnico: Enlaza la hoja de estilos tienda.css propia de la Página Principal sin modificar base.css.
+   Función técnica:    Aplicar el diseño institucional del hero, el panel de filtros y las tarjetas verticales de plantillas activas.
+   Rol arquitectónico: Carga de recursos visuales específicos de la Vista.
+   Diccionario:
+     - link rel="stylesheet": etiqueta HTML que vincula una hoja de estilos CSS.
+     - url_for('static', filename=...): función de Flask que calcula la ruta correcta de un archivo estático.
+     - tienda.css: hoja de estilos exclusiva de la Página Principal.
+   ─────────────────────────────────────────────────────────── #}
+{% block estilos_adicionales %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/registro.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tienda.css') }}">
 {% endblock %}
 
-<!-- Define la seccion central que será reemplazada o completada por la plantilla hija ,permitiendo insertar el contenido propio de la pagina sin alterar el menú, el pie de página sin alterar el menú, el pie de página ni la estructura general de base.html -->
-<!-- Indica el bloque principa de contenido de la pagina, donde se inyecta la informacion especifica de esta vista dentro de la plantilla base -->
-{%block contenido %}
+{# ───────────────────────────────────────────────────────────
+   Elemento:           Bloque contenido
+   Comentario técnico: Renderiza el cuerpo completo de la Página Principal en una sola columna: hero, panel de filtros compacto y listado vertical de plantillas activas.
+   Función técnica:    Presentar al Cliente Visitante, Cliente Autenticado y Administrador las plantillas en estado ACTIVO ordenadas de la más reciente a la más antigua (RN05–RN08, RN12–RN14).
+   Rol arquitectónico: Contenido principal de la Vista index.html; los datos llegan preparados desde app.py.
+   Diccionario:
+     - contenido: bloque central de base.html ubicado dentro de <main class="seccion-principal">.
+     - una sola columna: disposición vertical de bloques apilados según diseno_pagina_principal.md (RN06).
+   ─────────────────────────────────────────────────────────── #}
+{% block contenido %}
 
-    <!-- Crea un contenedor semántico que organiza el contenido inicial de la vista (titulo, texto, buscado, etc.), facilitando el diseño con css y mejorando la accesibilidad y la estrucutura . -->
-    <!-- Define una seccion semantica llamada "bienvenida" para agurapar el contenido principal de introduccion de la pagina -->
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           Zona de avisos flash del servidor (RN16, RN17, RNF28)
+       Comentario técnico: Muestra al inicio de la Página Principal, sin desplazarse, los avisos de éxito o alerta enviados por Flask.
+       Función técnica:    Informar al usuario cuando una plantilla ya no está disponible al intentar comprarla (MSJ-FA-05 / MSJ-FA-06) u otros avisos del servidor.
+       Rol arquitectónico: Retroalimentación del servidor en la Vista reutilizando .mensaje-exito y .mensaje-exception de registro.css.
+       Diccionario:
+         - get_flashed_messages(with_categories=true): obtiene los mensajes temporales guardados con flash() junto con su categoría.
+         - .mensaje-exito: aviso verde (#E8F5E9 / #2E7D32).
+         - .mensaje-exception: aviso naranja (#FFF3E0 / #E65100) para alertas de disponibilidad o excepciones.
+       ─────────────────────────────────────────────────────────── #}
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% if mensajes %}
+            <div class="zona-avisos-tienda" role="status">
+                {% for categoria, mensaje in mensajes %}
+                    {% if categoria == 'exito' %}
+                        <div class="mensaje-exito">{{ mensaje }}</div>
+                    {% else %}
+                        <div class="mensaje-exception">{{ mensaje }}</div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           Sección de bienvenida (Hero)
+       Comentario técnico: Muestra el título principal y el subtítulo descriptivo de la plataforma Legalis.
+       Función técnica:    Comunicar la propuesta de valor jurídica al ingresar a la ruta "/".
+       Rol arquitectónico: Encabezado introductorio de la Página Principal.
+       Diccionario:
+         - <section>: etiqueta semántica HTML5 que agrupa una sección temática.
+         - <h1>: título principal único de la página.
+         - <p>: párrafo de apoyo con el subtítulo institucional.
+       ─────────────────────────────────────────────────────────── #}
     <section class="bienvenida">
-
-        <!-- Define el titulo principal de la seccion (nivel jerarquico h1), mejorando la estructura semantica del documento, el posicionamientosed y la accesibilidad para lectores de pantalla. -->
-        <!-- Encabezado principal de la pagina que comunica la propuesta de valor del sitio -->
-        <h1> Documentos legales con validez juridica.</h1>
-
-        <!-- Proporciona informacion complementaria al titulo, aportando contexto al usuario y fortaleciendo el mensaje institucional dentro de la estructura semantica de la seccion. -->
-        
-        <!-- Parrafo descriptivo que complementa el encabezado principal y refuerza la propuesta de valor del servicio -->
-        <p> Plantilla redactadas por abogados expertos.</p>
-    
-    <!-- Define un bloque estructural que permite alinear, espaciar y diseñar el componente de busqueda dentro de la pagina, facilitando la maquetacion y la experiendia de usuario. -->
-    <!-- Contenedor que agrupa los elementos del buscador (campo de entrada y botones) para su organizacion y estilo con CSS -->
+        <h1>Documentos legales con validez jurídica.</h1>
+        <p>Plantillas redactadas por abogados expertos.</p>
     </section>
 
-    <!-- Define un bloque estructural que permite alinear, espaciar y diseñar el compoente de busqeuda dentro de la pagina, facilitando la maquetacion y la experiencia de uario -->
-    <!-- Contenedor que agrupa los elementos del buscado (campo de entrada y botones) para su organizacion y estilo con CSS -->
-    <div class="contenedor-busqueda"> 
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           Panel de filtros compacto (RN12, RN13, RN14)
+       Comentario técnico: Caja blanca encima del listado con exactamente dos controles: barra de búsqueda por nombre en tiempo real y lista desplegable de Categoría oficial.
+       Función técnica:    Permitir filtrar las plantillas activas combinando texto y categoría en una sola consulta al servidor sin recargar la página.
+       Rol arquitectónico: Controles de búsqueda y filtrado de la Vista; data-url-api entrega a tienda_filtros.js la dirección del endpoint JSON.
+       Diccionario:
+         - data-url-api: atributo personalizado donde Flask escribe la URL de /api/plantillas-activas.
+         - placeholder: texto guía visible dentro del campo de búsqueda vacío (RNF12).
+         - <select> y <option>: lista desplegable con "Todas" por defecto y las 6 categorías oficiales definidas por el servidor (RN12, RN14).
+         - lupa.svg: ícono vectorial de búsqueda ubicado en static/img/tienda/.
+       ─────────────────────────────────────────────────────────── #}
+    <section id="panel-filtros-tienda" class="panel-filtros-tienda" data-url-api="{{ url_for('api_plantillas_activas') }}" aria-label="Filtros de búsqueda de plantillas">
+        <div class="contenedor-busqueda-tienda">
+            <label for="filtro-busqueda-tienda" class="etiqueta-oculta-visual">Buscar plantilla por nombre</label>
+            <input type="text" id="filtro-busqueda-tienda" class="input-busqueda-tienda" placeholder="Busque la plantilla por nombre..." autocomplete="off">
+            <img src="{{ url_for('static', filename='img/tienda/lupa.svg') }}" class="icono-lupa" alt="">
+        </div>
 
-        <!-- crea un input de tipo texto estilizado  con la clase input-busqueda, mostrado un texto guia (placeholder) que orienta al usuario sobre que debe ingresar, mejorando la visibilidad del buscador-->
-        <!-- Campo de entrada de texto donde el usuario escribe el termino o tipo de tutela que desea buscar -->
-        <input type="text" class="input-busqueda" placeholder="Busque la tutela que requiere.">
-
-        <!-- Inserta una imagen SVG como icono del buscador, utilizando url_fort('static', ...) para generar correctamente la ruta del recurso y el atributo alt para mejorar accesibilidad y SEO.  -->
-        <!-- Muestra el iono de busqueda (lupa) cargadp desde la carpeta static mediante url_for, con texto alternatvio para accesibilidad -->
-        <img src="{{ url_for('static',filename='img/tienda/lupa.svg') }}" class="icono-lupa" alt="buscar">
-
-    <!-- finaliza el div que organiza visual y estructuralmente el buscador dentro de la página -->
-    <!-- Cierra el contenedro del componente e busqueda, delimitado el bloque que agrupa el input y el icono de la lupa -->
-    </div>
-    
-    <!-- Define un contenedor semantico destinado a agrupar controles de filtrado dentro de la estructura de la pagina-->
-    <!-- Inicia la seccion de filtros, donde se ubican opciones para refinar la busqueda de documentos legales -->
-    <section class="seccion-filtros">
-    
-    <!-- Finaliza el contenedor semantico seccion-filtros , delimitado correctamente el area destinada a los controles de filtrado dentro de la estuctura de la pagina -->
-    <!-- Cierra la seccion de filtros, indicando el fianl del bloque que contiene las opciones de refinamiento de busqueda -->
+        <div class="grupo-categoria-tienda">
+            <label for="filtro-categoria-tienda" class="etiqueta-categoria-filtro">Categoría</label>
+            <select id="filtro-categoria-tienda" class="select-categoria-tienda">
+                <option value="" selected>Todas</option>
+                {% for cat in categorias %}
+                    <option value="{{ cat }}">{{ cat }}</option>
+                {% endfor %}
+            </select>
+        </div>
     </section>
 
-    <!-- Agrupa los elementos que representa cada documento o tutela, permitiendo su organizacion, maquetacion y futura carga dianmica desde el backend o con javascript.-->
-    <!-- Contenedor principal donde se mostrara el listado dinamico de tutelas o documentos legales disponibles -->
-    <div class="listado-tutelas">
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           Listado vertical de plantillas activas (RN05–RN08)
+       Comentario técnico: Contenedor de una sola columna que muestra una tarjeta por cada plantilla en estado ACTIVO, el aviso "No se encontraron plantillas" si no hay activas, o vacío si falló la carga.
+       Función técnica:    Presentar portada 3:4 (o "Sin portada"), categoría, versión, nombre, descripción, precio ($ 25.000) y fecha (DD/MM/AAAA) en orden de más reciente a más antigua.
+       Rol arquitectónico: Área dinámica de resultados de la Vista; se renderiza en servidor al cargar y se actualiza desde tienda_filtros.js al filtrar.
+       Diccionario:
+         - error_carga: si es True (EXC02, paso 9.1), no se muestran tarjetas incompletas.
+         - <article>: etiqueta semántica que representa cada tarjeta independiente de plantilla.
+         - portada_existe: indicador calculado en el servidor para mostrar la imagen o el recuadro "Sin portada" (paso 10.1).
+         - aria-live="polite": informa a lectores de pantalla cuando el listado cambia al buscar o filtrar.
+       ─────────────────────────────────────────────────────────── #}
+    <div id="listado-plantillas-tienda" class="listado-tutelas" aria-live="polite">
+        {% if error_carga %}
+            {# Paso 9.1 (EXC02): si falla la consulta en BD, no se muestran tarjetas incompletas #}
+        {% elif not plantillas %}
+            <div class="mensaje-sin-plantillas">No se encontraron plantillas</div>
+        {% else %}
+            {% for fila in plantillas %}
+                <article class="tarjeta-plantilla">
+                    <div class="columna-portada-tarjeta">
+                        {% if fila.portada_existe %}
+                            <img class="portada-tarjeta" src="{{ fila.portada_url }}" alt="Portada de {{ fila.nombre }}">
+                        {% else %}
+                            <div class="sin-portada-tarjeta">Sin portada</div>
+                        {% endif %}
+                    </div>
 
-    <!-- Finaliza el div que agrupa los elementos del listado, manteniendo una estructura HTML organizada y preparada para el renderizado dinamico. -->
-    <!-- Cierra el contenedor del listado de tutelas, delimitando el bloque donde se muestran los documnetos. -->
+                    <div class="columna-info-tarjeta">
+                        <div class="cabecera-tarjeta">
+                            <span class="etiqueta-categoria-tarjeta">{{ fila.categoria }}</span>
+                            <span class="version-tarjeta">Versión {{ fila.version }}</span>
+                        </div>
+
+                        <h2 class="nombre-tarjeta">{{ fila.nombre }}</h2>
+                        <p class="descripcion-tarjeta">{{ fila.descripcion }}</p>
+
+                        <div class="pie-tarjeta">
+                            <div class="metadatos-pie-tarjeta">
+                                <span class="precio-tarjeta">{{ fila.precio_texto }}</span>
+                                <span class="fecha-tarjeta">{{ fila.fecha_texto }}</span>
+                            </div>
+
+                            {# Botón "Comprar plantilla" habilitado en todas las tarjetas activas (RN11, RN15–RN18) #}
+                            <div class="acciones-tarjeta">
+                                <a href="{{ fila.url_comprar }}" class="boton-comprar-plantilla">Comprar plantilla</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        {% endif %}
     </div>
 
-    <!-- indica el cierre del bloque contenido, completando la herencia de la plantilla y devolviendo el control estrucutural a base.html. -->
-    <!-- Finaliza el bloque de contenido, cerrando la seccion que remplaza el bloque correspondiente en la plantilla base -->
-    {% endblock %}
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           Script tienda_filtros.js
+       Comentario técnico: Carga el archivo JavaScript vanilla que escucha la barra de búsqueda y el selector de categoría para actualizar las tarjetas sin recargar.
+       Función técnica:    Cumplir RN13 y RN14 con actualización inmediata desde /api/plantillas-activas.
+       Rol arquitectónico: Comportamiento interactivo de filtros en el lado del cliente.
+       Diccionario:
+         - <script src="...">: etiqueta HTML que carga código JavaScript externo al final del contenido.
+         - tienda_filtros.js: archivo propio de los filtros en vivo de la Página Principal.
+       ─────────────────────────────────────────────────────────── #}
+    <script src="{{ url_for('static', filename='js/tienda_filtros.js') }}"></script>
+
+{% endblock %}

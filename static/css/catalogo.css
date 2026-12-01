@@ -1,0 +1,1590 @@
+/* ═══════════════════════════════════════════════════════════
+   ARCHIVO:    catalogo.css
+   FUNCIÓN:    Estilos específicos para el módulo de gestión del catálogo (CU-04)
+   PROYECTO:   PMV Plataforma Legalis — SENA ADSO
+   VERSIÓN:    1.7 (Incremento 4, comentado en lenguaje sencillo para aprendizaje)
+   ═══════════════════════════════════════════════════════════
+
+   ¿Qué hace este archivo?
+   Define cómo SE VE la pantalla del catálogo (gestionar_catalogo.html): colores,
+   tamaños, espacios, la tabla, los botones, los filtros y la ventana emergente.
+   Se carga después de registro.css y base.css, así que puede cambiar lo que ellos definieron.
+
+   Cómo está organizado:
+   1. Contenedor y barra de título    5. Indicadores de estado y mensajes
+   2. Botones y acciones              6. Ventana modal (dialog) y formulario
+   3. Filtros del catálogo            7. Responsive y adaptación en dispositivos móviles
+   4. Tabla del catálogo y contenido
+
+   Cómo se lee cada regla:
+   - Una regla tiene un selector (a quién se aplica, por ejemplo .boton-primario) y, entre llaves { },
+     las propiedades (qué estilo recibe, por ejemplo color: red;).
+   - Cada comentario tiene: Propósito (para qué sirve), Efecto (qué cambia), Resultado (qué se logra),
+     Nota de diseño (datos como colores y medidas) y Diccionario (palabras técnicas explicadas).
+
+   Palabras que se repiten en este archivo:
+   - CSS: lenguaje que define cómo se ve una página (colores, tamaños, posición).
+   - selector: la parte antes de la llave { } que dice a qué elementos se aplica la regla.
+   - clase: nombre que empieza con punto (.nombre) y une un elemento HTML con su estilo.
+   - propiedad: un ajuste de estilo, como color o width, seguido de dos puntos y su valor.
+   - px: píxel de CSS, unidad de medida; no siempre equivale a un punto físico de la pantalla. rem: unidad relativa al tamaño de letra base (1rem es el tamaño normal).
+   - color hexadecimal: forma de escribir un color con # y seis caracteres: dígitos del 0 al 9 y letras de la A a la F. Ejemplo: #1F4E79 es el azul institucional.
+   - hover: cuando el cursor del mouse está encima de un elemento.
+   - flexbox (display: flex): forma de acomodar elementos en fila o en columna dentro de una caja.
+   - responsive: que la página se adapta al tamaño de la pantalla.
+   - Los textos entre barra-asterisco son comentarios; el navegador los ignora.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ───────────────────────────────────────────────────────────
+   Elemento:           Hoja de estilos catalogo.css
+   Comentario técnico: Archivo de presentación visual de la pantalla gestionar_catalogo.html.
+   Función técnica:    Reunir las reglas visuales del listado y de la ventana de registro y edición.
+   Rol arquitectónico: Capa de presentación (Vista) en la arquitectura MVC.
+   Diccionario:
+     - CSS: hojas de estilo en cascada; dan formato visual al HTML.
+     - MVC: forma de organizar un programa en Modelo, Vista y Controlador; este archivo es parte de la Vista.
+     - <link rel="stylesheet">: etiqueta HTML que enlaza este archivo; está en el bloque de estilos de gestionar_catalogo.html.
+   ─────────────────────────────────────────────────────────── */
+
+/* ═══════════════════════════════════════════════════════════
+   1. CONTENEDOR Y BARRA DE TÍTULO
+   ═══════════════════════════════════════════════════════════ */
+
+/*
+   Propósito:        Fijar el ancho general de la pantalla del catálogo dentro del área principal.
+   Efecto:           Ocupa todo el ancho disponible y queda centrado horizontalmente.
+   Resultado:        Presentación uniforme sin salirse del contenedor principal.
+   Nota de diseño:   Se acopla al ancho máximo de seccion-principal definido en base.css.
+   Diccionario:      width: 100% = todo el ancho. margin: 0 auto = sin margen arriba y abajo, y márgenes iguales a los lados, lo que centra.
+                     % = porcentaje del tamaño de referencia, casi siempre el del contenedor.
+                     contenedor = caja que envuelve a otros elementos.
+*/
+.contenedor-catalogo {
+    width: 100%;
+    margin: 0 auto;
+}
+
+/*
+   Propósito:        Poner el título y el botón "Nueva plantilla" en una franja superior.
+   Efecto:           El título queda a la izquierda y el botón a la derecha, con espacio entre ambos.
+   Resultado:        Cabecera clara donde el administrador ve la sección y la acción de registro.
+   Nota de diseño:   Alineación vertical centrada; si no caben en una línea, bajan a la siguiente.
+   Diccionario:      display: flex = acomodar en fila. justify-content: space-between = uno en cada extremo. align-items: center = centrados en vertical. flex-wrap: wrap = pasar a otra línea si no caben. gap = espacio entre elementos.
+                     margin-bottom = espacio exterior inferior.
+                     px = píxel de CSS, unidad de medida.
+*/
+.barra-titulo-catalogo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+/*
+   Propósito:        Destacar el nombre del módulo.
+   Efecto:           Letra grande y color azul institucional, sin margen alrededor.
+   Resultado:        El usuario entiende de inmediato en qué pantalla está.
+   Nota de diseño:   Azul institucional #1F4E79; tamaño 2.2rem (2,2 veces la letra base).
+   Diccionario:      margin: 0 = sin margen. color = color del texto. font-size = tamaño de la letra.
+                     rem = unidad relativa al tamaño de letra base.
+*/
+.titulo-catalogo {
+    margin: 0;
+    color: #1F4E79;
+    font-size: 2.2rem;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   2. BOTONES Y ACCIONES
+   ═══════════════════════════════════════════════════════════ */
+
+/*
+   Propósito:        Dar apariencia al botón de la acción principal (Nueva plantilla, Filtrar, Guardar).
+   Efecto:           Fondo azul institucional, letra blanca en negrita, bordes redondeados y cursor de mano.
+   Resultado:        Botón llamativo que guía al usuario hacia la acción más importante.
+   Nota de diseño:   Altura mínima de 40px para que sea fácil de pulsar con el dedo; azul #1F4E79.
+   Diccionario:      min-height = altura mínima. padding = espacio interno. background = color de fondo. border = borde. border-radius = esquinas redondeadas. font-weight: 600 = negrita intermedia. cursor: pointer = cursor de mano. text-decoration: none = sin subrayado (útil en enlaces). width: auto = ancho según el contenido. display: inline-flex = caja en línea que acomoda su contenido con flexbox. justify-content y align-items: center = contenido centrado.
+                     justify-content = reparto a lo largo del eje principal (horizontal en una fila, vertical en una columna).
+                     color = color del texto.
+                     font-size = tamaño de la letra.
+                     px = píxel de CSS, unidad de medida.
+                     rem = unidad relativa al tamaño de letra base.
+                     justify-content: center = al centro.
+                     flexbox = forma de acomodar elementos en fila o en columna dentro de una caja.
+                     cursor = puntero que indica la posición del mouse o del teclado.
+*/
+.boton-primario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 10px 20px;
+    background: #1F4E79;
+    color: #FFFFFF;
+    border: 1px solid #1F4E79;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    width: auto;
+}
+
+/*
+   Propósito:        Mostrar que el botón principal responde cuando el cursor pasa por encima.
+   Efecto:           El fondo se oscurece a un azul más profundo.
+   Resultado:        El usuario ve que el botón es interactivo antes de pulsarlo.
+   Nota de diseño:   Azul oscuro #163A5C de la paleta institucional.
+   Diccionario:      :hover = estado "el cursor está encima".
+                     background = fondo del elemento, casi siempre su color.
+                     cursor = puntero que indica la posición del mouse o del teclado.
+*/
+.boton-primario:hover {
+    background: #163A5C;
+}
+
+/*
+   Propósito:        Dar apariencia a las acciones secundarias (Cancelar, Limpiar filtros).
+   Efecto:           Fondo blanco con letra y borde azul institucional; mismas medidas que el botón principal.
+   Resultado:        Opción visible pero menos llamativa que la acción principal.
+   Nota de diseño:   Fondo #FFFFFF con borde y texto #1F4E79.
+   Diccionario:      Las propiedades son las mismas del botón principal; solo cambian los colores de fondo y de letra.
+                     display = forma en que se acomoda el elemento.
+                     align-items = alineación en el eje cruzado (vertical en una fila, horizontal en una columna).
+                     justify-content = reparto a lo largo del eje principal (horizontal en una fila, vertical en una columna).
+                     min-height = altura mínima.
+                     padding = espacio entre el contenido y el borde.
+                     background = fondo del elemento, casi siempre su color.
+                     color = color del texto.
+                     border = línea que rodea el elemento.
+                     border-radius = redondeo de las esquinas.
+                     font-size = tamaño de la letra.
+                     font-weight = grosor de la letra; 600 es seminegrita.
+                     cursor = forma del puntero del mouse.
+                     text-decoration = adornos del texto, como el subrayado.
+                     width = ancho.
+                     px = píxel de CSS, unidad de medida.
+                     rem = unidad relativa al tamaño de letra base.
+                     display: inline-flex = caja en línea que acomoda su contenido con flexbox.
+                     align-items: center = centrados.
+                     justify-content: center = al centro.
+                     cursor: pointer = mano que señala.
+                     text-decoration: none = sin subrayado.
+                     width: auto = según el contenido.
+                     flexbox = forma de acomodar elementos en fila o en columna dentro de una caja.
+*/
+.boton-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 10px 20px;
+    background: #FFFFFF;
+    color: #1F4E79;
+    border: 1px solid #1F4E79;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    width: auto;
+}
+
+/*
+   Propósito:        Mostrar que el botón secundario responde al paso del cursor.
+   Efecto:           El fondo se vuelve un azul pastel muy suave.
+   Resultado:        Respuesta visual sin competir con el botón principal.
+   Nota de diseño:   Azul pastel #E8EEF4 de los acentos suaves autorizados.
+   Diccionario:      :hover = estado "el cursor está encima".
+                     background = fondo del elemento, casi siempre su color.
+                     cursor = puntero que indica la posición del mouse o del teclado.
+*/
+.boton-secundario:hover {
+    background: #E8EEF4;
+}
+
+/*
+   Propósito:        Dar apariencia a los botones pequeños de cada fila de la tabla (Editar, Activar, Inactivar).
+   Efecto:           Botón compacto: altura mínima de 32px y letra de 0.85rem.
+   Resultado:        Botones que caben en la columna Acciones sin deformar la fila.
+   Nota de diseño:   Estilo parecido al secundario, con esquinas de 6px y poco espacio interno.
+   Diccionario:      0.85rem = 85 % del tamaño de la letra base.
+                     display = forma en que se acomoda el elemento.
+                     align-items = alineación en el eje cruzado (vertical en una fila, horizontal en una columna).
+                     justify-content = reparto a lo largo del eje principal (horizontal en una fila, vertical en una columna).
+                     min-height = altura mínima.
+                     padding = espacio entre el contenido y el borde.
+                     background = fondo del elemento, casi siempre su color.
+                     color = color del texto.
+                     border = línea que rodea el elemento.
+                     border-radius = redondeo de las esquinas.
+                     font-size = tamaño de la letra.
+                     font-weight = grosor de la letra; 600 es seminegrita.
+                     cursor = forma del puntero del mouse.
+                     text-decoration = adornos del texto, como el subrayado.
+                     width = ancho.
+                     px = píxel de CSS, unidad de medida.
+                     rem = unidad relativa al tamaño de letra base.
+                     display: inline-flex = caja en línea que acomoda su contenido con flexbox.
+                     align-items: center = centrados.
+                     justify-content: center = al centro.
+                     cursor: pointer = mano que señala.
+                     text-decoration: none = sin subrayado.
+                     width: auto = según el contenido.
+                     flexbox = forma de acomodar elementos en fila o en columna dentro de una caja.
+*/
+.boton-fila {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 6px 12px;
+    background: #FFFFFF;
+    color: #1F4E79;
+    border: 1px solid #1F4E79;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    width: auto;
+}
+
+/*
+   Propósito:        Mostrar que los botones de fila responden al paso del cursor.
+   Efecto:           El fondo se vuelve azul pastel suave.
+   Resultado:        El usuario sabe que puede pulsar el botón de esa fila.
+   Nota de diseño:   Mismo #E8EEF4 que el botón secundario.
+   Diccionario:      :hover = estado "el cursor está encima".
+                     background = fondo del elemento, casi siempre su color.
+                     cursor = puntero que indica la posición del mouse o del teclado.
+*/
+.boton-fila:hover {
+    background: #E8EEF4;
+}
+
+/*
+   Propósito:        Mostrar que un control está bloqueado y no se puede usar (por ejemplo el botón Eliminar).
+   Efecto:           Fondo gris, letra atenuada, borde suave y cursor de "prohibido".
+   Resultado:        El usuario entiende que esa función no está disponible todavía.
+   Nota de diseño:   Fondo #F0F0F0, letra #666666 y borde #E5E5E5. También se aplica a todo elemento con aria-disabled="true".
+   Diccionario:      [aria-disabled="true"] = selector que busca cualquier elemento marcado como deshabilitado para lectores de pantalla. cursor: not-allowed = cursor de prohibido. border-color = color del borde.
+                     background = fondo del elemento, casi siempre su color.
+                     color = color del texto.
+                     lector de pantalla = programa que lee en voz alta lo que hay en la página.
+                     selector = parte de la regla que indica a qué elementos se aplica.
+                     cursor = puntero que indica la posición del mouse o del teclado.
+*/
+.boton-deshabilitado,
+[aria-disabled="true"] {
+    background: #F0F0F0;
+    color: #666666;
+    border-color: #E5E5E5;
+    cursor: not-allowed;
+}
+
+/*
+   Propósito:        Evitar que un control bloqueado cambie de aspecto al pasar el cursor.
+   Efecto:           Mantiene los mismos colores grises aunque el cursor esté encima.
+   Resultado:        Se refuerza la idea de que no se puede accionar.
+   Nota de diseño:   Mantiene #F0F0F0, #666666 y #E5E5E5.
+   Diccionario:      Esta regla tiene el mismo peso que .boton-fila:hover; gana porque está escrita después en el archivo.
+                     background = fondo del elemento, casi siempre su color.
+                     color = color del texto.
+                     border-color = color del borde.
+                     :hover = estado en que el cursor está encima.
+                     cursor = puntero que indica la posición del mouse o del teclado.
+*/
+.boton-deshabilitado:hover,
+[aria-disabled="true"]:hover {
+    background: #F0F0F0;
+    color: #666666;
+    border-color: #E5E5E5;
+}
+
+/*
+   Propósito:        Mostrar con claridad qué botón tiene el foco cuando se navega con el teclado.
+   Efecto:           Dibuja un contorno azul con una separación de 2px.
+   Resultado:        Accesibilidad para quienes usan la tecla Tab y no el mouse.
+   Nota de diseño:   Contorno #1F4E79; outline-offset evita que se pegue al borde.
+   Diccionario:      :focus-visible = estado "tiene el foco por teclado". outline = contorno exterior. outline-offset = separación del contorno. foco = el elemento donde está el cursor del teclado. accesibilidad = que la página sea usable por todas las personas.
+                     px = píxel de CSS, unidad de medida.
+                     cursor = puntero que indica la posición del mouse o del teclado.
+*/
+.boton-primario:focus-visible,
+.boton-secundario:focus-visible,
+.boton-fila:focus-visible,
+.cerrar-ventana:focus-visible {
+    outline: 2px solid #1F4E79;
+    outline-offset: 2px;
+}
+
+/*
+   Propósito:        Hacer que el formulario del botón Activar/Inactivar encaje en la columna de acciones.
+   Efecto:           Se comporta como bloque y sin margen, para ocupar el ancho de la columna.
+   Resultado:        Los botones de la tabla quedan alineados y del mismo ancho.
+   Nota de diseño:   display block y margin 0.
+   Diccionario:      display: block = el elemento ocupa su propia línea y todo el ancho disponible.
+                     margin = espacio por fuera del borde.
+*/
+.formulario-en-linea {
+    display: block;
+    margin: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   3. FILTROS DEL CATÁLOGO
+   ═══════════════════════════════════════════════════════════ */
+
+/*
+   Propósito:        Agrupar el formulario de búsqueda del catálogo en una "tarjeta".
+   Efecto:           Caja blanca con borde suave, espacio interno y campos en fila que pasan a otra línea si no caben.
+   Resultado:        Zona de filtros ordenada y separada de la tabla.
+   Nota de diseño:   Fondo #FFFFFF, borde #E5E5E5, esquinas de 8px; los campos y los botones se alinean por la parte de abajo.
+   Diccionario:      align-items: flex-end = alinear al final (abajo) de la fila. padding = espacio dentro de la caja. margin-bottom = espacio fuera de la caja, hacia abajo.
+                     background = fondo del elemento, casi siempre su color.
+                     border = línea que rodea el elemento.
+                     border-radius = redondeo de las esquinas.
+                     display = forma en que se acomoda el elemento.
+                     flex-wrap = indica si pueden pasar a otra línea.
+                     gap = espacio entre elementos.
+                     px = píxel de CSS, unidad de medida.
+                     display: flex = acomoda el contenido en fila o columna.
+                     flex-wrap: wrap = pasan a otra línea si no caben.
+*/
+.filtros-catalogo {
+    background: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+}
+
+/*
+   Propósito:        Hacer que cada filtro (Nombre, Categoría, Estado) se adapte al espacio disponible.
+   Efecto:           Cada uno crece o se encoge, con un ancho base de 200px.
+   Resultado:        Los campos se reparten el ancho de forma armónica.
+   Nota de diseño:   flex: 1 1 200px y min-width: 0 para que el texto largo no desborde la caja.
+   Diccionario:      flex: 1 1 200px = puede crecer (1), puede encogerse (1) y su tamaño base es 200px. min-width: 0 = permite encogerse más de lo que pediría su contenido.
+                     px = píxel de CSS, unidad de medida.
+*/
+.grupo-filtro {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+/*
+   Propósito:        Poner juntos los botones Filtrar y Limpiar filtros.
+   Efecto:           Los botones quedan en fila con 12px de separación y pasan a otra línea si no caben.
+   Resultado:        Botones ordenados que se reacomodan si falta espacio.
+   Nota de diseño:   gap de 12px y wrap automático.
+   Diccionario:      gap = espacio entre elementos. flex-wrap: wrap = pasar a otra línea si no caben.
+                     display = forma en que se acomoda el elemento.
+                     px = píxel de CSS, unidad de medida.
+                     display: flex = acomoda el contenido en fila o columna.
+*/
+.acciones-filtros {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   4. TABLA DEL CATÁLOGO Y CONTENIDO
+   ═══════════════════════════════════════════════════════════ */
+
+/*
+   Propósito:        Envolver la tabla para que se pueda desplazar de lado en pantallas pequeñas.
+   Efecto:           Caja blanca con borde; si la tabla es más ancha, aparece una barra de desplazamiento horizontal.
+   Resultado:        La página no se rompe y los datos se conservan completos.
+   Nota de diseño:   Fondo #FFFFFF, borde #E5E5E5, esquinas de 8px.
+   Diccionario:      overflow-x: auto = barra de desplazamiento horizontal solo cuando hace falta. max-width: 100% = nunca más ancha que su contenedor.
+                     background = fondo del elemento, casi siempre su color.
+                     border = línea que rodea el elemento.
+                     border-radius = redondeo de las esquinas.
+                     px = píxel de CSS, unidad de medida.
+                     % = porcentaje del tamaño de referencia, casi siempre el del contenedor.
+                     contenedor = caja que envuelve a otros elementos.
+*/
+.caja-tabla {
+    background: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+/*
+   Propósito:        Dar forma a la tabla de plantillas.
+   Efecto:           Ocupa todo el ancho de su caja, con un mínimo de 720px.
+   Resultado:        Columnas organizadas que no se aplastan.
+   Nota de diseño:   Bordes de celdas unidos (collapse) y ancho mínimo protegido.
+   Diccionario:      min-width = ancho mínimo. border-collapse: collapse = une los bordes de celdas vecinas en una sola línea.
+                     width = ancho.
+                     % = porcentaje del tamaño de referencia, casi siempre el del contenedor.
+                     px = píxel de CSS, unidad de medida.
+                     contenedor = caja que envuelve a otros elementos.
+*/
+.tabla-catalogo {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+}
+
+/*
+   Propósito:        Dar importancia y contraste a los títulos de las columnas.
+   Efecto:           Fondo azul institucional, letra blanca a la izquierda y sin partir el texto en dos líneas.
+   Resultado:        Fila de títulos nítida que explica cada columna.
+   Nota de diseño:   Fondo #1F4E79, letra de 0.9rem y espacio interno de 12px.
+   Diccionario:      th = celda de título de una tabla. text-align: left = alinear a la izquierda. white-space: nowrap = no pasar a otra línea.
+                     background = fondo del elemento, casi siempre su color.
+                     color = color del texto.
+                     padding = espacio entre el contenido y el borde.
+                     font-size = tamaño de la letra.
+                     px = píxel de CSS, unidad de medida.
+                     rem = unidad relativa al tamaño de letra base.
+*/
+.tabla-catalogo th {
+    background: #1F4E79;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 12px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+/*
+   Propósito:        Dar formato y espacio parejo a las celdas de datos.
+   Efecto:           Contenido centrado en vertical, línea divisoria suave abajo y palabras largas que se parten si hace falta.
+   Resultado:        Lectura clara de cada celda, sin que se encimen las filas.
+   Nota de diseño:   Espacio interno de 10px y 12px, borde inferior #E5E5E5 y letra de 0.9rem.
+   Diccionario:      td = celda de dato de una tabla. vertical-align: middle = centrado vertical. overflow-wrap: anywhere = permite partir una palabra larga para que no se salga de la celda.
+                     padding = espacio entre el contenido y el borde.
+                     border-bottom = línea en el lado inferior.
+                     font-size = tamaño de la letra.
+                     px = píxel de CSS, unidad de medida.
+                     rem = unidad relativa al tamaño de letra base.
+*/
+.tabla-catalogo td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #E5E5E5;
+    vertical-align: middle;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+/*
+   Propósito:        Poner fondo blanco a las filas impares de la tabla.
+   Efecto:           Base limpia para el patrón de colores alternados.
+   Resultado:        La primera fila y las impares quedan en blanco.
+   Nota de diseño:   Fondo #FFFFFF.
+   Diccionario:      tbody = cuerpo de la tabla. tr = fila. :nth-child(odd) = "los hijos impares": 1.ª, 3.ª, 5.ª fila, etc.
+                     background = fondo del elemento, casi siempre su color.
+*/
+.tabla-catalogo tbody tr:nth-child(odd) {
+    background: #FFFFFF;
+}
+
+/*
+   Propósito:        Alternar el color de las filas pares para que sea fácil seguir una fila con la vista (efecto cebra).
+   Efecto:           Fondo gris muy suave en las filas pares.
+   Resultado:        Más fácil leer los datos de una misma plantilla de izquierda a derecha.
+   Nota de diseño:   Fondo #FAFAFA.
+   Diccionario:      :nth-child(even) = "los hijos pares": 2.ª, 4.ª, 6.ª fila, etc.
+                     background = fondo del elemento, casi siempre su color.
+*/
+.tabla-catalogo tbody tr:nth-child(even) {
+    background: #FAFAFA;
+}
+
+/*
+   Propósito:        Centrar el contenido de las celdas cortas, como Versión y Fecha.
+   Efecto:           El texto queda centrado en la celda.
+   Resultado:        Columnas equilibradas.
+   Nota de diseño:   text-align: center.
+   Diccionario:      text-align: center = alinear el texto al centro.
+*/
+.celda-centro {
+    text-align: center;
+}
+
+/*
+   Propósito:        Centrar también los títulos de las columnas que tienen contenido centrado.
+   Efecto:           Los títulos Versión y Fecha de registro quedan centrados.
+   Resultado:        Cada título queda alineado con sus datos.
+   Nota de diseño:   Regla más específica: aplica solo a th con la clase celda-centro dentro de la tabla del catálogo.
+   Diccionario:      Más específica = tiene más peso y le gana a la regla general de .tabla-catalogo th, que alinea a la izquierda.
+                     text-align = alineación horizontal del texto.
+                     clase = nombre que se pone a un elemento para darle un estilo.
+*/
+.tabla-catalogo th.celda-centro {
+    text-align: center;
+}
+
+/*
+   Propósito:        Evitar que el precio se parta en dos líneas.
+   Efecto:           El símbolo $ y el número quedan juntos en la misma línea.
+   Resultado:        Precio claro, como "$ 25.000".
+   Nota de diseño:   white-space: nowrap.
+   Diccionario:      white-space: nowrap = no pasar a otra línea.
+*/
+.celda-precio {
+    white-space: nowrap;
+}
+
+/*
+   Propósito:        Agrupar los botones de cada fila (Editar, Activar o Inactivar, Eliminar).
+   Efecto:           Los botones quedan apilados en una columna, del mismo ancho y con 8px de separación.
+   Resultado:        Botonera ordenada dentro de la columna Acciones.
+   Nota de diseño:   Ancho fijo de 112px.
+   Diccionario:      flex-direction: column = acomodar en columna (uno debajo del otro). align-items: stretch = estirar a todo el ancho de la caja.
+                     display = forma en que se acomoda el elemento.
+                     gap = espacio entre elementos.
+                     width = ancho.
+                     px = píxel de CSS, unidad de medida.
+                     display: flex = acomoda el contenido en fila o columna.
+*/
+.grupo-acciones {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 112px;
+}
+
+/*
+   Propósito:        Hacer que cada botón de acción ocupe todo el ancho del grupo.
+   Efecto:           Cada botón se estira al 100 % y su texto queda centrado.
+   Resultado:        Botones simétricos y parejos en todas las filas.
+   Nota de diseño:   box-sizing: border-box para que el borde y el espacio interno cuenten dentro del ancho.
+   Diccionario:      box-sizing: border-box = el ancho incluye el borde y el espacio interno, no se suman aparte. Un selector con dos clases separadas por espacio significa "la clase de adentro que esté dentro de la de afuera".
+                     width = ancho.
+                     justify-content = reparto a lo largo del eje principal (horizontal en una fila, vertical en una columna).
+                     text-align = alineación horizontal del texto.
+                     % = porcentaje del tamaño de referencia, casi siempre el del contenedor.
+                     justify-content: center = al centro.
+                     contenedor = caja que envuelve a otros elementos.
+                     selector = parte de la regla que indica a qué elementos se aplica.
+                     clase = nombre que se pone a un elemento para darle un estilo.
+*/
+.grupo-acciones .boton-fila {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+    text-align: center;
+}
+
+/*
+   Propósito:        Mostrar la portada de cada plantilla en un tamaño pequeño y uniforme.
+   Efecto:           Imagen de 54 por 72 píxeles, recortada para llenar el espacio sin deformarse.
+   Resultado:        Miniaturas parejas que no cambian la altura de la fila.
+   Nota de diseño:   Borde #E5E5E5 y esquinas de 4px. Proporción 3:4.
+   Diccionario:      object-fit: cover = la imagen llena toda la caja y se recorta lo que sobre, sin estirarse. display: block = ocupa su propia línea.
+                     width = ancho.
+                     height = alto.
+                     border = línea que rodea el elemento.
+                     border-radius = redondeo de las esquinas.
+                     px = píxel de CSS, unidad de medida.
+                     miniatura = versión pequeña de una imagen.
+*/
+.miniatura-portada {
+    display: block;
+    width: 54px;
+    height: 72px;
+    object-fit: cover;
+    border: 1px solid #E5E5E5;
+    border-radius: 4px;
+}
+
+/*
+   Propósito:        Mostrar un cuadro gris cuando la imagen de portada no está disponible.
+   Efecto:           Caja gris del mismo tamaño que la miniatura, con el texto "Sin portada" centrado.
+   Resultado:        La columna de portadas se mantiene alineada, sin huecos.
+   Nota de diseño:   Fondo #F0F0F0, letra #666666 de 0.7rem y borde #E5E5E5.
+   Diccionario:      align-items y justify-content: center = texto centrado en vertical y en horizontal dentro de la caja.
+                     display = forma en que se acomoda el elemento.
+                     align-items = alineación en el eje cruzado (vertical en una fila, horizontal en una columna).
+                     width = ancho.
+                     height = alto.
+                     background = fondo del elemento, casi siempre su color.
+                     color = color del texto.
+                     font-size = tamaño de la letra.
+                     text-align = alineación horizontal del texto.
+                     border = línea que rodea el elemento.
+                     border-radius = redondeo de las esquinas.
+                     px = píxel de CSS, unidad de medida.
+                     rem = unidad relativa al tamaño de letra base.
+                     display: flex = acomoda el contenido en fila o columna.
+                     align-items: center = centrados.
+                     miniatura = versión pequeña de una imagen.
+*/
+.sin-portada {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 72px;
+    background: #F0F0F0;
+    color: #666666;
+    font-size: 0.7rem;
+    text-align: center;
+    border: 1px solid #E5E5E5;
+    border-radius: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   5. INDICADORES DE ESTADO Y MENSAJES
+   ═══════════════════════════════════════════════════════════ */
+
+/*
+   Propósito:        Dar forma de "píldora" a la etiqueta que muestra el estado (ACTIVO o INACTIVO).
+   Efecto:           Etiqueta redondeada, con poco espacio interno, letra seminegrita y sin partir el texto.
+   Resultado:        Estado fácil de ver en el listado.
+   Nota de diseño:   border-radius de 999px da forma de píldora; letra de 0.8rem.
+   Diccionario:      border-radius: 999px = esquinas tan redondeadas que los lados quedan semicirculares. display: inline-flex = caja en línea con contenido acomodado por flexbox.
+                     align-items = alineación en el eje cruzado (vertical en una fila, horizontal en una columna).
+                     gap = espacio entre elementos.
+                     padding = espacio entre el contenido y el borde.
+                     font-size = tamaño de la letra.
+                     font-weight = grosor de la letra; 600 es seminegrita.
+                     white-space = manejo de los espacios y saltos de línea.
+                     px = píxel de CSS, unidad de medida.
+                     rem = unidad relativa al tamaño de letra base.
+                     align-items: center = centrados.
+                     white-space: nowrap = no pasa a otra línea.
+                     flexbox = forma de acomodar elementos en fila o en columna dentro de una caja.
+*/
+.indicador-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/*
+   Propósito:        Mostrar el estado ACTIVO con colores que transmiten "todo bien".
+   Efecto:           Fondo verde suave con letra verde oscura.
+   Resultado:        El usuario ve de inmediato que la plantilla está activa; la venta al público pertenece a un incremento posterior.
+   Nota de diseño:   Fondo #E8F5E9 y letra #2E7D32.
+   Diccionario:      Esta clase se combina con .indicador-estado: una da la forma y la otra el color.
+                     background = fondo del elemento, casi siempre su color.
+                     color = color del texto.
+                     clase = nombre que se pone a un elemento para darle un estilo.
+*/
+.indicador-activo {
+    background: #E8F5E9;
+    color: #2E7D32;
+}
+
+/*
+   Propósito:        Poner un punto lleno antes del texto ACTIVO.
+   Efecto:           Dibuja el símbolo ● antes del texto.
+   Resultado:        Refuerzo visual que no depende solo del color.
+   Nota de diseño:   Símbolo Unicode; no necesita librerías de íconos.
+   Diccionario:      ::before = "justo antes del contenido" del elemento. content = el texto o símbolo que se agrega. Unicode = conjunto de símbolos de texto universal.
+*/
+.indicador-activo::before {
+    content: "●";
+}
+
+/*
+   Propósito:        Mostrar el estado INACTIVO con colores neutros de "en pausa".
+   Efecto:           Fondo gris suave con letra gris oscura.
+   Resultado:        Se distingue claramente del ACTIVO.
+   Nota de diseño:   Fondo #EEEEEE y letra #666666.
+   Diccionario:      Esta clase se combina con .indicador-estado.
+                     background = fondo del elemento, casi siempre su color.
+                     color = color del texto.
+                     clase = nombre que se pone a un elemento para darle un estilo.
+*/
+.indicador-inactivo {
+    background: #EEEEEE;
+    color: #666666;
+}
+
+/*
+   Propósito:        Poner un círculo vacío antes del texto INACTIVO.
+   Efecto:           Dibuja el símbolo ○ antes del texto.
+   Resultado:        Refuerzo visual: círculo lleno = activo, círculo vacío = inactivo.
+   Nota de diseño:   Símbolo Unicode; no necesita librerías de íconos.
+   Diccionario:      ::before = "justo antes del contenido" del elemento.
+                     content = texto o símbolo que se agrega con CSS.
+*/
+.indicador-inactivo::before {
+    content: "○";
+}
+
+/*
+   Propósito:        Avisar cuando no hay plantillas para mostrar.
+   Efecto:           Caja blanca con borde de rayas, texto centrado y color neutro.
+   Resultado:        Mensaje informativo y tranquilo, no alarmante.
+   Nota de diseño:   Fondo #FFFFFF, borde discontinuo #E5E5E5, esquinas de 8px y texto #666666.
+   Diccionario:      border: 1px dashed = borde de línea discontinua (rayitas).
+                     text-align = alineación horizontal del texto.
+                     padding = espacio entre el contenido y el borde.
+                     background = fondo del elemento, casi siempre su color.
+                     border-radius = redondeo de las esquinas.
+                     color = color del texto.
+                     px = píxel de CSS, unidad de medida.
+*/
+.mensaje-vacio {
+    text-align: center;
+    padding: 32px 16px;
+    background: #FFFFFF;
+    border: 1px dashed #E5E5E5;
+    border-radius: 8px;
+    color: #666666;
+}
+
+/*
+   Propósito:        Dar espacio a la caja de error general del servidor dentro de la ventana emergente.
+   Efecto:           Agrega 12px de separación hacia abajo.
+   Resultado:        El aviso no queda pegado a lo que sigue.
+   Nota de diseño:   margin-bottom: 12px.
+   Diccionario:      margin-bottom = espacio fuera de la caja, por debajo.
+                     px = píxel de CSS, unidad de medida.
+                     ventana emergente = caja que aparece encima de la página.
+*/
+.error-servidor {
+    margin-bottom: 12px;
+}
+
+/*
+   Propósito:        Ocultar la caja de error del servidor cuando no tiene texto.
+   Efecto:           La caja desaparece por completo si está vacía.
+   Resultado:        No quedan espacios en blanco sobrantes.
+   Nota de diseño:   Se apoya en :empty; por eso el JavaScript y la plantilla dejan el texto exactamente vacío, sin espacios.
+   Diccionario:      :empty = "elemento sin contenido". display: none = el elemento no se muestra ni ocupa espacio.
+                     JavaScript = lenguaje que da comportamiento a una página web.
+*/
+.error-servidor:empty {
+    display: none;
+}
+
+/*
+   Propósito:        Mostrar los párrafos de error de cada campo cuando tienen un mensaje.
+   Efecto:           Cambia display a block y así anula el display: none que viene de registro.css.
+   Resultado:        El mensaje de error aparece junto al campo con el problema.
+   Nota de diseño:   registro.css oculta .error-campo por defecto; esta regla, que exige las dos clases juntas, lo vuelve a mostrar.
+   Diccionario:      .error-campo.error-campo-visible (sin espacio entre las clases) = un elemento que tiene las dos clases a la vez. display: block = ocupa su propia línea.
+                     clase = nombre que se pone a un elemento para darle un estilo.
+*/
+.error-campo.error-campo-visible {
+    display: block;
+}
+
+/*
+   Propósito:        Ocultar el párrafo de error de un campo cuando está vacío.
+   Efecto:           Si el párrafo no tiene texto, no se muestra.
+   Resultado:        Sin espacios sobrantes cuando el campo no tiene errores.
+   Nota de diseño:   Se apoya en :empty; es la que hace desaparecer el mensaje cuando el JavaScript lo borra.
+   Diccionario:      :empty = "elemento sin contenido". display: none = el elemento no se muestra ni ocupa espacio.
+                     JavaScript = lenguaje que da comportamiento a una página web.
+*/
+.error-campo.error-campo-visible:empty {
+    display: none;
+}
+
+/*
+   Propósito:        Dar estilo a los textos de ayuda sobre tipo y peso de los archivos.
+   Efecto:           6px de separación arriba, letra pequeña de 0.8rem y color gris.
+   Resultado:        Guía clara para quien va a adjuntar un archivo.
+   Nota de diseño:   Color neutro #666666.
+   Diccionario:      margin: 6px 0 0 = 6px arriba, 0 a los lados y 0 abajo (el orden es arriba, lados, abajo).
+                     font-size = tamaño de la letra.
+                     color = color del texto.
+                     px = píxel de CSS, unidad de medida.
+                     rem = unidad relativa al tamaño de letra base.
+*/
+.ayuda-archivo {
+    margin: 6px 0 0;
+    font-size: 0.8rem;
+    color: #666666;
+}
+
+/*
+   Propósito:        Mostrar, al editar, qué archivo está cargado hoy (por ejemplo la portada actual con su miniatura).
+   Efecto:           Texto y miniatura en fila, con 10px de separación.
+   Resultado:        El usuario confirma qué archivos tiene antes de cambiarlos.
+   Nota de diseño:   Color #333333 y letra de 0.9rem.
+   Diccionario:      margin-bottom = espacio fuera de la caja, por debajo.
+                     display = forma en que se acomoda el elemento.
+                     align-items = alineación en el eje cruzado (vertical en una fila, horizontal en una columna).
+                     gap = espacio entre elementos.
+                     font-size = tamaño de la letra.
+                     color = color del texto.
+                     px = píxel de CSS, unidad de medida.
+                     rem = unidad relativa al tamaño de letra base.
+                     display: flex = acomoda el contenido en fila o columna.
+                     align-items: center = centrados.
+                     miniatura = versión pequeña de una imagen.
+*/
+.archivo-actual {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #333333;
+}
+
+/*
+   Propósito:        Resaltar el aviso "Vuelva a seleccionar el archivo" cuando el formulario fue rechazado.
+   Efecto:           Texto seminegrita de color naranja, con 6px de separación arriba.
+   Resultado:        Aviso visible que pide escoger de nuevo los archivos.
+   Nota de diseño:   Naranja de advertencia #E65100. Corresponde al flujo alterno FA-22.
+   Diccionario:      FA-22 = flujo alterno 22 del caso de uso CU-04; el navegador no conserva los archivos tras un rechazo.
+                     margin = espacio por fuera del borde.
+                     font-size = tamaño de la letra.
+                     font-weight = grosor de la letra; 600 es seminegrita.
+                     color = color del texto.
+                     px = píxel de CSS, unidad de medida.
+                     rem = unidad relativa al tamaño de letra base.
+*/
+.aviso-archivo {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #E65100;
+}
+
+/*
+   Propósito:        Ocultar el aviso de archivo cuando no hay mensaje.
+   Efecto:           Si el aviso no tiene texto, no se muestra.
+   Resultado:        Diseño limpio, sin espacios vacíos.
+   Nota de diseño:   Se apoya en :empty.
+   Diccionario:      :empty = "elemento sin contenido". display: none = el elemento no se muestra ni ocupa espacio.
+*/
+.aviso-archivo:empty {
+    display: none;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   6. VENTANA MODAL (DIALOG) Y FORMULARIO
+   ═══════════════════════════════════════════════════════════ */
+
+/*
+   Propósito:        Definir el tamaño y el aspecto de la ventana emergente de registro y edición.
+   Efecto:           Caja de 560px con fondo blanco, borde suave y sombra; si el contenido es largo, tiene barra de desplazamiento vertical.
+   Resultado:        Ventana centrada y contenida dentro de la pantalla.
+   Nota de diseño:   Fondo #FFFFFF, borde #E5E5E5, esquinas de 8px, espacio interno de 20px y sombra rgba(0,0,0,0.15). margin: auto devuelve el centrado nativo del dialog, que el reseteo global de base.css (margin: 0 para todos los elementos) había quitado.
+   Diccionario:      max-width: 94vw = nunca más ancha que el 94 % del ancho de la pantalla (vw = porcentaje del ancho de la ventana del navegador). max-height: 90vh = nunca más alta que el 90 % del alto (vh = porcentaje del alto). overflow-y: auto = barra vertical si hace falta. box-shadow = sombra. rgba(0,0,0,0.15) = negro con 15 % de opacidad. modal = ventana que bloquea lo de atrás. reseteo = regla que borra los estilos por defecto del navegador.
+                     width = ancho.
+                     margin = espacio por fuera del borde.
+                     box-sizing = indica qué partes se cuentan dentro del ancho y del alto.
+                     padding = espacio entre el contenido y el borde.
+                     background = fondo del elemento, casi siempre su color.
+                     color = color del texto.
+                     border = línea que rodea el elemento.
+                     border-radius = redondeo de las esquinas.
+                     px = píxel de CSS, unidad de medida.
+                     margin: auto = reparto automático que centra el elemento.
+                     ventana emergente = caja que aparece encima de la página.
+*/
+.ventana-plantilla {
+    width: 560px;
+    max-width: 94vw;
+    max-height: 90vh;
+    margin: auto;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 20px;
+    background: #FFFFFF;
+    color: #333333;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/*
+   Propósito:        Oscurecer el fondo de la pantalla cuando la ventana modal está abierta.
+   Efecto:           Una capa negra semitransparente cubre la página que está detrás.
+   Resultado:        La atención queda en el formulario.
+   Nota de diseño:   rgba(0,0,0,0.5): negro con 50 % de opacidad.
+   Diccionario:      ::backdrop = la capa de fondo que el navegador pone detrás de un dialog abierto como modal. opacidad = qué tan visible es un color (1 = totalmente visible, 0 = invisible).
+                     background = fondo del elemento, casi siempre su color.
+                     rgba() = color formado por rojo, verde, azul y opacidad.
+                     modal = ventana que impide usar lo que está detrás hasta cerrarla.
+*/
+.ventana-plantilla::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/*
+   Propósito:        Poner el título de la ventana y el botón de cierre en una franja superior.
+   Efecto:           El título queda a la izquierda y la "X" a la derecha.
+   Resultado:        Encabezado claro que permite salir fácilmente.
+   Nota de diseño:   Flexbox con espacio entre los dos elementos y 12px de margen abajo.
+   Diccionario:      justify-content: space-between = uno en cada extremo.
+                     display = forma en que se acomoda el elemento.
+                     align-items = alineación en el eje cruzado (vertical en una fila, horizontal en una columna).
+                     margin-bottom = espacio exterior inferior.
+                     px = píxel de CSS, unidad de medida.
+                     display: flex = acomoda el contenido en fila o columna.
+                     align-items: center = centrados.
+                     flexbox = forma de acomodar elementos en fila o en columna dentro de una caja.
+*/
+.encabezado-ventana {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+/*
+   Propósito:        Mostrar el título de la ventana: "Nueva plantilla" o "Editar plantilla".
+   Efecto:           Letra de 1.4rem en azul institucional, sin margen.
+   Resultado:        El usuario sabe en qué modo está trabajando.
+   Nota de diseño:   Azul #1F4E79.
+   Diccionario:      rem = unidad relativa al tamaño de letra base.
+                     margin = espacio por fuera del borde.
+                     color = color del texto.
+                     font-size = tamaño de la letra.
+*/
+.titulo-ventana {
+    margin: 0;
+    color: #1F4E79;
+    font-size: 1.4rem;
+}
+
+/*
+   Propósito:        Dar apariencia al enlace "X" que cierra la ventana.
+   Efecto:           Enlace discreto, gris, sin subrayado y con espacio cómodo para pulsarlo.
+   Resultado:        Forma visible y accesible de volver al listado.
+   Nota de diseño:   Color #666666, letra de 1.2rem y esquinas de 6px.
+   Diccionario:      text-decoration: none = quita el subrayado de los enlaces.
+                     color = color del texto.
+                     font-size = tamaño de la letra.
+                     padding = espacio entre el contenido y el borde.
+                     border-radius = redondeo de las esquinas.
+                     rem = unidad relativa al tamaño de letra base.
+                     px = píxel de CSS, unidad de medida.
+*/
+.cerrar-ventana {
+    color: #666666;
+    text-decoration: none;
+    font-size: 1.2rem;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+/*
+   Propósito:        Mostrar que la "X" responde al paso del cursor.
+   Efecto:           Aparece un fondo gris muy suave.
+   Resultado:        Confirmación visual antes de pulsar.
+   Nota de diseño:   Fondo #F5F5F7.
+   Diccionario:      :hover = estado "el cursor está encima".
+                     background = fondo del elemento, casi siempre su color.
+                     cursor = puntero que indica la posición del mouse o del teclado.
+*/
+.cerrar-ventana:hover {
+    background: #F5F5F7;
+}
+
+/*
+   Propósito:        Ajustar el área de texto de la descripción dentro de la ventana.
+   Efecto:           Solo se puede agrandar hacia abajo, con una altura mínima de 110px y la misma letra del resto de la página.
+   Resultado:        Campo amplio y cómodo para escribir la descripción.
+   Nota de diseño:   Selector específico: textarea con clase input-campo dentro de la ventana.
+   Diccionario:      resize: vertical = el usuario puede arrastrar la esquina solo hacia arriba o abajo. font-family: inherit = usa la letra del elemento que lo contiene (los textarea traen otra por defecto).
+                     min-height = altura mínima.
+                     px = píxel de CSS, unidad de medida.
+                     selector = parte de la regla que indica a qué elementos se aplica.
+                     clase = nombre que se pone a un elemento para darle un estilo.
+*/
+.ventana-plantilla textarea.input-campo {
+    resize: vertical;
+    min-height: 110px;
+    font-family: inherit;
+}
+
+/*
+   Propósito:        Poner los botones Cancelar y Guardar al pie de la ventana, a la derecha.
+   Efecto:           Los botones quedan en fila, pegados al lado derecho, con 12px de separación.
+   Resultado:        Pie del formulario ordenado, con la posición habitual de los botones.
+   Nota de diseño:   margin-top de 8px.
+   Diccionario:      justify-content: flex-end = alinear al final (a la derecha).
+                     display = forma en que se acomoda el elemento.
+                     align-items = alineación en el eje cruzado (vertical en una fila, horizontal en una columna).
+                     gap = espacio entre elementos.
+                     margin-top = espacio exterior superior.
+                     px = píxel de CSS, unidad de medida.
+                     display: flex = acomoda el contenido en fila o columna.
+                     align-items: center = centrados.
+*/
+.acciones-ventana {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   7. RESPONSIVE Y ADAPTACIÓN EN DISPOSITIVOS MÓVILES
+   ═══════════════════════════════════════════════════════════ */
+
+/*
+   Propósito:        Adaptar el catálogo a pantallas de 768px de ancho o menos (celulares y tabletas pequeñas).
+   Efecto:           Pone en columna las barras y los filtros, y agranda las áreas táctiles a 44px de alto.
+   Resultado:        Uso cómodo con el dedo, sin perder funciones.
+   Nota de diseño:   El punto de corte de 768px es el mismo que usa base.css.
+   Diccionario:      @media (max-width: 768px) = "las reglas de adentro solo se aplican si la pantalla mide 768px o menos". punto de corte = el ancho donde cambia el diseño. táctil = que se usa con el dedo.
+*/
+@media (max-width: 768px) {
+    /*
+       Propósito:        Reorganizar la franja del título en pantallas pequeñas.
+       Efecto:           El título queda arriba y el botón abajo, ambos a todo el ancho.
+       Resultado:        La franja cabe en el celular.
+       Nota de diseño:   Cambia la fila por una columna.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         flex-direction = dirección en que se acomodan los elementos.
+                         align-items = alineación en el eje cruzado (vertical en una fila, horizontal en una columna).
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         flex-direction: column = uno debajo del otro.
+                         align-items: stretch = estirados a toda la caja.
+    */
+    .barra-titulo-catalogo {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /*
+       Propósito:        Reducir el título para que quepa en pantallas pequeñas.
+       Efecto:           La letra pasa a 1.8rem.
+       Resultado:        El título ocupa menos espacio.
+       Nota de diseño:   Antes medía 2.2rem.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         font-size = tamaño de la letra.
+                         rem = unidad relativa al tamaño de letra base.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+    */
+    .titulo-catalogo {
+        font-size: 1.8rem;
+    }
+
+    /*
+       Propósito:        Facilitar el uso del botón principal con el dedo.
+       Efecto:           La altura mínima sube a 44px.
+       Resultado:        El botón es fácil de pulsar.
+       Nota de diseño:   Antes medía como mínimo 40px.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         min-height = altura mínima.
+                         px = píxel de CSS, unidad de medida.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+    */
+    .boton-primario {
+        min-height: 44px;
+    }
+
+    /*
+       Propósito:        Facilitar el uso del botón secundario con el dedo.
+       Efecto:           La altura mínima sube a 44px.
+       Resultado:        El botón es fácil de pulsar.
+       Nota de diseño:   Antes medía como mínimo 40px.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         min-height = altura mínima.
+                         px = píxel de CSS, unidad de medida.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+    */
+    .boton-secundario {
+        min-height: 44px;
+    }
+
+    /*
+       Propósito:        Facilitar el uso de los botones de cada fila con el dedo.
+       Efecto:           La altura mínima sube a 44px.
+       Resultado:        Los botones son fáciles de pulsar.
+       Nota de diseño:   Antes medían como mínimo 32px.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         min-height = altura mínima.
+                         px = píxel de CSS, unidad de medida.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+    */
+    .boton-fila {
+        min-height: 44px;
+    }
+
+    /* ───────────────────────────────────────────────────────────
+       Subencabezado:    Tabla en tarjetas
+       Propósito:        Convertir la tabla en tarjetas apiladas, una por plantilla, para verla bien en el celular.
+       Efecto:           Oculta los títulos de columna a la vista (sin borrarlos de la página) y muestra cada celda como "etiqueta: dato".
+       Resultado:        Se ve sin desplazarse de lado. No está comprobado que todos los lectores de pantalla la sigan reconociendo como tabla.
+       Nota de diseño:   Cada celda usa ::before con attr(data-label), que toma el texto del atributo data-label puesto en el HTML.
+       Diccionario:      attr(data-label) = lee el valor del atributo data-label del elemento. lector de pantalla = programa que lee en voz alta lo que hay en la página.
+                         HTML = lenguaje que define el contenido de una página web.
+                         atributo = dato adicional escrito dentro de una etiqueta de la página.
+       ─────────────────────────────────────────────────────────── */
+
+    /*
+       Propósito:        a) Quitar la apariencia de caja que envuelve la tabla.
+       Efecto:           Desaparecen el borde, el fondo y la barra de desplazamiento.
+       Resultado:        Cada tarjeta muestra su propio borde.
+       Nota de diseño:   Fondo transparente y contenido visible.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         border = línea que rodea el elemento.
+                         background = fondo del elemento, casi siempre su color.
+                         overflow = qué ocurre con el contenido que no cabe.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         background: transparent = sin color de fondo.
+                         overflow: visible = se muestra aunque se salga.
+    */
+    .caja-tabla {
+        border: 0;
+        background: transparent;
+        overflow: visible;
+    }
+
+    /*
+       Propósito:        b) Permitir que la tabla se ajuste al ancho del celular.
+       Efecto:           La tabla se comporta como bloque y pierde el ancho mínimo.
+       Resultado:        No obliga a desplazarse de lado.
+       Nota de diseño:   Anula el mínimo de 720px.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         min-width = ancho mínimo.
+                         width = ancho.
+                         display = forma en que se acomoda el elemento.
+                         % = porcentaje del tamaño de referencia, casi siempre el del contenedor.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         display: block = ocupa su propia línea.
+                         contenedor = caja que envuelve a otros elementos.
+    */
+    .tabla-catalogo {
+        min-width: 0;
+        width: 100%;
+        display: block;
+    }
+
+    /*
+       Propósito:        b) Convertir el cuerpo, las filas y las celdas en cajas apiladas.
+       Efecto:           Cada elemento ocupa su propia línea.
+       Resultado:        La tabla se puede mostrar como tarjetas.
+       Nota de diseño:   Las tres partes reciben la misma regla.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         display = forma en que se acomoda el elemento.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         display: block = ocupa su propia línea.
+    */
+    .tabla-catalogo tbody,
+    .tabla-catalogo tr,
+    .tabla-catalogo td {
+        display: block;
+    }
+
+    /*
+       Propósito:        c) Esconder a la vista los títulos de las columnas.
+       Efecto:           El encabezado queda de 1px y recortado.
+       Resultado:        No se ve, pero no se elimina de la página.
+       Nota de diseño:   Se evita display: none, que también lo ocultaría a los lectores de pantalla.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         position = forma de ubicar el elemento.
+                         width = ancho.
+                         height = alto.
+                         overflow = qué ocurre con el contenido que no cabe.
+                         clip = recorte de la parte visible.
+                         white-space = manejo de los espacios y saltos de línea.
+                         px = píxel de CSS, unidad de medida.
+                         rect() = rectángulo de recorte; con ceros no deja nada visible.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         position: absolute = se ubica fuera del acomodo normal de la página.
+                         overflow: hidden = la parte que sobra se oculta.
+                         white-space: nowrap = no pasa a otra línea.
+                         lector de pantalla = programa que lee en voz alta lo que hay en la página.
+    */
+    .tabla-catalogo thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    /*
+       Propósito:        d) Convertir cada fila en una tarjeta.
+       Efecto:           Fondo blanco, borde, esquinas redondeadas y separación entre tarjetas.
+       Resultado:        Cada plantilla se distingue con claridad.
+       Nota de diseño:   Anula los colores alternados; fondo #FFFFFF y borde #E5E5E5.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         background = fondo del elemento, casi siempre su color.
+                         border = línea que rodea el elemento.
+                         border-radius = redondeo de las esquinas.
+                         padding = espacio entre el contenido y el borde.
+                         margin-bottom = espacio exterior inferior.
+                         px = píxel de CSS, unidad de medida.
+                         :nth-child = elige elementos según su posición.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+    */
+    .tabla-catalogo tbody tr,
+    .tabla-catalogo tbody tr:nth-child(odd),
+    .tabla-catalogo tbody tr:nth-child(even) {
+        background: #FFFFFF;
+        border: 1px solid #E5E5E5;
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+
+    /*
+       Propósito:        e) Mostrar en cada celda la etiqueta y el dato.
+       Efecto:           La etiqueta queda a la izquierda y el dato a la derecha.
+       Resultado:        Cada dato se entiende sin los títulos de columna.
+       Nota de diseño:   Línea divisoria #F0F0F0.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         display = forma en que se acomoda el elemento.
+                         justify-content = reparto a lo largo del eje principal (horizontal en una fila, vertical en una columna).
+                         align-items = alineación en el eje cruzado (vertical en una fila, horizontal en una columna).
+                         gap = espacio entre elementos.
+                         padding = espacio entre el contenido y el borde.
+                         border-bottom = línea en el lado inferior.
+                         text-align = alineación horizontal del texto.
+                         font-size = tamaño de la letra.
+                         px = píxel de CSS, unidad de medida.
+                         rem = unidad relativa al tamaño de letra base.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         display: flex = acomoda el contenido en fila o columna.
+                         justify-content: space-between = repartidos de extremo a extremo.
+                         align-items: center = centrados.
+    */
+    .tabla-catalogo td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid #F0F0F0;
+        text-align: right;
+        font-size: 0.9rem;
+    }
+
+    /*
+       Propósito:        Quitar la línea de la última celda de cada tarjeta.
+       Efecto:           La última celda no tiene borde inferior.
+       Resultado:        No queda una línea sobrante al final.
+       Nota de diseño:   Se aplica solo a la última celda.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         border-bottom = línea en el lado inferior.
+                         :last-child = elige el último elemento de su grupo.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+    */
+    .tabla-catalogo td:last-child {
+        border-bottom: 0;
+    }
+
+    /*
+       Propósito:        f) Escribir la etiqueta de cada celda, por ejemplo "Precio".
+       Efecto:           El texto sale del atributo data-label de la celda.
+       Resultado:        Cada dato queda identificado.
+       Nota de diseño:   Letra gris #666666 en seminegrita.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         content = texto o símbolo que se agrega con CSS.
+                         font-weight = grosor de la letra; 600 es seminegrita.
+                         font-size = tamaño de la letra.
+                         color = color del texto.
+                         text-align = alineación horizontal del texto.
+                         flex = cuánto crece, cuánto se encoge y qué tamaño base tiene un elemento dentro de flexbox.
+                         attr() = lee el valor de un atributo del HTML.
+                         rem = unidad relativa al tamaño de letra base.
+                         ::before = parte que se agrega justo antes del contenido.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         flexbox = forma de acomodar elementos en fila o en columna dentro de una caja.
+                         HTML = lenguaje que define el contenido de una página web.
+                         atributo = dato adicional escrito dentro de una etiqueta de la página.
+    */
+    .tabla-catalogo td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        font-size: 0.8rem;
+        color: #666666;
+        text-align: left;
+        flex: 0 0 auto;
+    }
+
+    /*
+       Propósito:        g) Alinear a la derecha las celdas que antes iban centradas.
+       Efecto:           El texto queda a la derecha.
+       Resultado:        Todos los datos se alinean igual.
+       Nota de diseño:   Cambia el centrado usado en pantallas grandes.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         text-align = alineación horizontal del texto.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+    */
+    .celda-centro {
+        text-align: right;
+    }
+
+    /*
+       Propósito:        h) Mantener el precio en una sola línea.
+       Efecto:           El símbolo $ y el número no se separan.
+       Resultado:        El precio se lee completo.
+       Nota de diseño:   Misma regla que en pantallas grandes.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         white-space = manejo de los espacios y saltos de línea.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         white-space: nowrap = no pasa a otra línea.
+    */
+    .celda-precio {
+        white-space: nowrap;
+    }
+
+    /*
+       Propósito:        i) Acomodar la celda de los botones.
+       Efecto:           Su contenido queda en columna, a todo el ancho y sin línea inferior.
+       Resultado:        Los botones tienen espacio suficiente.
+       Nota de diseño:   Espacio superior de 12px.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         flex-direction = dirección en que se acomodan los elementos.
+                         align-items = alineación en el eje cruzado (vertical en una fila, horizontal en una columna).
+                         text-align = alineación horizontal del texto.
+                         border-bottom = línea en el lado inferior.
+                         padding-top = espacio interno en la parte superior.
+                         px = píxel de CSS, unidad de medida.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         flex-direction: column = uno debajo del otro.
+                         align-items: stretch = estirados a toda la caja.
+    */
+    .tabla-catalogo td.celda-acciones {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        border-bottom: 0;
+        padding-top: 12px;
+    }
+
+    /*
+       Propósito:        i) Quitar la etiqueta de la celda de los botones.
+       Efecto:           No se muestra el texto de data-label.
+       Resultado:        Los botones se explican solos.
+       Nota de diseño:   Usa display: none.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         display = forma en que se acomoda el elemento.
+                         ::before = parte que se agrega justo antes del contenido.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         display: none = no se muestra ni ocupa espacio.
+    */
+    .tabla-catalogo td.celda-acciones::before {
+        display: none;
+    }
+
+    /*
+       Propósito:        j) Acomodar en fila los botones de cada tarjeta.
+       Efecto:           Ocupan el ancho y pasan a otra línea si no caben.
+       Resultado:        Botones ordenados y cómodos.
+       Nota de diseño:   Separación de 8px.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         width = ancho.
+                         flex-direction = dirección en que se acomodan los elementos.
+                         flex-wrap = indica si pueden pasar a otra línea.
+                         gap = espacio entre elementos.
+                         % = porcentaje del tamaño de referencia, casi siempre el del contenedor.
+                         px = píxel de CSS, unidad de medida.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         flex-direction: row = uno al lado del otro.
+                         flex-wrap: wrap = pasan a otra línea si no caben.
+                         contenedor = caja que envuelve a otros elementos.
+    */
+    .grupo-acciones {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    /*
+       Propósito:        j) Dar un tamaño parejo a los botones de cada tarjeta.
+       Efecto:           Cada uno parte de 96px, puede crecer o encogerse y mide 44px de alto como mínimo.
+       Resultado:        Botones fáciles de pulsar.
+       Nota de diseño:   flex: 1 1 96px.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         flex = cuánto crece, cuánto se encoge y qué tamaño base tiene un elemento dentro de flexbox.
+                         min-height = altura mínima.
+                         px = píxel de CSS, unidad de medida.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         flexbox = forma de acomodar elementos en fila o en columna dentro de una caja.
+    */
+    .grupo-acciones .boton-fila {
+        flex: 1 1 96px;
+        min-height: 44px;
+    }
+
+    /*
+       Propósito:        Hacer que el formulario del botón de estado reparta el espacio como los demás botones.
+       Efecto:           Parte de 96px y puede crecer o encogerse.
+       Resultado:        Los tres botones quedan parejos.
+       Nota de diseño:   flex: 1 1 96px.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         flex = cuánto crece, cuánto se encoge y qué tamaño base tiene un elemento dentro de flexbox.
+                         px = píxel de CSS, unidad de medida.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         flexbox = forma de acomodar elementos en fila o en columna dentro de una caja.
+    */
+    .formulario-en-linea {
+        flex: 1 1 96px;
+    }
+
+    /*
+       Propósito:        Estirar el botón que está dentro del formulario.
+       Efecto:           El botón ocupa todo el ancho de su formulario.
+       Resultado:        Se ve igual de ancho que sus vecinos.
+       Nota de diseño:   width: 100%.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         width = ancho.
+                         % = porcentaje del tamaño de referencia, casi siempre el del contenedor.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         contenedor = caja que envuelve a otros elementos.
+    */
+    .formulario-en-linea .boton-fila {
+        width: 100%;
+    }
+
+    /*
+       Propósito:        Apilar los filtros en pantallas pequeñas.
+       Efecto:           Cada filtro queda debajo del anterior, a todo el ancho.
+       Resultado:        Los campos son cómodos de usar.
+       Nota de diseño:   Separación de 12px.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         flex-direction = dirección en que se acomodan los elementos.
+                         align-items = alineación en el eje cruzado (vertical en una fila, horizontal en una columna).
+                         gap = espacio entre elementos.
+                         px = píxel de CSS, unidad de medida.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         flex-direction: column = uno debajo del otro.
+                         align-items: stretch = estirados a toda la caja.
+    */
+    .filtros-catalogo {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    /*
+       Propósito:        Anular el tamaño base de 200px de cada filtro.
+       Efecto:           Cada filtro mide lo que pide su contenido.
+       Resultado:        No quedan filtros con 200px de altura.
+       Nota de diseño:   En una columna, el tamaño base se toma como altura.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         flex = cuánto crece, cuánto se encoge y qué tamaño base tiene un elemento dentro de flexbox.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         flexbox = forma de acomodar elementos en fila o en columna dentro de una caja.
+    */
+    .grupo-filtro {
+        flex: 0 0 auto;
+    }
+
+    /*
+       Propósito:        Apilar los botones Filtrar y Limpiar filtros.
+       Efecto:           Un botón queda debajo del otro.
+       Resultado:        Botones ordenados como los de la ventana.
+       Nota de diseño:   Separación de 12px.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         flex-direction = dirección en que se acomodan los elementos.
+                         gap = espacio entre elementos.
+                         px = píxel de CSS, unidad de medida.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         flex-direction: column = uno debajo del otro.
+    */
+    .acciones-filtros {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    /*
+       Propósito:        Estirar los botones de los filtros.
+       Efecto:           Ocupan todo el ancho.
+       Resultado:        Son fáciles de pulsar.
+       Nota de diseño:   width: 100%.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         width = ancho.
+                         % = porcentaje del tamaño de referencia, casi siempre el del contenedor.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         contenedor = caja que envuelve a otros elementos.
+    */
+    .acciones-filtros .boton-primario,
+    .acciones-filtros .boton-secundario {
+        width: 100%;
+    }
+
+    /*
+       Propósito:        Evitar que algunos celulares, como iPhone, amplíen la pantalla al tocar el campo.
+       Efecto:           La letra de los campos de filtro mide 1rem.
+       Resultado:        La pantalla no se amplía sola.
+       Nota de diseño:   Se aplica solo a los campos de los filtros.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         font-size = tamaño de la letra.
+                         rem = unidad relativa al tamaño de letra base.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+    */
+    .filtros-catalogo .input-campo {
+        font-size: 1rem;
+    }
+
+    /*
+       Propósito:        Ajustar la ventana emergente al celular.
+       Efecto:           Ocupa el 94 % del ancho de la pantalla.
+       Resultado:        La ventana aprovecha el espacio.
+       Nota de diseño:   width: 94vw.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         width = ancho.
+                         vw = centésima parte del ancho de la ventana del navegador.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         ventana emergente = caja que aparece encima de la página.
+    */
+    .ventana-plantilla {
+        width: 94vw;
+    }
+
+    /*
+       Propósito:        Evitar que algunos celulares, como iPhone, amplíen la pantalla al tocar el campo.
+       Efecto:           La letra de los campos de la ventana mide 1rem.
+       Resultado:        La pantalla no se amplía sola.
+       Nota de diseño:   Se aplica solo a los campos de la ventana.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         font-size = tamaño de la letra.
+                         rem = unidad relativa al tamaño de letra base.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+    */
+    .ventana-plantilla .input-campo {
+        font-size: 1rem;
+    }
+
+    /*
+       Propósito:        Apilar los botones de la ventana en orden inverso.
+       Efecto:           Guardar queda arriba y Cancelar abajo.
+       Resultado:        La acción principal aparece primero.
+       Nota de diseño:   En el HTML, Cancelar está antes que Guardar.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         flex-direction = dirección en que se acomodan los elementos.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         flex-direction: column-reverse = en columna y en orden inverso.
+                         HTML = lenguaje que define el contenido de una página web.
+    */
+    .acciones-ventana {
+        flex-direction: column-reverse;
+    }
+
+    /*
+       Propósito:        Estirar los botones de la ventana.
+       Efecto:           Ocupan todo el ancho.
+       Resultado:        Son fáciles de pulsar.
+       Nota de diseño:   width: 100%.
+       Diccionario:      pantalla pequeña = de 768px de ancho o menos.
+                         width = ancho.
+                         % = porcentaje del tamaño de referencia, casi siempre el del contenedor.
+                         @media = reglas que se aplican solo si la pantalla cumple una condición.
+                         contenedor = caja que envuelve a otros elementos.
+    */
+    .acciones-ventana .boton-primario,
+    .acciones-ventana .boton-secundario {
+        width: 100%;
+    }
+}

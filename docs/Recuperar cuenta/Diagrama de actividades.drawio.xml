@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="WW0ZukktkfImhyg6J0QU">
+    <mxGraphModel dx="1036" dy="570" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pool_cu003" parent="1" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=45;horizontalStack=1;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;fontStyle=1;fontSize=15;fontColor=#1a1a1a;" value="Diagrama de Actividades — CU-003: Recuperar contraseña (Incremento 4 — Plataforma Legalis)" vertex="1">
+          <mxGeometry height="2605" width="1380" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_cliente" parent="pool_cu003" style="swimlane;startSize=35;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontStyle=0;fontSize=13;fontColor=#1a1a1a;collapsible=0;" value="Cliente" vertex="1">
+          <mxGeometry height="2560" width="380" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="init_node" parent="lane_cliente" style="ellipse;html=1;shape=startState;fillColor=#222222;strokeColor=#222222;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="195" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="c_p1" parent="lane_cliente" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=11;fontColor=#1a1a1a;" value="1. Presionar enlace &quot;¿Olvidaste tu contraseña?&quot;&lt;br&gt;/ &quot;Recuperar contraseña&quot;&lt;br&gt;(desde CU-02 Iniciar Sesión o CU-01 Registro)" vertex="1">
+          <mxGeometry height="65" width="250" x="85" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c_dec_p2" parent="lane_cliente" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="50" width="50" x="185" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="c_p3_4" parent="lane_cliente" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=11;fontColor=#1a1a1a;" value="3-4. Escribir correo en &quot;Correo registrado&quot;&lt;br&gt;y presionar &quot;Enviar&quot;" vertex="1">
+          <mxGeometry height="55" width="250" x="85" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="c_dec_p11" parent="lane_cliente" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="50" width="50" x="185" y="1030" as="geometry" />
+        </mxCell>
+        <mxCell id="c_p12_13" parent="lane_cliente" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=11;fontColor=#1a1a1a;" value="12-13. Revisar bandeja de entrada,&lt;br&gt;escribir código recibido y presionar &quot;Verificar&quot;" vertex="1">
+          <mxGeometry height="55" width="235" x="95" y="1115" as="geometry" />
+        </mxCell>
+        <mxCell id="c_reenviar" parent="lane_cliente" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=11;fontColor=#1a1a1a;" value="16.4 / 17.4 / 18.4.4. Presionar&lt;br&gt;&quot;Reenviar código&quot;" vertex="1">
+          <mxGeometry height="55" width="235" x="95" y="1725" as="geometry" />
+        </mxCell>
+        <mxCell id="c_dec_p20" parent="lane_cliente" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="50" width="50" x="185" y="1910" as="geometry" />
+        </mxCell>
+        <mxCell id="c_p21_23" parent="lane_cliente" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=11;fontColor=#1a1a1a;" value="21-23. Escribir &quot;Nueva contraseña&quot;,&lt;br&gt;&quot;Confirmar contraseña&quot; y presionar &quot;Guardar&quot;" vertex="1">
+          <mxGeometry height="60" width="235" x="95" y="1995" as="geometry" />
+        </mxCell>
+        <mxCell id="e_init_p1" edge="1" parent="lane_cliente" source="init_node" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;" target="c_p1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dec2_p34" edge="1" parent="lane_cliente" source="c_dec_p2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" target="c_p3_4" value="Continuar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dec11_p1213" edge="1" parent="lane_cliente" source="c_dec_p11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" target="c_p12_13" value="Ingresar código">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dec20_p2123" edge="1" parent="lane_cliente" source="c_dec_p20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" target="c_p21_23" value="Guardar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_sistema" parent="pool_cu003" style="swimlane;startSize=35;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontStyle=0;fontSize=13;fontColor=#1a1a1a;collapsible=0;" value="Sistema" vertex="1">
+          <mxGeometry height="2560" width="700" x="380" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="s_p2" parent="lane_sistema" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=11;fontColor=#1a1a1a;" value="2. Abrir pantalla &quot;Recuperar contraseña&quot;&lt;br&gt;(campo &quot;Correo registrado&quot; vacío,&lt;br&gt;botones &quot;Enviar&quot; y &quot;Cancelar&quot;)" vertex="1">
+          <mxGeometry height="65" width="260" x="385" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="s_dec_p5" parent="lane_sistema" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10;fontColor=#1a1a1a;" value="5. ¿Correo no vacío&lt;br&gt;y formato válido?" vertex="1">
+          <mxGeometry height="65" width="130" x="450" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="s_err_p5" parent="lane_sistema" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=11;fontColor=#1a1a1a;" value="5.2-5.3. Mostrar &quot;Ingresa un correo válido&quot;&lt;br&gt;y dejar cursor en &quot;Correo registrado&quot;" vertex="1">
+          <mxGeometry height="55" width="265" x="45" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="s_dec_p6" parent="lane_sistema" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10;fontColor=#1a1a1a;" value="6. ¿Correo registrado&lt;br&gt;en BD?" vertex="1">
+          <mxGeometry height="70" width="130" x="450" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="s_err_p6" parent="lane_sistema" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=11;fontColor=#1a1a1a;" value="6.2-6.3. Mostrar &quot;Este correo no está registrado&quot;&lt;br&gt;y conservar texto escrito" vertex="1">
+          <mxGeometry height="56" width="265" x="45" y="462" as="geometry" />
+        </mxCell>
+        <mxCell id="s_p7" parent="lane_sistema" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=11;fontColor=#1a1a1a;" value="7. Invalidar códigos anteriores del usuario&lt;br&gt;(activo = falso)" vertex="1">
+          <mxGeometry height="50" width="260" x="385" y="565" as="geometry" />
+        </mxCell>
+        <mxCell id="s_p8_9" parent="lane_sistema" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10.5;fontColor=#1a1a1a;" value="8-9. Generar código aleatorio de 6 dígitos y guardar:&lt;br&gt;usuario, código, fecha creación, expiración (+15 min),&lt;br&gt;usado = falso, intentos fallidos = 0, activo = verdadero" vertex="1">
+          <mxGeometry height="70" width="290" x="370" y="645" as="geometry" />
+        </mxCell>
+        <mxCell id="s_p10" parent="lane_sistema" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=11;fontColor=#1a1a1a;" value="10. Solicitar envío de correo con código&lt;br&gt;(«include» Enviar código por correo)" vertex="1">
+          <mxGeometry height="55" width="260" x="385" y="745" as="geometry" />
+        </mxCell>
+        <mxCell id="s_err_p10" parent="lane_sistema" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10.5;fontColor=#1a1a1a;" value="10.2-10.3. Eliminar código del paso 9 (RNF07) y mostrar:&lt;br&gt;&quot;No se pudo enviar el correo. Verifica tu conexión&lt;br&gt;e intenta de nuevo&quot;" vertex="1">
+          <mxGeometry height="68" width="290" x="45" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="s_p11" parent="lane_sistema" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10.5;fontColor=#1a1a1a;" value="11. Abrir pantalla &quot;Verificar código&quot;&lt;br&gt;(&quot;Enviamos un código a [correo]. Tienes 15 minutos&quot;,&lt;br&gt;campo &quot;Código&quot;, &quot;Verificar&quot;, &quot;Reenviar código&quot;, &quot;Cancelar&quot;)" vertex="1">
+          <mxGeometry height="72" width="300" x="365" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="s_dec_p14" parent="lane_sistema" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10;fontColor=#1a1a1a;" value="14. ¿Exactamente&lt;br&gt;6 dígitos numéricos?" vertex="1">
+          <mxGeometry height="65" width="130" x="450" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="s_err_p14" parent="lane_sistema" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10.5;fontColor=#1a1a1a;" value="14.2-14.3. Mostrar &quot;Ingresa el código de 6 dígitos&quot;&lt;br&gt;(no cuenta como intento fallido)" vertex="1">
+          <mxGeometry height="55" width="265" x="45" y="1195" as="geometry" />
+        </mxCell>
+        <mxCell id="s_p15" parent="lane_sistema" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=11;fontColor=#1a1a1a;" value="15. Buscar código activo del usuario en BD" vertex="1">
+          <mxGeometry height="45" width="250" x="390" y="1205" as="geometry" />
+        </mxCell>
+        <mxCell id="s_dec_p16" parent="lane_sistema" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10;fontColor=#1a1a1a;" value="16. ¿Código NO&lt;br&gt;marcado &quot;usado&quot;?" vertex="1">
+          <mxGeometry height="65" width="130" x="450" y="1280" as="geometry" />
+        </mxCell>
+        <mxCell id="s_err_p16" parent="lane_sistema" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10.5;fontColor=#1a1a1a;" value="16.2-16.3. Mostrar &quot;Este código ya fue utilizado.&lt;br&gt;Solicita uno nuevo&quot; y deshabilitar &quot;Verificar&quot;" vertex="1">
+          <mxGeometry height="60" width="265" x="45" y="1282" as="geometry" />
+        </mxCell>
+        <mxCell id="s_dec_p17" parent="lane_sistema" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10;fontColor=#1a1a1a;" value="17. ¿Fecha/hora actual&lt;br&gt;&amp;lt; expiración (15 min)?" vertex="1">
+          <mxGeometry height="68" width="140" x="445" y="1375" as="geometry" />
+        </mxCell>
+        <mxCell id="s_err_p17" parent="lane_sistema" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10.5;fontColor=#1a1a1a;" value="17.2-17.3. Mostrar &quot;El código ha expirado.&lt;br&gt;Solicita uno nuevo&quot; y deshabilitar &quot;Verificar&quot;" vertex="1">
+          <mxGeometry height="60" width="265" x="45" y="1378" as="geometry" />
+        </mxCell>
+        <mxCell id="s_dec_p18" parent="lane_sistema" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10;fontColor=#1a1a1a;" value="18. ¿Código escrito&lt;br&gt;coincide con BD?" vertex="1">
+          <mxGeometry height="65" width="130" x="450" y="1470" as="geometry" />
+        </mxCell>
+        <mxCell id="s_p18_inc" parent="lane_sistema" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=11;fontColor=#1a1a1a;" value="18.2. Sumar 1 a intentos fallidos" vertex="1">
+          <mxGeometry height="48" width="200" x="80" y="1478" as="geometry" />
+        </mxCell>
+        <mxCell id="s_dec_p18_lim" parent="lane_sistema" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10;fontColor=#1a1a1a;" value="18.3 / 18.4.&lt;br&gt;¿Intentos &amp;lt; 3?" vertex="1">
+          <mxGeometry height="60" width="120" x="120" y="1555" as="geometry" />
+        </mxCell>
+        <mxCell id="s_err_p18_menor" parent="lane_sistema" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10.5;fontColor=#1a1a1a;" value="18.3.1-18.3.2. Mostrar &quot;Código incorrecto. Te quedan&lt;br&gt;[3 - intentos] intentos&quot; y limpiar campo &quot;Código&quot;" vertex="1">
+          <mxGeometry height="55" width="265" x="45" y="1640" as="geometry" />
+        </mxCell>
+        <mxCell id="s_err_p18_3" parent="lane_sistema" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10.5;fontColor=#1a1a1a;" value="18.4.1-18.4.3. Marcar código activo = falso,&lt;br&gt;mostrar &quot;Demasiados intentos fallidos...&quot;&lt;br&gt;y deshabilitar &quot;Verificar&quot;" vertex="1">
+          <mxGeometry height="65" width="265" x="45" y="1720" as="geometry" />
+        </mxCell>
+        <mxCell id="s_p19_20" parent="lane_sistema" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10.5;fontColor=#1a1a1a;" value="19-20. Abrir pantalla &quot;Nueva contraseña&quot;&lt;br&gt;(campos &quot;Nueva contraseña&quot; y &quot;Confirmar contraseña&quot;&lt;br&gt;vacíos, botones &quot;Guardar&quot; y &quot;Cancelar&quot;)" vertex="1">
+          <mxGeometry height="70" width="290" x="370" y="1815" as="geometry" />
+        </mxCell>
+        <mxCell id="s_dec_p24" parent="lane_sistema" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10;fontColor=#1a1a1a;" value="24. ¿Contraseñas&lt;br&gt;idénticas?" vertex="1">
+          <mxGeometry height="65" width="130" x="450" y="1990" as="geometry" />
+        </mxCell>
+        <mxCell id="s_err_p24" parent="lane_sistema" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10.5;fontColor=#1a1a1a;" value="24.2-24.3. Mostrar &quot;Las contraseñas no coinciden&quot;&lt;br&gt;y limpiar ambos campos" vertex="1">
+          <mxGeometry height="50" width="265" x="45" y="2075" as="geometry" />
+        </mxCell>
+        <mxCell id="s_dec_p25" parent="lane_sistema" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10;fontColor=#1a1a1a;" value="25. ¿Mínimo&lt;br&gt;8 caracteres?" vertex="1">
+          <mxGeometry height="65" width="130" x="450" y="2085" as="geometry" />
+        </mxCell>
+        <mxCell id="s_err_p25" parent="lane_sistema" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10.5;fontColor=#1a1a1a;" value="25.2-25.3. Mostrar &quot;La contraseña debe tener&lt;br&gt;mínimo 8 caracteres&quot; y limpiar ambos campos" vertex="1">
+          <mxGeometry height="55" width="265" x="45" y="2155" as="geometry" />
+        </mxCell>
+        <mxCell id="s_dec_p26" parent="lane_sistema" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10;fontColor=#1a1a1a;" value="26. ¿Distinta a la&lt;br&gt;actual (hash)?" vertex="1">
+          <mxGeometry height="65" width="130" x="450" y="2180" as="geometry" />
+        </mxCell>
+        <mxCell id="s_err_p26" parent="lane_sistema" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10.5;fontColor=#1a1a1a;" value="26.2-26.3. Mostrar &quot;La nueva contraseña debe ser&lt;br&gt;distinta a la actual&quot; y limpiar ambos campos" vertex="1">
+          <mxGeometry height="55" width="265" x="45" y="2240" as="geometry" />
+        </mxCell>
+        <mxCell id="s_p27_29" parent="lane_sistema" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10.5;fontColor=#1a1a1a;" value="27-29. Transacción única (RNF18):&lt;br&gt;Cifrar nueva contraseña, reemplazar en BD y&lt;br&gt;marcar código usado = verdadero, activo = falso" vertex="1">
+          <mxGeometry height="75" width="290" x="370" y="2290" as="geometry" />
+        </mxCell>
+        <mxCell id="s_p30_31" parent="lane_sistema" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10.5;fontColor=#1a1a1a;" value="30-31. Mostrar &quot;Contraseña actualizada correctamente&quot;,&lt;br&gt;cerrar pantalla y abrir &quot;Iniciar sesión&quot; (CU-02)" vertex="1">
+          <mxGeometry height="65" width="290" x="370" y="2395" as="geometry" />
+        </mxCell>
+        <mxCell id="end_ok" parent="lane_sistema" style="ellipse;html=1;shape=endState;fillColor=#222222;strokeColor=#222222;" value="" vertex="1">
+          <mxGeometry height="34" width="34" x="498" y="2495" as="geometry" />
+        </mxCell>
+        <mxCell id="s_cancel_22_23" parent="lane_sistema" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10.5;fontColor=#1a1a1a;" value="2.2-2.3. Marcar código vigente del usuario como&lt;br&gt;inactivo (si existe) y descartar datos en pantalla" vertex="1">
+          <mxGeometry height="60" width="265" x="45" y="2335" as="geometry" />
+        </mxCell>
+        <mxCell id="s_cancel_24" parent="lane_sistema" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10.5;fontColor=#1a1a1a;" value="2.4. Abrir pantalla &quot;Iniciar sesión&quot; (CU-02)" vertex="1">
+          <mxGeometry height="48" width="265" x="45" y="2415" as="geometry" />
+        </mxCell>
+        <mxCell id="end_cancel" parent="lane_sistema" style="ellipse;html=1;shape=endState;fillColor=#222222;strokeColor=#222222;" value="" vertex="1">
+          <mxGeometry height="34" width="34" x="160" y="2495" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dec5_no" edge="1" parent="lane_sistema" source="s_dec_p5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="s_err_p5" value="No (5.1)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="322" />
+              <mxPoint x="380" y="402" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_dec5_si" edge="1" parent="lane_sistema" source="s_dec_p5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" target="s_dec_p6" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dec6_no" edge="1" parent="lane_sistema" source="s_dec_p6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="s_err_p6" value="No (6.1)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dec6_si" edge="1" parent="lane_sistema" source="s_dec_p6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" target="s_p7" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p7_p89" edge="1" parent="lane_sistema" source="s_p7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;" target="s_p8_9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p89_p10" edge="1" parent="lane_sistema" source="s_p8_9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;" target="s_p10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dec14_no" edge="1" parent="lane_sistema" source="s_dec_p14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="s_err_p14" value="No (14.1)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="1142" />
+              <mxPoint x="360" y="1222" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_dec14_si" edge="1" parent="lane_sistema" source="s_dec_p14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" target="s_p15" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p15_dec16" edge="1" parent="lane_sistema" source="s_p15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;" target="s_dec_p16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dec16_no" edge="1" parent="lane_sistema" source="s_dec_p16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="s_err_p16" value="No (16.1)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dec16_si" edge="1" parent="lane_sistema" source="s_dec_p16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" target="s_dec_p17" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dec17_no" edge="1" parent="lane_sistema" source="s_dec_p17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="s_err_p17" value="No (17.1)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dec17_si" edge="1" parent="lane_sistema" source="s_dec_p17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" target="s_dec_p18" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dec18_no" edge="1" parent="lane_sistema" source="s_dec_p18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="s_p18_inc" value="No (18.1)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p18inc_lim" edge="1" parent="lane_sistema" source="s_p18_inc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;" target="s_dec_p18_lim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_lim_menor" edge="1" parent="lane_sistema" source="s_dec_p18_lim" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" target="s_err_p18_menor" value="Sí (&amp;lt; 3)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_lim_tres" edge="1" parent="lane_sistema" source="s_dec_p18_lim" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" target="s_err_p18_3" value="No (= 3)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="338" y="1585" />
+              <mxPoint x="338" y="1752" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_dec18_si" edge="1" parent="lane_sistema" source="s_dec_p18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" target="s_p19_20" value="Sí (19)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dec24_no" edge="1" parent="lane_sistema" source="s_dec_p24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="s_err_p24" value="No (24.1)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="2022" />
+              <mxPoint x="360" y="2100" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_dec24_si" edge="1" parent="lane_sistema" source="s_dec_p24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" target="s_dec_p25" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dec25_no" edge="1" parent="lane_sistema" source="s_dec_p25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="s_err_p25" value="No (25.1)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="2117" />
+              <mxPoint x="360" y="2182" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_dec25_si" edge="1" parent="lane_sistema" source="s_dec_p25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" target="s_dec_p26" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dec26_no" edge="1" parent="lane_sistema" source="s_dec_p26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="s_err_p26" value="No (26.1)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="2212" />
+              <mxPoint x="360" y="2267" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_dec26_si" edge="1" parent="lane_sistema" source="s_dec_p26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" target="s_p27_29" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p2729_p3031" edge="1" parent="lane_sistema" source="s_p27_29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;" target="s_p30_31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p3031_end" edge="1" parent="lane_sistema" source="s_p30_31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;" target="end_ok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_canc22_24" edge="1" parent="lane_sistema" source="s_cancel_22_23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;" target="s_cancel_24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_canc24_end" edge="1" parent="lane_sistema" source="s_cancel_24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;" target="end_cancel" value="2.5 (Sin cambios)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_smtp" parent="pool_cu003" style="swimlane;startSize=35;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontStyle=0;fontSize=13;fontColor=#1a1a1a;collapsible=0;" value="Servidor SMTP" vertex="1">
+          <mxGeometry height="2560" width="300" x="1080" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="smtp_p10" parent="lane_smtp" style="rounded=1;arcSize=22;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=11;fontColor=#1a1a1a;" value="Enviar correo electrónico con&lt;br&gt;código de verificación de 6 dígitos" vertex="1">
+          <mxGeometry height="55" width="210" x="45" y="745" as="geometry" />
+        </mxCell>
+        <mxCell id="smtp_dec" parent="lane_smtp" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=10.5;fontColor=#1a1a1a;" value="¿Envío&lt;br&gt;confirmado?" vertex="1">
+          <mxGeometry height="68" width="110" x="95" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="e_smtp_dec" edge="1" parent="lane_smtp" source="smtp_p10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;" target="smtp_dec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p1_p2" edge="1" parent="pool_cu003" source="c_p1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;" target="s_p2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p2_dec2" edge="1" parent="pool_cu003" source="s_p2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="c_dec_p2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="895" y="242" />
+              <mxPoint x="210" y="242" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cancel_21" edge="1" parent="pool_cu003" source="c_dec_p2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" target="s_cancel_22_23" value="Cancelar (2.1)">
+          <mxGeometry relative="1" x="-0.9" as="geometry">
+            <Array as="points">
+              <mxPoint x="25" y="285" />
+              <mxPoint x="25" y="2410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_p34_dec5" edge="1" parent="pool_cu003" source="c_p3_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="s_dec_p5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_err5_loop" edge="1" parent="pool_cu003" source="s_err_p5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.5;entryY=1;" target="c_p3_4" value="5.4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="447" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_err6_loop" edge="1" parent="pool_cu003" source="s_err_p6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.5;entryY=1;" target="c_p3_4" value="6.4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="535" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_p10_smtp" edge="1" parent="pool_cu003" source="s_p10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;" target="smtp_p10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_smtp_no" edge="1" parent="pool_cu003" source="smtp_dec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="s_err_p10" value="No / Rechazo (10.1)">
+          <mxGeometry relative="1" x="-0.45" as="geometry" />
+        </mxCell>
+        <mxCell id="e_err10_loop" edge="1" parent="pool_cu003" source="s_err_p10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.5;entryY=1;" target="c_p3_4" value="10.4">
+          <mxGeometry relative="1" x="-0.75" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="909" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_smtp_si" edge="1" parent="pool_cu003" source="smtp_dec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="s_p11" value="Sí">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1230" y="1011" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_p11_dec11" edge="1" parent="pool_cu003" source="s_p11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="c_dec_p11">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="895" y="1060" />
+              <mxPoint x="210" y="1060" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cancel_113" edge="1" parent="pool_cu003" source="c_dec_p11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" target="s_cancel_22_23" value="Cancelar (11.3-11.4)">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <Array as="points">
+              <mxPoint x="25" y="1100" />
+              <mxPoint x="25" y="2410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_dec11_reenviar" edge="1" parent="pool_cu003" source="c_dec_p11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="s_p7" value="Reenviar código (11.1-11.2)">
+          <mxGeometry relative="1" x="-0.6" as="geometry">
+            <Array as="points">
+              <mxPoint x="365" y="1100" />
+              <mxPoint x="365" y="635" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_p1213_dec14" edge="1" parent="pool_cu003" source="c_p12_13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="s_dec_p14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_err14_loop" edge="1" parent="pool_cu003" source="s_err_p14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.5;entryY=1;" target="c_p12_13" value="14.4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="212" y="1267" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_err16_reenv" edge="1" parent="pool_cu003" source="s_err_p16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.3;" target="c_reenviar">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="398" y="1357" />
+              <mxPoint x="398" y="1786" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_err17_reenv" edge="1" parent="pool_cu003" source="s_err_p17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.3;" target="c_reenviar">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="398" y="1453" />
+              <mxPoint x="398" y="1786" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_menor_loop" edge="1" parent="pool_cu003" source="s_err_p18_menor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.5;entryY=1;" target="c_p12_13" value="18.3.3">
+          <mxGeometry relative="1" x="-0.75" as="geometry">
+            <Array as="points">
+              <mxPoint x="212" y="1712" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_err183_reenv" edge="1" parent="pool_cu003" source="s_err_p18_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.6;" target="c_reenviar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_reenv_p7" edge="1" parent="pool_cu003" source="c_reenviar" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" target="s_p7" value="16.5 / 17.5 / 18.4.5 (continúa en paso 7)">
+          <mxGeometry relative="1" x="-0.45" as="geometry">
+            <Array as="points">
+              <mxPoint x="62" y="1797" />
+              <mxPoint x="62" y="635" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_p1920_dec20" edge="1" parent="pool_cu003" source="s_p19_20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="c_dec_p20">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="895" y="1942" />
+              <mxPoint x="210" y="1942" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cancel_201" edge="1" parent="pool_cu003" source="c_dec_p20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" target="s_cancel_22_23" value="Cancelar (20.1-20.2)">
+          <mxGeometry relative="1" x="-0.75" as="geometry">
+            <Array as="points">
+              <mxPoint x="25" y="1980" />
+              <mxPoint x="25" y="2410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_p2123_dec24" edge="1" parent="pool_cu003" source="c_p21_23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;exitX=1;exitY=0.4;entryX=0;entryY=0.5;" target="s_dec_p24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_err24_loop" edge="1" parent="pool_cu003" source="s_err_p24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.5;entryY=1;" target="c_p21_23" value="24.4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="212" y="2145" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_err25_loop" edge="1" parent="pool_cu003" source="s_err_p25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.5;entryY=1;" target="c_p21_23" value="25.4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="212" y="2227" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_err26_loop" edge="1" parent="pool_cu003" source="s_err_p26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;strokeWidth=1.3;endArrow=classic;endFill=1;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.5;entryY=1;" target="c_p21_23" value="26.4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="212" y="2312" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

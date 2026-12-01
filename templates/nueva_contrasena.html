@@ -1,0 +1,87 @@
+<!-- ======================================================== -->
+<!-- ARCHIVO:   nueva_contrasena.html                         -->
+<!-- FUNCION:   Etapa 3 de CU-003: Nueva contrasena           -->
+<!--            Captura y valida la nueva clave (RF14-RF19)   -->
+<!-- PROYECTO:  PMV Plataforma Legal - SENA ADSO              -->
+<!-- ======================================================== -->
+{% extends 'base.html' %}
+
+{% block titulo_pestana %} Nueva contraseña {% endblock %}
+
+{% block estilos_adicionales %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/registro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recuperar.css') }}">
+{% endblock %}
+
+{% block contenido %}
+
+    <div class="contenedor-formulario">
+
+        <h2 class="titulo-formulario">Nueva contraseña</h2>
+
+        <!-- Zona de mensajes Flash -->
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+            {% if mensajes %}
+                {% for categoria, mensaje in mensajes %}
+                    {% if categoria == 'exito' %}
+                        <div class="mensaje-exito">{{ mensaje }}</div>
+                    {% elif categoria == 'error' %}
+                        <div class="error-campo" style="display: block;">{{ mensaje }}</div>
+                    {% elif categoria == 'excepcion' %}
+                        <div class="mensaje-exception">{{ mensaje }}</div>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Formulario Etapa 3: Definir nueva contrasena (Pasos 20 al 31) -->
+        <form action="{{ url_for('nueva_contrasena') }}" method="POST" id="formulario-nueva-contrasena" novalidate>
+
+            <!-- Campo: Nueva contrasena (RN14 / RF14 / RNF14) -->
+            <div class="grupo-campo">
+                <label for="nueva_contrasena" class="etiqueta-campo">
+                    Nueva contraseña *
+                </label>
+                <input
+                    type="password"
+                    id="nueva_contrasena"
+                    name="nueva_contrasena"
+                    class="input-campo"
+                    placeholder="Mínimo 8 caracteres"
+                    autofocus
+                >
+                <span class="error-campo" id="error-nueva_contrasena"></span>
+            </div>
+
+            <!-- Campo: Confirmar contrasena (RN14 / RF14 / RNF14) -->
+            <div class="grupo-campo">
+                <label for="confirmar_contrasena" class="etiqueta-campo">
+                    Confirmar contraseña *
+                </label>
+                <input
+                    type="password"
+                    id="confirmar_contrasena"
+                    name="confirmar_contrasena"
+                    class="input-campo"
+                    placeholder="Repita la nueva contraseña"
+                >
+                <span class="error-campo" id="error-confirmar_contrasena"></span>
+            </div>
+
+            <!-- Boton Guardar (Paso 23 / RF14) -->
+            <button type="submit" id="boton-guardar-contrasena" class="boton-recuperar">
+                Guardar
+            </button>
+
+            <!-- Boton Cancelar (Paso 20.1 / RN02 / RF02) -->
+            <a href="{{ url_for('cancelar_recuperacion') }}" id="boton-cancelar" class="boton-cancelar-recuperar">
+                Cancelar
+            </a>
+
+        </form>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/recuperar_validaciones.js') }}"></script>
+
+{% endblock %}

@@ -47,6 +47,14 @@ print (RUTA_BD)
 RUTA_SCHEMA = os.path.join (CARPETA_ACTUAL, 'schema.sql')
 print (RUTA_SCHEMA)
 
+# _____ SECCION 2: CONFIGURACION DEL SERVIDOR SMTP (CU-003) _________
+# Constantes utilizadas para el envio de codigos de verificacion
+# de 6 digitos por correo electronico durante la recuperacion de contrasena.
+SMTP_SERVIDOR = 'smtp.gmail.com'
+SMTP_PUERTO = 587
+SMTP_CORREO = 'jhon315401@gmail.com'
+SMTP_CONTRASENA = 'pleq joxv gsxu nkpz'
+
 #===============================================================
 # NOTA PARA EL APRENDIZ
 # Centralizar estos datos evita errores de la ruta al mover el proyecto de carpeta

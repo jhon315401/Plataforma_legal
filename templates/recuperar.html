@@ -1,0 +1,73 @@
+<!-- ======================================================== -->
+<!-- ARCHIVO:   recuperar.html                                -->
+<!-- FUNCION:   Etapa 1 de CU-003: Recuperar contrasena       -->
+<!--            Solicita el "Correo registrado" (RF01-RF07)   -->
+<!-- PROYECTO:  PMV Plataforma Legal - SENA ADSO              -->
+<!-- ======================================================== -->
+{% extends 'base.html' %}
+
+{% block titulo_pestana %} Recuperar contraseña {% endblock %}
+
+{% block estilos_adicionales %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/registro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recuperar.css') }}">
+{% endblock %}
+
+{% block contenido %}
+
+    <div class="contenedor-formulario">
+
+        <h2 class="titulo-formulario">Recuperar contraseña</h2>
+
+        <!-- Zona de mensajes Flash (mismo patron de registro.html e ingreso.html) -->
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+            {% if mensajes %}
+                {% for categoria, mensaje in mensajes %}
+                    {% if categoria == 'exito' %}
+                        <div class="mensaje-exito">{{ mensaje }}</div>
+                    {% elif categoria == 'error' %}
+                        <div class="error-campo" style="display: block;">{{ mensaje }}</div>
+                    {% elif categoria == 'excepcion' %}
+                        <div class="mensaje-exception">{{ mensaje }}</div>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Formulario Etapa 1: Solicitar codigo de recuperacion (Pasos 2 al 6) -->
+        <form action="{{ url_for('recuperar') }}" method="POST" id="formulario-recuperar-correo" novalidate>
+
+            <!-- Campo: Correo registrado (RF01 / RN03 / RNF01 foco inicial) -->
+            <div class="grupo-campo">
+                <label for="correo_electronico" class="etiqueta-campo">
+                    Correo registrado *
+                </label>
+                <input
+                    type="email"
+                    id="correo_electronico"
+                    name="correo_electronico"
+                    class="input-campo"
+                    placeholder="ejemplo@correo.com"
+                    value="{{ correo_valor | default('', true) }}"
+                    autofocus
+                >
+                <span class="error-campo" id="error-correo_electronico"></span>
+            </div>
+
+            <!-- Boton Enviar (RF01 / Paso 4) -->
+            <button type="submit" id="boton-enviar-codigo" class="boton-recuperar">
+                Enviar
+            </button>
+
+            <!-- Boton Cancelar (RN02 / RF02 / Paso 2.1) -->
+            <a href="{{ url_for('cancelar_recuperacion') }}" id="boton-cancelar" class="boton-cancelar-recuperar">
+                Cancelar
+            </a>
+
+        </form>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/recuperar_validaciones.js') }}"></script>
+
+{% endblock %}

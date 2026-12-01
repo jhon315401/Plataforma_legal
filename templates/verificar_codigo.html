@@ -1,0 +1,94 @@
+<!-- ======================================================== -->
+<!-- ARCHIVO:   verificar_codigo.html                         -->
+<!-- FUNCION:   Etapa 2 de CU-003: Verificar codigo           -->
+<!--            Valida el codigo de 6 digitos y gestiona      -->
+<!--            reenvio o cancelacion (RF08-RF13)             -->
+<!-- PROYECTO:  PMV Plataforma Legal - SENA ADSO              -->
+<!-- ======================================================== -->
+{% extends 'base.html' %}
+
+{% block titulo_pestana %} Verificar código {% endblock %}
+
+{% block estilos_adicionales %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/registro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recuperar.css') }}">
+{% endblock %}
+
+{% block contenido %}
+
+    <div class="contenedor-formulario">
+
+        <h2 class="titulo-formulario">Verificar código</h2>
+
+        <!-- Paso 11 (RN08 / RF08 / RNF08): Mensaje explicito con correo destino y vigencia de 15 minutos -->
+        <p class="texto-orientacion">
+            Enviamos un código a <strong>{{ correo_destino }}</strong>. Tienes 15 minutos
+        </p>
+
+        <!-- Zona de mensajes Flash -->
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+            {% if mensajes %}
+                {% for categoria, mensaje in mensajes %}
+                    {% if categoria == 'exito' %}
+                        <div class="mensaje-exito">{{ mensaje }}</div>
+                    {% elif categoria == 'error' %}
+                        <div class="error-campo" style="display: block;">{{ mensaje }}</div>
+                    {% elif categoria == 'excepcion' %}
+                        <div class="mensaje-exception">{{ mensaje }}</div>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Formulario Etapa 2: Verificar codigo de 6 digitos (Pasos 12 al 19) -->
+        <form action="{{ url_for('verificar_codigo') }}" method="POST" id="formulario-verificar-codigo" novalidate>
+
+            <!-- Campo: Codigo (6 digitos numericos - RN10 / RF10) -->
+            <div class="grupo-campo">
+                <label for="codigo" class="etiqueta-campo">
+                    Código *
+                </label>
+                <input
+                    type="text"
+                    id="codigo"
+                    name="codigo"
+                    class="input-campo input-codigo"
+                    placeholder="000000"
+                    maxlength="6"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    value="{{ codigo_valor | default('', true) }}"
+                    autofocus
+                >
+                <span class="error-campo" id="error-codigo"></span>
+            </div>
+
+            <!-- Boton Verificar: se deshabilita si el codigo fue usado, expiro o supero 3 intentos (Pasos 16.3, 17.3, 18.4.3) -->
+            <button
+                type="submit"
+                id="boton-verificar"
+                class="boton-recuperar"
+                {% if bloquear_verificar %}disabled{% endif %}
+            >
+                Verificar
+            </button>
+
+        </form>
+
+        <!-- Formulario para Reenviar codigo (Paso 11.1 / RN09 / RF09 / RNF09) -->
+        <form action="{{ url_for('reenviar_codigo') }}" method="POST" id="formulario-reenviar-codigo">
+            <button type="submit" id="boton-reenviar" class="boton-secundario-recuperar">
+                Reenviar código
+            </button>
+        </form>
+
+        <!-- Boton Cancelar (Paso 11.3 / RN02 / RF02) -->
+        <a href="{{ url_for('cancelar_recuperacion') }}" id="boton-cancelar" class="boton-cancelar-recuperar">
+            Cancelar
+        </a>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/recuperar_validaciones.js') }}"></script>
+
+{% endblock %}

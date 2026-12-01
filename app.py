@@ -43,6 +43,7 @@ from database.conexion import inicializar_bd
 # validaciones de datos, verificación de credenciales y
 # carga de información del perfil.
 from logic.usuario import Usuario
+from logic.recuperacion import RecuperacionContrasena
 
 # Elemento: app
 # Funcion: Instancia principal del framework Flask. Representa
@@ -1052,41 +1053,200 @@ def cerrar_sesion():
     return redirect (url_for('inicio'))
 
 # =================================================================================
-# RECUPERACION
+# RUTAS - INCREMENTO 4: RECUPERAR CONTRASENA (CU-003)
 # =================================================================================
 
-# Element: "@app.route('/recuperar')"
-# "@app.route()": Decorador de Flask utilizado para registrar una
-#               regla de enrutamiento dentro de la aplicación.
-# "'/recuperar'": Ruta o URL asociada al proceso de recuperación
-#               de acceso o contraseña del usuario.
-# La instrucción vincula la URL "'/recuperar'" con la función
-# "recuperar()", que será ejecutada cuando Flask reciba una
-# solicitud HTTP dirigida a esta ruta.
-@app.route('/recuperar')
+def _limpiar_sesion_recuperacion():
+    """
+    Funcion auxiliar que elimina de la sesion las claves temporales utilizadas
+    durante el flujo de recuperacion de contrasena (RNF02).
+    """
+    session.pop('rec_id_usuario', None)
+    session.pop('rec_correo_mostrado', None)
+    session.pop('rec_codigo_verificado', None)
 
-# Elemento: def "recuperar()"
-# "def": Palabra reservada de Python utilizada para definir una función.
-# recuperar: Nombre de la función que actúa como endpoint de la
-#            ruta "'/recuperar'".
-# "()": Indica que la función no recibe parámetros directamente.
-# La función contiene las instrucciones necesarias para procesar
-# la solicitud realizada sobre la ruta de recuperación.
-def recuperar ():
 
-    # "render_template()": Función de Flask que localiza una plantilla
-    #                    HTML dentro del directorio "templates",
-    #                    procesa su contenido mediante Jinja2 y
-    #                    genera la respuesta HTML que será enviada
-    #                    al navegador.
-    # "'recuperar.html'": Nombre del archivo de plantilla que contiene
-    #                   la interfaz correspondiente al proceso
-    #                   de recuperación.
-    # "return": Finaliza la ejecución de la función y devuelve como
-    #         respuesta HTTP el contenido generado por la plantilla.
-    # La instrucción carga y muestra la plantilla "recuperar.html"
-    # cuando el usuario accede a la ruta "'/recuperar'".
-    return render_template('base.html')
+# ---------------------------------------------------------------------------------
+# ETAPA 1 (Pasos 1 al 10): Solicitar correo y enviar codigo por SMTP (RF01-RF07)
+# ---------------------------------------------------------------------------------
+@app.route('/recuperar', methods=['GET', 'POST'])
+def recuperar():
+
+    # Paso 2 (RF01 / S01RF01): Mostrar pantalla "Recuperar contrasena" con campo vacio
+    if request.method == 'GET':
+        return render_template('recuperar.html', correo_valor='')
+
+    # Pasos 3 al 10: Procesar el correo escrito al presionar "Enviar"
+    if request.method == 'POST':
+        correo_escrito = request.form.get('correo_electronico', '').strip()
+
+        recuperacion = RecuperacionContrasena()
+        recuperacion.correo_electronico = correo_escrito
+
+        # Paso 5 (RN03 / RF03): Validar que no este vacio y tenga formato texto@dominio.ext
+        formato_ok, mensaje_formato = recuperacion.validar_formato_correo_recuperacion()
+        if not formato_ok:
+            # Paso 5.1 - 5.4: Mostrar "Ingresa un correo valido" y dejar foco en el campo
+            flash(mensaje_formato, 'excepcion')
+            return render_template('recuperar.html', correo_valor=correo_escrito)
+
+        # Paso 6 (RN04 / RF04): Consultar en BD si existe un usuario con ese correo
+        existe = recuperacion.buscar_usuario_por_correo()
+        if not existe:
+            # Paso 6.1 - 6.4: Mostrar "Este correo no esta registrado" y conservar texto escrito
+            flash('Este correo no está registrado', 'excepcion')
+            return render_template('recuperar.html', correo_valor=correo_escrito)
+
+        # Pasos 7, 8, 9 y 10 (RF05, RF06, RF07):
+        # Invalida codigos anteriores, genera codigo de 6 digitos, guarda en BD (+15 min)
+        # y envia al correo mediante Servidor SMTP. Si falla SMTP, elimina el codigo (RNF07).
+        enviado, mensaje_smtp = recuperacion.generar_y_enviar_codigo(correo_escrito)
+        if not enviado:
+            # Paso 10.1 - 10.4: Mostrar error de envio SMTP y regresar al paso 3
+            flash(mensaje_smtp, 'excepcion')
+            return render_template('recuperar.html', correo_valor=correo_escrito)
+
+        # Guardamos en sesion el usuario en proceso de recuperacion para la Etapa 2
+        session['rec_id_usuario'] = recuperacion.id_usuario
+        session['rec_correo_mostrado'] = correo_escrito
+        session['rec_codigo_verificado'] = False
+
+        # Paso 11 (RF08): Abrir pantalla "Verificar codigo"
+        return redirect(url_for('verificar_codigo'))
+
+
+# ---------------------------------------------------------------------------------
+# ETAPA 2 (Pasos 11 al 19): Verificar codigo de 6 digitos (RF08, RF10-RF13)
+# ---------------------------------------------------------------------------------
+@app.route('/recuperar/verificar', methods=['GET', 'POST'])
+def verificar_codigo():
+
+    # Si no hay un flujo de recuperacion iniciado, redirigir al paso 1
+    if not session.get('rec_id_usuario'):
+        return redirect(url_for('recuperar'))
+
+    correo_mostrado = session.get('rec_correo_mostrado', '')
+
+    # Paso 11 (RF08 / S08RF08): Mostrar pantalla "Verificar codigo"
+    if request.method == 'GET':
+        return render_template(
+            'verificar_codigo.html',
+            correo_destino=correo_mostrado,
+            codigo_valor='',
+            bloquear_verificar=False
+        )
+
+    # Pasos 12 al 19: Evaluar el codigo ingresado al presionar "Verificar"
+    if request.method == 'POST':
+        codigo_escrito = request.form.get('codigo', '').strip()
+
+        recuperacion = RecuperacionContrasena()
+        recuperacion.id_usuario = session.get('rec_id_usuario')
+        recuperacion.codigo_ingresado = codigo_escrito
+
+        resultado = recuperacion.verificar_codigo()
+
+        if not resultado['exito']:
+            flash(resultado['mensaje'], 'excepcion')
+            valor_campo = '' if resultado['limpiar_campo'] else codigo_escrito
+            return render_template(
+                'verificar_codigo.html',
+                correo_destino=correo_mostrado,
+                codigo_valor=valor_campo,
+                bloquear_verificar=resultado['bloquear_verificar']
+            )
+
+        # Paso 19: El codigo coincide -> autorizar paso a pantalla "Nueva contrasena"
+        session['rec_codigo_verificado'] = True
+        return redirect(url_for('nueva_contrasena'))
+
+
+# ---------------------------------------------------------------------------------
+# REENVIO DE CODIGO (Pasos 11.1-11.2, 16.4, 17.4, 18.4.4 — RN09 / RF09 / RNF09)
+# ---------------------------------------------------------------------------------
+@app.route('/recuperar/reenviar', methods=['POST'])
+def reenviar_codigo():
+
+    if not session.get('rec_id_usuario'):
+        return redirect(url_for('recuperar'))
+
+    recuperacion = RecuperacionContrasena()
+    recuperacion.id_usuario = session.get('rec_id_usuario')
+    correo_destino = session.get('rec_correo_mostrado', '')
+
+    # Paso 11.2: Continua en el paso 7 usando el mismo correo
+    enviado, mensaje_smtp = recuperacion.generar_y_enviar_codigo(correo_destino)
+
+    if not enviado:
+        flash(mensaje_smtp, 'excepcion')
+    else:
+        # Al terminar el paso 10, muestra "Te enviamos un nuevo codigo" y rehabilita "Verificar" (RNF09)
+        flash('Te enviamos un nuevo código', 'exito')
+
+    return redirect(url_for('verificar_codigo'))
+
+
+# ---------------------------------------------------------------------------------
+# ETAPA 3 (Pasos 20 al 31): Capturar, validar y guardar nueva contrasena (RF14-RF19)
+# ---------------------------------------------------------------------------------
+@app.route('/recuperar/nueva-contrasena', methods=['GET', 'POST'])
+def nueva_contrasena():
+
+    # Proteger la etapa: requiere haber verificado el codigo previamente
+    if not session.get('rec_id_usuario') or not session.get('rec_codigo_verificado'):
+        return redirect(url_for('recuperar'))
+
+    # Paso 20 (RF14 / S14RF14): Mostrar campos "Nueva contrasena" y "Confirmar contrasena" vacios
+    if request.method == 'GET':
+        return render_template('nueva_contrasena.html')
+
+    # Pasos 21 al 31: Procesar nueva contrasena al presionar "Guardar"
+    if request.method == 'POST':
+        recuperacion = RecuperacionContrasena()
+        recuperacion.id_usuario = session.get('rec_id_usuario')
+        recuperacion.nueva_contrasena = request.form.get('nueva_contrasena', '')
+        recuperacion.confirmar_contrasena = request.form.get('confirmar_contrasena', '')
+
+        # Pasos 24, 25 y 26 (RF15, RF16, RF17): Coincidencia, >= 8 caracteres y distinta a la actual
+        valida, mensaje_error = recuperacion.validar_nueva_contrasena()
+        if not valida:
+            # Pasos 24.2-24.4 / 25.2-25.4 / 26.2-26.4: Mostrar error y limpiar ambos campos (RNF15)
+            flash(mensaje_error, 'excepcion')
+            return render_template('nueva_contrasena.html')
+
+        # Pasos 27, 28 y 29 (RF18 / RNF18 / EXC01): Transaccion unica en BD
+        actualizada = recuperacion.actualizar_contrasena_transaccion()
+        if not actualizada:
+            flash('Error al actualizar la contraseña. Por favor intente nuevamente', 'excepcion')
+            return render_template('nueva_contrasena.html')
+
+        # Limpiar estado temporal de recuperacion en sesion
+        _limpiar_sesion_recuperacion()
+
+        # Pasos 30 y 31 (RN19 / RF19 / S19RF19):
+        # Mostrar "Contrasena actualizada correctamente" y abrir pantalla de inicio de sesion (CU-02)
+        flash('Contraseña actualizada correctamente', 'exito')
+        return redirect(url_for('ingreso'))
+
+
+# ---------------------------------------------------------------------------------
+# FLUJO TRANSVERSAL: CANCELAR (Pasos 2.1-2.5, 11.3, 20.1 — RN02 / RF02 / RNF02)
+# ---------------------------------------------------------------------------------
+@app.route('/recuperar/cancelar', methods=['GET', 'POST'])
+def cancelar_recuperacion():
+
+    # Paso 2.2: Si existe un usuario con codigo vigente en proceso, marcarlo como inactivo (activo = 0)
+    id_usuario_proceso = session.get('rec_id_usuario')
+    if id_usuario_proceso:
+        recuperacion = RecuperacionContrasena()
+        recuperacion.id_usuario = id_usuario_proceso
+        recuperacion.invalidar_codigos_anteriores()
+
+    # Paso 2.3: Descartar datos en pantalla y limpiar memoria de sesion (RNF02)
+    _limpiar_sesion_recuperacion()
+
+    # Paso 2.4 y 2.5: Abrir pantalla de inicio de sesion sin cambios en la contrasena
+    return redirect(url_for('ingreso'))
 
 #elemento: Condicional de ejecucion principal (Bollerplate)
 #Comentario Tecnico: Evalua la variable especial '__name__' para determinar si el script se esta ejecutando como el programa principal o si esta siendo importado como un modulo.

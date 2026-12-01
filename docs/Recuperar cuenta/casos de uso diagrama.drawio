@@ -1,0 +1,46 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="bKhZj9_SrPDo6-YUbE9A">
+    <mxGraphModel dx="1162" dy="639" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys-pmv-legalis" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;recursiveResize=0;container=1;collapsible=0;width=230;height=30;" value="PMV — Plataforma Legalis" vertex="1">
+          <mxGeometry height="480" width="740" x="200" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-cu003-recuperar-contrasena" parent="sys-pmv-legalis" style="ellipse;whiteSpace=wrap;html=1;" value="CU-003: Recuperar contraseña" vertex="1">
+          <mxGeometry height="80" width="220" x="60" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-iniciar-sesion" parent="sys-pmv-legalis" style="ellipse;whiteSpace=wrap;html=1;" value="Iniciar Sesión" vertex="1">
+          <mxGeometry height="75" width="210" x="470" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-enviar-codigo" parent="sys-pmv-legalis" style="ellipse;whiteSpace=wrap;html=1;" value="Enviar código por correo" vertex="1">
+          <mxGeometry height="75" width="210" x="470" y="202" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-registrar-cliente" parent="sys-pmv-legalis" style="ellipse;whiteSpace=wrap;html=1;" value="Registrar Cliente" vertex="1">
+          <mxGeometry height="75" width="210" x="470" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-extend-iniciar-sesion" edge="1" parent="sys-pmv-legalis" source="uc-cu003-recuperar-contrasena" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-iniciar-sesion" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-include-enviar-codigo" edge="1" parent="sys-pmv-legalis" source="uc-cu003-recuperar-contrasena" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-enviar-codigo" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-extend-registrar-cliente" edge="1" parent="sys-pmv-legalis" source="uc-cu003-recuperar-contrasena" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-registrar-cliente" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-cliente" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Cliente" vertex="1">
+          <mxGeometry height="90" width="50" x="70" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-servidor-smtp" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Servidor SMTP" vertex="1">
+          <mxGeometry height="90" width="50" x="1020" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-assoc-cliente-cu003" edge="1" parent="1" source="actor-cliente" style="endArrow=none;html=1;rounded=0;" target="uc-cu003-recuperar-contrasena" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-assoc-enviar-smtp" edge="1" parent="1" source="uc-enviar-codigo" style="endArrow=none;html=1;rounded=0;" target="actor-servidor-smtp" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

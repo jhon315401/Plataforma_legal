@@ -178,3 +178,39 @@ CREATE TABLE IF NOT EXISTS usuarios (
     -- - ;: finaliza la instruccion de SQL
 --
 );
+
+-- =========================================================
+-- INCREMENTO 4 (CU-003): TABLA "codigo_recuperacion"
+-- FUNCION: Almacenar los codigos temporales de 6 digitos
+--          para el restablecimiento de contrasena.
+-- =========================================================
+CREATE TABLE IF NOT EXISTS codigo_recuperacion (
+
+    -- Identificador unico del registro de codigo (PK)
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    -- Identificador del usuario propietario del codigo (FK -> usuarios.id)
+    id_usuario INTEGER NOT NULL,
+
+    -- Codigo aleatorio de 6 digitos numericos (RN06 / RF06)
+    codigo TEXT NOT NULL,
+
+    -- Fecha y hora exacta de generacion del codigo (formato ISO YYYY-MM-DD HH:MM:SS)
+    fecha_creacion TEXT NOT NULL,
+
+    -- Fecha y hora limite de vigencia (fecha_creacion + 15 minutos) (RN06 / RN12)
+    fecha_expiracion TEXT NOT NULL,
+
+    -- Estado de uso del codigo: 0 = falso (no usado), 1 = verdadero (usado) (RN11)
+    usado INTEGER NOT NULL DEFAULT 0,
+
+    -- Contador de intentos fallidos de verificacion (maximo 3) (RN13)
+    intentos_fallidos INTEGER NOT NULL DEFAULT 0,
+
+    -- Estado de vigencia del codigo: 0 = falso (inactivo), 1 = verdadero (activo) (RN05)
+    activo INTEGER NOT NULL DEFAULT 1,
+
+    -- Relacion de clave foranea con la tabla usuarios
+    FOREIGN KEY (id_usuario) REFERENCES usuarios(id)
+);
+

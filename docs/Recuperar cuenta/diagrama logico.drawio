@@ -1,0 +1,367 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="0cDMX99Gi2C1IMKMnwYX">
+    <mxGraphModel dx="1229" dy="676" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tbl_usuario" parent="1" style="shape=table;startSize=32;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;html=1;fillColor=#1f4e79;fontColor=#ffffff;strokeColor=#1f4e79;fontSize=13;" value="usuario" vertex="1">
+          <mxGeometry height="242" width="440" x="60" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="u_r1" parent="tbl_usuario" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#bfbfc0;" value="" vertex="1">
+          <mxGeometry height="30" width="440" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="u_r1_c1" parent="u_r1" style="shape=partialRectangle;connectable=0;fillColor=#f4f7fa;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;fontStyle=1;" value="INTEGER" vertex="1">
+          <mxGeometry height="30" width="80" as="geometry">
+            <mxRectangle height="30" width="80" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r1_c2" parent="u_r1" style="shape=partialRectangle;connectable=0;fillColor=#f4f7fa;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;fontStyle=5;" value="id" vertex="1">
+          <mxGeometry height="30" width="145" x="80" as="geometry">
+            <mxRectangle height="30" width="145" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r1_c3" parent="u_r1" style="shape=partialRectangle;connectable=0;fillColor=#f4f7fa;top=0;left=0;bottom=0;right=1;align=center;html=1;fontSize=11;fontStyle=1;fontColor=#1f4e79;" value="PK" vertex="1">
+          <mxGeometry height="30" width="45" x="225" as="geometry">
+            <mxRectangle height="30" width="45" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r1_c4" parent="u_r1" style="shape=partialRectangle;connectable=0;fillColor=#f4f7fa;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;html=1;fontSize=10;" value="NOT NULL, AUTOINCREMENT" vertex="1">
+          <mxGeometry height="30" width="170" x="270" as="geometry">
+            <mxRectangle height="30" width="170" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r2" parent="tbl_usuario" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#bfbfc0;" value="" vertex="1">
+          <mxGeometry height="30" width="440" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="u_r2_c1" parent="u_r2" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="TEXT" vertex="1">
+          <mxGeometry height="30" width="80" as="geometry">
+            <mxRectangle height="30" width="80" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r2_c2" parent="u_r2" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="nombre_completo" vertex="1">
+          <mxGeometry height="30" width="145" x="80" as="geometry">
+            <mxRectangle height="30" width="145" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r2_c3" parent="u_r2" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=center;html=1;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="30" width="45" x="225" as="geometry">
+            <mxRectangle height="30" width="45" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r2_c4" parent="u_r2" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;html=1;fontSize=10;" value="NOT NULL" vertex="1">
+          <mxGeometry height="30" width="170" x="270" as="geometry">
+            <mxRectangle height="30" width="170" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r3" parent="tbl_usuario" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#bfbfc0;" value="" vertex="1">
+          <mxGeometry height="30" width="440" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="u_r3_c1" parent="u_r3" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="TEXT" vertex="1">
+          <mxGeometry height="30" width="80" as="geometry">
+            <mxRectangle height="30" width="80" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r3_c2" parent="u_r3" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="correo_electronico" vertex="1">
+          <mxGeometry height="30" width="145" x="80" as="geometry">
+            <mxRectangle height="30" width="145" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r3_c3" parent="u_r3" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=center;html=1;fontSize=11;fontStyle=1;" value="UK" vertex="1">
+          <mxGeometry height="30" width="45" x="225" as="geometry">
+            <mxRectangle height="30" width="45" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r3_c4" parent="u_r3" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;html=1;fontSize=10;" value="NOT NULL, UNIQUE" vertex="1">
+          <mxGeometry height="30" width="170" x="270" as="geometry">
+            <mxRectangle height="30" width="170" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r4" parent="tbl_usuario" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#bfbfc0;" value="" vertex="1">
+          <mxGeometry height="30" width="440" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="u_r4_c1" parent="u_r4" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="TEXT" vertex="1">
+          <mxGeometry height="30" width="80" as="geometry">
+            <mxRectangle height="30" width="80" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r4_c2" parent="u_r4" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="contraseña_hash" vertex="1">
+          <mxGeometry height="30" width="145" x="80" as="geometry">
+            <mxRectangle height="30" width="145" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r4_c3" parent="u_r4" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=center;html=1;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="30" width="45" x="225" as="geometry">
+            <mxRectangle height="30" width="45" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r4_c4" parent="u_r4" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;html=1;fontSize=10;" value="NOT NULL" vertex="1">
+          <mxGeometry height="30" width="170" x="270" as="geometry">
+            <mxRectangle height="30" width="170" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r5" parent="tbl_usuario" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#bfbfc0;" value="" vertex="1">
+          <mxGeometry height="30" width="440" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="u_r5_c1" parent="u_r5" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="TEXT" vertex="1">
+          <mxGeometry height="30" width="80" as="geometry">
+            <mxRectangle height="30" width="80" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r5_c2" parent="u_r5" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="rol" vertex="1">
+          <mxGeometry height="30" width="145" x="80" as="geometry">
+            <mxRectangle height="30" width="145" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r5_c3" parent="u_r5" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=center;html=1;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="30" width="45" x="225" as="geometry">
+            <mxRectangle height="30" width="45" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r5_c4" parent="u_r5" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;html=1;fontSize=10;" value="NOT NULL, DEFAULT &#39;Cliente&#39;" vertex="1">
+          <mxGeometry height="30" width="170" x="270" as="geometry">
+            <mxRectangle height="30" width="170" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r6" parent="tbl_usuario" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#bfbfc0;" value="" vertex="1">
+          <mxGeometry height="30" width="440" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="u_r6_c1" parent="u_r6" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="TEXT" vertex="1">
+          <mxGeometry height="30" width="80" as="geometry">
+            <mxRectangle height="30" width="80" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r6_c2" parent="u_r6" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="estado" vertex="1">
+          <mxGeometry height="30" width="145" x="80" as="geometry">
+            <mxRectangle height="30" width="145" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r6_c3" parent="u_r6" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=center;html=1;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="30" width="45" x="225" as="geometry">
+            <mxRectangle height="30" width="45" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r6_c4" parent="u_r6" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;html=1;fontSize=10;" value="NOT NULL, DEFAULT &#39;Activo&#39;" vertex="1">
+          <mxGeometry height="30" width="170" x="270" as="geometry">
+            <mxRectangle height="30" width="170" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r7" parent="tbl_usuario" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#bfbfc0;" value="" vertex="1">
+          <mxGeometry height="30" width="440" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="u_r7_c1" parent="u_r7" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="INTEGER" vertex="1">
+          <mxGeometry height="30" width="80" as="geometry">
+            <mxRectangle height="30" width="80" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r7_c2" parent="u_r7" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="aceptacion_terminos" vertex="1">
+          <mxGeometry height="30" width="145" x="80" as="geometry">
+            <mxRectangle height="30" width="145" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r7_c3" parent="u_r7" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=center;html=1;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="30" width="45" x="225" as="geometry">
+            <mxRectangle height="30" width="45" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u_r7_c4" parent="u_r7" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;html=1;fontSize=10;" value="NOT NULL, DEFAULT 1" vertex="1">
+          <mxGeometry height="30" width="170" x="270" as="geometry">
+            <mxRectangle height="30" width="170" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tbl_codigo" parent="1" style="shape=table;startSize=32;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;html=1;fillColor=#2e75b6;fontColor=#ffffff;strokeColor=#2e75b6;fontSize=13;" value="codigo_recuperacion" vertex="1">
+          <mxGeometry height="272" width="470" x="710" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="c_r1" parent="tbl_codigo" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#bfbfc0;" value="" vertex="1">
+          <mxGeometry height="30" width="470" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="c_r1_c1" parent="c_r1" style="shape=partialRectangle;connectable=0;fillColor=#f4f7fa;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;fontStyle=1;" value="INTEGER" vertex="1">
+          <mxGeometry height="30" width="80" as="geometry">
+            <mxRectangle height="30" width="80" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r1_c2" parent="c_r1" style="shape=partialRectangle;connectable=0;fillColor=#f4f7fa;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;fontStyle=5;" value="id" vertex="1">
+          <mxGeometry height="30" width="145" x="80" as="geometry">
+            <mxRectangle height="30" width="145" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r1_c3" parent="c_r1" style="shape=partialRectangle;connectable=0;fillColor=#f4f7fa;top=0;left=0;bottom=0;right=1;align=center;html=1;fontSize=11;fontStyle=1;fontColor=#1f4e79;" value="PK" vertex="1">
+          <mxGeometry height="30" width="45" x="225" as="geometry">
+            <mxRectangle height="30" width="45" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r1_c4" parent="c_r1" style="shape=partialRectangle;connectable=0;fillColor=#f4f7fa;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;html=1;fontSize=10;" value="NOT NULL, AUTOINCREMENT *" vertex="1">
+          <mxGeometry height="30" width="200" x="270" as="geometry">
+            <mxRectangle height="30" width="200" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r2" parent="tbl_codigo" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#bfbfc0;" value="" vertex="1">
+          <mxGeometry height="30" width="470" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c_r2_c1" parent="c_r2" style="shape=partialRectangle;connectable=0;fillColor=#fff9e6;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;fontStyle=1;" value="INTEGER" vertex="1">
+          <mxGeometry height="30" width="80" as="geometry">
+            <mxRectangle height="30" width="80" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r2_c2" parent="c_r2" style="shape=partialRectangle;connectable=0;fillColor=#fff9e6;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;fontStyle=1;" value="id_usuario" vertex="1">
+          <mxGeometry height="30" width="145" x="80" as="geometry">
+            <mxRectangle height="30" width="145" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r2_c3" parent="c_r2" style="shape=partialRectangle;connectable=0;fillColor=#fff9e6;top=0;left=0;bottom=0;right=1;align=center;html=1;fontSize=11;fontStyle=1;fontColor=#b85450;" value="FK" vertex="1">
+          <mxGeometry height="30" width="45" x="225" as="geometry">
+            <mxRectangle height="30" width="45" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r2_c4" parent="c_r2" style="shape=partialRectangle;connectable=0;fillColor=#fff9e6;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;html=1;fontSize=10;" value="NOT NULL, REF usuario(id)" vertex="1">
+          <mxGeometry height="30" width="200" x="270" as="geometry">
+            <mxRectangle height="30" width="200" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r3" parent="tbl_codigo" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#bfbfc0;" value="" vertex="1">
+          <mxGeometry height="30" width="470" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="c_r3_c1" parent="c_r3" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="TEXT" vertex="1">
+          <mxGeometry height="30" width="80" as="geometry">
+            <mxRectangle height="30" width="80" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r3_c2" parent="c_r3" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="codigo" vertex="1">
+          <mxGeometry height="30" width="145" x="80" as="geometry">
+            <mxRectangle height="30" width="145" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r3_c3" parent="c_r3" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=center;html=1;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="30" width="45" x="225" as="geometry">
+            <mxRectangle height="30" width="45" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r3_c4" parent="c_r3" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;html=1;fontSize=10;" value="NOT NULL (6 dígitos numéricos)" vertex="1">
+          <mxGeometry height="30" width="200" x="270" as="geometry">
+            <mxRectangle height="30" width="200" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r4" parent="tbl_codigo" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#bfbfc0;" value="" vertex="1">
+          <mxGeometry height="30" width="470" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="c_r4_c1" parent="c_r4" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="TEXT" vertex="1">
+          <mxGeometry height="30" width="80" as="geometry">
+            <mxRectangle height="30" width="80" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r4_c2" parent="c_r4" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="fecha_creacion" vertex="1">
+          <mxGeometry height="30" width="145" x="80" as="geometry">
+            <mxRectangle height="30" width="145" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r4_c3" parent="c_r4" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=center;html=1;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="30" width="45" x="225" as="geometry">
+            <mxRectangle height="30" width="45" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r4_c4" parent="c_r4" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;html=1;fontSize=10;" value="NOT NULL" vertex="1">
+          <mxGeometry height="30" width="200" x="270" as="geometry">
+            <mxRectangle height="30" width="200" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r5" parent="tbl_codigo" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#bfbfc0;" value="" vertex="1">
+          <mxGeometry height="30" width="470" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="c_r5_c1" parent="c_r5" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="TEXT" vertex="1">
+          <mxGeometry height="30" width="80" as="geometry">
+            <mxRectangle height="30" width="80" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r5_c2" parent="c_r5" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="fecha_expiracion" vertex="1">
+          <mxGeometry height="30" width="145" x="80" as="geometry">
+            <mxRectangle height="30" width="145" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r5_c3" parent="c_r5" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=center;html=1;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="30" width="45" x="225" as="geometry">
+            <mxRectangle height="30" width="45" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r5_c4" parent="c_r5" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;html=1;fontSize=10;" value="NOT NULL (creación + 15 min)" vertex="1">
+          <mxGeometry height="30" width="200" x="270" as="geometry">
+            <mxRectangle height="30" width="200" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r6" parent="tbl_codigo" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#bfbfc0;" value="" vertex="1">
+          <mxGeometry height="30" width="470" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="c_r6_c1" parent="c_r6" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="INTEGER" vertex="1">
+          <mxGeometry height="30" width="80" as="geometry">
+            <mxRectangle height="30" width="80" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r6_c2" parent="c_r6" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="usado" vertex="1">
+          <mxGeometry height="30" width="145" x="80" as="geometry">
+            <mxRectangle height="30" width="145" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r6_c3" parent="c_r6" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=center;html=1;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="30" width="45" x="225" as="geometry">
+            <mxRectangle height="30" width="45" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r6_c4" parent="c_r6" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;html=1;fontSize=10;" value="NOT NULL, DEFAULT 0 (falso)" vertex="1">
+          <mxGeometry height="30" width="200" x="270" as="geometry">
+            <mxRectangle height="30" width="200" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r7" parent="tbl_codigo" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;strokeColor=#bfbfc0;" value="" vertex="1">
+          <mxGeometry height="30" width="470" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="c_r7_c1" parent="c_r7" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="INTEGER" vertex="1">
+          <mxGeometry height="30" width="80" as="geometry">
+            <mxRectangle height="30" width="80" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r7_c2" parent="c_r7" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="intentos_fallidos" vertex="1">
+          <mxGeometry height="30" width="145" x="80" as="geometry">
+            <mxRectangle height="30" width="145" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r7_c3" parent="c_r7" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=center;html=1;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="30" width="45" x="225" as="geometry">
+            <mxRectangle height="30" width="45" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r7_c4" parent="c_r7" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;html=1;fontSize=10;" value="NOT NULL, DEFAULT 0 (máx. 3)" vertex="1">
+          <mxGeometry height="30" width="200" x="270" as="geometry">
+            <mxRectangle height="30" width="200" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r8" parent="tbl_codigo" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;strokeColor=#bfbfc0;" value="" vertex="1">
+          <mxGeometry height="30" width="470" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="c_r8_c1" parent="c_r8" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="INTEGER" vertex="1">
+          <mxGeometry height="30" width="80" as="geometry">
+            <mxRectangle height="30" width="80" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r8_c2" parent="c_r8" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=left;spacingLeft=6;html=1;fontSize=11;" value="activo" vertex="1">
+          <mxGeometry height="30" width="145" x="80" as="geometry">
+            <mxRectangle height="30" width="145" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r8_c3" parent="c_r8" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=1;align=center;html=1;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="30" width="45" x="225" as="geometry">
+            <mxRectangle height="30" width="45" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_r8_c4" parent="c_r8" style="shape=partialRectangle;connectable=0;fillColor=#ffffff;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;html=1;fontSize=10;" value="NOT NULL, DEFAULT 1 (verdadero)" vertex="1">
+          <mxGeometry height="30" width="200" x="270" as="geometry">
+            <mxRectangle height="30" width="200" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_usuario_codigo" edge="1" parent="1" source="u_r1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeWidth=1.5;strokeColor=#333333;fontSize=12;fontStyle=1;" target="c_r2" value="tiene">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nota_logico" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=10;fontSize=10;" value="* Notas del Modelo Lógico (SQLite):&#xa;1. La PK «id» en codigo_recuperacion es un identificador técnico estándar de SQLite (no especificado explícitamente en la matriz).&#xa;2. SQLite no posee tipo BOOLEAN nativo; aceptacion_terminos, usado y activo se modelan como INTEGER (0 = falso, 1 = verdadero).&#xa;3. RN05 / RNF05: nunca pueden coexistir dos registros con activo = 1 para el mismo id_usuario." vertex="1">
+          <mxGeometry height="90" width="760" x="60" y="400" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

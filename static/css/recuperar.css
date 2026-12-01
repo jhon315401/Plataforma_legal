@@ -1,0 +1,116 @@
+/* ============================================================== */
+/* ARCHIVO: recuperar.css                                         */
+/* FUNCION: Estilos exclusivos del Caso de Uso                    */
+/*          Recuperar contrasena - CU-003 (Incremento 4)          */
+/* NOTA:    Las clases genericas del formulario (contenedor,      */
+/*          campos, etiquetas, mensajes y enlaces) se heredan     */
+/*          de registro.css para mantener consistencia visual     */
+/*          (RNF01) sin duplicar codigo.                          */
+/* ============================================================== */
+
+/* Texto de orientacion (Paso 11 - RNF08: aviso de correo destino y 15 minutos) */
+.texto-orientacion {
+    font-size: 0.9rem;
+    color: #555555;
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.texto-orientacion strong {
+    color: #1F4E79;
+    font-weight: 600;
+}
+
+/* Boton primario de accion (Enviar / Verificar / Guardar) - Paleta #1F4E79 */
+.boton-recuperar {
+    width: 100%;
+    background-color: #1F4E79;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.boton-recuperar:hover:not(:disabled) {
+    background-color: #163A5C;
+}
+
+/* Estado deshabilitado del boton Verificar (Pasos 16.3, 17.3, 18.4.3) */
+.boton-recuperar:disabled {
+    background-color: #B3B3B3;
+    color: #FFFFFF;
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+/* Boton secundario (Reenviar codigo / Cancelar) */
+.boton-secundario-recuperar {
+    display: block;
+    width: 100%;
+    background-color: #FFFFFF;
+    color: #1F4E79;
+    border: 1px solid #1F4E79;
+    border-radius: 8px;
+    padding: 11px 24px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.boton-secundario-recuperar:hover {
+    background-color: #F5F5F7;
+    color: #163A5C;
+    border-color: #163A5C;
+}
+
+/* Boton / Enlace de Cancelar con estilo neutro consistente */
+.boton-cancelar-recuperar {
+    display: block;
+    width: 100%;
+    background-color: transparent;
+    color: #666666;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    padding: 11px 24px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.boton-cancelar-recuperar:hover {
+    background-color: #F5F5F7;
+    color: #333333;
+    border-color: #B3B3B3;
+}
+
+/* Campo de codigo de 6 digitos centrado para mejor legibilidad */
+.input-codigo {
+    text-align: center;
+    letter-spacing: 6px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Adaptacion para movil (<= 768px) siguiendo registro.css */
+@media (max-width: 768px) {
+    .boton-recuperar,
+    .boton-secundario-recuperar,
+    .boton-cancelar-recuperar {
+        padding: 15px;
+    }
+}

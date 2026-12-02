@@ -106,6 +106,16 @@ document.addEventListener('DOMContentLoaded', function () {
         metadatos.appendChild(fecha);
         pie.appendChild(metadatos);
 
+        // ───────────────────────────────────────────────────────────
+        // Elemento:           const acciones = document.createElement('div') y const enlaceComprar = document.createElement('a')
+        // Comentario técnico: Crea el contenedor ".acciones-tarjeta" y el enlace ".boton-comprar-plantilla" apuntando a "fila.url_comprar" con el texto "Comprar plantilla".
+        // Función técnica:    Mantener el botón "Comprar plantilla" operativo en cada tarjeta tras actualizar el listado por búsqueda o filtro sin recargar (RN11, RN15–RN18).
+        // Rol arquitectónico: Construcción segura del botón de acción en el DOM desde JavaScript.
+        // Diccionario:
+        //   - href: dirección de destino que abre el navegador al pulsar el enlace.
+        //   - fila.url_comprar: URL /comprar/<id> enviada por el servidor en el JSON.
+        //   - textContent: asigna el texto visible del botón de forma segura.
+        // ───────────────────────────────────────────────────────────
         const acciones = document.createElement('div');
         acciones.className = 'acciones-tarjeta';
 
@@ -208,6 +218,16 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    // ───────────────────────────────────────────────────────────
+    // Elemento:           inputBusqueda.addEventListener('input', consultarPlantillas) y selectCategoria.addEventListener('change', consultarPlantillas)
+    // Comentario técnico: "addEventListener('input', ...)" ejecuta consultarPlantillas con cada carácter escrito o borrado; "addEventListener('change', ...)" lo ejecuta al cambiar la categoría.
+    // Función técnica:    Combinar ambos controles en tiempo real y actualizar las tarjetas sin recargar la página (RN13, RN14, RNF13).
+    // Rol arquitectónico: Enlace de eventos del usuario con la consulta al servidor en el lado del cliente.
+    // Diccionario:
+    //   - addEventListener(): registra una función que se ejecuta cuando ocurre un evento del usuario.
+    //   - input: evento disparado inmediatamente con cada letra escrita o borrada en un campo de texto.
+    //   - change: evento disparado cuando se selecciona otra opción en una lista desplegable (<select>).
+    // ───────────────────────────────────────────────────────────
     inputBusqueda.addEventListener('input', consultarPlantillas);
     selectCategoria.addEventListener('change', consultarPlantillas);
 });

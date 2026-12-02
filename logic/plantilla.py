@@ -4225,21 +4225,40 @@ class Plantilla:
                 "SELECT id, portada, nombre, version, descripcion, categoria, precio, fecha_registro "
                 "FROM plantillas"
             )
+            # ───────────────────────────────────────────────────────────
+            # Elemento:           condiciones = ["estado = 'ACTIVO'"] y parametros = []
+            # Comentario técnico: "condiciones" guarda la lista de filtros SQL iniciando con el texto fijo "estado = 'ACTIVO'"; "parametros" guarda la lista vacía de valores para los signos "?".
+            # Función técnica:    Asegurar que la consulta siempre filtre únicamente plantillas activas antes de agregar cualquier filtro opcional del usuario (RN05).
+            # Rol arquitectónico: Base de construcción segura de consultas dinámicas en la capa Modelo.
+            # Diccionario:
+            #   - lista ([]): colección ordenada de elementos que puede crecer con append().
+            #   - estado = 'ACTIVO': condición SQL fija que impide exponer plantillas inactivas.
+            #   - parametros: lista de datos que SQLite inserta de forma segura en cada "?".
+            # ───────────────────────────────────────────────────────────
             condiciones = ["estado = 'ACTIVO'"]
             parametros = []
 
             # ───────────────────────────────────────────────────────────
-            # Elemento:           Filtro por nombre (RN13) y filtro por categoría oficial (RN14)
-            # Comentario técnico: Recorta espacios en extremos del texto buscado, escapa comodines especiales de LIKE y valida que la categoría pertenezca a la lista cerrada oficial.
-            # Función técnica:    Combinar ambos criterios en una sola consulta SQL; si la categoría es vacía o inválida, se trata como "Todas".
-            # Rol arquitectónico: Validación y construcción segura de filtros en la capa Modelo.
+            # Elemento:           nombre_limpio = nombre.strip() if nombre is not None else ""
+            # Comentario técnico: "nombre.strip()" quita espacios al inicio y al final; "if nombre is not None else ''" evita errores si llega un valor vacío (None).
+            # Función técnica:    Ignorar espacios accidentales al inicio y al final del texto digitado en la barra de búsqueda (RN13, RNF13).
+            # Rol arquitectónico: Normalización de entrada antes de armar la consulta SQL en el Modelo.
             # Diccionario:
-            #   - strip(): quita espacios sobrantes al inicio y al final de un texto.
-            #   - replace(): sustituye caracteres especiales (\, %, _) para que se busquen como texto literal.
-            #   - CATEGORIAS_VALIDAS: lista cerrada de las 6 categorías oficiales definidas en el servidor.
-            #   - AND: operador SQL que exige que se cumplan todas las condiciones a la vez.
+            #   - strip(): método de texto que elimina espacios sobrantes en ambos extremos.
+            #   - None: valor de Python que representa ausencia de dato.
             # ───────────────────────────────────────────────────────────
             nombre_limpio = nombre.strip() if nombre is not None else ""
+
+            # ───────────────────────────────────────────────────────────
+            # Elemento:           if len(nombre_limpio) > 0: condiciones.append("nombre LIKE ? ESCAPE '\\'")
+            # Comentario técnico: "len(nombre_limpio) > 0" comprueba si quedó texto; "append" agrega el filtro LIKE con carácter de escape "\" y guarda "%texto%" en "parametros".
+            # Función técnica:    Buscar coincidencia parcial en cualquier posición del nombre sin distinguir mayúsculas en letras sin tilde y respetando mayúsculas en letras con tilde (RN13).
+            # Rol arquitectónico: Filtro seguro por nombre en la capa Modelo.
+            # Diccionario:
+            #   - len(): devuelve la cantidad de caracteres de un texto.
+            #   - LIKE: operador SQL que busca un patrón dentro de un texto.
+            #   - ESCAPE '\\': indica que la barra invertida protege los símbolos "%" y "_" para que se busquen como letras normales.
+            # ───────────────────────────────────────────────────────────
             if len(nombre_limpio) > 0:
                 condiciones.append("nombre LIKE ? ESCAPE '\\'")
                 nombre_escapado = (
@@ -4250,16 +4269,55 @@ class Plantilla:
                 )
                 parametros.append(f"%{nombre_escapado}%")
 
+            # ───────────────────────────────────────────────────────────
+            # Elemento:           if categoria in CATEGORIAS_VALIDAS: condiciones.append("categoria = ?")
+            # Comentario técnico: "in" verifica si "categoria" está dentro de la lista cerrada CATEGORIAS_VALIDAS; si sí, agrega "categoria = ?" y su valor.
+            # Función técnica:    Aplicar el filtro de categoría solo cuando corresponde a una de las 6 categorías oficiales; cualquier otro valor se ignora como "Todas" (RN14, paso 24.1).
+            # Rol arquitectónico: Validación en servidor de la lista cerrada de categorías.
+            # Diccionario:
+            #   - in: operador de Python que comprueba si un valor pertenece a una lista.
+            #   - CATEGORIAS_VALIDAS: constante del Modelo con las 6 categorías oficiales de Legalis.
+            # ───────────────────────────────────────────────────────────
             if categoria in CATEGORIAS_VALIDAS:
                 condiciones.append("categoria = ?")
                 parametros.append(categoria)
 
+            # ───────────────────────────────────────────────────────────
+            # Elemento:           sql += " WHERE " + " AND ".join(condiciones) y sql += " ORDER BY fecha_registro DESC, id DESC"
+            # Comentario técnico: "AND".join(condiciones) une todos los filtros con la palabra AND; "ORDER BY ... DESC" ordena de mayor a menor.
+            # Función técnica:    Combinar estado ACTIVO, nombre y categoría en una sola consulta SQL y ordenar las plantillas de la más reciente a la más antigua (RN08, RN13, RN14).
+            # Rol arquitectónico: Ensamblaje final de la consulta parametrizada en el Modelo.
+            # Diccionario:
+            #   - join(): une varios textos de una lista poniendo un separador entre ellos.
+            #   - WHERE: cláusula SQL que indica qué filas cumplen las condiciones.
+            #   - ORDER BY ... DESC: orden descendente (lo más reciente aparece primero).
+            # ───────────────────────────────────────────────────────────
             sql += " WHERE " + " AND ".join(condiciones)
             sql += " ORDER BY fecha_registro DESC, id DESC"
 
+            # ───────────────────────────────────────────────────────────
+            # Elemento:           cursor.execute(sql, tuple(parametros)) y filas = cursor.fetchall()
+            # Comentario técnico: "cursor.execute" envía la consulta SQL y la tupla de parámetros a SQLite; "fetchall()" trae todas las filas encontradas.
+            # Función técnica:    Ejecutar la consulta parametrizada sin límite ni paginación y recuperar los registros activos coincidentes (RN05, RNF05).
+            # Rol arquitectónico: Ejecución de lectura segura contra la base de datos SQLite.
+            # Diccionario:
+            #   - cursor: objeto que ejecuta órdenes SQL y recorre los resultados.
+            #   - tuple(): convierte una lista en tupla (colección inmutable requerida por sqlite3).
+            #   - fetchall(): devuelve todas las filas obtenidas por el SELECT.
+            # ───────────────────────────────────────────────────────────
             cursor.execute(sql, tuple(parametros))
             filas = cursor.fetchall()
 
+            # ───────────────────────────────────────────────────────────
+            # Elemento:           for fila in filas: lista_resultado.append({...}) y return True, lista_resultado
+            # Comentario técnico: Recorre cada fila recuperada y la convierte en un diccionario con las 8 columnas públicas de la tarjeta; luego devuelve éxito (True) y la lista.
+            # Función técnica:    Entregar al Controlador una estructura simple y limpia con los datos exactos de cada plantilla activa (RN06).
+            # Rol arquitectónico: Transformación de salida del Modelo hacia el Controlador.
+            # Diccionario:
+            #   - for ... in ...: ciclo que repite un bloque por cada elemento de una colección.
+            #   - diccionario ({}): estructura de pares "clave: valor".
+            #   - return: finaliza el método y entrega el resultado a quien lo llamó.
+            # ───────────────────────────────────────────────────────────
             lista_resultado = []
             for fila in filas:
                 lista_resultado.append({
@@ -4306,12 +4364,32 @@ class Plantilla:
         try:
             conexion = obtener_conexion()
             cursor = conexion.cursor()
+            # ───────────────────────────────────────────────────────────
+            # Elemento:           cursor.execute("SELECT id, estado FROM plantillas WHERE id = ?", (id_plantilla,))
+            # Comentario técnico: Envía a SQLite la consulta que busca una sola plantilla por su id usando parámetro seguro "?".
+            # Función técnica:    Recuperar la fila de la plantilla para comprobar su existencia y su estado actual en base de datos (RN16, RN17).
+            # Rol arquitectónico: Consulta parametrizada de verificación previa a la compra en el Modelo.
+            # Diccionario:
+            #   - SELECT id, estado: lee únicamente el identificador y el estado de la plantilla.
+            #   - WHERE id = ?: filtra por el identificador exacto recibido como parámetro.
+            #   - fetchone(): devuelve la primera fila encontrada o None si no existe.
+            # ───────────────────────────────────────────────────────────
             cursor.execute(
                 "SELECT id, estado FROM plantillas WHERE id = ?",
                 (id_plantilla,),
             )
             fila = cursor.fetchone()
 
+            # ───────────────────────────────────────────────────────────
+            # Elemento:           if fila is None: return False, NO_EXISTE / if fila["estado"] != "ACTIVO": return False, "INACTIVA"
+            # Comentario técnico: Primero comprueba si la fila no existe (None); después comprueba si su columna "estado" es distinta (!=) de "ACTIVO".
+            # Función técnica:    Impedir que el Controlador abra la compra sobre una plantilla eliminada o inactivada (RN16, RN17, pasos 28.1 y 29.1).
+            # Rol arquitectónico: Reglas de negocio de disponibilidad de compra en la capa Modelo.
+            # Diccionario:
+            #   - is None: comprueba si no se encontró ningún registro.
+            #   - !=: operador de comparación que significa "es distinto de".
+            #   - True, None: par que confirma que la plantilla existe y sigue ACTIVO.
+            # ───────────────────────────────────────────────────────────
             if fila is None:
                 return False, NO_EXISTE
 

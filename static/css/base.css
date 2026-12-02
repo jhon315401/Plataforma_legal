@@ -969,3 +969,239 @@ body {
     */
     color: #000000
 }
+
+
+/* =============================================================
+   ADENDO — MENÚ HAMBURGUESA CON PANEL LATERAL (DRAWER) <= 768px
+   ============================================================= */
+
+/* ───────────────────────────────────────────────────────────
+   Elemento:           .boton-hamburguesa, .overlay-menu-movil, .drawer-movil { display: none; }
+   Comentario técnico: Oculta por defecto el botón hamburguesa, el fondo oscurecido y el panel lateral cuando el ancho de pantalla es mayor a 768px.
+   Función técnica:    Garantizar que en escritorio (> 768px) la interfaz conserve intacto su diseño original.
+   Rol arquitectónico: Regla base de visibilidad en base.css.
+   Diccionario:
+     - display: none: oculta los elementos sin ocupar espacio en pantalla.
+   ─────────────────────────────────────────────────────────── */
+.boton-hamburguesa,
+.overlay-menu-movil,
+.drawer-movil {
+    display: none;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Elemento:           @media (max-width: 768px) — Barra superior de 56px, perfil móvil, overlay y drawer
+   Comentario técnico: Activa el encabezado horizontal compacto de 56px con logo, ícono de perfil (si hay sesión) y botón hamburguesa (40x40px), más el overlay fijo (z-index 1090) y el drawer derecho (280px, z-index 1100, enlaces >= 44px).
+   Función técnica:    Adaptar la navegación global a dispositivos móviles sin amontonar enlaces y respetando la paleta institucional de Legalis (RN02).
+   Rol arquitectónico: Reglas responsivas globales del encabezado y menú lateral en base.css.
+   Diccionario:
+     - transform: translateX(100% / 0): desliza el panel fuera o dentro de la pantalla de forma fluida.
+     - body.drawer-abierto { overflow: hidden; }: bloquea el scroll del fondo mientras el drawer está abierto.
+     - min-height: 44px: altura mínima táctil recomendada para enlaces y botones en móvil.
+   ─────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    body.drawer-abierto {
+        overflow: hidden;
+    }
+
+    .encabezado-principal {
+        position: sticky;
+        top: 0;
+        height: 56px;
+        background-color: #FFFFFF;
+        border-bottom: 1px solid #E5E5E5;
+        padding: 0 16px;
+        z-index: 1000;
+    }
+
+    .contenedor-navegacion {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        height: 100%;
+        padding: 0;
+        gap: 12px;
+    }
+
+    .menu-visitante {
+        display: none;
+    }
+
+    .zona-acceso {
+        display: flex;
+        align-items: center;
+        margin-left: auto;
+        gap: 0;
+    }
+
+    .zona-acceso > .enlace-menu {
+        display: none;
+    }
+
+    .menu-desplegable {
+        z-index: 1050;
+    }
+
+    .boton-hamburguesa {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background-color: #FFFFFF;
+        border: 1px solid #E5E5E5;
+        border-radius: 8px;
+        cursor: pointer;
+        padding: 0;
+        flex-shrink: 0;
+    }
+
+    .boton-hamburguesa:hover {
+        background-color: #E8EEF4;
+    }
+
+    .boton-hamburguesa:focus-visible {
+        outline: 2px solid #1F4E79;
+        outline-offset: 2px;
+    }
+
+    .overlay-menu-movil {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.45);
+        z-index: 1090;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .overlay-menu-movil.abierto {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .drawer-movil {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 280px;
+        max-width: 82vw;
+        z-index: 1100;
+        background-color: #FFFFFF;
+        box-shadow: -4px 0 20px rgba(0, 0, 0, 0.16);
+        transform: translateX(100%);
+        transition: transform 0.25s ease;
+        overflow-y: auto;
+    }
+
+    .drawer-movil.abierto {
+        transform: translateX(0);
+    }
+
+    .drawer-cabecera {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 16px;
+        border-bottom: 1px solid #E5E5E5;
+    }
+
+    .drawer-titulo {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #1F4E79;
+    }
+
+    .boton-cerrar-drawer {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background-color: #FFFFFF;
+        color: #333333;
+        border: 1px solid #E5E5E5;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        cursor: pointer;
+    }
+
+    .boton-cerrar-drawer:hover {
+        background-color: #F5F5F7;
+        color: #000000;
+    }
+
+    .drawer-cuerpo {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 16px;
+    }
+
+    .drawer-seccion {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .drawer-etiqueta-seccion {
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #666666;
+        padding: 0 8px;
+    }
+
+    .drawer-lista-enlaces {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .drawer-saludo {
+        background-color: #F5F5F7;
+        color: #333333;
+        font-size: 0.9rem;
+        font-weight: 600;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 4px;
+    }
+
+    .drawer-enlace {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 12px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: #333333;
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .drawer-enlace:hover {
+        background-color: #F5F5F7;
+        color: #000000;
+    }
+
+    .drawer-enlace.activo {
+        background-color: #E8EEF4;
+        color: #1F4E79;
+        font-weight: 600;
+    }
+
+    .drawer-enlace:focus-visible,
+    .boton-cerrar-drawer:focus-visible {
+        outline: 2px solid #1F4E79;
+        outline-offset: 2px;
+    }
+}

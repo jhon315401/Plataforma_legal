@@ -571,7 +571,7 @@ def _crear_administrador_interno():
     admin = Usuario()
 
     # ───────────────────────────────────────────────────────────
-    # Elemento:           admin.nombre_completo = "INSTRUCTOR BORIS"
+    # Elemento:           admin.nombre_completo = "JHON BENAVIDES"
     # Comentario técnico: Asigna el nombre del administrador.
     # Función técnica:    Guardar el nombre que se verá en el sistema.
     # Rol arquitectónico: Dato fijo del administrador inicial.
@@ -585,10 +585,10 @@ def _crear_administrador_interno():
     #   - variable: nombre que guarda un dato para usarlo después.
     #   - objeto: elemento concreto creado a partir de un molde del programa.
     # ───────────────────────────────────────────────────────────
-    admin.nombre_completo = "INSTRUCTOR BORIS"
+    admin.nombre_completo = "JHON BENAVIDES"
 
     # ───────────────────────────────────────────────────────────
-    # Elemento:           admin.correo_electronico = "VESGABORIS3@GMAIL.COM"
+    # Elemento:           admin.correo_electronico = "JHONALEX315401@GMAIL.COM"
     # Comentario técnico: Asigna el correo del administrador.
     # Función técnica:    Guardar el correo con el que se inicia sesión; también sirve para saber si ya existe.
     # Rol arquitectónico: Dato fijo del administrador inicial.
@@ -603,10 +603,10 @@ def _crear_administrador_interno():
     #   - objeto: elemento concreto creado a partir de un molde del programa.
     #   - atributo: dato propio de un elemento del programa, como su nombre.
     # ───────────────────────────────────────────────────────────
-    admin.correo_electronico = "VESGABORIS3@GMAIL.COM"
+    admin.correo_electronico = "JHONALEX315401@GMAIL.COM"
 
     # ───────────────────────────────────────────────────────────
-    # Elemento:           admin.contrasena_plana = "Legalis@2026"
+    # Elemento:           admin.contrasena_plana = "12345678"
     # Comentario técnico: Asigna la contraseña inicial, escrita tal cual.
     # Función técnica:    Dar la contraseña con la que el administrador entrará por primera vez.
     # Rol arquitectónico: Dato fijo del administrador inicial. Al registrarse, el método registrar_usuario la convierte en hash antes de guardarla.
@@ -624,7 +624,7 @@ def _crear_administrador_interno():
     #   - objeto: elemento concreto creado a partir de un molde del programa.
     #   - atributo: dato propio de un elemento del programa, como su nombre.
     # ───────────────────────────────────────────────────────────
-    admin.contrasena_plana = "Legalis@2026"
+    admin.contrasena_plana = "12345678"
 
     # ───────────────────────────────────────────────────────────
     # Elemento:           admin.rol = "ADMINISTRADOR"

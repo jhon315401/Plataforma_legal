@@ -165,7 +165,16 @@
                                 <span class="fecha-tarjeta">{{ fila.fecha_texto }}</span>
                             </div>
 
-                            {# Botón "Comprar plantilla" habilitado en todas las tarjetas activas (RN11, RN15–RN18) #}
+                            {# ───────────────────────────────────────────────────────────
+                               Elemento:           <div class="acciones-tarjeta"> y <a href="{{ fila.url_comprar }}" class="boton-comprar-plantilla">Comprar plantilla</a>
+                               Comentario técnico: "<div>" agrupa las acciones de la tarjeta; "<a>" crea el botón-enlace hacia la ruta /comprar/<id> entregada por el servidor en "fila.url_comprar".
+                               Función técnica:    Iniciar el flujo de compra enviando al servidor la plantilla seleccionada para validar sesión, existencia y estado ACTIVO (RN11, RN15–RN18).
+                               Rol arquitectónico: Control de acción principal dentro del pie de cada tarjeta en la Vista.
+                               Diccionario:
+                                 - href: dirección de destino que abre el navegador al pulsar el botón.
+                                 - fila.url_comprar: URL /comprar/<id> generada en el Controlador con url_for().
+                                 - boton-comprar-plantilla: clase CSS institucional (#1F4E79, hover #163A5C, radio 8px).
+                               ─────────────────────────────────────────────────────────── #}
                             <div class="acciones-tarjeta">
                                 <a href="{{ fila.url_comprar }}" class="boton-comprar-plantilla">Comprar plantilla</a>
                             </div>

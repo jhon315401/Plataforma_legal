@@ -5,6 +5,15 @@
 // PROYECTO:  PMV Plataforma Legal - SENA ADSO
 // =============================================================
 
+// ───────────────────────────────────────────────────────────
+// Elemento:           document.addEventListener('DOMContentLoaded', function () { ... })
+// Comentario técnico: Espera a que el HTML termine de cargar y enlaza las validaciones de comodidad de las 3 etapas del CU-003 (correo, código de 6 dígitos y nueva contraseña).
+// Función técnica:    Dar retroalimentación inmediata en el navegador antes de enviar los formularios al servidor (RF03, RF10, RF15, RF16).
+// Rol arquitectónico: Validación del lado del cliente en la Vista; no reemplaza la validación definitiva de logic/recuperacion.py.
+// Diccionario:
+//   - DOMContentLoaded: evento del navegador que avisa cuando los elementos HTML ya existen.
+//   - preventDefault(): detiene el envío automático del formulario mientras se revisan los campos.
+// ───────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', function () {
 
     // ---------------------------------------------------------
@@ -121,6 +130,15 @@ document.addEventListener('DOMContentLoaded', function () {
     // ---------------------------------------------------------
     // FUNCIONES AUXILIARES (Mismo patron de ingreso_validaciones.js)
     // ---------------------------------------------------------
+    // ───────────────────────────────────────────────────────────
+    // Elemento:           function mostrarError(id, mensaje)
+    // Comentario técnico: Busca el span "error-" + id y el campo con ese id, muestra el texto del error y agrega la clase "input-error".
+    // Función técnica:    Resaltar en rojo el campo con error y presentar el mensaje debajo sin recargar la página.
+    // Rol arquitectónico: Función auxiliar de retroalimentación visual en la Vista.
+    // Diccionario:
+    //   - textContent: asigna texto plano al elemento de error.
+    //   - classList.add(): agrega la clase CSS que pinta el borde rojo del campo.
+    // ───────────────────────────────────────────────────────────
     function mostrarError(id, mensaje) {
         const span = document.getElementById('error-' + id);
         const input = document.getElementById(id);
@@ -135,6 +153,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    // ───────────────────────────────────────────────────────────
+    // Elemento:           function limpiarErrores()
+    // Comentario técnico: Recorre todos los elementos ".error-campo" para vaciarlos y ocultarlos, y quita "input-error" de todos los ".input-campo".
+    // Función técnica:    Limpiar avisos previos antes de validar nuevamente o al escribir en un campo.
+    // Rol arquitectónico: Función auxiliar de limpieza visual en la Vista.
+    // Diccionario:
+    //   - querySelectorAll(): obtiene todos los elementos que coinciden con un selector CSS.
+    //   - classList.remove(): retira la clase de error de cada campo.
+    // ───────────────────────────────────────────────────────────
     function limpiarErrores() {
         document.querySelectorAll('.error-campo').forEach(s => {
             s.textContent = '';

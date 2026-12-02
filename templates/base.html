@@ -46,10 +46,6 @@
     <!-- Vincula la hoja de estilos principal usando url_for de Flask para generar la ruta correcta al archivo estático -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
 
-    {# >>> INICIO ADENDO INCREMENTO 5 — Estilos del botón hamburguesa solo en móvil (<= 768px, RN02) #}
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/menu_movil.css') }}">
-    {# <<< FIN ADENDO INCREMENTO 5 #}
-
     <!-- Bloque opcional para inyectar estilos CSS adicionales desde las plantillas hijas sin alterar la estructura de la plantilla base -->
 
     {% block estilos_adicionales %}{% endblock %}
@@ -112,10 +108,7 @@
 
             <!-- Etiqueta <nav> que define la sección de navegación principal. La clase "menu-visitante" identifica el menú mostrado a usuarios no autenticados,
                 permitiendo aplicar estilos y lógica diferenciada dentro del sistema Legalis. -->
-            {# >>> INICIO ADENDO INCREMENTO 5 — Botón hamburguesa móvil (<= 768px, RN02) #}
-            <button type="button" id="boton-menu-movil" class="boton-menu-movil" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="menu-navegacion-principal">&#9776;</button>
-            <nav id="menu-navegacion-principal" class="menu-visitante">
-            {# <<< FIN ADENDO INCREMENTO 5 #}
+            <nav class="menu-visitante">
 
                 <!-- 
                         Elemento: Etiqueta <a> con href dinámico y clase condicional
@@ -367,11 +360,78 @@
 
             </div>
 
+            {# >>> INICIO ADENDO — Botón hamburguesa móvil (<= 768px) #}
+            {# ───────────────────────────────────────────────────────────
+               Elemento:           <button type="button" id="boton-menu-hamburguesa" class="boton-hamburguesa" ...> con <svg> de 3 líneas
+               Comentario técnico: Crea el botón móvil con un ícono SVG inline de tres líneas horizontales en #1D1D1F, oculto en escritorio y visible en <= 768px.
+               Función técnica:    Abrir y cerrar el panel lateral #drawer-movil desde la barra superior móvil (RN02).
+               Rol arquitectónico: Disparador del menú adaptativo móvil en la plantilla maestra base.html.
+               Diccionario:
+                 - SVG inline: gráfico vectorial dibujado directamente en HTML sin archivos ni librerías externas.
+                 - aria-expanded / aria-controls: atributos de accesibilidad que enlazan el botón con #drawer-movil.
+               ─────────────────────────────────────────────────────────── #}
+            <button type="button" id="boton-menu-hamburguesa" class="boton-hamburguesa" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="drawer-movil">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+            </button>
+            {# <<< FIN ADENDO — Botón hamburguesa móvil #}
+
             <!-- Cierre del contenedor principal de navegación del encabezado -->
         </div>
 
         <!-- Cierre del encabezado principal del sitio Legalis -->
     </header>
+
+    {# >>> INICIO ADENDO — Overlay y panel lateral (Drawer) móvil (<= 768px) #}
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           <div id="overlay-menu-movil"> y <aside id="drawer-movil"> (Navegación y Cuenta en Jinja2)
+       Comentario técnico: Crea el fondo oscurecido (#overlay-menu-movil) y el panel lateral derecho (#drawer-movil) con enlaces de Navegación y opciones de Cuenta según session.get('cliente_id') y session.get('rol').
+       Función técnica:    Ofrecer navegación completa en <= 768px respetando la seguridad de roles en el servidor (Gestionar catálogo solo existe en el HTML para ADMINISTRADOR).
+       Rol arquitectónico: Panel de navegación móvil heredado por todas las vistas desde base.html.
+       Diccionario:
+         - overlay: capa semitransparente que oscurece la página detrás del menú lateral y permite cerrarlo al tocar fuera.
+         - drawer (<aside>): panel lateral deslizable desde el borde derecho en dispositivos móviles.
+         - session.get('rol'): lectura del rol en el servidor; nunca se decide en JavaScript.
+       ─────────────────────────────────────────────────────────── #}
+    <div id="overlay-menu-movil" class="overlay-menu-movil" aria-hidden="true"></div>
+
+    <aside id="drawer-movil" class="drawer-movil" aria-hidden="true" aria-label="Menú de navegación móvil">
+        <div class="drawer-cabecera">
+            <span class="drawer-titulo">Menú</span>
+            <button type="button" id="boton-cerrar-drawer" class="boton-cerrar-drawer" aria-label="Cerrar menú de navegación">&#10005;</button>
+        </div>
+
+        <div class="drawer-cuerpo">
+            <div class="drawer-seccion">
+                <span class="drawer-etiqueta-seccion">Navegación</span>
+                <nav class="drawer-lista-enlaces" aria-label="Navegación principal móvil">
+                    <a href="{{ url_for('inicio') }}" class="drawer-enlace {% if request.endpoint == 'inicio' %}activo{% endif %}">Tienda</a>
+                    <a href="{{ url_for('preguntas') }}" class="drawer-enlace {% if request.endpoint == 'preguntas' %}activo{% endif %}">Preguntas Frecuentes</a>
+                    <a href="{{ url_for('nosotros') }}" class="drawer-enlace {% if request.endpoint == 'nosotros' %}activo{% endif %}">Quiénes Somos</a>
+                </nav>
+            </div>
+
+            <div class="drawer-seccion">
+                <span class="drawer-etiqueta-seccion">Cuenta</span>
+                <div class="drawer-lista-enlaces">
+                    {% if session.get('cliente_id') %}
+                        <div class="drawer-saludo">¡Hola, {{ session.get('cliente_nombre') }}!</div>
+                        {% if session.get('rol') == 'ADMINISTRADOR' %}
+                            <a href="{{ url_for('catalogo.listado') }}" class="drawer-enlace {% if request.endpoint == 'catalogo.listado' %}activo{% endif %}">Gestionar catálogo</a>
+                        {% endif %}
+                        <a href="{{ url_for('cerrar_sesion') }}" class="drawer-enlace">Cerrar sesión</a>
+                    {% else %}
+                        <a href="{{ url_for('registro') }}" class="drawer-enlace {% if request.endpoint == 'registro' %}activo{% endif %}">Registrarse</a>
+                        <a href="{{ url_for('ingreso') }}" class="drawer-enlace {% if request.endpoint == 'ingreso' %}activo{% endif %}">Ingresar</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </aside>
+    {# <<< FIN ADENDO — Overlay y panel lateral (Drawer) móvil #}
 
     <!-- Separador horizontal que delimita el encabezado del contenido principal del sistema -->
     <hr>
@@ -484,9 +544,17 @@
     -->
     <script src="{{ url_for('static', filename='js/menu_usuario.js') }}"></script>
 
-    {# >>> INICIO ADENDO INCREMENTO 5 — Script del menú hamburguesa móvil (<= 768px, RN02) #}
-    <script src="{{ url_for('static', filename='js/menu_movil.js') }}"></script>
-    {# <<< FIN ADENDO INCREMENTO 5 #}
+    {# >>> INICIO ADENDO — Script del menú hamburguesa con drawer móvil (<= 768px) #}
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           <script src="{{ url_for('static', filename='js/menu_hamburguesa.js') }}"></script>
+       Comentario técnico: Carga el archivo JavaScript vanilla menu_hamburguesa.js justo después de menu_usuario.js.
+       Función técnica:    Activar la apertura y cierre del drawer móvil, bloqueo de scroll y cierre con Escape o al redimensionar a > 768px.
+       Rol arquitectónico: Comportamiento interactivo global del menú móvil en base.html.
+       Diccionario:
+         - menu_hamburguesa.js: script dedicado al control de #boton-menu-hamburguesa, #overlay-menu-movil y #drawer-movil.
+       ─────────────────────────────────────────────────────────── #}
+    <script src="{{ url_for('static', filename='js/menu_hamburguesa.js') }}"></script>
+    {# <<< FIN ADENDO — Script del menú hamburguesa #}
 
 </body>
 

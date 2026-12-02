@@ -28,6 +28,14 @@
 // La instrucción registra un controlador de eventos que espera a
 // que el DOM del documento esté completamente construido antes
 // de ejecutar las instrucciones contenidas dentro de la función.
+// ───────────────────────────────────────────────────────────
+// Elemento:           document.addEventListener('DOMContentLoaded', function() { ... })
+// Comentario técnico: Espera la carga del formulario de inicio de sesión y conecta el evento submit con las validaciones del navegador.
+// Función técnica:    Validar correo y contraseña en el cliente antes de enviar la petición a /ingreso (CU-02).
+// Rol arquitectónico: Punto de entrada de la validación de comodidad en la Vista de ingreso.
+// Diccionario:
+//   - DOMContentLoaded: evento que avisa cuando el HTML está listo para ser leído por JavaScript.
+// ───────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', function() {
 
     // const: Palabra reservada de JavaScript utilizada para declarar
@@ -162,6 +170,14 @@ document.addEventListener('DOMContentLoaded', function() {
     // (): Indica que la función no recibe parámetros directamente.
     // La instrucción define la función encargada de validar que los
     // campos de correo electrónico y contraseña no estén vacíos.
+    // ───────────────────────────────────────────────────────────
+    // Elemento:           function validarObligatorios()
+    // Comentario técnico: Verifica que el correo y la contraseña no estén vacíos en el formulario de ingreso.
+    // Función técnica:    Mostrar aviso de campo obligatorio antes de enviar los datos al servidor (CU-02).
+    // Rol arquitectónico: Validación de obligatoriedad en el lado del cliente.
+    // Diccionario:
+    //   - trim(): elimina espacios sobrantes al inicio y al final de un texto.
+    // ───────────────────────────────────────────────────────────
     function validarObligatorios() {
 
         // let: Palabra reservada de JavaScript utilizada para declarar
@@ -251,6 +267,14 @@ document.addEventListener('DOMContentLoaded', function() {
     // (): Indica que la función no recibe parámetros directamente.
     // La instrucción define la función encargada de validar el
     // formato del correo electrónico.
+    // ───────────────────────────────────────────────────────────
+    // Elemento:           function validarFormatoCorreo()
+    // Comentario técnico: Comprueba que el correo digitado tenga formato válido de correo electrónico.
+    // Función técnica:    Prevenir envíos con correos mal formados en el inicio de sesión (CU-02).
+    // Rol arquitectónico: Validación de formato en el lado del cliente.
+    // Diccionario:
+    //   - formato de correo: estructura estándar usuario@dominio.extension.
+    // ───────────────────────────────────────────────────────────
     function validarFormatoCorreo() {
 
         // const: Palabra reservada utilizada para declarar una
@@ -363,6 +387,14 @@ document.addEventListener('DOMContentLoaded', function() {
     // La instrucción define una función reutilizable que recibe el
     // identificador del campo y el mensaje correspondiente para
     // mostrar el error en la interfaz.
+    // ───────────────────────────────────────────────────────────
+    // Elemento:           function mostrarError(id, mensaje)
+    // Comentario técnico: Inserta el mensaje de error en "error-" + id y resalta el campo con la clase "input-error".
+    // Función técnica:    Indicar visualmente al usuario qué campo debe corregir en el ingreso (CU-02).
+    // Rol arquitectónico: Función auxiliar de retroalimentación visual en la Vista.
+    // Diccionario:
+    //   - textContent: escribe texto plano en un elemento HTML de forma segura.
+    // ───────────────────────────────────────────────────────────
     function mostrarError(id, mensaje) {
 
         // const: Palabra reservada utilizada para declarar una constante.
@@ -451,6 +483,14 @@ document.addEventListener('DOMContentLoaded', function() {
     // (): Indica que la función no recibe parámetros directamente.
     // La instrucción define la función que restablece el estado
     // visual del formulario antes de realizar una nueva validación.
+    // ───────────────────────────────────────────────────────────
+    // Elemento:           function limpiarErrores()
+    // Comentario técnico: Limpia los avisos de error previos y retira la clase "input-error" de los campos de ingreso.
+    // Función técnica:    Preparar el formulario antes de una nueva comprobación (CU-02).
+    // Rol arquitectónico: Función auxiliar de limpieza visual en la Vista.
+    // Diccionario:
+    //   - classList.remove(): quita una clase CSS de un elemento HTML.
+    // ───────────────────────────────────────────────────────────
     function limpiarErrores() {
 
         // document: Objeto global del navegador que representa el

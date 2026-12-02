@@ -623,18 +623,53 @@ def api_plantillas_activas():
 # ───────────────────────────────────────────────────────────
 @app.route('/comprar/<id_texto>', methods=['GET'])
 def comprar_plantilla(id_texto):
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           if not session.get('cliente_id'): return redirect(url_for('ingreso'))
+    # Comentario técnico: "not session.get('cliente_id')" verifica si no hay un usuario autenticado guardado en la sesión del servidor; si falta, redirige a la ruta "ingreso".
+    # Función técnica:    Bloquear la compra a un Cliente Visitante o a una sesión expirada y enviarlo a Iniciar Sesión (RN15, paso 27.1).
+    # Rol arquitectónico: Control de autenticación en el servidor antes de iniciar la compra.
+    # Diccionario:
+    #   - session.get(): lee un dato guardado en la sesión del servidor; devuelve None si no existe.
+    #   - redirect(url_for('ingreso')): ordena al navegador abrir la pantalla de inicio de sesión (CU-02).
+    # ───────────────────────────────────────────────────────────
     if not session.get('cliente_id'):
         return redirect(url_for('ingreso'))
 
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           if not id_texto or not id_texto.isdigit() or int(id_texto) <= 0
+    # Comentario técnico: Comprueba que "id_texto" no esté vacío, contenga únicamente dígitos (isdigit) y sea mayor que cero al convertirlo con int().
+    # Función técnica:    Rechazar identificadores alterados en la URL sin enviarlos al Modelo y mostrar "La plantilla ya no está disponible" en "/" (RN16).
+    # Rol arquitectónico: Protección de entrada de ruta en el Controlador.
+    # Diccionario:
+    #   - isdigit(): devuelve True solo si todos los caracteres del texto son dígitos del 0 al 9.
+    #   - int(): convierte un texto numérico en número entero.
+    # ───────────────────────────────────────────────────────────
     if not id_texto or not id_texto.isdigit() or int(id_texto) <= 0:
         flash('La plantilla ya no está disponible', 'excepcion')
         return redirect(url_for('inicio'))
 
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           disponible, _ = Plantilla.verificar_disponibilidad_compra(int(id_texto))
+    # Comentario técnico: Llama al método del Modelo que consulta existencia y estado ACTIVO en SQLite; el guion bajo "_" descarta el código secundario.
+    # Función técnica:    Confirmar en el servidor que la plantilla existe y sigue ACTIVO antes de abrir el módulo de compra; si no, actualizar "/" con el aviso oficial (RN16, RN17, pasos 28.1 y 29.1).
+    # Rol arquitectónico: Delegación de validación de negocio del Controlador al Modelo.
+    # Diccionario:
+    #   - disponible: valor booleano (True o False) devuelto por el Modelo.
+    #   - _ (guion bajo): variable de descarte cuando no se necesita usar el segundo valor devuelto.
+    # ───────────────────────────────────────────────────────────
     disponible, _ = Plantilla.verificar_disponibilidad_compra(int(id_texto))
     if not disponible:
         flash('La plantilla ya no está disponible', 'excepcion')
         return redirect(url_for('inicio'))
 
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           return render_template('base.html')
+    # Comentario técnico: Entrega la plantilla base.html como respuesta temporal al navegador.
+    # Función técnica:    Cumplir RN18 de forma desacoplada mientras se desarrolla el caso de uso independiente del módulo de compra.
+    # Rol arquitectónico: Punto de enlace reservado hacia el futuro módulo de compra.
+    # Diccionario:
+    #   - render_template('base.html'): dibuja la estructura maestra del sitio sin contenido de compra todavía.
+    # ───────────────────────────────────────────────────────────
     return render_template('base.html')
 
 # <<< FIN ADENDO INCREMENTO 5

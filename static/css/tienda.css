@@ -565,13 +565,25 @@
 @media (max-width: 768px) {
     .input-busqueda-tienda,
     .select-categoria-tienda {
-        font-size: 1rem;
+        font-size: 0.9rem;
+        height: 44px;
+        min-height: 44px;
+    }
+
+    .select-categoria-tienda {
+        flex: none;
+        width: 100%;
+        padding: 0 14px;
+    }
+
+    .select-categoria-tienda option {
+        font-size: 0.9rem;
     }
 
     .grupo-categoria-tienda {
         flex-direction: column;
         align-items: stretch;
-        gap: 6px;
+        gap: 8px;
     }
 
     .tarjeta-plantilla {

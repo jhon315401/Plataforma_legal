@@ -24,6 +24,14 @@
 // La instrucción registra un controlador para ejecutar el código
 // del archivo únicamente cuando los elementos HTML necesarios ya
 // estén disponibles en el DOM.
+// ───────────────────────────────────────────────────────────
+// Elemento:           document.addEventListener('DOMContentLoaded', function () { ... })
+// Comentario técnico: Busca el botón circular del usuario y su menú desplegable en base.html, y enlaza el evento de clic para abrirlo o cerrarlo.
+// Función técnica:    Mostrar y ocultar el menú desplegable del usuario autenticado (saludo, Gestionar catálogo para Administrador y Cerrar sesión).
+// Rol arquitectónico: Comportamiento interactivo global de la sesión en el encabezado de la Vista.
+// Diccionario:
+//   - DOMContentLoaded: evento que asegura que el encabezado HTML ya existe antes de buscar sus elementos.
+// ───────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', function () {
 
     // const: Palabra reservada de JavaScript utilizada para declarar
@@ -162,6 +170,14 @@ document.addEventListener('DOMContentLoaded', function () {
     //
     // La instrucción registra un controlador global que detecta
     // cualquier clic realizado fuera del botón del menú.
+    // ───────────────────────────────────────────────────────────
+    // Elemento:           document.addEventListener('click', function () { ... })
+    // Comentario técnico: Escucha cualquier clic fuera del botón de usuario y retira la clase "abierto" del menú desplegable.
+    // Función técnica:    Cerrar automáticamente el menú desplegable del usuario al hacer clic en otra zona de la página.
+    // Rol arquitectónico: Control de cierre por clic externo en la Vista.
+    // Diccionario:
+    //   - abierto: clase CSS definida en base.css que hace visible el menú desplegable.
+    // ───────────────────────────────────────────────────────────
     document.addEventListener('click', function () {
 
         // menu: Referencia al elemento HTML que contiene el menú

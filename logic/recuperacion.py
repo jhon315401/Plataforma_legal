@@ -32,6 +32,16 @@ class RecuperacionContrasena:
     y requisitos funcionales (RF01-RF19) del Caso de Uso CU-003: Recuperar contrasena.
     """
 
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def __init__(self)
+    # Comentario técnico: Método constructor que inicializa los cinco atributos del objeto RecuperacionContrasena con valores vacíos.
+    # Función técnica:    Preparar en memoria los datos del proceso de recuperación (id_usuario, correo_electronico, codigo_ingresado, nueva_contrasena y confirmar_contrasena).
+    # Rol arquitectónico: Inicializador de la clase Modelo para el caso de uso CU-003.
+    # Diccionario:
+    #   - __init__: método especial de Python que se ejecuta al crear un objeto de la clase.
+    #   - self: referencia al objeto actual que se está creando o usando.
+    #   - None: valor que representa ausencia de dato inicial.
+    # ───────────────────────────────────────────────────────────
     def __init__(self):
         # Atributos del usuario y del proceso de recuperacion
         self.id_usuario = None
@@ -44,6 +54,16 @@ class RecuperacionContrasena:
     # SECCION 1: VALIDACION DE CORREO Y EXISTENCIA (RF03, RF04)
     # ==========================================================
 
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def validar_formato_correo_recuperacion(self)
+    # Comentario técnico: Limpia espacios extremos del correo y comprueba con una expresión regular que tenga estructura texto@dominio.ext.
+    # Función técnica:    Validar en el servidor que el correo escrito no esté vacío y tenga formato válido (RN03, RF03).
+    # Rol arquitectónico: Validación de entrada de la Etapa 1 en la capa Modelo.
+    # Diccionario:
+    #   - strip(): quita espacios sobrantes al inicio y al final del texto.
+    #   - re.match(): compara un texto contra un patrón de expresión regular.
+    #   - (bool, mensaje): tupla que devuelve True/False y el aviso de error si aplica.
+    # ───────────────────────────────────────────────────────────
     def validar_formato_correo_recuperacion(self):
         """
         Paso 5 (RN03 / RF03): Verifica que el campo 'Correo registrado' no este vacio
@@ -61,6 +81,16 @@ class RecuperacionContrasena:
 
         return True, None
 
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def buscar_usuario_por_correo(self)
+    # Comentario técnico: Consulta la tabla usuarios comparando el correo en mayúsculas mediante SQL parametrizado (?) y carga id_usuario si existe.
+    # Función técnica:    Confirmar en la base de datos que el correo pertenece a un usuario registrado (RN04, RF04).
+    # Rol arquitectónico: Consulta de lectura del Modelo contra SQLite.
+    # Diccionario:
+    #   - UPPER(): función SQL que convierte un texto a mayúsculas para comparar sin distinguir caso.
+    #   - fetchone(): devuelve la primera fila encontrada o None si no hay coincidencia.
+    #   - finally: bloque que cierra la conexión siempre, haya o no error.
+    # ───────────────────────────────────────────────────────────
     def buscar_usuario_por_correo(self):
         """
         Paso 6 (RN04 / RF04): Consulta en la base de datos si existe un usuario
@@ -98,6 +128,15 @@ class RecuperacionContrasena:
     # SECCION 2: GESTION DE CODIGOS Y ENVIO SMTP (RF02, RF05-RF07)
     # ==========================================================
 
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def invalidar_codigos_anteriores(self)
+    # Comentario técnico: Ejecuta un UPDATE parametrizado que pone activo = 0 en los códigos vigentes del usuario en codigo_recuperacion.
+    # Función técnica:    Garantizar que nunca existan dos códigos de recuperación activos al mismo tiempo para un mismo usuario (RN02, RN05, RF02, RF05).
+    # Rol arquitectónico: Regla de integridad y seguridad de códigos en la capa Modelo.
+    # Diccionario:
+    #   - UPDATE: orden SQL que modifica filas existentes de una tabla.
+    #   - commit(): guarda de forma permanente los cambios en la base de datos.
+    # ───────────────────────────────────────────────────────────
     def invalidar_codigos_anteriores(self):
         """
         Paso 7 (RN05 / RF05 / RNF05) y Paso 2.2 (RN02 / RF02 / RNF02):
@@ -129,6 +168,16 @@ class RecuperacionContrasena:
 
         return exito
 
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def generar_y_enviar_codigo(self, correo_destino)
+    # Comentario técnico: Invalida códigos previos, genera un código seguro de 6 dígitos con secrets, lo guarda con 15 minutos de vigencia y solicita su envío por SMTP.
+    # Función técnica:    Orquestar la emisión del código de verificación y borrar el registro si falla el envío SMTP para no dejar códigos huérfanos (RN05–RN07, RF05–RF07, RNF07).
+    # Rol arquitectónico: Operación principal de generación y envío en la capa Modelo.
+    # Diccionario:
+    #   - secrets.randbelow(): genera números aleatorios seguros para códigos de verificación.
+    #   - timedelta(minutes=15): suma 15 minutos a la fecha y hora actuales del servidor.
+    #   - SMTP: protocolo estándar para enviar correos electrónicos desde el servidor.
+    # ───────────────────────────────────────────────────────────
     def generar_y_enviar_codigo(self, correo_destino):
         """
         Pasos 7, 8, 9 y 10 (RN05, RN06, RN07 / RF05, RF06, RF07 / RNF05, RNF06, RNF07):
@@ -193,6 +242,15 @@ class RecuperacionContrasena:
 
         return True, None
 
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def _eliminar_codigo_por_id(self, id_codigo)
+    # Comentario técnico: Función interna que borra el registro recién insertado en codigo_recuperacion usando su id.
+    # Función técnica:    Ejecutar la compensación del paso 10.2 (RNF07) cuando el servidor SMTP rechaza el envío del correo.
+    # Rol arquitectónico: Limpieza de registros huérfanos en la capa Modelo.
+    # Diccionario:
+    #   - guion bajo (_): convención de Python que indica método de uso interno de la clase.
+    #   - DELETE FROM ... WHERE id = ?: borra únicamente la fila cuyo id coincide.
+    # ───────────────────────────────────────────────────────────
     def _eliminar_codigo_por_id(self, id_codigo):
         """
         Paso 10.2 (RNF07): Elimina fisicamente el registro del codigo recien creado
@@ -210,6 +268,15 @@ class RecuperacionContrasena:
         finally:
             conexion.close()
 
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def _enviar_correo_smtp(self, correo_destino, codigo)
+    # Comentario técnico: Construye un objeto EmailMessage con el código de 6 dígitos, abre conexión TLS con smtplib.SMTP usando database/config.py y envía el mensaje.
+    # Función técnica:    Comunicar la aplicación con el actor secundario Servidor SMTP para entregar el código al usuario (RN07, RF07).
+    # Rol arquitectónico: Integración externa de correo encapsulada en la capa Modelo.
+    # Diccionario:
+    #   - EmailMessage: clase estándar de Python para armar asunto, remitente, destinatario y cuerpo de un correo.
+    #   - starttls(): activa el cifrado de la conexión antes de enviar credenciales.
+    # ───────────────────────────────────────────────────────────
     def _enviar_correo_smtp(self, correo_destino, codigo):
         """
         Caso de Uso incluido: «include» Enviar codigo por correo (Paso 10 / RN07 / RF07).
@@ -255,6 +322,15 @@ class RecuperacionContrasena:
     # SECCION 3: VERIFICACION DE CODIGO E INTENTOS (RF10-RF13)
     # ==========================================================
 
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def verificar_codigo(self)
+    # Comentario técnico: Comprueba formato de 6 dígitos, busca el último código del usuario, valida que no esté usado ni inactivo ni expirado y controla el límite de 3 intentos fallidos.
+    # Función técnica:    Autorizar o rechazar el paso a la Etapa 3 (nueva contraseña) devolviendo un diccionario con estado, mensaje y bandera de bloqueo (RN10–RN13, RF10–RF13).
+    # Rol arquitectónico: Motor de verificación de códigos de la Etapa 2 en la capa Modelo.
+    # Diccionario:
+    #   - intentos_fallidos: contador en BD que bloquea el código al llegar a 3 errores.
+    #   - fecha_expiracion: marca de tiempo límite (+15 min) verificada con la hora del servidor.
+    # ───────────────────────────────────────────────────────────
     def verificar_codigo(self):
         """
         Pasos 14 al 19 (RN10-RN13 / RF10-RF13 / RNF10-RNF13):
@@ -402,6 +478,15 @@ class RecuperacionContrasena:
     # SECCION 4: VALIDACION Y ACTUALIZACION DE CONTRASENA (RF15-RF18)
     # ==========================================================
 
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def validar_nueva_contrasena(self)
+    # Comentario técnico: Comprueba igualdad entre nueva y confirmación, longitud mínima de 8 caracteres y diferencia frente al hash guardado en usuarios.
+    # Función técnica:    Aplicar las reglas RN15, RN16 y RN17 antes de permitir el cambio de contraseña en la base de datos.
+    # Rol arquitectónico: Validación de seguridad de la Etapa 3 en la capa Modelo.
+    # Diccionario:
+    #   - check_password_hash(): función de Werkzeug que compara una contraseña plana contra su hash cifrado.
+    #   - hash: representación cifrada irreversible de la contraseña guardada en SQLite.
+    # ───────────────────────────────────────────────────────────
     def validar_nueva_contrasena(self):
         """
         Pasos 24, 25 y 26 (RN15, RN16, RN17 / RF15, RF16, RF17 / RNF15, RNF16, RNF17):
@@ -442,6 +527,15 @@ class RecuperacionContrasena:
 
         return True, None
 
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def actualizar_contrasena_transaccion(self)
+    # Comentario técnico: Cifra la nueva contraseña con generate_password_hash, actualiza usuarios y marca el código como usado = 1 y activo = 0 dentro de una misma transacción.
+    # Función técnica:    Confirmar ambos cambios juntos con commit() o revertirlos con rollback() si ocurre cualquier error de SQLite (RN18, RF18, RNF18, EXC01).
+    # Rol arquitectónico: Operación atómica de escritura final del CU-003 en la capa Modelo.
+    # Diccionario:
+    #   - generate_password_hash(): genera un hash seguro de la nueva contraseña.
+    #   - rollback(): deshace los cambios pendientes si falla alguna instrucción de la transacción.
+    # ───────────────────────────────────────────────────────────
     def actualizar_contrasena_transaccion(self):
         """
         Pasos 27, 28 y 29 (RN18 / RF18 / RNF18 / EXC01):

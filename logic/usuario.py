@@ -33,6 +33,15 @@ class Usuario:
     # Este método se ejectura automaticamente
     # Cada vez que se crea un nuevo objeto de la clase
     # Su funcion principal es inicializar los atributos del usuario.
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def __init__(self)
+    # Comentario técnico: Método constructor que inicializa los atributos del objeto Usuario (id, nombre_completo, correo_electronico, contraseñas, aceptación de términos y rol).
+    # Función técnica:    Crear en memoria un usuario con valores iniciales seguros antes de validar, registrar o autenticar (CU-01, CU-02).
+    # Rol arquitectónico: Inicializador de la clase Modelo Usuario.
+    # Diccionario:
+    #   - __init__: método especial que corre automáticamente al crear Usuario().
+    #   - self: referencia al objeto Usuario actual.
+    # ───────────────────────────────────────────────────────────
     def __init__(self):
 
         # "self" representa el objeto actual que se está creando.
@@ -91,6 +100,15 @@ class Usuario:
     # si algun dato falta, la funcion devuelve:
         # - false → indicando que la validacion fallo.
         # - Un mensaje de aleta explicando el problema.
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def validar_obligatoriedad (self)
+    # Comentario técnico: Comprueba que todos los campos requeridos del formulario de registro tengan contenido y que los términos hayan sido aceptados.
+    # Función técnica:    Rechazar registros incompletos antes de consultar o escribir en la base de datos (CU-01).
+    # Rol arquitectónico: Regla de obligatoriedad en la capa Modelo.
+    # Diccionario:
+    #   - obligatoriedad: exigencia de que ningún campo requerido quede vacío.
+    #   - bool: devuelve True si todos los datos están completos o False si falta alguno.
+    # ───────────────────────────────────────────────────────────
     def validar_obligatoriedad (self):
 
         # ".strip()" elimina espacios vacios al inicio y al final del texto.
@@ -150,6 +168,14 @@ class Usuario:
     # Su funcion es verificar que el correo electronico
     # tenga un formato basico valido
     # En este caso, comprobamos que el texto contenga el simbolo "@"
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def validar_formato_correo(self)
+    # Comentario técnico: Revisa que el correo electrónico ingresado incluya el símbolo "@".
+    # Función técnica:    Verificar el formato básico del correo electrónico en el registro de clientes (CU-01).
+    # Rol arquitectónico: Validación de formato en la capa Modelo.
+    # Diccionario:
+    #   - @ (arroba): carácter obligatorio que separa el usuario del dominio en un correo electrónico.
+    # ───────────────────────────────────────────────────────────
     def validar_formato_correo(self):
 
         # Promero verificamos que el campo
@@ -174,6 +200,14 @@ class Usuario:
     # Ingresados dos veces por el usuario sean exactamente iguales.
     # Esto ayuda a evitar errores de escritura
     # en el correo electronico y la contraseña.
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def validar_coincidencia(self)
+    # Comentario técnico: Compara el correo principal con su confirmación y la contraseña principal con su confirmación.
+    # Función técnica:    Evitar errores de digitación exigiendo coincidencia exacta en ambos pares de campos (CU-01).
+    # Rol arquitectónico: Regla de consistencia de entrada en la capa Modelo.
+    # Diccionario:
+    #   - coincidencia: igualdad exacta carácter por carácter entre dos campos.
+    # ───────────────────────────────────────────────────────────
     def validar_coincidencia(self):
 
         #comparamos el correo principal
@@ -207,6 +241,14 @@ class Usuario:
     # tenga una longituda minima segura.
     # Esto ayuda a mejorar la seguridad del sistema,
     # evitando contraseñas demasiado cortas y faciles de adivinar.
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def validar_long_contrasena(self)
+    # Comentario técnico: Mide la cantidad de caracteres de self.contrasena_plana y comprueba que sea al menos 8.
+    # Función técnica:    Exigir una longitud mínima segura de 8 caracteres para la contraseña del cliente (CU-01).
+    # Rol arquitectónico: Regla de seguridad de contraseñas en la capa Modelo.
+    # Diccionario:
+    #   - len(): función de Python que cuenta la cantidad de caracteres de un texto.
+    # ───────────────────────────────────────────────────────────
     def validar_long_contrasena(self):
 
         #"len()" cuenta la cantidad de caracteres
@@ -232,6 +274,15 @@ class Usuario:
     # Su funcion es verificar si el correo electronico
     # ya se encuentra registrado en la base de datos.
     # Esto evita que existan usuarios duplicados con el mismo correo.
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def validar_unicidad_correo(self)
+    # Comentario técnico: Consulta la tabla usuarios con SQL parametrizado (?) para saber si el correo ya existe registrado.
+    # Función técnica:    Devolver True si el correo ya existe en la base de datos y False si está libre (CU-01, CU-02).
+    # Rol arquitectónico: Verificación de unicidad en la capa Modelo contra SQLite.
+    # Diccionario:
+    #   - unicidad: regla que impide registrar dos usuarios con el mismo correo electrónico.
+    #   - SQL parametrizado (?): consulta segura que separa el valor de la instrucción SQL.
+    # ───────────────────────────────────────────────────────────
     def validar_unicidad_correo(self) :
 
         # Importamos la funcion "obtener_conexion"
@@ -322,6 +373,15 @@ class Usuario:
     # Definamos el metodo "registrar_usuario".
     # Su funcion es guardar un nuevo usuario en la base de datos SQLite.
     # Aqui tambien se aplican medidas de seguridad, como el cifrado de la contraseña
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def registrar_usuario(self)
+    # Comentario técnico: Genera el hash seguro de la contraseña con Werkzeug e inserta el nuevo usuario en la tabla usuarios mediante INSERT parametrizado.
+    # Función técnica:    Guardar al cliente (o administrador inicial) de forma permanente en SQLite devolviendo True si tuvo éxito o False si falló (CU-01).
+    # Rol arquitectónico: Operación de escritura principal de usuarios en la capa Modelo.
+    # Diccionario:
+    #   - hash: versión cifrada e irreversible de la contraseña que se almacena en lugar del texto plano.
+    #   - INSERT INTO: orden SQL que agrega una fila nueva en una tabla.
+    # ───────────────────────────────────────────────────────────
     def registrar_usuario(self):
 
         # Importamos la funcion "obtener_conexion"
@@ -423,6 +483,14 @@ class Usuario:
     # Su función es verificar que el Cliente haya escrito
     # tanto el Correo electrónico como la Contraseña
     # antes de continuar con el proceso de inicio de sesión. ESTUDIAR
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def validar_campos_ingreso(self)
+    # Comentario técnico: Comprueba que el correo electrónico y la contraseña de inicio de sesión no estén vacíos.
+    # Función técnica:    Rechazar intentos de ingreso con campos en blanco antes de consultar la base de datos (CU-02).
+    # Rol arquitectónico: Validación inicial de autenticación en la capa Modelo.
+    # Diccionario:
+    #   - autenticación: proceso de comprobar la identidad de un usuario mediante correo y contraseña.
+    # ───────────────────────────────────────────────────────────
     def validar_campos_ingreso(self):
 
         # Verificamos que el campo "correo_electronico" no esté vacio,
@@ -449,6 +517,14 @@ class Usuario:
     # Definimos el método "validar_contrasena".
     # Su función es comparar la contraseña que el Cliente escribió
     # en el formulario contra el hash guardado en la base de datos.
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def validar_contrasena(self)
+    # Comentario técnico: Busca el contrasena_hash del usuario en SQLite y lo compara con self.contrasena_plana usando check_password_hash().
+    # Función técnica:    Verificar si la contraseña escrita coincide con el hash almacenado sin descifrarla (CU-02).
+    # Rol arquitectónico: Comprobación criptográfica de credenciales en la capa Modelo.
+    # Diccionario:
+    #   - check_password_hash(): función de Werkzeug que verifica si un texto plano corresponde a un hash guardado.
+    # ───────────────────────────────────────────────────────────
     def validar_contrasena(self):
 
         # Importamos la funcion "obtener_conexion" dentro del metodo
@@ -509,6 +585,14 @@ class Usuario:
     # Definimos el método "verificar_estado_cuenta".
     # Su función es consultar si la cuenta del Cliente
     # se encuentra en estado "ACTIVO" en la base de datos.
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def verificar_estado_cuenta(self)
+    # Comentario técnico: Consulta la columna estado del usuario en SQLite y comprueba si es igual a 'ACTIVO'.
+    # Función técnica:    Permitir el acceso únicamente a cuentas activas y bloquear cuentas inactivas (CU-02).
+    # Rol arquitectónico: Control de estado de cuenta en la capa Modelo.
+    # Diccionario:
+    #   - ACTIVO: estado que autoriza al usuario a iniciar sesión en la plataforma.
+    # ───────────────────────────────────────────────────────────
     def verificar_estado_cuenta(self):
 
         # Importamos la función "obtener_conexion":
@@ -561,6 +645,14 @@ class Usuario:
     # Su función es consultar la base de datos y cargar en el
     # objeto los datos que el Controlador necesita para crear
     # la sesión: id, nombre_completo y rol.
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def cargar_perfil(self)
+    # Comentario técnico: Lee id, nombre_completo y rol desde la tabla usuarios y los guarda en los atributos de self.
+    # Función técnica:    Entregar al Controlador los datos necesarios para crear la sesión del usuario autenticado (CU-02).
+    # Rol arquitectónico: Consulta de perfil de usuario en la capa Modelo.
+    # Diccionario:
+    #   - perfil: conjunto de datos básicos del usuario (id, nombre y rol) que se guardan en session.
+    # ───────────────────────────────────────────────────────────
     def cargar_perfil(self):
 
         #Importamos la funcion "obtener_conexion".

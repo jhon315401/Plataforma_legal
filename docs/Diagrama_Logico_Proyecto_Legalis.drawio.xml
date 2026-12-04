@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.1 Chrome/142.0.7444.265 Electron/39.8.0 Safari/537.36" version="29.6.1">
+  <diagram name="Modelo lógico completo — Legalis" id="diagrama_logico_legalis_completo">
+    <mxGraphModel dx="1480" dy="980" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- TÍTULO Y SUBTÍTULO -->
+        <mxCell id="titulo" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=19;fontColor=#1F4E79;fontStyle=1;" value="Modelo lógico relacional completo — Plataforma Legalis (PMV)" vertex="1">
+          <mxGeometry x="40" y="18" width="1400" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitulo" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11.5;fontColor=#666666;" value="Verificado contra database/schema.sql y database/plataforma_legal.db (SQLite con PRAGMA foreign_keys = ON). Incluye las 4 tablas reales del proyecto (CU-01, CU-02, CU-003, CU-04, CU-05 e Incremento 6) con notación Crow's Foot." vertex="1">
+          <mxGeometry x="40" y="48" width="1400" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- TABLA 1: usuarios -->
+        <mxCell id="tbl_usuarios" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#1F4E79;fontColor=#FFFFFF;strokeColor=#1F4E79;fontSize=13;whiteSpace=wrap;html=1;" value="usuarios (CU-01, CU-02)" vertex="1">
+          <mxGeometry x="40" y="105" width="410" height="198" as="geometry"/>
+        </mxCell>
+        <mxCell id="u_id" parent="tbl_usuarios" style="text;strokeColor=#CCCCCC;fillColor=#EBF3FB;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#1F4E79;font-weight:bold;'&gt;PK&lt;/span&gt;&lt;/td&gt;&lt;td style='width:150px;text-align:left;color:#1F2933;'&gt;&lt;b&gt;id&lt;/b&gt;&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;INTEGER · NOT NULL · AUTO&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="30" width="410" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="u_nombre" parent="tbl_usuarios" style="text;strokeColor=#CCCCCC;fillColor=#F9FBFD;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#999999;'&gt;—&lt;/span&gt;&lt;/td&gt;&lt;td style='width:150px;text-align:left;color:#1F2933;'&gt;nombre_completo&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;TEXT · NOT NULL&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="54" width="410" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="u_correo" parent="tbl_usuarios" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#2E7D32;font-weight:bold;'&gt;UK&lt;/span&gt;&lt;/td&gt;&lt;td style='width:150px;text-align:left;color:#1F2933;'&gt;correo_electronico&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;TEXT · NOT NULL · UNIQUE&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="78" width="410" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="u_hash" parent="tbl_usuarios" style="text;strokeColor=#CCCCCC;fillColor=#F9FBFD;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#999999;'&gt;—&lt;/span&gt;&lt;/td&gt;&lt;td style='width:150px;text-align:left;color:#1F2933;'&gt;contrasena_hash&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;TEXT · NOT NULL (Werkzeug)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="102" width="410" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="u_rol" parent="tbl_usuarios" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#999999;'&gt;—&lt;/span&gt;&lt;/td&gt;&lt;td style='width:150px;text-align:left;color:#1F2933;'&gt;rol&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;TEXT · NOT NULL · DEF 'CLIENTE'&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="126" width="410" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="u_estado" parent="tbl_usuarios" style="text;strokeColor=#CCCCCC;fillColor=#F9FBFD;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#999999;'&gt;—&lt;/span&gt;&lt;/td&gt;&lt;td style='width:150px;text-align:left;color:#1F2933;'&gt;estado&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;TEXT · NOT NULL · DEF 'ACTIVO'&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="150" width="410" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="u_terminos" parent="tbl_usuarios" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#999999;'&gt;—&lt;/span&gt;&lt;/td&gt;&lt;td style='width:150px;text-align:left;color:#1F2933;'&gt;aceptacion_terminos&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;INTEGER · NOT NULL (0 / 1)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="174" width="410" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- TABLA 2: plantillas -->
+        <mxCell id="tbl_plantillas" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#1F4E79;fontColor=#FFFFFF;strokeColor=#1F4E79;fontSize=13;whiteSpace=wrap;html=1;" value="plantillas (CU-04, CU-05, Inc. 6)" vertex="1">
+          <mxGeometry x="960" y="95" width="480" height="294" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_id" parent="tbl_plantillas" style="text;strokeColor=#CCCCCC;fillColor=#EBF3FB;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#1F4E79;font-weight:bold;'&gt;PK&lt;/span&gt;&lt;/td&gt;&lt;td style='width:140px;text-align:left;color:#1F2933;'&gt;&lt;b&gt;id&lt;/b&gt;&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;INTEGER · NOT NULL · AUTO&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="30" width="480" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_nombre" parent="tbl_plantillas" style="text;strokeColor=#CCCCCC;fillColor=#F9FBFD;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#2E7D32;font-weight:bold;'&gt;UK&lt;/span&gt;&lt;/td&gt;&lt;td style='width:140px;text-align:left;color:#1F2933;'&gt;nombre&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;TEXT · NOT NULL · UK(nombre,version)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="54" width="480" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_version" parent="tbl_plantillas" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#2E7D32;font-weight:bold;'&gt;UK&lt;/span&gt;&lt;/td&gt;&lt;td style='width:140px;text-align:left;color:#1F2933;'&gt;version&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;TEXT · NOT NULL · COLLATE NOCASE&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="78" width="480" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_descripcion" parent="tbl_plantillas" style="text;strokeColor=#CCCCCC;fillColor=#F9FBFD;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#999999;'&gt;—&lt;/span&gt;&lt;/td&gt;&lt;td style='width:140px;text-align:left;color:#1F2933;'&gt;descripcion&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;TEXT · NOT NULL (20–500 car.)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="102" width="480" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_categoria" parent="tbl_plantillas" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#999999;'&gt;—&lt;/span&gt;&lt;/td&gt;&lt;td style='width:140px;text-align:left;color:#1F2933;'&gt;categoria&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;TEXT · NOT NULL (6 oficiales)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="126" width="480" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_precio" parent="tbl_plantillas" style="text;strokeColor=#CCCCCC;fillColor=#F9FBFD;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#999999;'&gt;—&lt;/span&gt;&lt;/td&gt;&lt;td style='width:140px;text-align:left;color:#1F2933;'&gt;precio&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;INTEGER · NOT NULL (1–1.000.000 COP)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="150" width="480" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_estado" parent="tbl_plantillas" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#999999;'&gt;—&lt;/span&gt;&lt;/td&gt;&lt;td style='width:140px;text-align:left;color:#1F2933;'&gt;estado&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;TEXT · NOT NULL ('ACTIVO'|'INACTIVO')&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="174" width="480" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_word" parent="tbl_plantillas" style="text;strokeColor=#CCCCCC;fillColor=#F9FBFD;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#999999;'&gt;—&lt;/span&gt;&lt;/td&gt;&lt;td style='width:140px;text-align:left;color:#1F2933;'&gt;archivo_word&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;TEXT · NOT NULL (almacén privado .docx)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="198" width="480" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_portada" parent="tbl_plantillas" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#999999;'&gt;—&lt;/span&gt;&lt;/td&gt;&lt;td style='width:140px;text-align:left;color:#1F2933;'&gt;portada&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;TEXT · NOT NULL (static/plantillas)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="222" width="480" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_fecha" parent="tbl_plantillas" style="text;strokeColor=#CCCCCC;fillColor=#F9FBFD;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#999999;'&gt;—&lt;/span&gt;&lt;/td&gt;&lt;td style='width:140px;text-align:left;color:#1F2933;'&gt;fecha_registro&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;TEXT · NOT NULL · DEF datetime(localtime)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="246" width="480" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_reg_por" parent="tbl_plantillas" style="text;strokeColor=#CCCCCC;fillColor=#F4F8FB;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#1F4E79;font-weight:bold;'&gt;FK&lt;/span&gt;&lt;/td&gt;&lt;td style='width:140px;text-align:left;color:#1F2933;'&gt;&lt;b&gt;registrado_por&lt;/b&gt;&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;INTEGER · NOT NULL → usuarios(id)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="270" width="480" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- TABLA 3: codigo_recuperacion -->
+        <mxCell id="tbl_codigo_rec" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#1F4E79;fontColor=#FFFFFF;strokeColor=#1F4E79;fontSize=13;whiteSpace=wrap;html=1;" value="codigo_recuperacion (CU-003)" vertex="1">
+          <mxGeometry x="40" y="430" width="420" height="222" as="geometry"/>
+        </mxCell>
+        <mxCell id="cr_id" parent="tbl_codigo_rec" style="text;strokeColor=#CCCCCC;fillColor=#EBF3FB;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#1F4E79;font-weight:bold;'&gt;PK&lt;/span&gt;&lt;/td&gt;&lt;td style='width:145px;text-align:left;color:#1F2933;'&gt;&lt;b&gt;id&lt;/b&gt;&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;INTEGER · NOT NULL · AUTO&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="30" width="420" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="cr_id_usuario" parent="tbl_codigo_rec" style="text;strokeColor=#CCCCCC;fillColor=#F4F8FB;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#1F4E79;font-weight:bold;'&gt;FK&lt;/span&gt;&lt;/td&gt;&lt;td style='width:145px;text-align:left;color:#1F2933;'&gt;&lt;b&gt;id_usuario&lt;/b&gt;&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;INTEGER · NOT NULL → usuarios(id)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="54" width="420" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="cr_codigo" parent="tbl_codigo_rec" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#999999;'&gt;—&lt;/span&gt;&lt;/td&gt;&lt;td style='width:145px;text-align:left;color:#1F2933;'&gt;codigo&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;TEXT · NOT NULL (6 dígitos)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="78" width="420" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="cr_fcrea" parent="tbl_codigo_rec" style="text;strokeColor=#CCCCCC;fillColor=#F9FBFD;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#999999;'&gt;—&lt;/span&gt;&lt;/td&gt;&lt;td style='width:145px;text-align:left;color:#1F2933;'&gt;fecha_creacion&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;TEXT · NOT NULL (ISO)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="102" width="420" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="cr_fexp" parent="tbl_codigo_rec" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#999999;'&gt;—&lt;/span&gt;&lt;/td&gt;&lt;td style='width:145px;text-align:left;color:#1F2933;'&gt;fecha_expiracion&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;TEXT · NOT NULL (+15 min)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="126" width="420" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="cr_usado" parent="tbl_codigo_rec" style="text;strokeColor=#CCCCCC;fillColor=#F9FBFD;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#999999;'&gt;—&lt;/span&gt;&lt;/td&gt;&lt;td style='width:145px;text-align:left;color:#1F2933;'&gt;usado&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;INTEGER · NOT NULL · DEF 0&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="150" width="420" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="cr_intentos" parent="tbl_codigo_rec" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#999999;'&gt;—&lt;/span&gt;&lt;/td&gt;&lt;td style='width:145px;text-align:left;color:#1F2933;'&gt;intentos_fallidos&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;INTEGER · NOT NULL · DEF 0 (máx. 3)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="174" width="420" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="cr_activo" parent="tbl_codigo_rec" style="text;strokeColor=#CCCCCC;fillColor=#F9FBFD;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#999999;'&gt;—&lt;/span&gt;&lt;/td&gt;&lt;td style='width:145px;text-align:left;color:#1F2933;'&gt;activo&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;INTEGER · NOT NULL · DEF 1&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="198" width="420" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- TABLA 4: compras (tabla mínima puente — Incremento 6) -->
+        <mxCell id="tbl_compras" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#163A5C;fontColor=#FFFFFF;strokeColor=#163A5C;dashed=1;dashPattern=6 4;fontSize=13;whiteSpace=wrap;html=1;" value="compras (tabla mínima — Inc. 6)" vertex="1">
+          <mxGeometry x="560" y="465" width="410" height="136" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_id" parent="tbl_compras" style="text;strokeColor=#CCCCCC;fillColor=#EBF3FB;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#1F4E79;font-weight:bold;'&gt;PK&lt;/span&gt;&lt;/td&gt;&lt;td style='width:140px;text-align:left;color:#1F2933;'&gt;&lt;b&gt;id&lt;/b&gt;&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;INTEGER · NOT NULL · AUTO&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="30" width="410" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_usuario" parent="tbl_compras" style="text;strokeColor=#CCCCCC;fillColor=#F4F8FB;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#1F4E79;font-weight:bold;'&gt;FK&lt;/span&gt;&lt;/td&gt;&lt;td style='width:140px;text-align:left;color:#1F2933;'&gt;&lt;b&gt;usuario_id&lt;/b&gt;&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;INTEGER · NOT NULL → usuarios(id)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="54" width="410" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_plantilla" parent="tbl_compras" style="text;strokeColor=#CCCCCC;fillColor=#F4F8FB;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;table style='width:100%;border-collapse:collapse;font-size:10.5px;'&gt;&lt;tr&gt;&lt;td style='width:30px;text-align:center;'&gt;&lt;span style='color:#1F4E79;font-weight:bold;'&gt;FK&lt;/span&gt;&lt;/td&gt;&lt;td style='width:140px;text-align:left;color:#1F2933;'&gt;&lt;b&gt;plantilla_id&lt;/b&gt;&lt;/td&gt;&lt;td style='text-align:right;color:#555555;font-size:10px;'&gt;INTEGER · NOT NULL → plantillas(id)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry x="0" y="78" width="410" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_nota" parent="tbl_compras" style="text;strokeColor=#CCCCCC;fillColor=#FAFAFA;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;i style='color:#666666;font-size:10px;'&gt;Solo lectura en Inc. 6 (SELECT 1). Atributos de pago pendientes del incremento de compras.&lt;/i&gt;" vertex="1">
+          <mxGeometry x="0" y="102" width="410" height="34" as="geometry"/>
+        </mxCell>
+
+        <!-- RELACIÓN 1: usuarios (1) -> plantillas (0..*) -->
+        <mxCell id="rel_u_plantillas" edge="1" parent="1" source="tbl_usuarios" target="tbl_plantillas" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=11;fontColor=#1F4E79;fontStyle=1;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.37;entryDx=0;entryDy=0;" value="1 : 0..*  registra&#xa;(FK: registrado_por · rol ADMINISTRADOR)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="705" y="204"/>
+            </Array>
+            <mxPoint x="0" y="-18" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- RELACIÓN 2: usuarios (1) -> codigo_recuperacion (0..*) -->
+        <mxCell id="rel_u_codigos" edge="1" parent="1" source="tbl_usuarios" target="tbl_codigo_rec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=11;fontColor=#1F4E79;fontStyle=1;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.49;entryY=0;entryDx=0;entryDy=0;" value="1 : 0..*  solicita / genera&#xa;(FK: id_usuario · CU-003)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="85" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- RELACIÓN 3: usuarios (1) -> compras (0..*) -->
+        <mxCell id="rel_u_compras" edge="1" parent="1" source="tbl_usuarios" target="tbl_compras" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeColor=#163A5C;strokeWidth=2;fontSize=11;fontColor=#163A5C;fontStyle=1;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.88;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="1 : 0..*  realiza (solo CLIENTE)&#xa;(FK: usuario_id · solo lectura Inc. 6)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="401" y="370"/>
+              <mxPoint x="515" y="370"/>
+              <mxPoint x="515" y="533"/>
+            </Array>
+            <mxPoint x="120" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- RELACIÓN 4: plantillas (1) -> compras (0..*) -->
+        <mxCell id="rel_p_compras" edge="1" parent="1" source="tbl_plantillas" target="tbl_compras" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeColor=#163A5C;strokeWidth=2;fontSize=11;fontColor=#163A5C;fontStyle=1;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="1 : 0..*  es adquirida en&#xa;(FK: plantilla_id · solo lectura Inc. 6)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="533"/>
+            </Array>
+            <mxPoint x="-20" y="-18" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- NOTAS DE INTEGRIDAD Y CONVENCIONES -->
+        <mxCell id="notas_integridad" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=12;fillColor=#FAFAFA;strokeColor=#E5E5E5;fontSize=11;fontColor=#333333;" value="&lt;b style='color:#1F4E79;font-size:12px;'&gt;Convenciones y reglas de integridad verificadas en database/schema.sql (sin columnas inventadas):&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Siglas:&lt;/b&gt; &lt;b&gt;PK&lt;/b&gt; = Clave primaria (PRIMARY KEY AUTOINCREMENT) | &lt;b&gt;FK&lt;/b&gt; = Clave foránea (FOREIGN KEY) | &lt;b&gt;UK&lt;/b&gt; = Clave única (UNIQUE) | &lt;b&gt;DEF&lt;/b&gt; = Valor por defecto (DEFAULT) | &lt;b&gt;Notación:&lt;/b&gt; Crow's Foot (1 : 0..*).&lt;br&gt;• &lt;b&gt;Integridad referencial en SQLite:&lt;/b&gt; &lt;i&gt;database/conexion.py&lt;/i&gt; activa &lt;i&gt;PRAGMA foreign_keys = ON&lt;/i&gt; en cada conexión abierta. Ninguna tabla aplica borrado en cascada (&lt;i&gt;ON DELETE NO ACTION&lt;/i&gt;); el proyecto no realiza borrado físico de usuarios ni de plantillas.&lt;br&gt;• &lt;b&gt;Restricciones UNIQUE:&lt;/b&gt; &lt;i&gt;usuarios.correo_electronico&lt;/i&gt; es UNIQUE (registro e ingreso lo normalizan a MAYÚSCULAS). &lt;i&gt;plantillas&lt;/i&gt; define &lt;i&gt;UNIQUE (nombre COLLATE NOCASE, version COLLATE NOCASE)&lt;/i&gt; (letras sin tilde no distinguen mayúsculas/minúsculas; letras con tilde sí se distinguen por RN46).&lt;br&gt;• &lt;b&gt;Reglas en Modelo (no impuestas por CHECK en SQLite):&lt;/b&gt; &lt;i&gt;plantillas.categoria&lt;/i&gt; admite 6 valores oficiales (Salud, Educación, Laboral, Pensión, Derecho de petición, Habeas data); &lt;i&gt;plantillas.precio&lt;/i&gt; entre 1 y 1.000.000 COP; &lt;i&gt;plantillas.estado&lt;/i&gt; ('ACTIVO'|'INACTIVO', sin DEFAULT); &lt;i&gt;codigo_recuperacion&lt;/i&gt; tiene vigencia de 15 min, uso único y máximo 3 intentos fallidos.&lt;br&gt;• &lt;b&gt;Estado de la tabla compras (borde discontinuo):&lt;/b&gt; tabla puente mínima creada en el Incremento 6 únicamente para consultas de solo lectura (&lt;i&gt;SELECT 1 FROM compras WHERE usuario_id = ? AND plantilla_id = ? LIMIT 1&lt;/i&gt;). Los atributos de pago, fecha y descarga de &lt;i&gt;archivo_word&lt;/i&gt; pertenecen a un incremento futuro.&lt;br&gt;• &lt;b&gt;Nota de auditoría local:&lt;/b&gt; en el archivo local &lt;i&gt;database/plataforma_legal.db&lt;/i&gt; preexistente, los DEFAULT históricos de &lt;i&gt;usuarios.rol&lt;/i&gt; y &lt;i&gt;usuarios.estado&lt;/i&gt; figuran en capitalización inicial ('Cliente'/'Activo') porque &lt;i&gt;CREATE TABLE IF NOT EXISTS&lt;/i&gt; no altera tablas ya creadas; en &lt;i&gt;database/schema.sql&lt;/i&gt; y en los Modelos Python los valores vigentes son 'CLIENTE'/'ADMINISTRADOR' y 'ACTIVO'/'INACTIVO'." vertex="1">
+          <mxGeometry x="40" y="685" width="1400" height="255" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.1 Chrome/142.0.7444.265 Electron/39.8.0 Safari/537.36" version="29.6.1">
+  <diagram name="Modelo lógico — Legalis" id="modelo_logico_legalis_comprar_doc">
+    <mxGraphModel dx="1360" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c3" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=18;fontColor=#1F4E79;fontStyle=1;" value="Modelo lógico — Plataforma Legalis (hasta Comprar Documento)" vertex="1">
+          <mxGeometry x="40" y="16" width="1280" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#666666;" value="Tablas, columnas, tipos de datos, llaves primarias (PK), foráneas (FK) y relaciones uno a muchos verificadas contra database/schema.sql y la Matriz de Requisitos de Comprar Documento (RN01–RN22)." vertex="1">
+          <mxGeometry x="40" y="52" width="1280" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#7F7F7F;fontColor=#FFFFFF;strokeColor=#7F7F7F;fontSize=13;whiteSpace=wrap;html=1;" value="usuarios (existente)" vertex="1">
+          <mxGeometry x="40" y="105" width="360" height="212" as="geometry"/>
+        </mxCell>
+        <mxCell id="c6" parent="c5" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;" value="PK  id : entero" vertex="1">
+          <mxGeometry x="0" y="30" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c7" parent="c5" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="nombre_completo : texto  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="56" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c8" parent="c5" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="correo_electronico : texto  (obligatorio, único)" vertex="1">
+          <mxGeometry x="0" y="82" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c9" parent="c5" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="contrasena_hash : texto  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="108" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c10" parent="c5" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="rol : texto  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="134" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c11" parent="c5" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="estado : texto  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="160" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c12" parent="c5" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="aceptacion_terminos : entero  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="186" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c13" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#7F7F7F;fontColor=#FFFFFF;strokeColor=#7F7F7F;fontSize=13;whiteSpace=wrap;html=1;" value="plantillas (existente)" vertex="1">
+          <mxGeometry x="920" y="90" width="400" height="316" as="geometry"/>
+        </mxCell>
+        <mxCell id="c14" parent="c13" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;" value="PK  id : entero" vertex="1">
+          <mxGeometry x="0" y="30" width="400" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c15" parent="c13" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="nombre : texto  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="56" width="400" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c16" parent="c13" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="version : texto  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="82" width="400" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c17" parent="c13" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="descripcion : texto  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="108" width="400" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c18" parent="c13" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="categoria : texto  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="134" width="400" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c19" parent="c13" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="precio : entero  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="160" width="400" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c20" parent="c13" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="estado : texto  (obligatorio, sin valor por defecto)" vertex="1">
+          <mxGeometry x="0" y="186" width="400" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c21" parent="c13" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="archivo_word : texto  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="212" width="400" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c22" parent="c13" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="portada : texto  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="238" width="400" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c23" parent="c13" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="fecha_registro : texto  (obligatorio, la asigna el Sistema)" vertex="1">
+          <mxGeometry x="0" y="264" width="400" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c24" parent="c13" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="FK  registrado_por : entero  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="290" width="400" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c25" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#7F7F7F;fontColor=#FFFFFF;strokeColor=#7F7F7F;fontSize=13;whiteSpace=wrap;html=1;" value="codigo_recuperacion (existente)" vertex="1">
+          <mxGeometry x="40" y="425" width="360" height="238" as="geometry"/>
+        </mxCell>
+        <mxCell id="c26" parent="c25" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;" value="PK  id : entero" vertex="1">
+          <mxGeometry x="0" y="30" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c27" parent="c25" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="FK  id_usuario : entero  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="56" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c28" parent="c25" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="codigo : texto  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="82" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c29" parent="c25" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="fecha_creacion : texto  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="108" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c30" parent="c25" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="fecha_expiracion : texto  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="134" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c31" parent="c25" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="usado : entero  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="160" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c32" parent="c25" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="intentos_fallidos : entero  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="186" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c33" parent="c25" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="activo : entero  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="212" width="360" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c34" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#1F4E79;fontColor=#FFFFFF;strokeColor=#1F4E79;fontSize=13;whiteSpace=wrap;html=1;" value="compras (Comprar Documento)" vertex="1">
+          <mxGeometry x="510" y="480" width="380" height="134" as="geometry"/>
+        </mxCell>
+        <mxCell id="c35" parent="c34" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontStyle=1;" value="PK  id : entero" vertex="1">
+          <mxGeometry x="0" y="30" width="380" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c36" parent="c34" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="FK  usuario_id : entero  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="56" width="380" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c37" parent="c34" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="FK  plantilla_id : entero  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="82" width="380" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c38" parent="c34" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="resultado : texto  (obligatorio)" vertex="1">
+          <mxGeometry x="0" y="108" width="380" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c39" edge="1" parent="1" source="c5" target="c13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=11;fontColor=#1F4E79;fontStyle=1;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.383;entryDx=0;entryDy=0;" value="registra (ADMINISTRADOR)
+FK: registrado_por">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-18" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c40" edge="1" parent="1" source="c5" target="c25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=11;fontColor=#1F4E79;fontStyle=1;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.45;exitY=1;exitDx=0;exitDy=0;entryX=0.45;entryY=0;entryDx=0;entryDy=0;" value="solicita / genera (CU-003)
+FK: id_usuario">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-85" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c41" edge="1" parent="1" source="c5" target="c34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=11;fontColor=#1F4E79;fontStyle=1;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.90;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;" value="realiza (solo CLIENTE)
+FK: usuario_id">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="364" y="365"/>
+              <mxPoint x="643" y="365"/>
+            </Array>
+            <mxPoint x="0" y="-18" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c42" edge="1" parent="1" source="c13" target="c34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=11;fontColor=#1F4E79;fontStyle=1;labelBackgroundColor=#FFFFFF;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="es adquirida en
+FK: plantilla_id">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1120" y="547"/>
+            </Array>
+            <mxPoint x="-25" y="-18" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c43" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#333333;" value="&lt;b&gt;Restricciones lógicas (verificadas contra database/schema.sql y Matriz de Requisitos — Comprar Documento RN01–RN22):&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Convenciones:&lt;/b&gt; Encabezado gris (&lt;i&gt;#7F7F7F&lt;/i&gt;) = tablas existentes de incrementos previos (&lt;i&gt;usuarios&lt;/i&gt;, &lt;i&gt;plantillas&lt;/i&gt; y &lt;i&gt;codigo_recuperacion&lt;/i&gt;); encabezado azul (&lt;i&gt;#1F4E79&lt;/i&gt;) = tabla formalizada y persistida en este incremento (&lt;i&gt;compras&lt;/i&gt; — Comprar Documento). Notación Crow's Foot: 1 a 0..* (uno a muchos).&lt;br&gt;• &lt;b&gt;Integridad referencial en SQLite (RN14, RN22):&lt;/b&gt; &lt;i&gt;plantillas.registrado_por → usuarios.id&lt;/i&gt;; &lt;i&gt;codigo_recuperacion.id_usuario → usuarios.id&lt;/i&gt;; &lt;i&gt;compras.usuario_id → usuarios.id&lt;/i&gt;; &lt;i&gt;compras.plantilla_id → plantillas.id&lt;/i&gt;. En cada conexión se activa &lt;i&gt;PRAGMA foreign_keys = ON&lt;/i&gt;, y la tabla &lt;i&gt;compras&lt;/i&gt; se crea automáticamente al iniciar la aplicación solo si no existe (sin afectar &lt;i&gt;usuarios&lt;/i&gt; ni &lt;i&gt;plantillas&lt;/i&gt;).&lt;br&gt;• &lt;b&gt;Claves únicas y control de duplicados (RN07, RN08, RN15):&lt;/b&gt; &lt;i&gt;usuarios.correo_electronico&lt;/i&gt; es único; &lt;i&gt;plantillas&lt;/i&gt; tiene identificador único compuesto &lt;i&gt;(nombre, version)&lt;/i&gt; sin distinguir mayúsculas/minúsculas en letras sin tilde (&lt;i&gt;COLLATE NOCASE&lt;/i&gt;). En &lt;i&gt;compras&lt;/i&gt;, una misma combinación &lt;i&gt;(usuario_id, plantilla_id)&lt;/i&gt; no puede tener más de un registro con &lt;i&gt;resultado = 'ÉXITO'&lt;/i&gt;; sí se permiten múltiples intentos con &lt;i&gt;'NO APROBADO'&lt;/i&gt; o &lt;i&gt;'EXCEPCIÓN DEL SISTEMA'&lt;/i&gt;.&lt;br&gt;• &lt;b&gt;Valores permitidos (validados siempre en el servidor — RN03, RN06, RN11, RN13, RN14):&lt;/b&gt; &lt;i&gt;usuarios.rol&lt;/i&gt; ∈ {CLIENTE, ADMINISTRADOR}; &lt;i&gt;usuarios.estado&lt;/i&gt; y &lt;i&gt;plantillas.estado&lt;/i&gt; ∈ {ACTIVO, INACTIVO}; &lt;i&gt;plantillas.categoria&lt;/i&gt; ∈ {Salud, Educación, Laboral, Pensión, Derecho de petición, Habeas data}; &lt;i&gt;compras.resultado&lt;/i&gt; ∈ {ÉXITO, NO APROBADO, EXCEPCIÓN DEL SISTEMA}. Solo usuarios con &lt;i&gt;rol = 'CLIENTE'&lt;/i&gt; (verificado con &lt;i&gt;requiere_rol('CLIENTE')&lt;/i&gt;) pueden registrar filas en &lt;i&gt;compras&lt;/i&gt;.&lt;br&gt;• &lt;b&gt;Atomicidad, alcance y tercera forma normal (RN01, RN19–RN21):&lt;/b&gt; Cada registro en &lt;i&gt;compras&lt;/i&gt; corresponde a una sola plantilla (sin carrito), se guarda de forma atómica (&lt;i&gt;commit&lt;/i&gt; / &lt;i&gt;rollback&lt;/i&gt;) y permanente sin columnas ajenas al incremento. Los archivos &lt;i&gt;archivo_word&lt;/i&gt; (.docx) permanecen en &lt;i&gt;almacen_privado/plantillas_word/&lt;/i&gt; y su consulta/descarga corresponde al incremento «Mis compras» (conservando el acceso aunque la plantilla cambie luego a INACTIVO). Cada atributo depende únicamente de la PK de su tabla (3FN)." vertex="1">
+          <mxGeometry x="40" y="690" width="1280" height="250" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

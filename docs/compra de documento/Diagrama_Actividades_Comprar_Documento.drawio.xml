@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram id="d1" name="Pagina-1">
+    <mxGraphModel dx="1420" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="2804" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="titulo" value="Diagrama de actividades — Caso de Uso: Comprar Documento (PMV Plataforma Legalis)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=1;fontSize=15;fontColor=#1F4E79;" vertex="1" parent="1">
+          <mxGeometry x="30" y="14" width="1360" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitulo" value="Flujo principal (pasos 1–14) y flujos alternos (3.1–13.3) · Trazabilidad RN01–RN22 / RF01–RF22 · SENA ADSO" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="30" y="48" width="1360" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="start" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="695" y="84" width="30" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="a1" value="Cliente Autenticado ingresa a la Página de Documento de la plantilla y selecciona «Comprar plantilla» (una sola plantilla; sin carrito)&lt;br&gt;Pasos 1–2 · RN01" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE6F1;strokeColor=#1F4E79;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="142" width="460" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="start" target="a1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" value="Verificar en el servidor que exista sesión activa y que el rol guardado sea exactamente CLIENTE&lt;br&gt;Paso 3 · RN02, RN03, RN04 · requiere_rol('CLIENTE')" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE6F1;strokeColor=#1F4E79;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="236" width="460" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a1" target="a2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d1" value="¿Tiene sesión activa&lt;br&gt;y rol CLIENTE?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#BF9000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="324" width="340" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a2" target="d1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r1_visit" value="Conservar id_plantilla en sesión y redirigir a Iniciar Sesión (CU-02). Si autentica como CLIENTE → retorna a Página de Documento (continúa en paso 2). Si falla → CU-02. Si cancela → Página Principal (/)&lt;br&gt;Paso 3.1 · RN02" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="312" width="370" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1_visit" value="Fin: CU-02 / Retorno" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E65100;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="105" y="450" width="220" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_3" value="Sin sesión&lt;br&gt;(Visitante)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d1" target="r1_visit">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r1_visit" target="e1_visit">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r1_admin" value="Rechazar solicitud de compra, mantener restricciones del modo de revisión; no ejecutar simulación ni registrar en compras&lt;br&gt;Paso 3.2 · RN03" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDE9E7;strokeColor=#C0392B;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="326" width="370" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1_admin" value="Fin: rechazado (revisión)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="436" width="220" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_5" value="Rol&lt;br&gt;ADMINISTRADOR" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d1" target="r1_admin">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r1_admin" target="e1_admin">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a3" value="Identificar la plantilla seleccionada (entero positivo válido) y consultar su existencia en la tabla plantillas&lt;br&gt;Pasos 4–5 · RN05" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE6F1;strokeColor=#1F4E79;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="526" width="460" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_7" value="Sí (CLIENTE)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d1" target="a3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d2" value="¿Qué responde la consulta&lt;br&gt;en plantillas?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#BF9000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="614" width="340" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a3" target="d2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2_err" value="Informar «No fue posible verificar la disponibilidad de la plantilla. Intente nuevamente» e impedir continuar con la compra&lt;br&gt;Paso 5.2 · MSJ-FA-02 · EXC01" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDE9E7;strokeColor=#C0392B;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="616" width="370" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2_err" value="Fin: error de consulta" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="105" y="726" width="220" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_9" value="Error técnico" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d2" target="r2_err">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r2_err" target="e2_err">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2_noex" value="Mostrar «La plantilla solicitada no existe» y redirigir al Cliente a la Página Principal (/)&lt;br&gt;Paso 5.1 · MSJ-FA-01" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDE9E7;strokeColor=#C0392B;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="622" width="370" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2_noex" value="Fin: no existe" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="720" width="220" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_11" value="No existe" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d2" target="r2_noex">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r2_noex" target="e2_noex">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d3" value="¿La plantilla tiene&lt;br&gt;estado ACTIVO?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#BF9000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="802" width="340" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_13" value="Existe" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d2" target="d3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r3_inact" value="Impedir la compra, mostrar «La plantilla ya no está disponible» y redirigir al Cliente a la Página Principal (/)&lt;br&gt;Paso 6.1 · MSJ-FA-03 · RN06" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDE9E7;strokeColor=#C0392B;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="807" width="370" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3_inact" value="Fin: no disponible" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="911" width="220" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_14" value="No (INACTIVO)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d3" target="r3_inact">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r3_inact" target="e3_inact">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a4" value="Consultar la tabla compras (con id_usuario de sesión e id_plantilla) para verificar ausencia de compra previa exitosa&lt;br&gt;Paso 7 · RN07, RN08" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE6F1;strokeColor=#1F4E79;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="987" width="460" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_16" value="Sí (ACTIVO)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d3" target="a4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d4" value="¿Qué responde la consulta&lt;br&gt;en compras?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#BF9000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="1079" width="340" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a4" target="d4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r4_err" value="Mostrar «No fue posible completar la verificación. Intente nuevamente» y mantener al Cliente en la Página de Documento&lt;br&gt;Paso 7.3 · MSJ-FA-05 · EXC02" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDE9E7;strokeColor=#C0392B;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1081" width="370" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4_err" value="Fin: error de verificación" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="105" y="1191" width="220" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_18" value="Error técnico" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d4" target="r4_err">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r4_err" target="e4_err">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r4_dup" value="Impedir nueva compra, mostrar «Ya adquirió esta plantilla» y retornar a Página de Documento con botón deshabilitado (conserva consulta futura en Mis compras)&lt;br&gt;Paso 7.1 · MSJ-FA-04 · RN07" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDE9E7;strokeColor=#C0392B;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="1073" width="370" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4_dup" value="Fin: ya adquirida" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="1199" width="220" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_20" value="Ya existe «ÉXITO»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d4" target="r4_dup">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r4_dup" target="e4_dup">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a5" value="Obtener datos y precio desde plantillas; presentar resumen con nombre, categoría, versión (Versión X.Y) y precio ($ XX.XXX), sin exponer el archivo Word&lt;br&gt;Pasos 8–9 · RN09, RN10" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE6F1;strokeColor=#1F4E79;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="1281" width="460" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_22" value="Sin «ÉXITO»&lt;br&gt;(o solo NO APROBADO / EXCEPCIÓN · Paso 7.2)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d4" target="a5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a6" value="Cliente Autenticado revisa el resumen de compra y selecciona un resultado de simulación: «ÉXITO», «NO APROBADO» o «EXCEPCIÓN DEL SISTEMA»&lt;br&gt;Paso 10 · RN11" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE6F1;strokeColor=#1F4E79;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="1381" width="460" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a5" target="a6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d5" value="¿Sesión CLIENTE vigente&lt;br&gt;y resultado válido?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#BF9000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="1475" width="340" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_24" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a6" target="d5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r5_exp" value="Conservar id_plantilla en sesión y redirigir al formulario Iniciar Sesión de CU-02, sin registrar ninguna operación&lt;br&gt;Paso 3.3 · RN04" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1479" width="370" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5_exp" value="Fin: sesión expirada" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E65100;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="105" y="1585" width="220" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_25" value="Sesión expiró /&lt;br&gt;cerrada" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d5" target="r5_exp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r5_exp" target="e5_exp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r5_inv" value="Rechazar solicitud en el servidor (valor fuera de las 3 opciones oficiales) sin registrar ninguna operación&lt;br&gt;Paso 10.1 · RN11" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDE9E7;strokeColor=#C0392B;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="1479" width="370" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5_inv" value="Fin: selección inválida" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="1585" width="220" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_27" value="Valor vacío o&lt;br&gt;inválido" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d5" target="r5_inv">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_28" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r5_inv" target="e5_inv">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a7" value="Revalidar en la tabla plantillas que la plantilla continúe registrada y conserve el estado ACTIVO antes de escribir en compras&lt;br&gt;Paso 11 · RN12, RN13" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE6F1;strokeColor=#1F4E79;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="1661" width="460" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_29" value="Sí, válido" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d5" target="a7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d6" value="¿Plantilla sigue registrada&lt;br&gt;y ACTIVA?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#BF9000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="1753" width="340" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_30" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a7" target="d6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r6_err" value="Informar «No fue posible verificar la disponibilidad de la plantilla. Intente nuevamente» e impedir registrar la operación&lt;br&gt;Paso 11.3 · MSJ-FA-08 · EXC01" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDE9E7;strokeColor=#C0392B;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1755" width="370" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6_err" value="Fin: error de consulta" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="105" y="1865" width="220" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_31" value="Error técnico" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d6" target="r6_err">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_32" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r6_err" target="e6_err">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r6_noact" value="Si no existe → «La plantilla solicitada no existe» (MSJ-FA-06). Si INACTIVO → «La plantilla ya no está disponible» (MSJ-FA-07). Redirigir a Página Principal (/)&lt;br&gt;Pasos 11.1, 11.2 · RN12, RN13" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDE9E7;strokeColor=#C0392B;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="1748" width="370" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6_noact" value="Fin: no disponible" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="1872" width="220" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_33" value="No existe o&lt;br&gt;INACTIVO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d6" target="r6_noact">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r6_noact" target="e6_noact">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a8" value="Registrar la operación en la tabla compras dentro de una transacción atómica (id_usuario de sesión, id_plantilla y resultado elegido), verificando ausencia de otra compra «ÉXITO»&lt;br&gt;Paso 12 · RN14, RN15, RN21" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F3E8;strokeColor=#2E7D32;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="1948" width="460" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_35" value="Sí, existe y ACTIVO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d6" target="a8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d7" value="¿Se registró completa&lt;br&gt;en compras?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#BF9000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="2052" width="340" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_36" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a8" target="d7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r7_err" value="Deshacer transacción (rollback), informar al Cliente que no fue posible guardar la operación y finalizar sin confirmar adquisición&lt;br&gt;Paso 12.1 · MSJ-FA-09 · EXC03" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDE9E7;strokeColor=#C0392B;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="2052" width="370" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7_err" value="Fin: sin cambios" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="105" y="2166" width="220" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_37" value="Error técnico BD" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d7" target="r7_err">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_38" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r7_err" target="e7_err">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r7_dup" value="Impedir segunda adquisición, mostrar «Ya adquirió esta plantilla» y retornar a Página de Documento con «Comprar plantilla» deshabilitado&lt;br&gt;Paso 12.2 · MSJ-FA-10 · RN15" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDE9E7;strokeColor=#C0392B;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="2052" width="370" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7_dup" value="Fin: compra duplicada" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="2166" width="220" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_39" value="Ya existe «ÉXITO»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d7" target="r7_dup">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_40" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r7_dup" target="e7_dup">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d8" value="¿Qué resultado quedó&lt;br&gt;registrado en compras?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#BF9000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="2242" width="340" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_41" value="Sí (commit)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d7" target="d8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="res_noap" value="Informar «La compra no fue aprobada por fondos insuficientes. Puede intentarlo nuevamente». Permanece registrada, no es adquisición y permite reintentar&lt;br&gt;Paso 13.2 · MSJ-FA-11 · RN17" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="2376" width="370" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_42" value="«NO APROBADO»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d8" target="res_noap">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="215" y="2286"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="res_ok" value="Confirmar adquisición efectiva e informar: «¡Compra realizada exitosamente! Puede consultar su compra en Mis compras»&lt;br&gt;Paso 13.1 · MSJ-FP-01 · RN16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F3E8;strokeColor=#2E7D32;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="2376" width="460" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_43" value="«ÉXITO»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d8" target="res_ok">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="res_exc" value="Informar «Ocurrió un error al procesar la compra. Intente nuevamente». Permanece registrada, no es adquisición y permite reintentar&lt;br&gt;Paso 13.3 · MSJ-FA-12 · RN17" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="2376" width="370" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_44" value="«EXCEPCIÓN DEL SISTEMA»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d8" target="res_exc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1205" y="2286"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a9" value="Redirigir al Cliente Autenticado hacia la sección «Mis compras» para consultar el resultado de la operación registrada (Patrón Post-Redirect-Get)&lt;br&gt;Paso 14 · RN18 · (Sin descarga de .docx ni historial en este incremento · RN19, RN20)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F3E8;strokeColor=#2E7D32;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="2518" width="460" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_45" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="res_noap" target="a9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="215" y="2554"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_46" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="res_ok" target="a9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_47" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="res_exc" target="a9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1205" y="2554"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_final" value="Fin: redirigido a «Mis compras»" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E7D32;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="580" y="2620" width="260" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_48" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a9" target="e_final">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="nota_transversal" value="&lt;b&gt;Restricciones y reglas transversales (RN19–RN22 · EXC04):&lt;/b&gt; Cada operación corresponde a una sola plantilla (sin carrito). La consulta del historial y la descarga del archivo Word (.docx en almacen_privado/plantillas_word/) corresponden al incremento «Mis compras»; el Cliente conserva su derecho de consulta y descarga sobre compras «ÉXITO» aunque la plantilla pase luego a INACTIVO (RN19, RN20). La tabla compras se crea automáticamente al iniciar la aplicación sin afectar usuarios ni plantillas, con PRAGMA foreign_keys = ON (RN22). Consultas, registro y redirección responden en máximo 2 segundos (EXC04)." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#D6B656;fontColor=#5C4500;fontSize=11;align=left;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="2698" width="1360" height="76" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

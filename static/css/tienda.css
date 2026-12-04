@@ -660,4 +660,21 @@
     outline-offset: 2px;
 }
 
+/* >>> INICIO ADENDO INCREMENTO 6 — Enlaces de portada y título hacia Página de Documento (RN01) */
+.enlace-detalle-tarjeta {
+    display: block;
+    text-decoration: none;
+}
+
+.enlace-titulo-tarjeta {
+    color: inherit;
+    text-decoration: none;
+}
+
+.enlace-titulo-tarjeta:hover {
+    color: #1F4E79;
+    text-decoration: underline;
+}
+/* <<< FIN ADENDO INCREMENTO 6 */
+
 /* <<< FIN ADENDO INCREMENTO 5 */

@@ -1,0 +1,127 @@
+{# ═══════════════════════════════════════════════════════════
+   ARCHIVO:    detalle.html
+   FUNCIÓN:    Vista de Página de Documento (Detalle de Plantilla y Verificación de Compra Previa — Incremento 6)
+   PROYECTO:   PMV Plataforma Legalis — SENA ADSO
+   VERSIÓN:    1.0 (Diseño UI/UX Versión 3 — RN06–RN13)
+   ═══════════════════════════════════════════════════════════ #}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           {% extends "base.html" %}
+   Comentario técnico: Hereda la estructura maestra de Legalis (encabezado, barra de navegación, menú de usuario, drawer móvil y pie de página).
+   Función técnica:    Cumplir RN06 y RNF06 reutilizando base.html sin duplicar código.
+   Rol arquitectónico: Plantilla hija de la Vista en la arquitectura MVC.
+   Diccionario:
+     - extends: instrucción de Jinja2 que hereda una plantilla base.
+     - base.html: plantilla maestra con el encabezado y el pie de página de toda la plataforma.
+   ─────────────────────────────────────────────────────────── #}
+{% extends "base.html" %}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           {% block titulo_pestana %}{{ plantilla.nombre }}{% endblock %}
+   Comentario técnico: Inserta el nombre de la plantilla activa en la pestaña del navegador.
+   Función técnica:    Identificar claramente el documento que el usuario está consultando.
+   Rol arquitectónico: Bloque de título de la Vista.
+   Diccionario:
+     - titulo_pestana: bloque definido en base.html para el elemento <title>.
+   ─────────────────────────────────────────────────────────── #}
+{% block titulo_pestana %}{{ plantilla.nombre }}{% endblock %}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           {% block estilos_adicionales %} (registro.css y detalle.css)
+   Comentario técnico: Enlaza registro.css (para .mensaje-exito y .mensaje-exception) y detalle.css (estilos propios del detalle).
+   Función técnica:    Aplicar la paleta oficial y el diseño responsivo de 2 columnas a 1 columna sin modificar base.css (RNF06).
+   Rol arquitectónico: Carga de hojas de estilo específicas de la Vista.
+   Diccionario:
+     - url_for('static', filename=...): genera dinámicamente la ruta a los archivos CSS en static/.
+   ─────────────────────────────────────────────────────────── #}
+{% block estilos_adicionales %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/registro.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/detalle.css') }}">
+{% endblock %}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           {% block contenido %} — Tarjeta de detalle (.contenedor-detalle y .tarjeta-detalle)
+   Comentario técnico: Presenta únicamente los 7 datos autorizados (portada 3:4 o "Sin portada", categoría, versión, nombre, descripción completa, precio y fecha de registro), las acciones según rol leído en servidor y el enlace de retorno a "/".
+   Función técnica:    Cumplir RN07 (proteger archivo_word), RN08 (sin botón "Eliminar" y modo revisión para Administrador), RN09, RN12 y RN13.
+   Rol arquitectónico: Contenido principal de la Página de Documento en la Vista.
+   Diccionario:
+     - es_admin: booleano entregado por el Controlador desde session.get('rol') == 'ADMINISTRADOR'.
+     - verificacion: diccionario opcional con tipo ('exito', 'info', 'error') y mensaje literal de la tabla compras.
+     - aria-live="polite": anuncia a lectores de pantalla el resultado de la verificación de compra.
+   ─────────────────────────────────────────────────────────── #}
+{% block contenido %}
+<section class="contenedor-detalle">
+    <article class="tarjeta-detalle">
+
+        {# ───────────────────────────────────────────────────────────
+           Elemento:           Columna izquierda — Portada 3:4 (.marco-portada)
+           Comentario técnico: Muestra la imagen de portada si plantilla.portada_existe es True; si no, dibuja el recuadro gris con el texto literal "Sin portada" (paso 6.1, MSJ-FA-05).
+           Función técnica:    Presentar la carátula del documento sin dejar imágenes rotas (RN07).
+           Rol arquitectónico: Componente visual de portada en la Vista.
+           Diccionario:
+             - portada_existe: booleano verificado en el servidor con os.path.isfile().
+           ─────────────────────────────────────────────────────────── #}
+        <div class="columna-portada-detalle">
+            {% if plantilla.portada_existe %}
+                <div class="marco-portada">
+                    <img class="imagen-portada-detalle" src="{{ plantilla.portada_url }}" alt="Portada de {{ plantilla.nombre }}">
+                </div>
+            {% else %}
+                <div class="marco-portada sin-portada">Sin portada</div>
+            {% endif %}
+        </div>
+
+        {# ───────────────────────────────────────────────────────────
+           Elemento:           Columna derecha — Metadatos, acciones por rol y zona de verificación
+           Comentario técnico: Agrupa categoría oficial, versión, título, descripción completa, precio, fecha de registro, botón "Comprar plantilla" (habilitado para Visitante/Cliente o deshabilitado con aviso fijo para Administrador) y enlace de retorno a "/".
+           Función técnica:    Cumplir RN07, RN08, RN09, RN12 y RN13 sin exponer archivo_word ni incluir botón "Eliminar".
+           Rol arquitectónico: Bloque informativo y de interacción principal de detalle.html.
+           Diccionario:
+             - disabled / aria-disabled="true": inhabilita el botón "Comprar plantilla" en modo revisión del Administrador (paso 7.1).
+           ─────────────────────────────────────────────────────────── #}
+        <div class="columna-info-detalle">
+            <div class="fila-metadatos-detalle">
+                <span class="badge-categoria">{{ plantilla.categoria }}</span>
+                <span class="etiqueta-version">Versión {{ plantilla.version }}</span>
+            </div>
+
+            <h1 class="titulo-plantilla">{{ plantilla.nombre }}</h1>
+
+            <p class="descripcion-plantilla">{{ plantilla.descripcion }}</p>
+
+            <hr class="divisor-detalle">
+
+            <div class="bloque-precio-fecha">
+                <span class="precio-plantilla">{{ plantilla.precio_texto }}</span>
+                <span class="fecha-registro">Fecha de registro: {{ plantilla.fecha_texto }}</span>
+            </div>
+
+            <div class="bloque-acciones">
+                {% if es_admin %}
+                    <button type="button" class="boton-comprar boton-comprar-deshabilitado" disabled aria-disabled="true">Comprar plantilla</button>
+                    <div class="aviso-modo-revision">Modo revisión: el Administrador solo puede consultar esta página y no puede comprar plantillas</div>
+                {% else %}
+                    <form method="post" action="{{ url_for('verificar_compra_plantilla', id_texto=plantilla.id) }}" class="formulario-comprar-detalle">
+                        <button type="submit" class="boton-comprar">Comprar plantilla</button>
+                    </form>
+
+                    <div class="zona-verificacion" aria-live="polite">
+                        {% if verificacion %}
+                            {% if verificacion.tipo == 'exito' %}
+                                <div class="mensaje-exito">{{ verificacion.mensaje }}</div>
+                            {% elif verificacion.tipo == 'info' %}
+                                <div class="mensaje-info-verificacion">{{ verificacion.mensaje }}</div>
+                            {% else %}
+                                <div class="mensaje-exception">{{ verificacion.mensaje }}</div>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+                <a href="{{ url_for('inicio') }}" class="enlace-retorno">&larr; Volver a la Página Principal</a>
+            </div>
+        </div>
+
+    </article>
+</section>
+{% endblock %}

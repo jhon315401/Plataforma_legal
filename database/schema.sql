@@ -521,3 +521,74 @@ CREATE TABLE IF NOT EXISTS codigo_recuperacion (
 );
 
 -- <<< FIN ADENDO CU-003
+
+
+-- >>> INICIO ADENDO INCREMENTO 6 — Página de Documento (tabla compras mínima)
+
+-- ───────────────────────────────────────────────────────────
+-- Elemento:           CREATE TABLE IF NOT EXISTS compras (
+-- Comentario técnico: "CREATE TABLE" ordena crear una tabla nueva; "IF NOT EXISTS" evita errores si la tabla ya fue creada antes; "compras" es el nombre de la tabla.
+-- Función técnica:    Crea la tabla mínima "compras" en SQLite si todavía no existe para registrar qué cliente adquirió qué plantilla (RN11, RN12).
+-- Rol arquitectónico: Tabla puente mínima que relaciona usuarios con plantillas; sus atributos de pago se definirán en el futuro incremento de compras.
+-- Diccionario:
+--   - CREATE TABLE: instrucción SQL que crea una tabla nueva en la base de datos.
+--   - IF NOT EXISTS: condición de seguridad para no fallar si la tabla ya existe.
+--   - compras: tabla que vincula un usuario (rol CLIENTE) con una plantilla adquirida.
+-- ───────────────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS compras (
+
+    -- ───────────────────────────────────────────────────────────
+    -- Elemento:           id INTEGER PRIMARY KEY AUTOINCREMENT,
+    -- Comentario técnico: "id" es el nombre de la columna; "INTEGER" indica número entero; "PRIMARY KEY" la define como llave primaria única; "AUTOINCREMENT" aumenta el número automáticamente.
+    -- Función técnica:    Asigna un identificador único y automático (1, 2, 3...) a cada registro de compra.
+    -- Rol arquitectónico: Clave primaria (PK) que identifica de forma inequívoca cada fila de la tabla compras.
+    -- Diccionario:
+    --   - PRIMARY KEY (PK): columna única que identifica cada fila de una tabla.
+    --   - AUTOINCREMENT: hace que SQLite genere el siguiente número sin repetirlo.
+    -- ───────────────────────────────────────────────────────────
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    -- ───────────────────────────────────────────────────────────
+    -- Elemento:           usuario_id INTEGER NOT NULL,
+    -- Comentario técnico: "usuario_id" guarda el identificador del cliente; "INTEGER" exige número entero; "NOT NULL" prohíbe dejar el dato vacío.
+    -- Función técnica:    Almacena el identificador del usuario (rol CLIENTE) dueño de la compra para consultarlo en la verificación previa (RN11, RN12).
+    -- Rol arquitectónico: Columna de llave foránea (FK) que enlaza cada compra con la tabla usuarios.
+    -- Diccionario:
+    --   - NOT NULL: restricción que obliga a guardar siempre un valor en la columna.
+    --   - usuario_id: referencia al id del usuario en la tabla usuarios.
+    -- ───────────────────────────────────────────────────────────
+    usuario_id INTEGER NOT NULL,
+
+    -- ───────────────────────────────────────────────────────────
+    -- Elemento:           plantilla_id INTEGER NOT NULL,
+    -- Comentario técnico: "plantilla_id" guarda el identificador de la plantilla; "INTEGER" exige número entero; "NOT NULL" prohíbe dejar el dato vacío.
+    -- Función técnica:    Almacena el identificador de la plantilla adquirida para consultar si coincide con el cliente autenticado (RN11, RN12).
+    -- Rol arquitectónico: Columna de llave foránea (FK) que enlaza cada compra con la tabla plantillas.
+    -- Diccionario:
+    --   - plantilla_id: referencia al id de la plantilla en la tabla plantillas.
+    -- ───────────────────────────────────────────────────────────
+    plantilla_id INTEGER NOT NULL,
+
+    -- ───────────────────────────────────────────────────────────
+    -- Elemento:           FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
+    -- Comentario técnico: "FOREIGN KEY (usuario_id)" declara llave foránea; "REFERENCES usuarios(id)" obliga a que el valor exista en la columna id de usuarios.
+    -- Función técnica:    Impide registrar una compra para un usuario inexistente cuando PRAGMA foreign_keys = ON está activo.
+    -- Rol arquitectónico: Garantiza la integridad referencial 1 : 0..* entre usuarios y compras.
+    -- Diccionario:
+    --   - FOREIGN KEY (FK): regla que vincula una columna con la clave primaria de otra tabla.
+    --   - REFERENCES: indica a qué tabla y columna apunta la llave foránea.
+    -- ───────────────────────────────────────────────────────────
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
+
+    -- ───────────────────────────────────────────────────────────
+    -- Elemento:           FOREIGN KEY (plantilla_id) REFERENCES plantillas(id)
+    -- Comentario técnico: "FOREIGN KEY (plantilla_id)" declara llave foránea; "REFERENCES plantillas(id)" obliga a que el valor exista en la columna id de plantillas.
+    -- Función técnica:    Impide registrar una compra para una plantilla inexistente cuando PRAGMA foreign_keys = ON está activo.
+    -- Rol arquitectónico: Garantiza la integridad referencial 1 : 0..* entre plantillas y compras.
+    -- Diccionario:
+    --   - integridad referencial: regla de base de datos que evita apuntar a registros que no existen.
+    -- ───────────────────────────────────────────────────────────
+    FOREIGN KEY (plantilla_id) REFERENCES plantillas(id)
+);
+
+-- <<< FIN ADENDO INCREMENTO 6

@@ -1,0 +1,274 @@
+/* ═══════════════════════════════════════════════════════════
+   ARCHIVO:    detalle.css
+   FUNCIÓN:    Estilos de la Página de Documento (detalle.html — Incremento 6)
+   PROYECTO:   PMV Plataforma Legalis — SENA ADSO
+   VERSIÓN:    1.0 (Diseño UI/UX Versión 3 — Paleta oficial Legalis)
+   ═══════════════════════════════════════════════════════════ */
+
+/* ───────────────────────────────────────────────────────────
+   Elemento:           .contenedor-detalle y .tarjeta-detalle
+   Comentario técnico: Centra el contenedor a 1040px y organiza la tarjeta blanca en dos columnas (320px para portada y 1fr para información).
+   Función técnica:    Presentar el detalle del documento con la geometría, borde (#E5E5E5), radio (8px) y sombra oficiales de Legalis (RNF06).
+   Rol arquitectónico: Contenedor maestro de la Vista detalle.html.
+   Diccionario:
+     - grid-template-columns: 320px 1fr: cuadrícula CSS con columna fija de 320px a la izquierda y espacio flexible a la derecha.
+   ─────────────────────────────────────────────────────────── */
+.contenedor-detalle {
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+.tarjeta-detalle {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    padding: 36px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Elemento:           .marco-portada, .imagen-portada-detalle y .marco-portada.sin-portada
+   Comentario técnico: Mantiene relación de aspecto vertical 3:4 con borde #E5E5E5 y radio 4px; en estado sin-portada usa fondo #F0F0F0 y texto centrado #666666.
+   Función técnica:    Mostrar la portada sin deformación o el recuadro alternativo "Sin portada" (RN07, paso 6.1).
+   Rol arquitectónico: Estilos de portada en la Vista.
+   Diccionario:
+     - aspect-ratio: 3 / 4: proporción vertical oficial de las portadas de Legalis.
+     - object-fit: cover: llena el recuadro recortando bordes sin estirar la imagen.
+   ─────────────────────────────────────────────────────────── */
+.marco-portada {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border: 1px solid #E5E5E5;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #F0F0F0;
+}
+
+.imagen-portada-detalle {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.marco-portada.sin-portada {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666666;
+    font-size: 0.95rem;
+    text-align: center;
+    padding: 16px;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Elemento:           Metadatos, título, descripción, divisor y bloque precio/fecha
+   Comentario técnico: Aplica la escala tipográfica y colores oficiales (#EBF3FB/#1F4E79 en badge, #1D1D1F en título, #555555 en descripción, #1F4E79 en precio, #666666 en fecha y versión).
+   Función técnica:    Jerarquizar visualmente los 6 datos textuales autorizados de la plantilla (RN07, RNF07).
+   Rol arquitectónico: Tipografía y espaciado de la columna derecha en detalle.html.
+   Diccionario:
+     - border-radius: 999px: forma de píldora redondeada para la etiqueta de categoría.
+   ─────────────────────────────────────────────────────────── */
+.columna-info-detalle {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.fila-metadatos-detalle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.badge-categoria {
+    display: inline-block;
+    background-color: #EBF3FB;
+    color: #1F4E79;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.etiqueta-version {
+    font-size: 0.88rem;
+    color: #666666;
+}
+
+.titulo-plantilla {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #1D1D1F;
+    margin: 0;
+    line-height: 1.25;
+}
+
+.descripcion-plantilla {
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: #555555;
+    margin: 0;
+    word-wrap: break-word;
+}
+
+.divisor-detalle {
+    border: none;
+    border-top: 1px solid #F0F0F0;
+    margin: 6px 0;
+}
+
+.bloque-precio-fecha {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.precio-plantilla {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #1F4E79;
+    white-space: nowrap;
+}
+
+.fecha-registro {
+    font-size: 0.86rem;
+    color: #666666;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Elemento:           .bloque-acciones, .boton-comprar, .aviso-modo-revision, .zona-verificacion y .enlace-retorno
+   Comentario técnico: Estiliza el botón principal (#1F4E79, hover #163A5C), su estado deshabilitado para Administrador (#F0F0F0 / #666666), el aviso fijo de modo revisión, el banner informativo (#EBF3FB / #1F4E79) y el enlace de retorno a "/".
+   Función técnica:    Diferenciar visualmente las acciones permitidas según rol y mostrar el resultado de verificación en la misma página (RN08, RN12, RN13).
+   Rol arquitectónico: Zona interactiva y de retroalimentación en la Vista.
+   Diccionario:
+     - cursor: not-allowed: muestra el ícono de prohibido al pasar sobre el botón deshabilitado.
+     - border-left: 4px solid: franja lateral de color que identifica el tipo de banner.
+   ─────────────────────────────────────────────────────────── */
+.bloque-acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.formulario-comprar-detalle {
+    margin: 0;
+}
+
+.boton-comprar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 28px;
+    background-color: #1F4E79;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.boton-comprar:hover {
+    background-color: #163A5C;
+}
+
+.boton-comprar:focus-visible {
+    outline: 2px solid #1F4E79;
+    outline-offset: 2px;
+}
+
+.boton-comprar-deshabilitado,
+.boton-comprar-deshabilitado:hover {
+    background-color: #F0F0F0;
+    color: #666666;
+    border: 1px solid #E5E5E5;
+    cursor: not-allowed;
+}
+
+.aviso-modo-revision {
+    background-color: #FAFAFA;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    padding: 12px 15px;
+    color: #666666;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.zona-verificacion {
+    min-height: 12px;
+}
+
+.mensaje-info-verificacion {
+    background-color: #EBF3FB;
+    color: #1F4E79;
+    border-left: 4px solid #1F4E79;
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.enlace-retorno {
+    display: inline-flex;
+    align-items: center;
+    color: #1F4E79;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    width: fit-content;
+    transition: color 0.2s ease;
+}
+
+.enlace-retorno:hover {
+    color: #163A5C;
+    text-decoration: underline;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Elemento:           @media (max-width: 768px) — Adaptación móvil y tablet
+   Comentario técnico: Pasa la tarjeta a una sola columna, centra la portada arriba y expande el botón "Comprar plantilla" al 100% de ancho sin desbordamiento horizontal.
+   Función técnica:    Cumplir paso 6.2 y RNF06 en pantallas de 768px o menos.
+   Rol arquitectónico: Diseño responsivo de detalle.html.
+   Diccionario:
+     - grid-template-columns: 1fr: convierte la cuadrícula en una sola columna vertical.
+   ─────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .tarjeta-detalle {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 20px;
+    }
+
+    .columna-portada-detalle {
+        max-width: 240px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .titulo-plantilla {
+        font-size: 1.5rem;
+    }
+
+    .bloque-precio-fecha {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .boton-comprar {
+        width: 100%;
+        min-height: 48px;
+    }
+}

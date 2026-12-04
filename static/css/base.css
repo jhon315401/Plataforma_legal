@@ -1023,23 +1023,9 @@ body {
         gap: 12px;
     }
 
-    .menu-visitante {
-        display: none;
-    }
-
+    .menu-visitante,
     .zona-acceso {
-        display: flex;
-        align-items: center;
-        margin-left: auto;
-        gap: 0;
-    }
-
-    .zona-acceso > .enlace-menu {
         display: none;
-    }
-
-    .menu-desplegable {
-        z-index: 1050;
     }
 
     .boton-hamburguesa {

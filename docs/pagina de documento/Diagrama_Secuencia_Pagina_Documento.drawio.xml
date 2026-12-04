@@ -1,0 +1,683 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-03T16:20:00.000Z" agent="Plataforma Legalis UML Generator" version="24.7.17" type="device">
+  <diagram id="seq_pagina_documento_v3" name="Secuencia — Página de Documento (v3)">
+    <mxGraphModel dx="1600" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2140" pageHeight="3961" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c11" value="&lt;b&gt;DIAGRAMA DE SECUENCIA — CASO DE USO: PÁGINA DE DOCUMENTO (VERSIÓN 3)&lt;/b&gt;&lt;br/&gt;&lt;span style='font-size:11px;font-weight:normal;'&gt;Detalle de Plantilla y Verificación de Compra Previa  |  PMV Plataforma Legalis — SENA ADSO  |  Arquitectura MVC (RN01–RN13 / RF01–RF13 / Pasos 1–14 · Administrador en modo revisión)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1F4E79;strokeColor=#163A5C;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="20" width="2020" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="c12" value="Cliente Visitante /
+Cliente Autenticado /
+Administrador" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=42;outlineConnect=0;size=40;fillColor=#EBF3FB;strokeColor=#1F4E79;fontColor=#1F4E79;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="130" y="105" width="40" height="3703" as="geometry"/>
+        </mxCell>
+        <mxCell id="c13" value="Vista / Navegador
+(index.html, detalle.html,
+base.html)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=62;fillColor=#EBF3FB;strokeColor=#1F4E79;fontColor=#1F4E79;fontStyle=1;fontSize=11;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="402" y="105" width="215" height="3703" as="geometry"/>
+        </mxCell>
+        <mxCell id="c14" value="Controlador
+(Flask — Rutas, Sesión y
+requiere_rol)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=62;fillColor=#EBF3FB;strokeColor=#1F4E79;fontColor=#1F4E79;fontStyle=1;fontSize=11;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="775" y="105" width="210" height="3703" as="geometry"/>
+        </mxCell>
+        <mxCell id="c15" value="Modelo
+(logic/ — Plantilla y Compra)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=62;fillColor=#EBF3FB;strokeColor=#1F4E79;fontColor=#1F4E79;fontStyle=1;fontSize=11;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="105" width="210" height="3703" as="geometry"/>
+        </mxCell>
+        <mxCell id="c16" value="Base de Datos SQLite
+(plataforma_legal.db:
+plantillas, compras)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=62;fillColor=#EBF3FB;strokeColor=#1F4E79;fontColor=#1F4E79;fontStyle=1;fontSize=11;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="1475" y="105" width="210" height="3703" as="geometry"/>
+        </mxCell>
+        <mxCell id="c17" value="Módulo Iniciar Sesión
+(CU-02 /ingreso — Adendo)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=62;fillColor=#FFF3E0;strokeColor=#E65100;fontColor=#BF360C;fontStyle=1;fontSize=11;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="1815" y="105" width="210" height="3703" as="geometry"/>
+        </mxCell>
+        <mxCell id="c18" value="A. Acceder a la página de detalle  (RN01–RN05 / RF01–RF05 / Pasos 1–5)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DEEAF1;strokeColor=#1F4E79;fontColor=#1F4E79;fontStyle=1;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="225" width="1980" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="c19" value="1. Selecciona una plantilla activa en Página Principal (/) [RF01]" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=1.5;fontSize=11;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="156" y="280" as="sourcePoint"/>
+            <mxPoint x="504" y="280" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c20" value="[1.1. Fallo de conexión o indisponibilidad — EXC01]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#B71C1C;fillColor=#FDECEA;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="165" y="348" width="380" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c21" value="1.1. Muestra error de conexión en navegador (Fin) [EXC01]" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#D32F2F;strokeWidth=1.5;fontSize=11;fontColor=#B71C1C;labelBackgroundColor=#FDECEA;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="504" y="386" as="sourcePoint"/>
+            <mxPoint x="156" y="386" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c22" value="" style="endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#1F4E79;strokeWidth=1.2;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="408" as="sourcePoint"/>
+            <mxPoint x="940" y="408" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c23" value="[Conexión disponible]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#1F4E79;fillColor=#EBF3FB;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="165" y="418" width="200" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c24" value="Solicitud GET de página de detalle con identificador de plantilla" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=1.5;fontSize=11;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="516" y="456" as="sourcePoint"/>
+            <mxPoint x="874" y="456" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c25" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=54;height=24;fillColor=none;strokeColor=#1F4E79;strokeWidth=1.5;fontStyle=1;fontSize=11;fontColor=#1F4E79;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="130" y="318" width="810" height="158" as="geometry"/>
+        </mxCell>
+        <mxCell id="c26" value="" style="html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="886" y="508" as="sourcePoint"/>
+            <mxPoint x="886" y="544" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="938" y="508"/>
+              <mxPoint x="938" y="544"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c27" value="2. Valida que el identificador recibido sea un número entero positivo válido [RN02 / RF02]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#FFFFFF;strokeColor=#D9E2EC;fontSize=11;fontColor=#1F2933;spacingLeft=6;spacingRight=6;spacingTop=3;spacingBottom=3;" vertex="1" parent="1">
+          <mxGeometry x="946" y="498" width="285" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="c28" value="[2.1. Identificador no válido]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#B71C1C;fillColor=#FDECEA;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="165" y="606" width="260" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c29" value="2.1. Flash «La plantilla solicitada no existe» [MSJ-FA-01] + Redirect (/)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#D32F2F;strokeWidth=1.5;fontSize=11;fontColor=#B71C1C;labelBackgroundColor=#FDECEA;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="874" y="644" as="sourcePoint"/>
+            <mxPoint x="516" y="644" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c30" value="Muestra mensaje y Página Principal (/) (Fin)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#D32F2F;strokeWidth=1.5;fontSize=11;fontColor=#B71C1C;labelBackgroundColor=#FDECEA;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="504" y="678" as="sourcePoint"/>
+            <mxPoint x="156" y="678" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c31" value="" style="endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#1F4E79;strokeWidth=1.2;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="700" as="sourcePoint"/>
+            <mxPoint x="1660" y="700" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c32" value="[Identificador entero positivo válido]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#1F4E79;fillColor=#EBF3FB;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="165" y="710" width="290" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c33" value="3. consultar_plantilla_por_id(id_plantilla) [RF03]" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=1.5;fontSize=11;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="886" y="748" as="sourcePoint"/>
+            <mxPoint x="1234" y="748" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c34" value="3. SELECT * FROM plantillas WHERE id = ? (SQL parametrizado) [RNF03]" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=1.5;fontSize=11;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1246" y="782" as="sourcePoint"/>
+            <mxPoint x="1574" y="782" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c35" value="[3.1. Error técnico al consultar tabla plantillas — EXC02]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#B71C1C;fillColor=#FDECEA;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="525" y="842" width="420" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c36" value="Error de consulta SQLite" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#D32F2F;strokeWidth=1.5;fontSize=11;fontColor=#B71C1C;labelBackgroundColor=#FDECEA;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1574" y="878" as="sourcePoint"/>
+            <mxPoint x="1246" y="878" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c37" value="(False, ERROR_BD)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#D32F2F;strokeWidth=1.5;fontSize=11;fontColor=#B71C1C;labelBackgroundColor=#FDECEA;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1234" y="908" as="sourcePoint"/>
+            <mxPoint x="886" y="908" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c38" value="3.1. Flash «No fue posible cargar la plantilla. Intente nuevamente o comuníquese con soporte» [MSJ-FA-02] + Redirect (/) (Fin)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#D32F2F;strokeWidth=1.5;fontSize=11;fontColor=#B71C1C;labelBackgroundColor=#FDECEA;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="874" y="938" as="sourcePoint"/>
+            <mxPoint x="516" y="938" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c39" value="" style="endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#1F4E79;strokeWidth=1.2;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="958" as="sourcePoint"/>
+            <mxPoint x="1645" y="958" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c40" value="[4.1. No existe registro con ese identificador — RN04 / RF04]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#BF360C;fillColor=#FFF3E0;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="525" y="968" width="440" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c41" value="Sin registros (None)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#E65100;strokeWidth=1.5;fontSize=11;fontColor=#BF360C;labelBackgroundColor=#FFF3E0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1574" y="1004" as="sourcePoint"/>
+            <mxPoint x="1246" y="1004" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c42" value="4. Verifica existencia → (False, NO_EXISTE)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#E65100;strokeWidth=1.5;fontSize=11;fontColor=#BF360C;labelBackgroundColor=#FFF3E0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1234" y="1034" as="sourcePoint"/>
+            <mxPoint x="886" y="1034" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c43" value="4.1. Flash «La plantilla solicitada no existe» [MSJ-FA-03] + Redirect (/) (Fin)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#E65100;strokeWidth=1.5;fontSize=11;fontColor=#BF360C;labelBackgroundColor=#FFF3E0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="874" y="1064" as="sourcePoint"/>
+            <mxPoint x="516" y="1064" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c44" value="" style="endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#1F4E79;strokeWidth=1.2;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="1084" as="sourcePoint"/>
+            <mxPoint x="1645" y="1084" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c45" value="[5.1. Existe registro pero estado = INACTIVO — RN05 / RF05]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#BF360C;fillColor=#FFF3E0;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="525" y="1094" width="440" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c46" value="Registro encontrado (estado = 'INACTIVO')" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#E65100;strokeWidth=1.5;fontSize=11;fontColor=#BF360C;labelBackgroundColor=#FFF3E0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1574" y="1130" as="sourcePoint"/>
+            <mxPoint x="1246" y="1130" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c47" value="5. Verifica estado ACTIVO → (False, INACTIVA)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#E65100;strokeWidth=1.5;fontSize=11;fontColor=#BF360C;labelBackgroundColor=#FFF3E0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1234" y="1160" as="sourcePoint"/>
+            <mxPoint x="886" y="1160" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c48" value="5.1. Flash «La plantilla ya no está disponible» [MSJ-FA-04] + Redirect (/) (Fin)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#E65100;strokeWidth=1.5;fontSize=11;fontColor=#BF360C;labelBackgroundColor=#FFF3E0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="874" y="1190" as="sourcePoint"/>
+            <mxPoint x="516" y="1190" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c49" value="" style="endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#1F4E79;strokeWidth=1.2;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="1210" as="sourcePoint"/>
+            <mxPoint x="1645" y="1210" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c50" value="[4 y 5. Registro existe y estado = ACTIVO — RN04, RN05]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#1B5E20;fillColor=#E8F5E9;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="525" y="1220" width="420" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c51" value="Registro completo de plantilla (estado = 'ACTIVO')" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#2E7D32;strokeWidth=1.5;fontSize=11;fontColor=#1B5E20;labelBackgroundColor=#E8F5E9;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1574" y="1256" as="sourcePoint"/>
+            <mxPoint x="1246" y="1256" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c52" value="(True, datos_plantilla) — archivo Word (.docx) protegido" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#2E7D32;strokeWidth=1.5;fontSize=11;fontColor=#1B5E20;labelBackgroundColor=#E8F5E9;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1234" y="1288" as="sourcePoint"/>
+            <mxPoint x="886" y="1288" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c53" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=54;height=24;fillColor=none;strokeColor=#2E75B6;strokeWidth=1.5;fontStyle=1;fontSize=11;fontColor=#2E75B6;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="500" y="812" width="1145" height="498" as="geometry"/>
+        </mxCell>
+        <mxCell id="c54" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=54;height=24;fillColor=none;strokeColor=#1F4E79;strokeWidth=1.5;fontStyle=1;fontSize=11;fontColor=#1F4E79;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="130" y="576" width="1530" height="752" as="geometry"/>
+        </mxCell>
+        <mxCell id="c55" value="B. Visualizar el detalle del documento  (RN06–RN09 / RF06–RF09 / Pasos 6–8 · Control visual por rol)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DEEAF1;strokeColor=#1F4E79;fontColor=#1F4E79;fontStyle=1;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="1360" width="1980" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="c56" value="" style="html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="886" y="1410" as="sourcePoint"/>
+            <mxPoint x="886" y="1450" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="938" y="1410"/>
+              <mxPoint x="938" y="1450"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c57" value="6–7. Lee sesión y rol en servidor; verifica portada pública; formatea precio ($ XX.XXX), versión (Versión X.Y) y fecha (DD/MM/AAAA) [RN06–RN08]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#FFFFFF;strokeColor=#D9E2EC;fontSize=11;fontColor=#1F2933;spacingLeft=6;spacingRight=6;spacingTop=3;spacingBottom=3;" vertex="1" parent="1">
+          <mxGeometry x="946" y="1400" width="295" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c58" value="6–7. Renderiza detalle.html (base.html) con 7 datos, rol de servidor y retorno a / (sin .docx ni «Eliminar») [RF06–RF08]" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=1.5;fontSize=11;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="874" y="1484" as="sourcePoint"/>
+            <mxPoint x="516" y="1484" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c59" value="[6.1. Archivo de portada no disponible en carpeta pública]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#BF360C;fillColor=#FFF3E0;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="165" y="1546" width="410" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c60" value="6.1. Muestra recuadro con texto «Sin portada» [MSJ-FA-05]" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#E65100;strokeWidth=1.5;fontSize=11;fontColor=#BF360C;labelBackgroundColor=#FFF3E0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="504" y="1580" as="sourcePoint"/>
+            <mxPoint x="156" y="1580" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c61" value="opt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=54;height=24;fillColor=none;strokeColor=#E65100;strokeWidth=1.5;fontStyle=1;fontSize=11;fontColor=#E65100;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="130" y="1518" width="455" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c62" value="[6.2. Ancho de pantalla &lt;= 768 px — RNF06]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#1F4E79;fillColor=#EBF3FB;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="165" y="1642" width="350" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c63" value="6.2. Colapsa barra en botón desplegable y reorganiza detalle verticalmente" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#1F4E79;strokeWidth=1.3;fontSize=11;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="504" y="1676" as="sourcePoint"/>
+            <mxPoint x="156" y="1676" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c64" value="opt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=54;height=24;fillColor=none;strokeColor=#2E75B6;strokeWidth=1.5;fontStyle=1;fontSize=11;fontColor=#2E75B6;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="130" y="1614" width="455" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c65" value="[7. Cliente Visitante o Cliente Autenticado (rol CLIENTE) — RN08 / RF08]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#1B5E20;fillColor=#E8F5E9;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="165" y="1742" width="520" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c66" value="7. Muestra página de detalle con botón «Comprar plantilla» habilitado y enlace de retorno a /" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#2E7D32;strokeWidth=1.5;fontSize=11;fontColor=#1B5E20;labelBackgroundColor=#E8F5E9;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="504" y="1778" as="sourcePoint"/>
+            <mxPoint x="156" y="1778" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c67" value="" style="endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#1F4E79;strokeWidth=1.2;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="1798" as="sourcePoint"/>
+            <mxPoint x="940" y="1798" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c68" value="[7.1. Administrador (rol ADMINISTRADOR) — Modo revisión con aviso visible — RN08 / RF08 / RNF08]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#BF360C;fillColor=#FFF3E0;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="165" y="1808" width="680" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c69" value="7.1. Muestra «Comprar plantilla» deshabilitado (gris, sin acción) + aviso «Modo revisión: el Administrador solo puede consultar esta página y no puede comprar plantillas» [MSJ-FA-06]" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#E65100;strokeWidth=1.5;fontSize=11;fontColor=#BF360C;labelBackgroundColor=#FFF3E0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="504" y="1844" as="sourcePoint"/>
+            <mxPoint x="156" y="1844" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c70" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=54;height=24;fillColor=none;strokeColor=#1F4E79;strokeWidth=1.5;fontStyle=1;fontSize=11;fontColor=#1F4E79;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="130" y="1712" width="810" height="154" as="geometry"/>
+        </mxCell>
+        <mxCell id="c71" value="8. Consulta los detalles del documento en pantalla [RF09]" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=1.5;fontSize=11;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="156" y="1900" as="sourcePoint"/>
+            <mxPoint x="504" y="1900" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c72" value="[8.1. Actor es Administrador (rol ADMINISTRADOR) — RN09 / RF09]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#BF360C;fillColor=#FFF3E0;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="165" y="1958" width="500" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c73" value="8.1. Revisa en modo solo consulta (sin comprar) → omite Sección C y continúa en Paso 13" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#E65100;strokeWidth=1.5;fontSize=11;fontColor=#BF360C;labelBackgroundColor=#FFF3E0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="156" y="1992" as="sourcePoint"/>
+            <mxPoint x="504" y="1992" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c74" value="opt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=54;height=24;fillColor=none;strokeColor=#E65100;strokeWidth=1.5;fontStyle=1;fontSize=11;fontColor=#E65100;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="130" y="1930" width="455" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c75" value="[8.2. Cliente Visitante o Cliente Autenticado decide no presionar «Comprar plantilla»]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#1F4E79;fillColor=#EBF3FB;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="165" y="2054" width="560" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c76" value="8.2. Omite Sección C y continúa directamente en Sección D (Paso 13) [RF09]" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#1F4E79;strokeWidth=1.3;fontSize=11;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="156" y="2088" as="sourcePoint"/>
+            <mxPoint x="504" y="2088" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c77" value="opt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=54;height=24;fillColor=none;strokeColor=#1F4E79;strokeWidth=1.5;fontStyle=1;fontSize=11;fontColor=#1F4E79;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="130" y="2026" width="455" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c78" value="C. Interactuar con el botón «Comprar plantilla» y verificar compra previa  (RN10–RN12 / RF10–RF12 / Pasos 9–12 · Solo rol CLIENTE)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DEEAF1;strokeColor=#1F4E79;fontColor=#1F4E79;fontStyle=1;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="2140" width="1980" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="c79" value="9. Cliente Visitante o Cliente Autenticado presiona «Comprar plantilla» (o petición directa) [RF10]" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=1.5;fontSize=11;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="156" y="2192" as="sourcePoint"/>
+            <mxPoint x="504" y="2192" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c80" value="9. Envía solicitud de verificación de compra previa con id_plantilla en URL actual" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=1.5;fontSize=11;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="516" y="2226" as="sourcePoint"/>
+            <mxPoint x="874" y="2226" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c81" value="" style="html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="886" y="2256" as="sourcePoint"/>
+            <mxPoint x="886" y="2292" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="938" y="2256"/>
+              <mxPoint x="938" y="2292"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c82" value="10. Valida en servidor sesión activa y rol CLIENTE mediante requiere_rol('CLIENTE') [RN10 / RF10 / RNF10]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#FFFFFF;strokeColor=#D9E2EC;fontSize=11;fontColor=#1F2933;spacingLeft=6;spacingRight=6;spacingTop=3;spacingBottom=3;" vertex="1" parent="1">
+          <mxGeometry x="946" y="2246" width="295" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="c83" value="[10.1 / 10.5. Cliente Visitante sin sesión O sesión del Cliente Autenticado expirada o cerrada]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#BF360C;fillColor=#FFF3E0;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="165" y="2356" width="650" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c84" value="" style="html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="886" y="2390" as="sourcePoint"/>
+            <mxPoint x="886" y="2422" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="938" y="2390"/>
+              <mxPoint x="938" y="2422"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c85" value="Guarda id_plantilla en sesión (adendo marcado en CU-02)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#FFFFFF;strokeColor=#D9E2EC;fontSize=11;fontColor=#1F2933;spacingLeft=6;spacingRight=6;spacingTop=3;spacingBottom=3;" vertex="1" parent="1">
+          <mxGeometry x="946" y="2380" width="285" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="c86" value="10.1 / 10.5. Redirige a Iniciar Sesión (CU-02, ruta /ingreso) conservando id_plantilla en sesión" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=1.5;fontSize=11;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="886" y="2452" as="sourcePoint"/>
+            <mxPoint x="1914" y="2452" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c87" value="Muestra formulario de Iniciar Sesión (/ingreso)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#1F4E79;strokeWidth=1.3;fontSize=11;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1914" y="2488" as="sourcePoint"/>
+            <mxPoint x="156" y="2488" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c88" value="[10.3. Fallo de validación o credenciales incorrectas en CU-02]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#B71C1C;fillColor=#FDECEA;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="180" y="2542" width="460" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c89" value="10.3. Mantiene al actor en /ingreso (Fin de este flujo)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#D32F2F;strokeWidth=1.5;fontSize=11;fontColor=#B71C1C;labelBackgroundColor=#FDECEA;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1914" y="2576" as="sourcePoint"/>
+            <mxPoint x="156" y="2576" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c90" value="" style="endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#E65100;strokeWidth=1.2;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="160" y="2594" as="sourcePoint"/>
+            <mxPoint x="1985" y="2594" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c91" value="[10.4. El actor cancela en CU-02 (paso 5.1 de CU-02)]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#BF360C;fillColor=#FFF3E0;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="180" y="2604" width="420" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c92" value="10.4. Redirige a Página Principal (/) (Fin de este flujo)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#E65100;strokeWidth=1.5;fontSize=11;fontColor=#BF360C;labelBackgroundColor=#FFF3E0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1914" y="2638" as="sourcePoint"/>
+            <mxPoint x="516" y="2638" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c93" value="" style="endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#E65100;strokeWidth=1.2;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="160" y="2656" as="sourcePoint"/>
+            <mxPoint x="1985" y="2656" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c94" value="[10.6. Inicia sesión en CU-02 con rol ADMINISTRADOR — rechazo por rol]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#B71C1C;fillColor=#FDECEA;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="180" y="2666" width="520" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c95" value="10.6. Detecta rol ADMINISTRADOR → descarta id_plantilla en sesión (requiere_rol('CLIENTE'))" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#D32F2F;strokeWidth=1.5;fontSize=11;fontColor=#B71C1C;labelBackgroundColor=#FDECEA;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1914" y="2700" as="sourcePoint"/>
+            <mxPoint x="886" y="2700" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c96" value="10.6. Redirige a Página Principal (/) sin consultar tabla compras (Fin)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#D32F2F;strokeWidth=1.5;fontSize=11;fontColor=#B71C1C;labelBackgroundColor=#FDECEA;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="874" y="2732" as="sourcePoint"/>
+            <mxPoint x="516" y="2732" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c97" value="" style="endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#E65100;strokeWidth=1.2;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="160" y="2750" as="sourcePoint"/>
+            <mxPoint x="1985" y="2750" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c98" value="[10.2 / 10.5. Inicio de sesión exitoso en CU-02 con rol CLIENTE]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#1B5E20;fillColor=#E8F5E9;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="180" y="2760" width="460" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c99" value="10.2 / 10.5. Recupera id_plantilla de sesión y retorna al Cliente Autenticado a la página de detalle → continúa en Paso 11" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#2E7D32;strokeWidth=1.5;fontSize=11;fontColor=#1B5E20;labelBackgroundColor=#E8F5E9;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1914" y="2794" as="sourcePoint"/>
+            <mxPoint x="886" y="2794" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c100" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=54;height=24;fillColor=none;strokeColor=#E65100;strokeWidth=1.5;fontStyle=1;fontSize=11;fontColor=#E65100;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="160" y="2514" width="1825" height="300" as="geometry"/>
+        </mxCell>
+        <mxCell id="c101" value="" style="endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#1F4E79;strokeWidth=1.2;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="2832" as="sourcePoint"/>
+            <mxPoint x="2000" y="2832" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c102" value="[10.6. Administrador (rol ADMINISTRADOR) intenta eludir el botón deshabilitado por solicitud directa]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#B71C1C;fillColor=#FDECEA;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="165" y="2842" width="680" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c103" value="10.6. Rechaza por rol (requiere_rol('CLIENTE')), descarta id pendiente y redirige a / sin consultar compras (Fin)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#D32F2F;strokeWidth=1.5;fontSize=11;fontColor=#B71C1C;labelBackgroundColor=#FDECEA;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="874" y="2878" as="sourcePoint"/>
+            <mxPoint x="516" y="2878" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c104" value="" style="endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#1F4E79;strokeWidth=1.2;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="2898" as="sourcePoint"/>
+            <mxPoint x="2000" y="2898" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c105" value="[Sesión ya activa con rol CLIENTE (Cliente Autenticado) → continúa directamente en Paso 11]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#1B5E20;fillColor=#E8F5E9;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="165" y="2908" width="620" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c106" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=54;height=24;fillColor=none;strokeColor=#1F4E79;strokeWidth=1.5;fontStyle=1;fontSize=11;fontColor=#1F4E79;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="130" y="2326" width="1870" height="612" as="geometry"/>
+        </mxCell>
+        <mxCell id="c107" value="" style="html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="886" y="2968" as="sourcePoint"/>
+            <mxPoint x="886" y="3006" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="938" y="2968"/>
+              <mxPoint x="938" y="3006"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c108" value="11. Obtiene id_usuario del Cliente Autenticado (rol CLIENTE) desde sesión activa e id_plantilla desde URL actual [RN11 / RF11]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fillColor=#FFFFFF;strokeColor=#D9E2EC;fontSize=11;fontColor=#1F2933;spacingLeft=6;spacingRight=6;spacingTop=3;spacingBottom=3;" vertex="1" parent="1">
+          <mxGeometry x="946" y="2958" width="295" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="c109" value="12. verificar_compra_previa(id_usuario, id_plantilla) [RF12]" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=1.5;fontSize=11;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="886" y="3038" as="sourcePoint"/>
+            <mxPoint x="1234" y="3038" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c110" value="12. SELECT 1 FROM compras WHERE usuario_id = ? AND plantilla_id = ? [RNF12]" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=1.5;fontSize=11;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1246" y="3072" as="sourcePoint"/>
+            <mxPoint x="1574" y="3072" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c111" value="[12.1. Error técnico al consultar tabla compras — EXC03]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#B71C1C;fillColor=#FDECEA;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="165" y="3132" width="420" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c112" value="Error de consulta SQLite" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#D32F2F;strokeWidth=1.5;fontSize=11;fontColor=#B71C1C;labelBackgroundColor=#FDECEA;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1574" y="3168" as="sourcePoint"/>
+            <mxPoint x="1246" y="3168" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c113" value="(False, ERROR_BD)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#D32F2F;strokeWidth=1.5;fontSize=11;fontColor=#B71C1C;labelBackgroundColor=#FDECEA;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1234" y="3198" as="sourcePoint"/>
+            <mxPoint x="886" y="3198" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c114" value="12.1. Muestra «No fue posible completar la verificación. Intente nuevamente» [MSJ-FA-07]" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#D32F2F;strokeWidth=1.5;fontSize=11;fontColor=#B71C1C;labelBackgroundColor=#FDECEA;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="874" y="3228" as="sourcePoint"/>
+            <mxPoint x="516" y="3228" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c115" value="Mantiene al Cliente Autenticado en página de detalle con aviso (Fin)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#D32F2F;strokeWidth=1.5;fontSize=11;fontColor=#B71C1C;labelBackgroundColor=#FDECEA;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="504" y="3258" as="sourcePoint"/>
+            <mxPoint x="156" y="3258" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c116" value="" style="endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#1F4E79;strokeWidth=1.2;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="3278" as="sourcePoint"/>
+            <mxPoint x="1655" y="3278" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c117" value="[12.2. Existe registro en tabla compras con ambos identificadores]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#1B5E20;fillColor=#E8F5E9;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="165" y="3288" width="470" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c118" value="Registro encontrado en tabla compras" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#2E7D32;strokeWidth=1.5;fontSize=11;fontColor=#1B5E20;labelBackgroundColor=#E8F5E9;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1574" y="3324" as="sourcePoint"/>
+            <mxPoint x="1246" y="3324" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c119" value="(True, YA_ADQUIRIDA)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#2E7D32;strokeWidth=1.5;fontSize=11;fontColor=#1B5E20;labelBackgroundColor=#E8F5E9;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1234" y="3354" as="sourcePoint"/>
+            <mxPoint x="886" y="3354" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c120" value="12.2. Muestra «Ya adquirió esta plantilla» [MSJ-FP-01] (sin modificar BD)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#2E7D32;strokeWidth=1.5;fontSize=11;fontColor=#1B5E20;labelBackgroundColor=#E8F5E9;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="874" y="3384" as="sourcePoint"/>
+            <mxPoint x="516" y="3384" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c121" value="Visualiza «Ya adquirió esta plantilla» → continúa en Paso 13" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#2E7D32;strokeWidth=1.5;fontSize=11;fontColor=#1B5E20;labelBackgroundColor=#E8F5E9;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="504" y="3414" as="sourcePoint"/>
+            <mxPoint x="156" y="3414" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c122" value="" style="endArrow=none;dashed=1;dashPattern=6 4;strokeColor=#1F4E79;strokeWidth=1.2;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="3434" as="sourcePoint"/>
+            <mxPoint x="1655" y="3434" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c123" value="[12.3. No existe registro que relacione al Cliente Autenticado con la plantilla]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=3;fontSize=11;fontColor=#1F4E79;fillColor=#EBF3FB;strokeColor=none;rounded=1;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="165" y="3444" width="520" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c124" value="Sin coincidencias en tabla compras" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#1F4E79;strokeWidth=1.3;fontSize=11;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1574" y="3480" as="sourcePoint"/>
+            <mxPoint x="1246" y="3480" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c125" value="(True, NO_ADQUIRIDA)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#1F4E79;strokeWidth=1.3;fontSize=11;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1234" y="3510" as="sourcePoint"/>
+            <mxPoint x="886" y="3510" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c126" value="12.3. Muestra «Aún no ha adquirido esta plantilla» [MSJ-FP-02] (sin modificar BD)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#1F4E79;strokeWidth=1.3;fontSize=11;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="874" y="3540" as="sourcePoint"/>
+            <mxPoint x="516" y="3540" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c127" value="Visualiza «Aún no ha adquirido esta plantilla» → continúa en Paso 13" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#1F4E79;strokeWidth=1.3;fontSize=11;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="504" y="3570" as="sourcePoint"/>
+            <mxPoint x="156" y="3570" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c128" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=54;height=24;fillColor=none;strokeColor=#1F4E79;strokeWidth=1.5;fontStyle=1;fontSize=11;fontColor=#1F4E79;align=left;verticalAlign=top;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="130" y="3102" width="1525" height="490" as="geometry"/>
+        </mxCell>
+        <mxCell id="c129" value="D. Regresar a la Página Principal o navegar por la plataforma  (RN13 / RF13 / Pasos 13–14)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DEEAF1;strokeColor=#1F4E79;fontColor=#1F4E79;fontStyle=1;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="3624" width="1980" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="c130" value="13. Selecciona opción disponible según sesión (volver a /, barra, acceso, menú usuario o pie) [RF13]" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=1.5;fontSize=11;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="156" y="3676" as="sourcePoint"/>
+            <mxPoint x="504" y="3676" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c131" value="Solicita ruta correspondiente a la opción seleccionada" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=1.5;fontSize=11;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="516" y="3710" as="sourcePoint"/>
+            <mxPoint x="874" y="3710" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c132" value="14. Entrega respuesta de sección solicitada (/, Tienda, FAQ, Nosotros, Legal, CU-01, CU-02 o CU-04)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#2E7D32;strokeWidth=1.5;fontSize=11;fontColor=#1B5E20;labelBackgroundColor=#E8F5E9;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="874" y="3744" as="sourcePoint"/>
+            <mxPoint x="516" y="3744" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c133" value="14. Carga la sección correspondiente en el navegador (Fin del flujo)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=5 4;strokeColor=#2E7D32;strokeWidth=1.5;fontSize=11;fontColor=#1B5E20;labelBackgroundColor=#E8F5E9;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="504" y="3778" as="sourcePoint"/>
+            <mxPoint x="156" y="3778" as="targetPoint"/>
+            <mxPoint x="0" y="-10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c134" value="&lt;b&gt;Notas de trazabilidad y arquitectura (AGENTS.md + Matriz de Requisitos y Caso de Uso — Página de Documento Versión 3):&lt;/b&gt;&lt;br/&gt;• &lt;b&gt;Separación MVC:&lt;/b&gt; Vista (templates/static) no ejecuta lógica ni SQL; Controlador valida entrada, lee sesión/rol, aplica &lt;i&gt;requiere_rol('CLIENTE')&lt;/i&gt; y coordina redirecciones/flash; Modelo ejecuta SQL parametrizado (?).&lt;br/&gt;• &lt;b&gt;Modo revisión del Administrador (RN08–RN10 / Pasos 7.1, 8.1, 10.6):&lt;/b&gt; El botón «Comprar plantilla» se muestra deshabilitado en gris sin acción con el aviso fijo visible debajo [MSJ-FA-06]; cualquier intento directo de compra o login como ADMINISTRADOR desde CU-02 se rechaza en el servidor sin consultar &lt;i&gt;compras&lt;/i&gt;.&lt;br/&gt;• &lt;b&gt;Rendimiento, protección y alcance:&lt;/b&gt; Consultas a &lt;i&gt;plantillas&lt;/i&gt; (RF03) y &lt;i&gt;compras&lt;/i&gt; (RF12) en máximo 2 segundos (RNF03, RNF12; &lt;b&gt;EXC04&lt;/b&gt; si exceden); archivo Word (.docx) protegido (RN07); sin botón «Eliminar» (RN08); sin registrar compras (RN12); adendo marcado en CU-02 (RN10)." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontColor=#7F6000;fontSize=11;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="3823" width="1980" height="98" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

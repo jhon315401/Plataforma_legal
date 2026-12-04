@@ -50,18 +50,24 @@ document.addEventListener('DOMContentLoaded', function () {
         const colPortada = document.createElement('div');
         colPortada.className = 'columna-portada-tarjeta';
 
+        const enlacePortada = document.createElement('a');
+        enlacePortada.className = 'enlace-detalle-tarjeta';
+        enlacePortada.href = fila.url_detalle || '#';
+        enlacePortada.setAttribute('aria-label', 'Ver detalle de ' + fila.nombre);
+
         if (fila.portada_existe && fila.portada_url) {
             const img = document.createElement('img');
             img.className = 'portada-tarjeta';
             img.src = fila.portada_url;
             img.alt = 'Portada de ' + fila.nombre;
-            colPortada.appendChild(img);
+            enlacePortada.appendChild(img);
         } else {
             const sinPortada = document.createElement('div');
             sinPortada.className = 'sin-portada-tarjeta';
             sinPortada.textContent = 'Sin portada';
-            colPortada.appendChild(sinPortada);
+            enlacePortada.appendChild(sinPortada);
         }
+        colPortada.appendChild(enlacePortada);
 
         const colInfo = document.createElement('div');
         colInfo.className = 'columna-info-tarjeta';
@@ -82,7 +88,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const titulo = document.createElement('h2');
         titulo.className = 'nombre-tarjeta';
-        titulo.textContent = fila.nombre;
+
+        const enlaceTitulo = document.createElement('a');
+        enlaceTitulo.className = 'enlace-titulo-tarjeta';
+        enlaceTitulo.href = fila.url_detalle || '#';
+        enlaceTitulo.textContent = fila.nombre;
+        titulo.appendChild(enlaceTitulo);
 
         const descripcion = document.createElement('p');
         descripcion.className = 'descripcion-tarjeta';

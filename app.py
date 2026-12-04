@@ -154,6 +154,18 @@ from database.config import RUTA_PORTADAS
 from logic.plantilla import Plantilla
 # <<< FIN ADENDO INCREMENTO 5
 
+# >>> INICIO ADENDO INCREMENTO 6 — Página de Documento (dependencia Compra)
+# ───────────────────────────────────────────────────────────
+# Elemento:           from logic.compra import Compra
+# Comentario técnico: Importa la clase Compra del archivo logic/compra.py para consultar si un cliente ya adquirió una plantilla.
+# Función técnica:    Conectar el Controlador de Página de Documento con el Modelo de verificación de compra previa (RN12).
+# Rol arquitectónico: Dependencia del Controlador hacia la capa Modelo (sin SQL en app.py).
+# Diccionario:
+#   - Compra: clase del Modelo que ejecuta SELECT 1 FROM compras de solo lectura.
+# ───────────────────────────────────────────────────────────
+from logic.compra import Compra
+# <<< FIN ADENDO INCREMENTO 6
+
 # ───────────────────────────────────────────────────────────
 # Elemento:           app = Flask(__name__)
 # Comentario técnico: Crea la aplicación web y la guarda en la variable "app".
@@ -550,7 +562,8 @@ def _formatear_plantillas_tienda(filas):
             'fecha_texto': fecha_texto,
             'portada_existe': portada_existe,
             'portada_url': portada_url,
-            'url_comprar': url_for('comprar_plantilla', id_texto=fila['id']),
+            'url_comprar': url_for('detalle_plantilla', id_texto=fila['id']),
+            'url_detalle': url_for('detalle_plantilla', id_texto=fila['id']),
         })
     return resultado
 
@@ -663,16 +676,117 @@ def comprar_plantilla(id_texto):
         return redirect(url_for('inicio'))
 
     # ───────────────────────────────────────────────────────────
-    # Elemento:           return render_template('base.html')
+    # Elemento:           return redirect(url_for('detalle_plantilla', id_texto=int(id_texto)))
     # Comentario técnico: Entrega la plantilla base.html como respuesta temporal al navegador.
     # Función técnica:    Cumplir RN18 de forma desacoplada mientras se desarrolla el caso de uso independiente del módulo de compra.
     # Rol arquitectónico: Punto de enlace reservado hacia el futuro módulo de compra.
     # Diccionario:
     #   - render_template('base.html'): dibuja la estructura maestra del sitio sin contenido de compra todavía.
     # ───────────────────────────────────────────────────────────
-    return render_template('base.html')
+    return redirect(url_for('detalle_plantilla', id_texto=int(id_texto)))
 
 # <<< FIN ADENDO INCREMENTO 5
+
+# >>> INICIO ADENDO INCREMENTO 6 — Página de Documento (Detalle y Verificación de Compra Previa)
+
+# ───────────────────────────────────────────────────────────
+# Elemento:           @app.route('/plantilla/<id_texto>', methods=['GET']) y def detalle_plantilla(id_texto)
+# Comentario técnico: Atiende la ruta /plantilla/<id_texto>, valida que el identificador sea entero positivo, consulta la plantilla activa en el Modelo y renderiza detalle.html.
+# Función técnica:    Cumplir RN01–RN09: rechazar IDs inválidos o inexistentes ("La plantilla solicitada no existe"), rechazar inactivas ("La plantilla ya no está disponible"), ocultar archivo_word y leer el rol en el servidor.
+# Rol arquitectónico: Controlador de visualización de la Página de Documento (Actividades A y B).
+# Diccionario:
+#   - id_texto: texto recibido en la URL que representa el identificador de la plantilla.
+#   - es_admin: booleano calculado en el servidor (True solo si session.get('rol') == 'ADMINISTRADOR').
+#   - verificacion: diccionario temporal en sesión con el resultado del botón Comprar plantilla (solo rol CLIENTE).
+# ───────────────────────────────────────────────────────────
+@app.route('/plantilla/<id_texto>', methods=['GET'])
+def detalle_plantilla(id_texto):
+    if not id_texto or not id_texto.isdigit() or int(id_texto) <= 0:
+        flash('La plantilla solicitada no existe', 'excepcion')
+        return redirect(url_for('inicio'))
+
+    id_plantilla = int(id_texto)
+    exito, resultado = Plantilla.consultar_plantilla_por_id(id_plantilla)
+
+    if not exito:
+        if resultado == Plantilla.ERROR_BD:
+            flash('No fue posible cargar la plantilla. Intente nuevamente o comuníquese con soporte', 'excepcion')
+        elif resultado == 'INACTIVA':
+            flash('La plantilla ya no está disponible', 'excepcion')
+        else:
+            flash('La plantilla solicitada no existe', 'excepcion')
+        return redirect(url_for('inicio'))
+
+    plantilla_formateada = _formatear_plantillas_tienda([resultado])[0]
+    es_admin = (session.get('rol') == 'ADMINISTRADOR')
+
+    verificacion = None
+    verificacion_pendiente = session.pop('verificacion_compra', None)
+    if (
+        not es_admin
+        and isinstance(verificacion_pendiente, dict)
+        and verificacion_pendiente.get('plantilla_id') == id_plantilla
+    ):
+        verificacion = verificacion_pendiente
+
+    return render_template(
+        'detalle.html',
+        plantilla=plantilla_formateada,
+        es_admin=es_admin,
+        verificacion=verificacion,
+    )
+
+
+# ───────────────────────────────────────────────────────────
+# Elemento:           @app.route('/plantilla/<id_texto>/verificar-compra', methods=['GET', 'POST']) y def verificar_compra_plantilla(id_texto)
+# Comentario técnico: Valida el identificador, exige sesión activa con rol CLIENTE en el servidor y consulta Compra.verificar_compra_previa() para mostrar el resultado en detalle.html.
+# Función técnica:    Cumplir RN10–RN12: guardar plantilla_pendiente_compra en sesión si falta sesión (redirigiendo a CU-02), rechazar a ADMINISTRADOR (paso 10.6) y consultar compras sin modificar datos.
+# Rol arquitectónico: Controlador de verificación de compra previa (Actividad C).
+# Diccionario:
+#   - plantilla_pendiente_compra: clave temporal de sesión que permite retornar desde /ingreso (CU-02) a esta misma plantilla.
+#   - Compra.verificar_compra_previa(): consulta parametrizada de solo lectura sobre la tabla compras.
+# ───────────────────────────────────────────────────────────
+@app.route('/plantilla/<id_texto>/verificar-compra', methods=['GET', 'POST'])
+def verificar_compra_plantilla(id_texto):
+    if not id_texto or not id_texto.isdigit() or int(id_texto) <= 0:
+        flash('La plantilla solicitada no existe', 'excepcion')
+        return redirect(url_for('inicio'))
+
+    id_plantilla = int(id_texto)
+
+    if not session.get('cliente_id'):
+        session['plantilla_pendiente_compra'] = id_plantilla
+        return redirect(url_for('ingreso'))
+
+    if session.get('rol') != 'CLIENTE':
+        session.pop('plantilla_pendiente_compra', None)
+        return redirect(url_for('inicio'))
+
+    usuario_id = session.get('cliente_id')
+    exito, codigo = Compra.verificar_compra_previa(usuario_id, id_plantilla)
+
+    if not exito:
+        session['verificacion_compra'] = {
+            'plantilla_id': id_plantilla,
+            'tipo': 'error',
+            'mensaje': 'No fue posible completar la verificación. Intente nuevamente',
+        }
+    elif codigo == Compra.YA_ADQUIRIDA:
+        session['verificacion_compra'] = {
+            'plantilla_id': id_plantilla,
+            'tipo': 'exito',
+            'mensaje': 'Ya adquirió esta plantilla',
+        }
+    else:
+        session['verificacion_compra'] = {
+            'plantilla_id': id_plantilla,
+            'tipo': 'info',
+            'mensaje': 'Aún no ha adquirido esta plantilla',
+        }
+
+    return redirect(url_for('detalle_plantilla', id_texto=id_plantilla))
+
+# <<< FIN ADENDO INCREMENTO 6
 
 # ==============================================================
 # RUTA:PREGUNTAS FRECUENTES
@@ -995,6 +1109,20 @@ def ingreso():
         #   - 'exito': tipo de aviso para mostrarlo como éxito.
         # ───────────────────────────────────────────────────────────
         flash(f'¡Bienvenido, {usuario.nombre_completo}!', 'exito')
+
+        # >>> INICIO ADENDO INCREMENTO 6 — Retorno automático a Página de Documento desde CU-02 (RN10)
+        # ───────────────────────────────────────────────────────────
+        # Elemento:           id_pendiente = session.pop('plantilla_pendiente_compra', None)
+        # Comentario técnico: Extrae y borra de la sesión el identificador de plantilla pendiente; si el rol autenticado es CLIENTE, redirige a verificar_compra_plantilla; si es ADMINISTRADOR, lo descarta y continúa a "/".
+        # Función técnica:    Cumplir pasos 10.2, 10.5 y 10.6 de Página de Documento sin alterar el flujo normal de CU-02 cuando no hay plantilla pendiente.
+        # Rol arquitectónico: Adendo controlado de integración entre CU-02 e Incremento 6.
+        # Diccionario:
+        #   - session.pop(clave, None): lee el valor guardado en sesión y lo elimina inmediatamente.
+        # ───────────────────────────────────────────────────────────
+        id_pendiente = session.pop('plantilla_pendiente_compra', None)
+        if id_pendiente and usuario.rol == 'CLIENTE':
+            return redirect(url_for('verificar_compra_plantilla', id_texto=id_pendiente))
+        # <<< FIN ADENDO INCREMENTO 6
 
         # ───────────────────────────────────────────────────────────
         # Elemento:           return redirect(url_for('inicio'))

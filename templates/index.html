@@ -143,11 +143,13 @@
             {% for fila in plantillas %}
                 <article class="tarjeta-plantilla">
                     <div class="columna-portada-tarjeta">
-                        {% if fila.portada_existe %}
-                            <img class="portada-tarjeta" src="{{ fila.portada_url }}" alt="Portada de {{ fila.nombre }}">
-                        {% else %}
-                            <div class="sin-portada-tarjeta">Sin portada</div>
-                        {% endif %}
+                        <a href="{{ fila.url_detalle }}" class="enlace-detalle-tarjeta" aria-label="Ver detalle de {{ fila.nombre }}">
+                            {% if fila.portada_existe %}
+                                <img class="portada-tarjeta" src="{{ fila.portada_url }}" alt="Portada de {{ fila.nombre }}">
+                            {% else %}
+                                <div class="sin-portada-tarjeta">Sin portada</div>
+                            {% endif %}
+                        </a>
                     </div>
 
                     <div class="columna-info-tarjeta">
@@ -156,7 +158,9 @@
                             <span class="version-tarjeta">Versión {{ fila.version }}</span>
                         </div>
 
-                        <h2 class="nombre-tarjeta">{{ fila.nombre }}</h2>
+                        <h2 class="nombre-tarjeta">
+                            <a href="{{ fila.url_detalle }}" class="enlace-titulo-tarjeta">{{ fila.nombre }}</a>
+                        </h2>
                         <p class="descripcion-tarjeta">{{ fila.descripcion }}</p>
 
                         <div class="pie-tarjeta">

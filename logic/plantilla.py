@@ -4407,3 +4407,83 @@ class Plantilla:
                 conexion.close()
 
     # <<< FIN ADENDO INCREMENTO 5 (PARTE 2)
+
+    # >>> INICIO ADENDO INCREMENTO 6 — Página de Documento (consultar_plantilla_por_id)
+
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           @staticmethod def consultar_plantilla_por_id(id_plantilla)
+    # Comentario técnico: Método estático que consulta en la tabla plantillas una plantilla por su id, verifica existencia y estado ACTIVO, y devuelve únicamente los 7 datos públicos autorizados.
+    # Función técnica:    Cumplir RN03 (consulta parametrizada y manejo de ERROR_BD), RN04 (verificar existencia), RN05 (solo estado ACTIVO) y RN07 (excluir archivo_word para mantenerlo protegido).
+    # Rol arquitectónico: Consulta de lectura del Modelo Plantilla para la Página de Documento (sin dependencia de Flask).
+    # Diccionario:
+    #   - @staticmethod: permite llamar Plantilla.consultar_plantilla_por_id(id) sin crear un objeto previo.
+    #   - id_plantilla: número entero positivo validado previamente por el Controlador (RN02).
+    #   - NO_EXISTE / INACTIVA / ERROR_BD: códigos que informan al Controlador qué aviso mostrar.
+    # ───────────────────────────────────────────────────────────
+    @staticmethod
+    def consultar_plantilla_por_id(id_plantilla):
+        from database.conexion import obtener_conexion
+        conexion = None
+        try:
+            conexion = obtener_conexion()
+            cursor = conexion.cursor()
+
+            # ───────────────────────────────────────────────────────────
+            # Elemento:           cursor.execute("SELECT id, portada, nombre, version, descripcion, categoria, precio, estado, fecha_registro FROM plantillas WHERE id = ?", (id_plantilla,))
+            # Comentario técnico: Ejecuta una consulta SQL parametrizada (?) que selecciona únicamente las columnas públicas de la plantilla (omitiendo archivo_word) filtrando por id.
+            # Función técnica:    Recuperar los datos de la plantilla desde SQLite en máximo 2 segundos sin exponer el archivo Word privado (RN03, RN07, RNF03, RNF07).
+            # Rol arquitectónico: Lectura segura en la capa Modelo.
+            # Diccionario:
+            #   - SELECT ... FROM plantillas WHERE id = ?: trae únicamente la fila cuyo id coincide.
+            #   - fetchone(): devuelve la fila encontrada o None si no existe.
+            # ───────────────────────────────────────────────────────────
+            cursor.execute(
+                "SELECT id, portada, nombre, version, descripcion, categoria, precio, estado, fecha_registro "
+                "FROM plantillas WHERE id = ?",
+                (id_plantilla,),
+            )
+            fila = cursor.fetchone()
+
+            # ───────────────────────────────────────────────────────────
+            # Elemento:           if fila is None: return False, NO_EXISTE / if fila["estado"] != "ACTIVO": return False, "INACTIVA"
+            # Comentario técnico: Comprueba primero si no se encontró registro (None) y luego si su estado es distinto (!=) de 'ACTIVO'.
+            # Función técnica:    Impedir mostrar plantillas inexistentes (RN04, paso 4.1) o inactivas (RN05, paso 5.1).
+            # Rol arquitectónico: Reglas de existencia y visibilidad en la capa Modelo.
+            # Diccionario:
+            #   - is None: verifica si la consulta no devolvió ninguna fila.
+            #   - !=: operador de comparación que significa "es distinto de".
+            # ───────────────────────────────────────────────────────────
+            if fila is None:
+                return False, NO_EXISTE
+
+            if fila["estado"] != "ACTIVO":
+                return False, "INACTIVA"
+
+            # ───────────────────────────────────────────────────────────
+            # Elemento:           return True, { ... }
+            # Comentario técnico: Entrega True y un diccionario con el id y los 7 datos públicos autorizados de la plantilla activa.
+            # Función técnica:    Proveer al Controlador los datos listos para formatear y mostrar en detalle.html sin exponer archivo_word (RN07).
+            # Rol arquitectónico: Respuesta de éxito del Modelo hacia el Controlador.
+            # Diccionario:
+            #   - diccionario ({}): colección de pares "clave: valor".
+            # ───────────────────────────────────────────────────────────
+            return True, {
+                "id": fila["id"],
+                "portada": fila["portada"],
+                "nombre": fila["nombre"],
+                "version": fila["version"],
+                "descripcion": fila["descripcion"],
+                "categoria": fila["categoria"],
+                "precio": fila["precio"],
+                "fecha_registro": fila["fecha_registro"],
+            }
+
+        except sqlite3.Error as error_bd:
+            print(f"# Error al consultar plantilla por id: {error_bd}")
+            return False, ERROR_BD
+
+        finally:
+            if conexion:
+                conexion.close()
+
+    # <<< FIN ADENDO INCREMENTO 6

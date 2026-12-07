@@ -1770,58 +1770,6 @@ def registrar():
         return _error_inesperado()
 
 
-
-# >>> INICIO ADENDO ELIMINAR PLANTILLA (RN57)
-# ───────────────────────────────────────────────────────────
-# Elemento:           @catalogo_bp.route('/eliminar/<id_texto>', methods=['POST']) y def eliminar(id_texto)
-# Comentario técnico: Ruta POST exclusiva del Administrador que recibe el identificador de la plantilla, valida permisos/ID y delega la eliminación en Plantilla.eliminar().
-# Función técnica:    Rechaza la eliminación si un cliente ya compró la plantilla (TIENE_COMPRAS); si el borrado en BD tiene éxito, elimina también el archivo Word y la portada en disco.
-# Rol arquitectónico: Acción del Controlador que materializa RN57 con protección definitiva en el servidor y limpieza de archivos sin huérfanos.
-# Diccionario:        Ruta administrativa que elimina una plantilla únicamente cuando ningún cliente la ha comprado.
-# ───────────────────────────────────────────────────────────
-@catalogo_bp.route('/eliminar/<id_texto>', methods=['POST'])
-def eliminar(id_texto):
-    respuesta = requiere_rol('ADMINISTRADOR')
-    if respuesta:
-        return respuesta
-
-    try:
-        id_plantilla = _convertir_id(id_texto)
-        if id_plantilla is None:
-            flash(MSJ_FA27, 'excepcion')
-            return _sin_cache(make_response(redirect(url_for('catalogo.listado'))))
-
-        plantilla = Plantilla()
-        plantilla.id = id_plantilla
-        ok, codigo = plantilla.eliminar()
-
-        if not ok:
-            if codigo == Plantilla.NO_EXISTE:
-                flash(MSJ_FA27, 'excepcion')
-            elif codigo == Plantilla.TIENE_COMPRAS:
-                flash(
-                    'No es posible eliminar esta plantilla porque ya tiene compras registradas. Solo puede cambiar su estado.',
-                    'excepcion',
-                )
-            else:
-                flash(
-                    'No fue posible eliminar la plantilla. Intente nuevamente o comuníquese con soporte',
-                    'excepcion',
-                )
-            return _sin_cache(make_response(redirect(url_for('catalogo.listado'))))
-
-        _borrar_archivo(RUTA_WORD_PRIVADA, plantilla.archivo_word)
-        _borrar_archivo(RUTA_PORTADAS, plantilla.portada)
-        flash(
-            f'La plantilla {plantilla.nombre} versión {plantilla.version} fue eliminada correctamente',
-            'exito',
-        )
-        return _sin_cache(make_response(redirect(url_for('catalogo.listado'))))
-    except Exception:
-        return _error_inesperado()
-# <<< FIN ADENDO ELIMINAR PLANTILLA (RN57)
-
-
 # ───────────────────────────────────────────────────────────
 # Elemento:           Acción abrir_edicion
 # Comentario técnico: Atiende las peticiones GET a /gestionar-catalogo/editar/<id_texto> y abre la ventana de edición con los datos cargados.
@@ -2036,58 +1984,6 @@ def abrir_edicion(id_texto):
         #   - traza: lista de los pasos que llevaron a un error.
         # ───────────────────────────────────────────────────────────
         return _error_inesperado()
-
-
-
-# >>> INICIO ADENDO ELIMINAR PLANTILLA (RN57)
-# ───────────────────────────────────────────────────────────
-# Elemento:           @catalogo_bp.route('/eliminar/<id_texto>', methods=['POST']) y def eliminar(id_texto)
-# Comentario técnico: Ruta POST exclusiva del Administrador que recibe el identificador de la plantilla, valida permisos/ID y delega la eliminación en Plantilla.eliminar().
-# Función técnica:    Rechaza la eliminación si un cliente ya compró la plantilla (TIENE_COMPRAS); si el borrado en BD tiene éxito, elimina también el archivo Word y la portada en disco.
-# Rol arquitectónico: Acción del Controlador que materializa RN57 con protección definitiva en el servidor y limpieza de archivos sin huérfanos.
-# Diccionario:        Ruta administrativa que elimina una plantilla únicamente cuando ningún cliente la ha comprado.
-# ───────────────────────────────────────────────────────────
-@catalogo_bp.route('/eliminar/<id_texto>', methods=['POST'])
-def eliminar(id_texto):
-    respuesta = requiere_rol('ADMINISTRADOR')
-    if respuesta:
-        return respuesta
-
-    try:
-        id_plantilla = _convertir_id(id_texto)
-        if id_plantilla is None:
-            flash(MSJ_FA27, 'excepcion')
-            return _sin_cache(make_response(redirect(url_for('catalogo.listado'))))
-
-        plantilla = Plantilla()
-        plantilla.id = id_plantilla
-        ok, codigo = plantilla.eliminar()
-
-        if not ok:
-            if codigo == Plantilla.NO_EXISTE:
-                flash(MSJ_FA27, 'excepcion')
-            elif codigo == Plantilla.TIENE_COMPRAS:
-                flash(
-                    'No es posible eliminar esta plantilla porque ya tiene compras registradas. Solo puede cambiar su estado.',
-                    'excepcion',
-                )
-            else:
-                flash(
-                    'No fue posible eliminar la plantilla. Intente nuevamente o comuníquese con soporte',
-                    'excepcion',
-                )
-            return _sin_cache(make_response(redirect(url_for('catalogo.listado'))))
-
-        _borrar_archivo(RUTA_WORD_PRIVADA, plantilla.archivo_word)
-        _borrar_archivo(RUTA_PORTADAS, plantilla.portada)
-        flash(
-            f'La plantilla {plantilla.nombre} versión {plantilla.version} fue eliminada correctamente',
-            'exito',
-        )
-        return _sin_cache(make_response(redirect(url_for('catalogo.listado'))))
-    except Exception:
-        return _error_inesperado()
-# <<< FIN ADENDO ELIMINAR PLANTILLA (RN57)
 
 
 # ───────────────────────────────────────────────────────────
@@ -2605,58 +2501,6 @@ def guardar_edicion(id_texto):
         _borrar_archivo(RUTA_WORD_PRIVADA, nuevo_word)
         _borrar_archivo(RUTA_PORTADAS, nuevo_portada)
         return _error_inesperado()
-
-
-
-# >>> INICIO ADENDO ELIMINAR PLANTILLA (RN57)
-# ───────────────────────────────────────────────────────────
-# Elemento:           @catalogo_bp.route('/eliminar/<id_texto>', methods=['POST']) y def eliminar(id_texto)
-# Comentario técnico: Ruta POST exclusiva del Administrador que recibe el identificador de la plantilla, valida permisos/ID y delega la eliminación en Plantilla.eliminar().
-# Función técnica:    Rechaza la eliminación si un cliente ya compró la plantilla (TIENE_COMPRAS); si el borrado en BD tiene éxito, elimina también el archivo Word y la portada en disco.
-# Rol arquitectónico: Acción del Controlador que materializa RN57 con protección definitiva en el servidor y limpieza de archivos sin huérfanos.
-# Diccionario:        Ruta administrativa que elimina una plantilla únicamente cuando ningún cliente la ha comprado.
-# ───────────────────────────────────────────────────────────
-@catalogo_bp.route('/eliminar/<id_texto>', methods=['POST'])
-def eliminar(id_texto):
-    respuesta = requiere_rol('ADMINISTRADOR')
-    if respuesta:
-        return respuesta
-
-    try:
-        id_plantilla = _convertir_id(id_texto)
-        if id_plantilla is None:
-            flash(MSJ_FA27, 'excepcion')
-            return _sin_cache(make_response(redirect(url_for('catalogo.listado'))))
-
-        plantilla = Plantilla()
-        plantilla.id = id_plantilla
-        ok, codigo = plantilla.eliminar()
-
-        if not ok:
-            if codigo == Plantilla.NO_EXISTE:
-                flash(MSJ_FA27, 'excepcion')
-            elif codigo == Plantilla.TIENE_COMPRAS:
-                flash(
-                    'No es posible eliminar esta plantilla porque ya tiene compras registradas. Solo puede cambiar su estado.',
-                    'excepcion',
-                )
-            else:
-                flash(
-                    'No fue posible eliminar la plantilla. Intente nuevamente o comuníquese con soporte',
-                    'excepcion',
-                )
-            return _sin_cache(make_response(redirect(url_for('catalogo.listado'))))
-
-        _borrar_archivo(RUTA_WORD_PRIVADA, plantilla.archivo_word)
-        _borrar_archivo(RUTA_PORTADAS, plantilla.portada)
-        flash(
-            f'La plantilla {plantilla.nombre} versión {plantilla.version} fue eliminada correctamente',
-            'exito',
-        )
-        return _sin_cache(make_response(redirect(url_for('catalogo.listado'))))
-    except Exception:
-        return _error_inesperado()
-# <<< FIN ADENDO ELIMINAR PLANTILLA (RN57)
 
 
 # ───────────────────────────────────────────────────────────

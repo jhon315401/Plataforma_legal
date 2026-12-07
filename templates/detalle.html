@@ -51,6 +51,27 @@
    ─────────────────────────────────────────────────────────── #}
 {% block contenido %}
 <section class="contenedor-detalle">
+
+    {# >>> INICIO ADENDO INCREMENTO COMPRAR DOCUMENTO — Mensajes flash en Página de Documento (Pasos 5.2, 7.1, 7.3 y 12.2) #}
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           Bloque get_flashed_messages(with_categories=true)
+       Comentario técnico: Muestra los avisos temporales enviados por el Controlador de Comprar Documento al retornar a Página de Documento.
+       Función técnica:    Presentar avisos como «Ya adquirió esta plantilla» (MSJ-FA-04 / MSJ-FA-10) o fallos técnicos de verificación (MSJ-FA-02 / MSJ-FA-05).
+       Rol arquitectónico: Canal de retroalimentación del Controlador en la Vista detalle.html.
+       Diccionario:
+         - .mensaje-excepcion: clase CSS oficial de registro.css para avisos de alerta/excepción (naranja).
+       ─────────────────────────────────────────────────────────── #}
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% if mensajes %}
+            {% for categoria, mensaje in mensajes %}
+                <div class="{{ 'mensaje-exito' if categoria == 'exito' else 'mensaje-excepcion' }}" role="alert">
+                    {{ mensaje }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    {# <<< FIN ADENDO INCREMENTO COMPRAR DOCUMENTO #}
+
     <article class="tarjeta-detalle">
 
         {# ───────────────────────────────────────────────────────────
@@ -100,10 +121,24 @@
                 {% if es_admin %}
                     <button type="button" class="boton-comprar boton-comprar-deshabilitado" disabled aria-disabled="true">Comprar plantilla</button>
                     <div class="aviso-modo-revision">Modo revisión: el Administrador solo puede consultar esta página y no puede comprar plantillas</div>
+                {# >>> INICIO ADENDO INCREMENTO COMPRAR DOCUMENTO — Botón deshabilitado si ya adquirió (RN07) y enlace a compra.comprar_documento (RN01) #}
+                {# ───────────────────────────────────────────────────────────
+                   Elemento:           Condicional {% elif ya_adquirida %} y enlace/formulario hacia compra.comprar_documento
+                   Comentario técnico: Si el Cliente Autenticado ya tiene una compra con resultado 'ÉXITO' para esta plantilla, deshabilita el botón «Comprar plantilla»; si no, dirige a /comprar-documento/<id>.
+                   Función técnica:    Cumplir RN01 (iniciar Comprar Documento en un solo clic) y RN07 (pasos 7.1 y 12.2: botón deshabilitado cuando ya fue adquirida).
+                   Rol arquitectónico: Integración controlada entre Página de Documento y el incremento Comprar Documento en la Vista.
+                   Diccionario:
+                     - ya_adquirida: booleano calculado en el servidor a partir de la tabla compras (solo resultado 'ÉXITO').
+                     - disabled / aria-disabled="true": inhabilita el botón tanto visualmente como para tecnologías asistivas.
+                   ─────────────────────────────────────────────────────────── #}
+                {% elif ya_adquirida %}
+                    <button type="button" class="boton-comprar boton-comprar-deshabilitado" disabled aria-disabled="true">Comprar plantilla</button>
+                    <div class="mensaje-exito" role="status">Ya adquirió esta plantilla. Podrá consultarla en la sección «Mis compras».</div>
                 {% else %}
-                    <form method="post" action="{{ url_for('verificar_compra_plantilla', id_texto=plantilla.id) }}" class="formulario-comprar-detalle">
+                    <form method="get" action="{{ url_for('compra.comprar_documento', id_texto=plantilla.id) }}" class="formulario-comprar-detalle">
                         <button type="submit" class="boton-comprar">Comprar plantilla</button>
                     </form>
+                {# <<< FIN ADENDO INCREMENTO COMPRAR DOCUMENTO #}
 
                     <div class="zona-verificacion" aria-live="polite">
                         {% if verificacion %}
@@ -112,7 +147,7 @@
                             {% elif verificacion.tipo == 'info' %}
                                 <div class="mensaje-info-verificacion">{{ verificacion.mensaje }}</div>
                             {% else %}
-                                <div class="mensaje-exception">{{ verificacion.mensaje }}</div>
+                                <div class="mensaje-excepcion">{{ verificacion.mensaje }}</div>
                             {% endif %}
                         {% endif %}
                     </div>

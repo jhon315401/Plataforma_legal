@@ -1,0 +1,461 @@
+/* ═══════════════════════════════════════════════════════════
+   ARCHIVO:    static/css/comprar.css
+   FUNCIÓN:    Hoja de estilos específica de Comprar Documento y pantalla reservada Mis compras
+   PROYECTO:   PMV Plataforma Legalis — SENA ADSO
+   VERSIÓN:    1.0 (Incremento Comprar Documento — RNF09, RNF10, RNF16, RNF17)
+   ═══════════════════════════════════════════════════════════
+   ¿Cómo trabaja este archivo?
+   Se carga DESPUÉS de static/css/registro.css, de modo que reutiliza
+   .contenedor-formulario, .titulo-formulario, .etiqueta-campo,
+   .mensaje-exito, .mensaje-excepcion, .error-campo y .enlace-secundario
+   sin modificar jamás base.css.
+   Todos los tamaños de texto se definen en unidades rem (raíz 16 px).
+   ═══════════════════════════════════════════════════════════ */
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:       Ajustar el ancho máximo del contenedor principal de la tarjeta de compra.
+   Efecto:          Amplía .contenedor-formulario de 500 px (valor en registro.css) a 560 px en esta vista.
+   Resultado:       El resumen de la plantilla y las tres tarjetas de simulación respiran sin apretarse.
+   Nota de diseño:  Usa un selector más específico (.contenedor-compra.contenedor-formulario) para no alterar otros formularios.
+   Diccionario:
+     - selector compuesto: combina dos clases en el mismo elemento HTML para aplicar estilos solo cuando ambas están presentes.
+     - max-width: ancho máximo permitido; en pantallas más angostas el contenedor se encoge automáticamente.
+   ─────────────────────────────────────────────────────────── */
+.contenedor-compra.contenedor-formulario {
+    max-width: 560px;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:       Dar formato a la descripción corta ubicada debajo del título principal.
+   Efecto:          Define tamaño 0.95 rem, color gris de lectura (#555555) y separación inferior.
+   Resultado:       Orienta al Cliente Autenticado sobre lo que debe revisar antes de confirmar la simulación.
+   Nota de diseño:  Usa el color de lectura extensa oficial de la paleta Legalis (#555555).
+   Diccionario:
+     - rem: unidad de medida relativa al tamaño base del documento (1 rem = 16 px).
+     - line-height: altura entre renglones para facilitar la lectura.
+   ─────────────────────────────────────────────────────────── */
+.subtitulo-compra {
+    font-size: 0.95rem;
+    color: #555555;
+    line-height: 1.5;
+    margin-bottom: 22px;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:       Crear la caja visual que encierra los 4 datos oficiales del resumen de compra (RN09, RN10).
+   Efecto:          Aplica fondo secundario (#FAFAFA), borde suave (#E5E5E5), esquinas redondeadas (8 px) y relleno interno.
+   Resultado:       Distingue visualmente la información fija de la plantilla del formulario interactivo de simulación.
+   Nota de diseño:  Respeta el radio estándar de 8 px y la paleta neutra institucional.
+   Diccionario:
+     - padding: espacio interior entre el borde de la caja y su contenido.
+     - border-radius: redondeo de las esquinas de un rectángulo.
+   ─────────────────────────────────────────────────────────── */
+.resumen-plantilla {
+    background-color: #FAFAFA;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:       Alinear en una fila horizontal la categoría y la versión de la plantilla.
+   Efecto:          Organiza ambos elementos con Flexbox, separación de 10 px y salto de línea automático si falta espacio.
+   Resultado:       Categoría y versión se ven ordenadas tanto en escritorio como en teléfono móvil.
+   Nota de diseño:  flex-wrap: wrap evita cualquier desbordamiento horizontal en pantallas pequeñas (RNF09).
+   Diccionario:
+     - display: flex: activa el modelo de caja flexible para alinear elementos en fila o columna.
+     - gap: espacio uniforme entre elementos hijos dentro de un contenedor flex.
+   ─────────────────────────────────────────────────────────── */
+.fila-metadatos-compra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:       Resaltar la categoría oficial de la plantilla como una etiqueta tipo píldora.
+   Efecto:          Fondo azul suave (#E8EEF4), texto azul institucional (#1F4E79), negrita y bordes redondeados.
+   Resultado:       Permite identificar el área jurídica de la tutela de un vistazo (RN09).
+   Nota de diseño:  Coincide con la píldora de categoría usada en Página Principal y Página de Documento.
+   Diccionario:
+     - font-weight: 600: grosor seminegrita de la letra.
+   ─────────────────────────────────────────────────────────── */
+.badge-categoria-compra {
+    background-color: #E8EEF4;
+    color: #1F4E79;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:       Mostrar la versión acompañada del texto «Versión» (por ejemplo, Versión 1.0 — RN10).
+   Efecto:          Texto en color gris base (#666666), tamaño 0.85 rem y peso medio.
+   Resultado:       Acompaña discretamente a la categoría sin competir con el título ni el precio.
+   Nota de diseño:  Mantiene consistencia con Página de Documento y Gestionar catálogo (RNF10).
+   Diccionario:
+     - color: propiedad CSS que define el color del texto.
+   ─────────────────────────────────────────────────────────── */
+.etiqueta-version-compra {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #666666;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:       Mostrar el nombre completo de la plantilla dentro del resumen.
+   Efecto:          Tamaño 1.25 rem, color texto principal (#333333) y margen inferior de 12 px.
+   Resultado:       Jerarquía visual clara entre el nombre del producto y su precio.
+   Nota de diseño:  word-break: break-word evita que nombres largos desborden en móvil.
+   Diccionario:
+     - jerarquía visual: orden de importancia con el que el ojo humano recorre los textos de una pantalla.
+   ─────────────────────────────────────────────────────────── */
+.nombre-plantilla-compra {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #333333;
+    line-height: 1.35;
+    margin-bottom: 14px;
+    word-break: break-word;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:       Destacar el precio total individual de la plantilla en formato $ XX.XXX (RN10).
+   Efecto:          Separa el precio con una línea superior suave (#E5E5E5), alinea etiqueta y valor a los extremos.
+   Resultado:       El cliente confirma el valor exacto antes de elegir el resultado de la simulación.
+   Nota de diseño:  El valor usa el azul institucional (#1F4E79) en 1.35 rem para máxima legibilidad.
+   Diccionario:
+     - justify-content: space-between: coloca el primer hijo a la izquierda y el segundo a la derecha.
+   ─────────────────────────────────────────────────────────── */
+.fila-precio-compra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid #E5E5E5;
+}
+
+.etiqueta-precio-compra {
+    font-size: 0.9rem;
+    color: #555555;
+    font-weight: 500;
+}
+
+.valor-precio-compra {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1F4E79;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:       Mostrar una nota discreta de alcance sobre la protección del archivo Word (RN19).
+   Efecto:          Texto pequeño (0.82 rem) en gris (#666666) bajo el precio.
+   Resultado:       Aclara al usuario que el archivo .docx no se descarga aquí y pertenece a «Mis compras».
+   Nota de diseño:  No utiliza alertas rojas ni naranjas porque es información preventiva normal.
+   Diccionario:
+     - alcance: límite de lo que hace y lo que no hace un módulo del sistema.
+   ─────────────────────────────────────────────────────────── */
+.nota-alcance-compra {
+    margin-top: 12px;
+    font-size: 0.82rem;
+    color: #666666;
+    line-height: 1.45;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:       Organizar las tres tarjetas seleccionables de simulación en columna vertical (Paso 10, RN11).
+   Efecto:          Apila las opciones con una separación uniforme de 10 px.
+   Resultado:       Cada opción («ÉXITO», «NO APROBADO» y «EXCEPCIÓN DEL SISTEMA») se distingue claramente (RNF11).
+   Nota de diseño:  Al usar columna vertical no hay riesgo de corte horizontal en pantallas móviles.
+   Diccionario:
+     - flex-direction: column: apila los elementos hijos uno debajo del otro.
+   ─────────────────────────────────────────────────────────── */
+.lista-opciones-simulacion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:       Estilizar cada opción radio como una tarjeta clickeable clara y accesible.
+   Efecto:          Fondo blanco (#FFFFFF), borde suave (#E5E5E5), radio 8 px, cursor de mano y transición suave de 0.2 s.
+   Resultado:       Aumenta el área táctil para facilitar la selección tanto con ratón como en pantalla táctil.
+   Nota de diseño:  :hover y :has(input:checked) resaltan la opción activa con el azul institucional (#1F4E79).
+   Diccionario:
+     - transition: anima suavemente el cambio de color o borde en 0.2 segundos.
+     - :has(input:checked): regla CSS moderna que aplica estilo al contenedor cuando su botón radio está marcado.
+   ─────────────────────────────────────────────────────────── */
+.opcion-simulacion {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background-color: #FFFFFF;
+    border: 1.5px solid #E5E5E5;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.opcion-simulacion:hover {
+    border-color: #1F4E79;
+    background-color: #F9FBFD;
+}
+
+.opcion-simulacion:has(input:checked) {
+    border-color: #1F4E79;
+    background-color: #E8EEF4;
+}
+
+.opcion-simulacion input[type="radio"] {
+    margin-top: 3px;
+    accent-color: #1F4E79;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.texto-opcion-simulacion {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.titulo-opcion-simulacion {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #333333;
+}
+
+.descripcion-opcion-simulacion {
+    font-size: 0.82rem;
+    color: #555555;
+    line-height: 1.4;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:       Resaltar el grupo de opciones cuando el usuario intenta enviar sin elegir ninguna.
+   Efecto:          Aplica borde rojo de error (#D32F2F) y fondo suave (#FDECEA) alrededor de las opciones.
+   Resultado:       Da retroalimentación visual inmediata antes de corregir la selección.
+   Nota de diseño:  Usa exactamente los colores de error definidos en la paleta oficial de Legalis.
+   Diccionario:
+     - clase dinámica: clase CSS que JavaScript agrega o quita según el estado del formulario.
+   ─────────────────────────────────────────────────────────── */
+.lista-opciones-error {
+    padding: 8px;
+    border: 2px solid #D32F2F;
+    border-radius: 8px;
+    background-color: #FDECEA;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:       Mostrar el bloque de error de campo cuando JavaScript activa la clase visible.
+   Efecto:          Anula el display: none que hereda .error-campo desde registro.css.
+   Resultado:       El mensaje de ayuda aparece inmediatamente debajo de las opciones de simulación.
+   Nota de diseño:  Mantiene el mismo patrón que static/css/catalogo.css (.error-campo.error-campo-visible).
+   Diccionario:
+     - display: block: hace visible un elemento que estaba oculto con display: none.
+   ─────────────────────────────────────────────────────────── */
+.error-campo.error-campo-visible {
+    display: block;
+    margin-top: 10px;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:       Estilizar el botón principal «Confirmar compra» del formulario.
+   Efecto:          Ancho 100 %, fondo azul institucional (#1F4E79), texto blanco 1 rem seminegrita y radio 8 px.
+   Resultado:       Acción principal inconfundible, coherente con .boton-registro y .boton-ingreso.
+   Nota de diseño:  Hover en azul oscuro oficial (#163A5C) con transición estándar de 0.2 s.
+   Diccionario:
+     - cursor: pointer: muestra la mano al pasar el ratón, indicando que el botón se puede presionar.
+   ─────────────────────────────────────────────────────────── */
+.boton-confirmar-compra {
+    width: 100%;
+    background-color: #1F4E79;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.boton-confirmar-compra:hover {
+    background-color: #163A5C;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:       Alinear y separar el enlace secundario de retorno a la Página de Documento o inicio.
+   Efecto:          Centra el enlace debajo del botón principal con margen superior de 18 px.
+   Resultado:       Permite cancelar visualmente y regresar sin confusión.
+   Nota de diseño:  Reutiliza .enlace-secundario de registro.css.
+   Diccionario:
+     - text-align: center: centra el texto o enlace horizontalmente dentro de su contenedor.
+   ─────────────────────────────────────────────────────────── */
+.bloque-retorno-compra {
+    margin-top: 18px;
+    text-align: center;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:       Estilizar la caja informativa de la pantalla reservada «Mis compras» (RN18, RN19).
+   Efecto:          Presenta un bloque neutro con borde suave y espacio interior debajo de los mensajes flash.
+   Resultado:       Mantiene el mensaje del resultado visible sin desplazarse (RNF16, RNF17) y explica que el historial corresponde al siguiente incremento.
+   Nota de diseño:  No muestra tablas de historial ni botones de descarga (cumpliendo RN19).
+   Diccionario:
+     - pantalla reservada: vista sencilla ya conectada que recibirá su contenido completo en un incremento posterior.
+   ─────────────────────────────────────────────────────────── */
+.caja-reserva-mis-compras {
+    background-color: #FAFAFA;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 16px;
+    font-size: 0.95rem;
+    color: #555555;
+    line-height: 1.6;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:       Adaptar la interfaz de Comprar Documento a teléfonos y tabletas pequeñas (RNF09).
+   Efecto:          En pantallas de 768 px o menos, ajusta los rellenos, amplía el botón táctil y evita cualquier desbordamiento horizontal.
+   Resultado:       Experiencia cómoda y legible en pantallas móviles (por ejemplo, 390 px de ancho).
+   Nota de diseño:  Respeta el punto de quiebre oficial de 768 px usado en todo el proyecto Legalis.
+   Diccionario:
+     - @media (max-width: 768px): regla CSS que solo se aplica cuando el ancho de la pantalla es de 768 píxeles o menor.
+   ─────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .contenedor-compra.contenedor-formulario {
+        max-width: 100%;
+        padding: 25px 20px;
+    }
+
+    .resumen-plantilla {
+        padding: 16px;
+    }
+
+    .fila-precio-compra {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .boton-confirmar-compra {
+        padding: 16px 24px;
+    }
+}
+
+/* >>> INICIO ADENDO INCREMENTO COMPRAR DOCUMENTO v5 — Estilos de página «Resultado de compra» (RN16–RN19) */
+/* ───────────────────────────────────────────────────────────
+   Propósito:      Estilizar la caja de resumen de la operación recién registrada en resultado_compra.html.
+   Efecto:         Aplica fondo neutro (#FAFAFA), borde suave (#E5E5E5), radio 8px y separación vertical entre filas.
+   Resultado:      El cliente verifica claramente el registro #id, plantilla, categoría/versión, precio y resultado.
+   Nota de diseño: Misma estética neutra que .resumen-plantilla para mantener continuidad visual.
+   Diccionario:
+     - border-bottom: línea separadora inferior entre cada fila clave-valor.
+   ─────────────────────────────────────────────────────────── */
+.resultado-resumen {
+    background-color: #FAFAFA;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 20px 0 24px 0;
+}
+
+.resultado-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #F0F0F0;
+}
+
+.resultado-fila:last-child {
+    border-bottom: none;
+}
+
+.resultado-clave {
+    font-size: 0.9rem;
+    color: #555555;
+    font-weight: 500;
+}
+
+.resultado-valor {
+    font-size: 0.95rem;
+    color: #333333;
+    font-weight: 600;
+    text-align: right;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:      Organizar y estilizar los dos botones de salida («Ir a Mis compras» y «Volver a la página del documento»).
+   Efecto:         Coloca ambos enlaces en columna a ancho completo: botón primario en #1F4E79 (hover #163A5C) y secundario en blanco con borde #1F4E79 (hover #E8EEF4).
+   Resultado:      Acciones claras y cómodas tanto en escritorio como en móvil (RNF16–RNF18).
+   Nota de diseño: box-sizing: border-box evita cualquier desbordamiento horizontal al usar width: 100%.
+   Diccionario:
+     - text-decoration: none: quita el subrayado por defecto de los enlaces HTML para que luzcan como botones.
+   ─────────────────────────────────────────────────────────── */
+.acciones-resultado {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.boton-ancho {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.boton-comprar {
+    background-color: #1F4E79;
+    color: #FFFFFF;
+    border: none;
+}
+
+.boton-comprar:hover {
+    background-color: #163A5C;
+}
+
+.boton-secundario {
+    background-color: #FFFFFF;
+    color: #1F4E79;
+    border: 1px solid #1F4E79;
+}
+
+.boton-secundario:hover {
+    background-color: #E8EEF4;
+}
+
+@media (max-width: 768px) {
+    .resultado-fila {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .resultado-valor {
+        text-align: left;
+    }
+
+    .boton-ancho {
+        padding: 15px 20px;
+    }
+}
+/* <<< FIN ADENDO INCREMENTO COMPRAR DOCUMENTO v5 */

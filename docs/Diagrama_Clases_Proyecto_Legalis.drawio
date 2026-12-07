@@ -1,0 +1,294 @@
+<mxfile host="Electron" version="29.6.1">
+  <diagram id="diag_clases_legalis" name="Diagrama de Clases — PMV Legalis">
+    <mxGraphModel dx="1380" dy="1280" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1320" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="titulo" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=18;fontColor=#1F4E79;fontStyle=1;" value="Diagrama de Clases — Capa Modelo (logic/) — PMV Plataforma Legalis" vertex="1">
+          <mxGeometry height="30" width="1420" x="40" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitulo" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#666666;" value="Clases, atributos y métodos verificados directamente en logic/usuario.py, logic/plantilla.py, logic/recuperacion.py y logic/compra.py." vertex="1">
+          <mxGeometry height="24" width="1420" x="40" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_usuario" parent="1" style="swimlane;fontStyle=1;align=center;startSize=26;html=1;collapsible=0;fillColor=#DCE6F1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=14;" value="Usuario  (logic/usuario.py)" vertex="1">
+          <mxGeometry height="440" width="480" x="40" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="a11" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ id : entero {None hasta cargar/registrar}" vertex="1">
+          <mxGeometry height="20" width="480" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a12" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ nombre_completo : texto" vertex="1">
+          <mxGeometry height="20" width="480" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="a13" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ correo_electronico : texto" vertex="1">
+          <mxGeometry height="20" width="480" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="a14" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ confirmar_correo : texto" vertex="1">
+          <mxGeometry height="20" width="480" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="a15" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ contrasena_plana : texto" vertex="1">
+          <mxGeometry height="20" width="480" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="a16" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ confirmar_contrasena : texto" vertex="1">
+          <mxGeometry height="20" width="480" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="a17" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ aceptacion_terminos : booleano" vertex="1">
+          <mxGeometry height="20" width="480" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="a18" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ rol : texto {DEFAULT 'CLIENTE'}" vertex="1">
+          <mxGeometry height="20" width="480" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="sep19" parent="cls_usuario" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;strokeColor=#1F4E79;" value="" vertex="1">
+          <mxGeometry height="8" width="480" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="g20" parent="cls_usuario" style="text;strokeColor=none;fillColor=#F2F2F2;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontStyle=2;fontColor=#555555;fontSize=11;" value="— Registro de cliente (CU-01) —" vertex="1">
+          <mxGeometry height="20" width="480" y="194" as="geometry" />
+        </mxCell>
+        <mxCell id="m21" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_obligatoriedad() : (bool, mensaje)" vertex="1">
+          <mxGeometry height="20" width="480" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="m22" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_formato_correo() : (bool, mensaje)" vertex="1">
+          <mxGeometry height="20" width="480" y="234" as="geometry" />
+        </mxCell>
+        <mxCell id="m23" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_coincidencia() : (bool, mensaje)" vertex="1">
+          <mxGeometry height="20" width="480" y="254" as="geometry" />
+        </mxCell>
+        <mxCell id="m24" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_long_contrasena() : (bool, mensaje)" vertex="1">
+          <mxGeometry height="20" width="480" y="274" as="geometry" />
+        </mxCell>
+        <mxCell id="m25" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_unicidad_correo() : bool" vertex="1">
+          <mxGeometry height="20" width="480" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="m26" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ registrar_usuario() : bool" vertex="1">
+          <mxGeometry height="20" width="480" y="314" as="geometry" />
+        </mxCell>
+        <mxCell id="g27" parent="cls_usuario" style="text;strokeColor=none;fillColor=#F2F2F2;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontStyle=2;fontColor=#555555;fontSize=11;" value="— Inicio de sesión (CU-02) —" vertex="1">
+          <mxGeometry height="20" width="480" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="m28" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_campos_ingreso() : (bool, mensaje)" vertex="1">
+          <mxGeometry height="20" width="480" y="354" as="geometry" />
+        </mxCell>
+        <mxCell id="m29" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_contrasena() : bool" vertex="1">
+          <mxGeometry height="20" width="480" y="374" as="geometry" />
+        </mxCell>
+        <mxCell id="m30" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ verificar_estado_cuenta() : bool" vertex="1">
+          <mxGeometry height="20" width="480" y="394" as="geometry" />
+        </mxCell>
+        <mxCell id="m31" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ cargar_perfil() : bool" vertex="1">
+          <mxGeometry height="20" width="480" y="414" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_recuperacion" parent="1" style="swimlane;fontStyle=1;align=center;startSize=26;html=1;collapsible=0;fillColor=#DCE6F1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=14;" value="RecuperacionContrasena  (logic/recuperacion.py)" vertex="1">
+          <mxGeometry height="360" width="480" x="40" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="a32" parent="cls_recuperacion" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ id_usuario : entero {None inicial}" vertex="1">
+          <mxGeometry height="20" width="480" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a33" parent="cls_recuperacion" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ correo_electronico : texto" vertex="1">
+          <mxGeometry height="20" width="480" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="a34" parent="cls_recuperacion" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ codigo_ingresado : texto" vertex="1">
+          <mxGeometry height="20" width="480" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="a35" parent="cls_recuperacion" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ nueva_contrasena : texto" vertex="1">
+          <mxGeometry height="20" width="480" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="a36" parent="cls_recuperacion" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ confirmar_contrasena : texto" vertex="1">
+          <mxGeometry height="20" width="480" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="sep37" parent="cls_recuperacion" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;strokeColor=#1F4E79;" value="" vertex="1">
+          <mxGeometry height="8" width="480" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="g38" parent="cls_recuperacion" style="text;strokeColor=none;fillColor=#F2F2F2;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontStyle=2;fontColor=#555555;fontSize=11;" value="— Correo y códigos (CU-003) —" vertex="1">
+          <mxGeometry height="20" width="480" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="m39" parent="cls_recuperacion" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_formato_correo_recuperacion() : (bool, mensaje)" vertex="1">
+          <mxGeometry height="20" width="480" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="m40" parent="cls_recuperacion" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ buscar_usuario_por_correo() : bool" vertex="1">
+          <mxGeometry height="20" width="480" y="174" as="geometry" />
+        </mxCell>
+        <mxCell id="m41" parent="cls_recuperacion" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ invalidar_codigos_anteriores() : bool" vertex="1">
+          <mxGeometry height="20" width="480" y="194" as="geometry" />
+        </mxCell>
+        <mxCell id="m42" parent="cls_recuperacion" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ generar_y_enviar_codigo(correo_destino) : (bool, mensaje)" vertex="1">
+          <mxGeometry height="20" width="480" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="m43" parent="cls_recuperacion" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="- _eliminar_codigo_por_id(id_codigo) : nada" vertex="1">
+          <mxGeometry height="20" width="480" y="234" as="geometry" />
+        </mxCell>
+        <mxCell id="m44" parent="cls_recuperacion" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="- _enviar_correo_smtp(correo_destino, codigo) : bool" vertex="1">
+          <mxGeometry height="20" width="480" y="254" as="geometry" />
+        </mxCell>
+        <mxCell id="g45" parent="cls_recuperacion" style="text;strokeColor=none;fillColor=#F2F2F2;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontStyle=2;fontColor=#555555;fontSize=11;" value="— Verificación y actualización —" vertex="1">
+          <mxGeometry height="20" width="480" y="274" as="geometry" />
+        </mxCell>
+        <mxCell id="m46" parent="cls_recuperacion" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ verificar_codigo() : diccionario" vertex="1">
+          <mxGeometry height="20" width="480" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="m47" parent="cls_recuperacion" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_nueva_contrasena() : (bool, mensaje)" vertex="1">
+          <mxGeometry height="20" width="480" y="314" as="geometry" />
+        </mxCell>
+        <mxCell id="m48" parent="cls_recuperacion" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ actualizar_contrasena_transaccion() : bool" vertex="1">
+          <mxGeometry height="20" width="480" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_plantilla" parent="1" style="swimlane;fontStyle=1;align=center;startSize=26;html=1;collapsible=0;fillColor=#DCE6F1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=14;" value="Plantilla  (logic/plantilla.py)" vertex="1">
+          <mxGeometry height="760" width="660" x="660" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="a49" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ id : entero {None hasta que la BD lo asigna}" vertex="1">
+          <mxGeometry height="20" width="660" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="a50" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ nombre : texto" vertex="1">
+          <mxGeometry height="20" width="660" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="a51" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ version : texto" vertex="1">
+          <mxGeometry height="20" width="660" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="a52" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ descripcion : texto" vertex="1">
+          <mxGeometry height="20" width="660" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="a53" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ categoria : texto" vertex="1">
+          <mxGeometry height="20" width="660" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="a54" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ precio : texto {entero al guardar}" vertex="1">
+          <mxGeometry height="20" width="660" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="a55" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ estado : texto {sin valor por defecto}" vertex="1">
+          <mxGeometry height="20" width="660" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="a56" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ archivo_word : texto {nombre generado}" vertex="1">
+          <mxGeometry height="20" width="660" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="a57" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ portada : texto {nombre generado}" vertex="1">
+          <mxGeometry height="20" width="660" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="a58" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ fecha_registro : texto {solo lectura, asigna BD}" vertex="1">
+          <mxGeometry height="20" width="660" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="a59" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ registrado_por : entero {id del Administrador}" vertex="1">
+          <mxGeometry height="20" width="660" y="226" as="geometry" />
+        </mxCell>
+        <mxCell id="sep60" parent="cls_plantilla" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;strokeColor=#1F4E79;" value="" vertex="1">
+          <mxGeometry height="8" width="660" y="246" as="geometry" />
+        </mxCell>
+        <mxCell id="g61" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#F2F2F2;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontStyle=2;fontColor=#555555;fontSize=11;" value="— Preparación —" vertex="1">
+          <mxGeometry height="20" width="660" y="254" as="geometry" />
+        </mxCell>
+        <mxCell id="m62" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ limpiar_espacios() : nada" vertex="1">
+          <mxGeometry height="20" width="660" y="274" as="geometry" />
+        </mxCell>
+        <mxCell id="g63" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#F2F2F2;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontStyle=2;fontColor=#555555;fontSize=11;" value="— Validaciones de datos y archivos (CU-04) —" vertex="1">
+          <mxGeometry height="20" width="660" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="m64" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_obligatoriedad_textos() : (bool, errores)" vertex="1">
+          <mxGeometry height="20" width="660" y="314" as="geometry" />
+        </mxCell>
+        <mxCell id="m65" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_obligatoriedad_listas() : (bool, errores)" vertex="1">
+          <mxGeometry height="20" width="660" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="m66" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_longitud_nombre() : (bool, mensaje)" vertex="1">
+          <mxGeometry height="20" width="660" y="354" as="geometry" />
+        </mxCell>
+        <mxCell id="m67" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_longitud_descripcion() : (bool, mensaje)" vertex="1">
+          <mxGeometry height="20" width="660" y="374" as="geometry" />
+        </mxCell>
+        <mxCell id="m68" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_formato_version() : (bool, mensaje)" vertex="1">
+          <mxGeometry height="20" width="660" y="394" as="geometry" />
+        </mxCell>
+        <mxCell id="m69" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_precio_digitos() : (bool, mensaje)" vertex="1">
+          <mxGeometry height="20" width="660" y="414" as="geometry" />
+        </mxCell>
+        <mxCell id="m70" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_precio_rango() : (bool, mensaje)" vertex="1">
+          <mxGeometry height="20" width="660" y="434" as="geometry" />
+        </mxCell>
+        <mxCell id="m71" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_categoria() : (bool, mensaje)" vertex="1">
+          <mxGeometry height="20" width="660" y="454" as="geometry" />
+        </mxCell>
+        <mxCell id="m72" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_estado() : (bool, mensaje)" vertex="1">
+          <mxGeometry height="20" width="660" y="474" as="geometry" />
+        </mxCell>
+        <mxCell id="m73" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_archivo_word(nombre_archivo, tamano_bytes) : (bool, mensaje)" vertex="1">
+          <mxGeometry height="20" width="660" y="494" as="geometry" />
+        </mxCell>
+        <mxCell id="m74" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_portada(nombre_archivo, tamano_bytes) : (bool, mensaje)" vertex="1">
+          <mxGeometry height="20" width="660" y="514" as="geometry" />
+        </mxCell>
+        <mxCell id="m75" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_unicidad(excluir_id) : (bool, mensaje | código)" vertex="1">
+          <mxGeometry height="20" width="660" y="534" as="geometry" />
+        </mxCell>
+        <mxCell id="m76" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_todo(es_edicion, archivo_word, portada) : (bool, errores)" vertex="1">
+          <mxGeometry height="20" width="660" y="554" as="geometry" />
+        </mxCell>
+        <mxCell id="g77" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#F2F2F2;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontStyle=2;fontColor=#555555;fontSize=11;" value="— Operaciones de base de datos (CU-04, Tienda y Detalle) —" vertex="1">
+          <mxGeometry height="20" width="660" y="574" as="geometry" />
+        </mxCell>
+        <mxCell id="m78" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ registrar() : (bool, código)" vertex="1">
+          <mxGeometry height="20" width="660" y="594" as="geometry" />
+        </mxCell>
+        <mxCell id="m79" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ cargar_por_id(id_plantilla) : (bool, código)" vertex="1">
+          <mxGeometry height="20" width="660" y="614" as="geometry" />
+        </mxCell>
+        <mxCell id="m80" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ actualizar() : (bool, código)" vertex="1">
+          <mxGeometry height="20" width="660" y="634" as="geometry" />
+        </mxCell>
+        <mxCell id="m81" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ cambiar_estado() : (bool, código)" vertex="1">
+          <mxGeometry height="20" width="660" y="654" as="geometry" />
+        </mxCell>
+        <mxCell id="m82" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ listar(nombre, categoria, estado) {método de clase} : (bool, filas | código)" vertex="1">
+          <mxGeometry height="20" width="660" y="674" as="geometry" />
+        </mxCell>
+        <mxCell id="m83" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ listar_activas(nombre, categoria) {método de clase} : (bool, filas | código)" vertex="1">
+          <mxGeometry height="20" width="660" y="694" as="geometry" />
+        </mxCell>
+        <mxCell id="m84" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ verificar_disponibilidad_compra(id_plantilla) {método de clase} : (bool, código)" vertex="1">
+          <mxGeometry height="20" width="660" y="714" as="geometry" />
+        </mxCell>
+        <mxCell id="m85" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ consultar_plantilla_por_id(id_plantilla) {método de clase} : (bool, datos | código)" vertex="1">
+          <mxGeometry height="20" width="660" y="734" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_compra" parent="1" style="swimlane;fontStyle=1;align=center;startSize=26;html=1;collapsible=0;fillColor=#DCE6F1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=14;" value="Compra  (logic/compra.py)" vertex="1">
+          <mxGeometry height="160" width="660" x="660" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="a86" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="«sin atributos de instancia: operaciones estáticas sobre tabla compras»" vertex="1">
+          <mxGeometry height="20" width="660" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="sep87" parent="cls_compra" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;strokeColor=#1F4E79;" value="" vertex="1">
+          <mxGeometry height="8" width="660" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="g88" parent="cls_compra" style="text;strokeColor=none;fillColor=#F2F2F2;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontStyle=2;fontColor=#555555;fontSize=11;" value="— Verificación y registro de compras —" vertex="1">
+          <mxGeometry height="20" width="660" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="m89" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ verificar_compra_previa(usuario_id, plantilla_id) {método de clase} : (bool, código)" vertex="1">
+          <mxGeometry height="20" width="660" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="m90" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_resultado_simulacion(resultado) {método de clase} : (bool, código)" vertex="1">
+          <mxGeometry height="20" width="660" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="m91" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ tiene_compra_exitosa(usuario_id, plantilla_id) {método de clase} : (bool, código)" vertex="1">
+          <mxGeometry height="20" width="660" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="m92" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ registrar_compra(usuario_id, plantilla_id, resultado) {método de clase} : (bool, código)" vertex="1">
+          <mxGeometry height="20" width="660" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_u_p" edge="1" parent="1" source="cls_usuario" target="cls_plantilla" style="edgeStyle=orthogonalEdgeStyle;endArrow=none;startArrow=none;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=12;fontColor=#1F4E79;fontStyle=1;labelBackgroundColor=#FFFFFF;" value="registra (1 : 0..*)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_u_r" edge="1" parent="1" source="cls_usuario" target="cls_recuperacion" style="edgeStyle=orthogonalEdgeStyle;endArrow=none;startArrow=none;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=12;fontColor=#1F4E79;fontStyle=1;labelBackgroundColor=#FFFFFF;" value="solicita (1 : 0..*)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_u_c" edge="1" parent="1" source="cls_usuario" target="cls_compra" style="edgeStyle=orthogonalEdgeStyle;endArrow=none;startArrow=none;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=12;fontColor=#1F4E79;fontStyle=1;labelBackgroundColor=#FFFFFF;" value="realiza [CLIENTE] (1 : 0..*)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="590" y="470" /><mxPoint x="590" y="1040" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_p_c" edge="1" parent="1" source="cls_plantilla" target="cls_compra" style="edgeStyle=orthogonalEdgeStyle;endArrow=none;startArrow=none;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=12;fontColor=#1F4E79;fontStyle=1;labelBackgroundColor=#FFFFFF;" value="es adquirida en (1 : 0..*)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note_const" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#999999;align=left;spacingLeft=8;spacingRight=6;verticalAlign=top;fontSize=11;" value="&lt;b&gt;Constantes de clase&lt;/b&gt;&lt;br&gt;&lt;b&gt;Plantilla:&lt;/b&gt; CATEGORIAS_VALIDAS (6 oficiales), ESTADOS_VALIDOS (ACTIVO, INACTIVO), PRECIO_MAXIMO (1.000.000), LIMITE_WORD_BYTES (5 MB), LIMITE_PORTADA_BYTES (2 MB), EXTENSIONES_WORD, EXTENSIONES_PORTADA, ERROR_BD, DUPLICADA, NO_EXISTE.&lt;br&gt;&lt;b&gt;Compra:&lt;/b&gt; YA_ADQUIRIDA, NO_ADQUIRIDA, ERROR_BD, RESULTADO_EXITO, RESULTADO_NO_APROBADO, RESULTADO_EXCEPCION, RESULTADOS_PERMITIDOS, RESULTADO_INVALIDO, NO_EXISTE, INACTIVA, ERROR_BD_PLANTILLA." vertex="1">
+          <mxGeometry height="150" width="480" x="40" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="note_arq" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#999999;align=left;spacingLeft=8;spacingRight=6;verticalAlign=top;fontSize=11;" value="&lt;b&gt;Reglas de arquitectura MVC (AGENTS.md)&lt;/b&gt;&lt;br&gt;• Ninguna clase de logic/ importa Flask, session, flash ni genera HTML.&lt;br&gt;• Todas las consultas SQL usan parámetros seguros (?) mediante database/conexion.py.&lt;br&gt;• Visibilidad UML: + público | - privado (métodos internos con guion bajo _)." vertex="1">
+          <mxGeometry height="110" width="660" x="660" y="1140" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

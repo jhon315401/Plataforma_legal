@@ -1,0 +1,240 @@
+{# ═══════════════════════════════════════════════════════════
+   ARCHIVO:    templates/mis_compras.html
+   FUNCIÓN:    Vista del historial de compras, filtros combinados y descarga (.docx)
+   PROYECTO:   PMV Plataforma Legalis — SENA ADSO
+   VERSIÓN:    2.0 (Incremento Mis compras — RN06–RN19, RNF09–RNF14)
+   ═══════════════════════════════════════════════════════════ #}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           {% extends "base.html" %}
+   Comentario técnico: Hereda la estructura maestra de Legalis (encabezado, menú desplegable, menú móvil y pie de página).
+   Función técnica:    Inserta la vista «Mis compras» dentro de la plantilla base sin duplicar HTML estructural.
+   Rol arquitectónico: Cumple RN09 y RNF09 (consistencia visual y comunicativa en la capa Vista).
+   Diccionario:
+     - extends: instrucción de Jinja2 que reutiliza otra plantilla HTML como molde principal.
+   ─────────────────────────────────────────────────────────── #}
+{% extends "base.html" %}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           {% block titulo_pestana %}Mis compras{% endblock %}
+   Comentario técnico: Define el texto que aparece en la pestaña del navegador antes de « - Legalis».
+   Función técnica:    Identifica claramente la sección actual como «Mis compras - Legalis».
+   Rol arquitectónico: Personalización del título de página heredado desde base.html.
+   Diccionario:
+     - block: sección reemplazable definida en la plantilla padre base.html.
+   ─────────────────────────────────────────────────────────── #}
+{% block titulo_pestana %}Mis compras{% endblock %}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           {% block estilos_adicionales %} (registro.css y mis_compras.css)
+   Comentario técnico: Enlaza primero registro.css (reutilizando .input-campo, .etiqueta-campo, .mensaje-exito y .mensaje-excepcion) y luego mis_compras.css.
+   Función técnica:    Aplica la paleta institucional oficial y los estilos específicos de filtros, tabla histórica y etiquetas de estado sin tocar base.css.
+   Rol arquitectónico: Reutilización ordenada de hojas de estilo en la capa Vista.
+   Diccionario:
+     - url_for('static', filename=...): genera la ruta segura hacia archivos dentro de la carpeta static/.
+   ─────────────────────────────────────────────────────────── #}
+{% block estilos_adicionales %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/registro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mis_compras.css') }}">
+{% endblock %}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           {% block contenido %} y <section class="contenedor-mis-compras">
+   Comentario técnico: Abre el bloque principal de contenido e inicia el contenedor semántico de la vista «Mis compras».
+   Función técnica:    Agrupa los mensajes flash, el encabezado de sección, la barra de filtros, los estados vacíos y la tabla histórica.
+   Rol arquitectónico: Contenedor raíz de la capa Vista para el módulo Mis compras.
+   Diccionario:
+     - <section>: etiqueta semántica de HTML5 que agrupa una sección temática de la página.
+   ─────────────────────────────────────────────────────────── #}
+{% block contenido %}
+<section class="contenedor-mis-compras">
+
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           {% with mensajes = get_flashed_messages(with_categories=true) %}
+       Comentario técnico: Recupera todos los mensajes temporales enviados por Flask con flash(mensaje, categoria) y los muestra arriba del contenido.
+       Función técnica:    Presenta avisos verdes (.mensaje-exito) para compras exitosas (MSJ-FP-01) y avisos naranjas (.mensaje-excepcion) para errores de consulta o rechazos de descarga (MSJ-FA-04 a MSJ-FA-11).
+       Rol arquitectónico: Canal de retroalimentación inmediata entre el Controlador y el Cliente Autenticado.
+       Diccionario:
+         - get_flashed_messages(with_categories=true): función de Flask que devuelve pares (categoria, mensaje).
+         - role="alert": atributo de accesibilidad que anuncia avisos importantes a lectores de pantalla.
+       ─────────────────────────────────────────────────────────── #}
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% if mensajes %}
+            <div class="zona-mensajes-mis-compras">
+                {% for categoria, mensaje in mensajes %}
+                    <div class="{{ 'mensaje-exito' if categoria == 'exito' else 'mensaje-excepcion' }}" role="alert">
+                        {{ mensaje }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           <div class="encabezado-vista"> con <h1> y <p>
+       Comentario técnico: Muestra el título principal «Mis compras» y una breve descripción de lo que el cliente puede hacer aquí.
+       Función técnica:    Contextualizar la consulta histórica y la descarga de documentos Word (.docx) de compras exitosas.
+       Rol arquitectónico: Encabezado informativo de la vista.
+       Diccionario:
+         - <h1>: título principal de la página (2.2rem en escritorio, 1.8rem en móvil).
+       ─────────────────────────────────────────────────────────── #}
+    <div class="encabezado-vista">
+        <h1 class="titulo-vista">Mis compras</h1>
+        <p class="subtitulo-vista">Consulte su historial de adquisiciones y descargue sus documentos Word (.docx) de compras exitosas.</p>
+    </div>
+
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           {% if not error_consulta %}
+       Comentario técnico: Verifica que la consulta en SQLite haya finalizado sin error técnico antes de dibujar filtros o tabla.
+       Función técnica:    Si ocurrió un fallo de base de datos (Alt 4.2 / Alt 11.2), el aviso flash ya se mostró arriba y se evita presentar información incompleta.
+       Rol arquitectónico: Protección de integridad visual ante excepciones técnicas (EXC01).
+       Diccionario:
+         - error_consulta: variable booleana enviada desde controllers/mis_compras.py (True si falló la BD).
+       ─────────────────────────────────────────────────────────── #}
+    {% if not error_consulta %}
+
+        {# ───────────────────────────────────────────────────────────
+           Elemento:           {% if not compras and not es_busqueda %}
+           Comentario técnico: Evalúa si el cliente no tiene ningún registro en la tabla compras durante la carga inicial (sin filtros).
+           Función técnica:    Muestra el estado vacío oficial MSJ-FA-03 («Todavía no tiene compras registradas») y un enlace para regresar a la tienda (Alt 4.1, RN06).
+           Rol arquitectónico: Manejo explícito del estado vacío inicial sin mostrar una tabla vacía.
+           Diccionario:
+             - compras: lista de diccionarios históricos enviada por el Controlador.
+             - es_busqueda: True si el cliente aplicó filtros; False en la carga inicial.
+           ─────────────────────────────────────────────────────────── #}
+        {% if not compras and not es_busqueda %}
+            <div class="tarjeta-estado">
+                <h2>Todavía no tiene compras registradas</h2>
+                <p>Cuando adquiera una plantilla jurídica en Legalis, podrá consultar aquí el historial de sus operaciones.</p>
+                <a href="{{ url_for('inicio') }}" class="boton-primario">Regresar a la tienda</a>
+            </div>
+        {% else %}
+
+            {# ───────────────────────────────────────────────────────────
+               Elemento:           <section class="tarjeta-filtros"> y <form method="GET" action="{{ url_for('mis_compras.ver_historial') }}">
+               Comentario técnico: Tarjeta con el formulario GET que agrupa los tres criterios de búsqueda (nombre, categoría, resultado) y los botones «Filtrar» y «Limpiar filtros».
+               Función técnica:    Envía los filtros al servidor en la URL y mantiene visibles los valores seleccionados tras recargar la página (RN10–RN12, Alt 10.1).
+               Rol arquitectónico: Interfaz de búsqueda combinada (Actividad 3, Pasos 8–11).
+               Diccionario:
+                 - method="GET": envía los valores de búsqueda como parámetros en la dirección web (?nombre=...&categoria=...&resultado=...).
+                 - filtros: diccionario normalizado por Compra.normalizar_filtros() en el servidor.
+               ─────────────────────────────────────────────────────────── #}
+            <section class="tarjeta-filtros" aria-label="Filtros del historial de compras">
+                <form method="GET" action="{{ url_for('mis_compras.ver_historial') }}" class="formulario-filtros">
+
+                    {# Campo 1: búsqueda parcial por nombre histórico de la plantilla #}
+                    <div class="grupo-campo">
+                        <label for="nombre" class="etiqueta-campo">Nombre de la plantilla</label>
+                        <input
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            class="input-campo"
+                            value="{{ filtros.nombre }}"
+                            placeholder="Ej: Derecho de petición"
+                        >
+                    </div>
+
+                    {# Campo 2: lista cerrada con «Todas» + las 6 categorías oficiales del servidor #}
+                    <div class="grupo-campo">
+                        <label for="categoria" class="etiqueta-campo">Categoría</label>
+                        <select id="categoria" name="categoria" class="input-campo">
+                            <option value="Todas" {% if filtros.categoria == 'Todas' %}selected{% endif %}>Todas</option>
+                            {% for cat in categorias %}
+                                <option value="{{ cat }}" {% if filtros.categoria == cat %}selected{% endif %}>{{ cat }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    {# Campo 3: lista cerrada con «Todos» + los 3 resultados oficiales del servidor #}
+                    <div class="grupo-campo">
+                        <label for="resultado" class="etiqueta-campo">Resultado de la operación</label>
+                        <select id="resultado" name="resultado" class="input-campo">
+                            <option value="Todos" {% if filtros.resultado == 'Todos' %}selected{% endif %}>Todos</option>
+                            {% for res in resultados %}
+                                <option value="{{ res }}" {% if filtros.resultado == res %}selected{% endif %}>{{ res }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    {# Botones oficiales de acción: «Filtrar» (submit) y «Limpiar filtros» (enlace GET limpio) #}
+                    <div class="acciones-filtros">
+                        <button type="submit" class="boton-primario">Filtrar</button>
+                        <a href="{{ url_for('mis_compras.ver_historial') }}" class="boton-secundario">Limpiar filtros</a>
+                    </div>
+                </form>
+            </section>
+
+            {# ───────────────────────────────────────────────────────────
+               Elemento:           {% if not compras and es_busqueda %}
+               Comentario técnico: Comprueba si una búsqueda con filtros no arrojó ninguna coincidencia en el historial del cliente.
+               Función técnica:    Muestra el estado oficial MSJ-FA-05 («No se encontraron compras con los filtros aplicados») conservando los filtros cargados arriba (Alt 11.1).
+               Rol arquitectónico: Manejo de resultados vacíos tras búsqueda filtrada.
+               Diccionario:
+                 - tarjeta-estado: tarjeta blanca centrada para avisos de estado vacío.
+               ─────────────────────────────────────────────────────────── #}
+            {% if not compras and es_busqueda %}
+                <div class="tarjeta-estado">
+                    <h2>No se encontraron compras con los filtros aplicados</h2>
+                    <p>Puede ajustar los criterios seleccionados o pulsar «Limpiar filtros» para consultar su historial completo.</p>
+                </div>
+            {% else %}
+
+                {# ───────────────────────────────────────────────────────────
+                   Elemento:           <section class="tarjeta-tabla"> con <div class="tabla-scroll"> y <table class="tabla-compras">
+                   Comentario técnico: Tabla histórica con las 7 columnas oficiales (RN07) más la columna «Acción», dentro de un contenedor desplazable horizontalmente en móvil.
+                   Función técnica:    Recorre cada registro de compras en orden descendente y habilita «Descargar documento» únicamente cuando item.puede_descargar es True (RN13, RNF13, RNF14).
+                   Rol arquitectónico: Presentación tabular del historial de compras en la capa Vista.
+                   Diccionario:
+                     - tabla-scroll: contenedor CSS con overflow-x: auto para evitar que la tabla se recorte en pantallas pequeñas.
+                     - {% for item in compras %}: bucle Jinja2 que dibuja una fila <tr> por cada compra del cliente.
+                   ─────────────────────────────────────────────────────────── #}
+                <section class="tarjeta-tabla" aria-label="Historial de compras">
+                    <div class="tabla-scroll">
+                        <table class="tabla-compras">
+                            <thead>
+                                <tr>
+                                    <th>Código de transacción</th>
+                                    <th>Nombre de la plantilla</th>
+                                    <th>Categoría</th>
+                                    <th>Versión</th>
+                                    <th>Precio pagado</th>
+                                    <th>Fecha y hora</th>
+                                    <th>Resultado</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in compras %}
+                                    <tr>
+                                        <td class="col-codigo">{{ item.codigo_transaccion }}</td>
+                                        <td class="col-nombre">{{ item.nombre_plantilla }}</td>
+                                        <td>{{ item.categoria_plantilla }}</td>
+                                        <td>{{ item.version_plantilla }}</td>
+                                        <td class="col-precio">{{ item.precio_pagado }}</td>
+                                        <td class="col-fecha">{{ item.fecha_hora }}</td>
+                                        <td>
+                                            {# Etiqueta visual de color según el resultado oficial de la operación #}
+                                            <span class="badge-resultado {% if item.resultado == 'ÉXITO' %}badge-exito{% elif item.resultado == 'NO APROBADO' %}badge-no-aprobado{% else %}badge-excepcion{% endif %}">
+                                                {{ item.resultado }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            {# RN13: el enlace de descarga solo se renderiza cuando el resultado es exactamente 'ÉXITO' #}
+                                            {% if item.puede_descargar %}
+                                                <a href="{{ url_for('mis_compras.descargar_documento', id_texto=item.id) }}" class="boton-descarga">Descargar documento</a>
+                                            {% else %}
+                                                <span class="texto-reintento">Descarga no disponible. Puede realizar un nuevo intento desde la Página de Documento.</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            {% endif %}
+        {% endif %}
+    {% endif %}
+</section>
+{% endblock %}

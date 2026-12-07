@@ -1,0 +1,192 @@
+{# ═══════════════════════════════════════════════════════════
+   ARCHIVO:    templates/comprar_documento.html
+   FUNCIÓN:    Pantalla de resumen de compra y simulación de resultado (Pasos 8 al 14)
+   PROYECTO:   PMV Plataforma Legalis — SENA ADSO
+   VERSIÓN:    1.0 (Incremento Comprar Documento — RN09 a RN11, RN19, RNF09 a RNF11)
+   ═══════════════════════════════════════════════════════════
+   ¿Qué hace esta plantilla?
+   Hereda el marco general de base.html, muestra los cuatro datos oficiales
+   de la única plantilla seleccionada (categoría, versión, nombre y precio)
+   y presenta las tres opciones oficiales de la simulación para enviarlas
+   por POST al Controlador controllers/compra.py.
+   ═══════════════════════════════════════════════════════════ #}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           {% extends "base.html" %}
+   Comentario técnico: Directiva de Jinja2 que hereda toda la estructura maestra de base.html.
+   Función técnica:    Inserta automáticamente el encabezado, la navegación según sesión/rol y el pie de página de Legalis.
+   Rol arquitectónico: Garantiza consistencia visual en toda la plataforma (RNF09) sin repetir código HTML.
+   Diccionario:
+     - {% extends ... %}: orden de Jinja2 para reutilizar una plantilla base.
+     - base.html: esqueleto general que comparten todas las pantallas del sistema.
+   ─────────────────────────────────────────────────────────── #}
+{% extends "base.html" %}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           {% block titulo_pestana %}Resumen de compra{% endblock %}
+   Comentario técnico: Rellena el bloque titulo_pestana definido dentro de <title> en base.html.
+   Función técnica:    Muestra «Resumen de compra - Legalis» en la pestaña del navegador.
+   Rol arquitectónico: Identificación clara de la pantalla actual en la capa Vista.
+   Diccionario:
+     - bloque Jinja2: zona marcada en la plantilla base que cada vista hija puede llenar con su propio contenido.
+   ─────────────────────────────────────────────────────────── #}
+{% block titulo_pestana %}Resumen de compra{% endblock %}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           {% block estilos_adicionales %} con registro.css y comprar.css
+   Comentario técnico: Carga primero static/css/registro.css y después static/css/comprar.css mediante url_for('static', ...).
+   Función técnica:    Reutiliza las clases base de formularios y avisos (.contenedor-formulario, .mensaje-exito, .mensaje-excepcion, .error-campo) y aplica los estilos propios de Comprar Documento sin tocar base.css.
+   Rol arquitectónico: Separación modular de hojas de estilo en la capa Vista (RNF09).
+   Diccionario:
+     - url_for('static', filename=...): función de Flask que calcula la dirección correcta de un archivo dentro de la carpeta static.
+   ─────────────────────────────────────────────────────────── #}
+{% block estilos_adicionales %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/registro.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/comprar.css') }}">
+{% endblock %}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           {% block contenido %}
+   Comentario técnico: Abre el bloque principal que base.html coloca dentro de <main class="seccion-principal">.
+   Función técnica:    Contiene la tarjeta del resumen de compra, los mensajes flash y el formulario de simulación.
+   Rol arquitectónico: Cuerpo visible de la vista comprar_documento.html.
+   Diccionario:
+     - <section>: etiqueta semántica HTML5 que agrupa una sección coherente de la página.
+   ─────────────────────────────────────────────────────────── #}
+{% block contenido %}
+<section class="contenedor-formulario contenedor-compra">
+
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           Bloque de mensajes flash (get_flashed_messages)
+       Comentario técnico: Lee los avisos temporales emitidos por el Controlador con flash(mensaje, categoria) y aplica .mensaje-exito o .mensaje-excepcion.
+       Función técnica:    Mostrar de inmediato en la parte superior avisos técnicos como MSJ-FA-08 o MSJ-FA-09 sin que el usuario deba desplazarse.
+       Rol arquitectónico: Canal de retroalimentación del Controlador hacia la Vista (RNF16, RNF17).
+       Diccionario:
+         - get_flashed_messages(with_categories=true): función de Flask que entrega cada aviso como pareja (categoria, mensaje).
+         - role="alert": atributo de accesibilidad que avisa a lectores de pantalla sobre mensajes importantes.
+       ─────────────────────────────────────────────────────────── #}
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% if mensajes %}
+            {% for categoria, mensaje in mensajes %}
+                <div class="{{ 'mensaje-exito' if categoria == 'exito' else 'mensaje-excepcion' }}" role="alert">
+                    {{ mensaje }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <h1 class="titulo-formulario">Resumen de compra</h1>
+    <p class="subtitulo-compra">
+        Revise la información de la plantilla seleccionada y elija el resultado de la simulación para registrar la operación.
+    </p>
+
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           Tarjeta .resumen-plantilla (Pasos 8 y 9 — RN09, RN10, RN19)
+       Comentario técnico: Muestra únicamente los cuatro datos oficiales recibidos del Controlador: categoría, versión («Versión X.Y»), nombre y precio («$ XX.XXX»).
+       Función técnica:    Presentar al Cliente Autenticado el resumen individual de la plantilla sin carrito de compras y sin exponer jamás el archivo Word (.docx).
+       Rol arquitectónico: Bloque informativo de solo lectura en la capa Vista.
+       Diccionario:
+         - {{ plantilla.nombre }}: expresión Jinja2 que imprime de forma segura (escapada contra XSS) el valor recibido del Controlador.
+       ─────────────────────────────────────────────────────────── #}
+    <div class="resumen-plantilla">
+        <div class="fila-metadatos-compra">
+            <span class="badge-categoria-compra">{{ plantilla.categoria }}</span>
+            <span class="etiqueta-version-compra">Versión {{ plantilla.version }}</span>
+        </div>
+
+        <h2 class="nombre-plantilla-compra">{{ plantilla.nombre }}</h2>
+
+        <div class="fila-precio-compra">
+            <span class="etiqueta-precio-compra">Total a pagar (compra individual)</span>
+            <span class="valor-precio-compra">{{ plantilla.precio_formateado }}</span>
+        </div>
+
+        <p class="nota-alcance-compra">
+            El archivo Word (.docx) permanece protegido en el servidor; la consulta del historial y la descarga corresponden a la sección «Mis compras».
+        </p>
+    </div>
+
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           <form id="form-comprar-documento" method="POST" ... novalidate>
+       Comentario técnico: Formulario HTTP POST que envía la selección de resultado_simulacion a la ruta compra.comprar_documento.
+       Función técnica:    Permitir al Cliente Autenticado elegir exactamente una de las tres opciones oficiales sin preselección inicial (Paso 10, RN11, RNF11).
+       Rol arquitectónico: Punto de entrada de datos hacia el Controlador; novalidate delega la ayuda visual a comprar_validaciones.js mientras la validación definitiva ocurre en Python.
+       Diccionario:
+         - method="POST": envía los datos en el cuerpo de la petición porque esta acción registra información en la base de datos.
+         - novalidate: desactiva los globos genéricos del navegador para mostrar mensajes coherentes con el diseño de Legalis.
+       ─────────────────────────────────────────────────────────── #}
+    <form id="form-comprar-documento"
+          method="POST"
+          action="{{ url_for('compra.comprar_documento', id_texto=plantilla.id) }}"
+          novalidate>
+
+        <div class="grupo-campo">
+            <span class="etiqueta-campo" id="etiqueta-simulacion">
+                Seleccione el resultado de la simulación *
+            </span>
+
+            {# ───────────────────────────────────────────────────────────
+               Elemento:           Grupo radiogroup #lista-opciones-simulacion
+               Comentario técnico: Presenta las tres tarjetas con input type="radio" compartiendo el mismo atributo name="resultado_simulacion".
+               Función técnica:    Asegurar que el usuario solo pueda elegir una opción a la vez entre «ÉXITO», «NO APROBADO» y «EXCEPCIÓN DEL SISTEMA» (RN11).
+               Rol arquitectónico: Control de selección única del paso 10 en la Vista.
+               Diccionario:
+                 - role="radiogroup": informa a tecnologías asistivas que estas opciones forman un solo grupo de selección única.
+                 - input type="radio": control circular que permite marcar únicamente una opción dentro del mismo grupo name.
+               ─────────────────────────────────────────────────────────── #}
+            <div class="lista-opciones-simulacion"
+                 id="lista-opciones-simulacion"
+                 role="radiogroup"
+                 aria-labelledby="etiqueta-simulacion">
+
+                <label class="opcion-simulacion" for="opcion-exito">
+                    <input type="radio" id="opcion-exito" name="resultado_simulacion" value="ÉXITO">
+                    <span class="texto-opcion-simulacion">
+                        <span class="titulo-opcion-simulacion">ÉXITO</span>
+                        <span class="descripcion-opcion-simulacion">Simula una compra aprobada y registra la adquisición efectiva de la plantilla.</span>
+                    </span>
+                </label>
+
+                <label class="opcion-simulacion" for="opcion-no-aprobado">
+                    <input type="radio" id="opcion-no-aprobado" name="resultado_simulacion" value="NO APROBADO">
+                    <span class="texto-opcion-simulacion">
+                        <span class="titulo-opcion-simulacion">NO APROBADO</span>
+                        <span class="descripcion-opcion-simulacion">Simula fondos insuficientes; registra el intento y permite volver a intentarlo.</span>
+                    </span>
+                </label>
+
+                <label class="opcion-simulacion" for="opcion-excepcion">
+                    <input type="radio" id="opcion-excepcion" name="resultado_simulacion" value="EXCEPCIÓN DEL SISTEMA">
+                    <span class="texto-opcion-simulacion">
+                        <span class="titulo-opcion-simulacion">EXCEPCIÓN DEL SISTEMA</span>
+                        <span class="descripcion-opcion-simulacion">Simula un error al procesar el pago; registra el intento y permite volver a intentarlo.</span>
+                    </span>
+                </label>
+            </div>
+
+            {# Contenedor donde comprar_validaciones.js muestra el aviso si se intenta enviar sin marcar ninguna opción #}
+            <span class="error-campo" id="error-resultado" role="alert"></span>
+        </div>
+
+        <button type="submit" class="boton-confirmar-compra">Confirmar compra</button>
+    </form>
+
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           Enlace de retorno a la Página de Documento
+       Comentario técnico: Enlace secundario que regresa a /plantilla/<id> usando url_for('detalle_plantilla', ...).
+       Función técnica:    Permitir al Cliente Autenticado volver a la Página de Documento sin registrar ninguna operación.
+       Rol arquitectónico: Navegación de salida segura en la capa Vista.
+       Diccionario:
+         - &larr;: entidad HTML que dibuja la flecha hacia la izquierda (←).
+       ─────────────────────────────────────────────────────────── #}
+    <div class="bloque-retorno-compra">
+        <a href="{{ url_for('detalle_plantilla', id_texto=plantilla.id) }}" class="enlace-secundario">
+            &larr; Volver a la Página de Documento
+        </a>
+    </div>
+
+</section>
+
+{# Carga del script de validación de comodidad en JavaScript vanilla #}
+<script src="{{ url_for('static', filename='js/comprar_validaciones.js') }}"></script>
+{% endblock %}

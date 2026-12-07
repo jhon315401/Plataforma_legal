@@ -222,6 +222,45 @@ from controllers.catalogo import catalogo_bp
 app.register_blueprint(catalogo_bp)
 # <<< FIN ADENDO INCREMENTO 4
 
+# >>> INICIO ADENDO INCREMENTO COMPRAR DOCUMENTO — Registro del Blueprint compra_bp
+# ───────────────────────────────────────────────────────────
+# Elemento:           from controllers.compra import compra_bp y app.register_blueprint(compra_bp)
+# Comentario técnico: Importa el Blueprint del módulo Comprar Documento y lo registra en la aplicación principal Flask.
+# Función técnica:    Activar la ruta /comprar-documento/<id_texto> (GET y POST) después de inicializar la base de datos.
+# Rol arquitectónico: Conecta app.py con el Controlador modular controllers/compra.py (arquitectura MVC).
+# Diccionario:
+#   - Blueprint: grupo de rutas construido en un archivo aparte para mantener ordenado el proyecto.
+#   - register_blueprint: método de Flask que incorpora las rutas de un Blueprint a la aplicación.
+# ───────────────────────────────────────────────────────────
+from controllers.compra import compra_bp
+app.register_blueprint(compra_bp)
+# <<< FIN ADENDO INCREMENTO COMPRAR DOCUMENTO
+
+# >>> INICIO ADENDO INCREMENTO MIS COMPRAS — Registro del Blueprint mis_compras_bp
+# ───────────────────────────────────────────────────────────
+# Elemento:           from controllers.mis_compras import mis_compras_bp
+# Comentario técnico: Trae el Blueprint llamado mis_compras_bp desde el archivo controllers/mis_compras.py.
+# Función técnica:    Cargar en memoria el grupo de rutas del módulo «Mis compras» (/mis-compras y /mis-compras/descargar/<id_texto>).
+# Rol arquitectónico: Importación del Controlador modular del incremento Mis compras dentro del punto de entrada app.py.
+# Diccionario:
+#   - from ... import ...: instrucción de Python para traer una pieza específica desde otro archivo del proyecto.
+#   - controllers.mis_compras: ruta del módulo dentro de la carpeta controllers/.
+#   - mis_compras_bp: objeto Blueprint que agrupa las dos rutas del historial y descarga de compras.
+# ───────────────────────────────────────────────────────────
+from controllers.mis_compras import mis_compras_bp
+
+# ───────────────────────────────────────────────────────────
+# Elemento:           app.register_blueprint(mis_compras_bp)
+# Comentario técnico: Conecta el Blueprint mis_compras_bp a la aplicación principal de Flask (app).
+# Función técnica:    Activa las rutas /mis-compras y /mis-compras/descargar/<id_texto> una vez inicializada la base de datos.
+# Rol arquitectónico: Registro modular equivalente a catalogo_bp y compra_bp dentro de la arquitectura MVC de Legalis.
+# Diccionario:
+#   - app: aplicación principal de Flask creada al inicio de app.py.
+#   - register_blueprint(): método de Flask que incorpora todas las rutas de un Blueprint a la aplicación.
+# ───────────────────────────────────────────────────────────
+app.register_blueprint(mis_compras_bp)
+# <<< FIN ADENDO INCREMENTO MIS COMPRAS
+
 # ==============================================================
 # RUTAS — INCREMENTO: REGISTRAR CLIENTE
 # ==============================================================
@@ -720,6 +759,22 @@ def detalle_plantilla(id_texto):
     plantilla_formateada = _formatear_plantillas_tienda([resultado])[0]
     es_admin = (session.get('rol') == 'ADMINISTRADOR')
 
+    # >>> INICIO ADENDO INCREMENTO COMPRAR DOCUMENTO — Estado de adquisición previa en Página de Documento (RN07, pasos 7.1 y 12.2)
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           ya_adquirida = False y consulta Compra.tiene_compra_exitosa(...)
+    # Comentario técnico: Si el usuario autenticado tiene rol CLIENTE, pregunta al Modelo Compra si ya registró una adquisición con resultado 'ÉXITO' para esta plantilla.
+    # Función técnica:    Permitir que detalle.html muestre deshabilitado el botón «Comprar plantilla» cuando la plantilla ya fue adquirida (RN07, pasos 7.1 y 12.2).
+    # Rol arquitectónico: Integración controlada entre Página de Documento y el Modelo de Comprar Documento.
+    # Diccionario:
+    #   - ya_adquirida: indicador booleano (True/False) que la Vista usa para deshabilitar el botón de compra.
+    # ───────────────────────────────────────────────────────────
+    ya_adquirida = False
+    if session.get('cliente_id') and session.get('rol') == 'CLIENTE':
+        ok_adq, adquirida = Compra.tiene_compra_exitosa(session.get('cliente_id'), id_plantilla)
+        if ok_adq:
+            ya_adquirida = adquirida
+    # <<< FIN ADENDO INCREMENTO COMPRAR DOCUMENTO
+
     verificacion = None
     verificacion_pendiente = session.pop('verificacion_compra', None)
     if (
@@ -734,6 +789,7 @@ def detalle_plantilla(id_texto):
         plantilla=plantilla_formateada,
         es_admin=es_admin,
         verificacion=verificacion,
+        ya_adquirida=ya_adquirida,
     )
 
 
@@ -1121,8 +1177,56 @@ def ingreso():
         # ───────────────────────────────────────────────────────────
         id_pendiente = session.pop('plantilla_pendiente_compra', None)
         if id_pendiente and usuario.rol == 'CLIENTE':
-            return redirect(url_for('verificar_compra_plantilla', id_texto=id_pendiente))
+            # >>> INICIO ADENDO INCREMENTO COMPRAR DOCUMENTO — Retorno directo a Página de Documento (RN02, paso 3.1)
+            # ───────────────────────────────────────────────────────────
+            # Elemento:           return redirect(url_for('detalle_plantilla', id_texto=id_pendiente))
+            # Comentario técnico: Tras iniciar sesión como CLIENTE, devuelve al usuario directamente a la Página de Documento de la plantilla que había seleccionado.
+            # Función técnica:    Cumplir RN02 y paso 3.1 para que el Cliente Autenticado continúe el proceso de compra desde el paso 2.
+            # Rol arquitectónico: Integración controlada entre Iniciar Sesión (CU-02) y Comprar Documento.
+            # Diccionario:
+            #   - detalle_plantilla: nombre interno (endpoint) de la ruta /plantilla/<id_texto>.
+            # ───────────────────────────────────────────────────────────
+            return redirect(url_for('detalle_plantilla', id_texto=id_pendiente))
+            # <<< FIN ADENDO INCREMENTO COMPRAR DOCUMENTO
         # <<< FIN ADENDO INCREMENTO 6
+
+        # >>> INICIO ADENDO INCREMENTO MIS COMPRAS — Retorno automático desde CU-02 (Alt 2.1, RN02)
+        # ───────────────────────────────────────────────────────────
+        # Elemento:           destino_mis_compras = session.pop('destino_mis_compras', None)
+        # Comentario técnico: Busca la clave 'destino_mis_compras' dentro de la sesión, guarda su valor en una variable y la borra de inmediato.
+        # Función técnica:    Saber si el usuario intentó entrar antes a /mis-compras sin haber iniciado sesión, evitando que la clave quede guardada para futuros ingresos.
+        # Rol arquitectónico: Lectura y limpieza de estado de retorno del flujo alterno 2.1 dentro de Iniciar Sesión (CU-02).
+        # Diccionario:
+        #   - session.pop(clave, None): lee el valor guardado bajo esa clave en la sesión y la elimina al mismo tiempo; si no existe, devuelve None.
+        #   - destino_mis_compras: variable que guarda '/mis-compras' si venía desde ese módulo, o None en un ingreso normal.
+        #   - None: valor de Python que significa "nada" o "sin valor".
+        # ───────────────────────────────────────────────────────────
+        destino_mis_compras = session.pop('destino_mis_compras', None)
+
+        # ───────────────────────────────────────────────────────────
+        # Elemento:           if destino_mis_compras and usuario.rol == 'CLIENTE':
+        # Comentario técnico: Comprueba dos cosas al mismo tiempo: que exista un destino guardado y que el usuario autenticado tenga rol exactamente igual a 'CLIENTE'.
+        # Función técnica:    Autorizar el retorno automático únicamente al rol CLIENTE; si quien ingresó es ADMINISTRADOR, el destino ya se borró y el flujo sigue normal hacia «/» (RN02, RN03).
+        # Rol arquitectónico: Filtro de seguridad por rol antes de redirigir al módulo Mis compras.
+        # Diccionario:
+        #   - if: ejecuta el bloque interno solo si la condición es verdadera.
+        #   - and: exige que se cumplan ambas condiciones a la vez.
+        #   - usuario.rol == 'CLIENTE': compara el rol cargado desde la base de datos contra el texto exacto 'CLIENTE'.
+        # ───────────────────────────────────────────────────────────
+        if destino_mis_compras and usuario.rol == 'CLIENTE':
+
+            # ───────────────────────────────────────────────────────────
+            # Elemento:           return redirect(url_for('mis_compras.ver_historial'))
+            # Comentario técnico: Calcula la dirección de la función ver_historial dentro del Blueprint mis_compras y ordena al navegador abrirla.
+            # Función técnica:    Completar el flujo alterno 2.1 llevando automáticamente al Cliente Autenticado a su historial en /mis-compras.
+            # Rol arquitectónico: Respuesta HTTP de redirección que conecta CU-02 con el Blueprint mis_compras_bp.
+            # Diccionario:
+            #   - return: termina la función ingreso() y entrega la respuesta al navegador.
+            #   - redirect(): ordena al navegador cambiar a otra dirección web.
+            #   - url_for('mis_compras.ver_historial'): obtiene la ruta /mis-compras usando el nombre del Blueprint y de su función.
+            # ───────────────────────────────────────────────────────────
+            return redirect(url_for('mis_compras.ver_historial'))
+        # <<< FIN ADENDO INCREMENTO MIS COMPRAS
 
         # ───────────────────────────────────────────────────────────
         # Elemento:           return redirect(url_for('inicio'))
@@ -1364,6 +1468,11 @@ def cancelar_recuperacion():
 
     return redirect(url_for('ingreso'))
 # <<< FIN ADENDO CU-003
+
+# >>> INICIO ADENDO INCREMENTO MIS COMPRAS — Retiro de ruta reservada /mis-compras
+# Nota arquitectónica: la ruta provisional @app.route('/mis-compras') del incremento Comprar Documento
+# fue reemplazada por el Blueprint mis_compras_bp en controllers/mis_compras.py para evitar rutas duplicadas.
+# <<< FIN ADENDO INCREMENTO MIS COMPRAS
 
 # ==============================================================
 

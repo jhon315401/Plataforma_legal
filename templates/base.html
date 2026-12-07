@@ -290,6 +290,40 @@
                             <a href="{{ url_for('catalogo.listado') }}" class="enlace-menu-desplegable">Gestionar catálogo</a>
                             {% endif %}
 
+                            {# >>> INICIO ADENDO INCREMENTO MIS COMPRAS — Opción «Mis compras» en menú desplegable (RN01, RNF01) #}
+                            {# ───────────────────────────────────────────────────────────
+                               Elemento:           {% if session.get('rol') == 'CLIENTE' %}
+                               Comentario técnico: Estructura condicional de Jinja2 que se evalúa en el servidor antes de enviar el HTML al navegador.
+                               Función técnica:    Comprueba si el rol guardado en la sesión es exactamente 'CLIENTE'; si es visitante o ADMINISTRADOR, el enlace no se incluye en el código HTML (RN01, RNF01).
+                               Rol arquitectónico: Control de mínima exposición de opciones de menú en la plantilla maestra base.html.
+                               Diccionario:
+                                 - {% if ... %}: abre un bloque condicional en Jinja2.
+                                 - session.get('rol'): consulta el rol del usuario autenticado guardado en la sesión del servidor.
+                                 - == 'CLIENTE': compara si el rol coincide exactamente con el texto 'CLIENTE'.
+                               ─────────────────────────────────────────────────────────── #}
+                            {% if session.get('rol') == 'CLIENTE' %}
+                            {# ───────────────────────────────────────────────────────────
+                               Elemento:           <a href="{{ url_for('mis_compras.ver_historial') }}" class="enlace-menu-desplegable">Mis compras</a>
+                               Comentario técnico: Crea el enlace «Mis compras» dentro del menú desplegable de cuenta usando la URL generada por el Blueprint mis_compras_bp.
+                               Función técnica:    Permite al Cliente Autenticado abrir directamente su historial de compras en /mis-compras con el estilo oficial del menú desplegable.
+                               Rol arquitectónico: Punto de entrada principal desde la navegación de escritorio hacia el módulo Mis compras.
+                               Diccionario:
+                                 - <a>: etiqueta HTML para crear un enlace hipertextual.
+                                 - url_for('mis_compras.ver_historial'): calcula dinámicamente la ruta /mis-compras del Blueprint mis_compras_bp.
+                                 - enlace-menu-desplegable: clase CSS definida en base.css para los enlaces del menú de cuenta.
+                               ─────────────────────────────────────────────────────────── #}
+                            <a href="{{ url_for('mis_compras.ver_historial') }}" class="enlace-menu-desplegable">Mis compras</a>
+                            {# ───────────────────────────────────────────────────────────
+                               Elemento:           {% endif %}
+                               Comentario técnico: Cierra el bloque condicional de Jinja2 iniciado para el rol CLIENTE.
+                               Función técnica:    Delimita el final de la sección exclusiva del enlace «Mis compras» en el menú desplegable.
+                               Rol arquitectónico: Cierre de control condicional en la plantilla base.html.
+                               Diccionario:
+                                 - {% endif %}: marca el fin de un bloque {% if %} en Jinja2.
+                               ─────────────────────────────────────────────────────────── #}
+                            {% endif %}
+                            {# <<< FIN ADENDO INCREMENTO MIS COMPRAS #}
+
                             <!-- Ruta final — se conecta a /cerrar-sesion en la guía de la Capa Controlador -->
                             <!-- a: Elemento HTML utilizado para crear un enlace de navegación.
                                 href: Atributo que define la dirección de destino.
@@ -422,6 +456,36 @@
                         {% if session.get('rol') == 'ADMINISTRADOR' %}
                             <a href="{{ url_for('catalogo.listado') }}" class="drawer-enlace {% if request.endpoint == 'catalogo.listado' %}activo{% endif %}">Gestionar catálogo</a>
                         {% endif %}
+                        {# >>> INICIO ADENDO INCREMENTO MIS COMPRAS — Opción «Mis compras» en menú móvil (RN01, RNF01) #}
+                        {# ───────────────────────────────────────────────────────────
+                           Elemento:           {% if session.get('rol') == 'CLIENTE' %}
+                           Comentario técnico: Condicional Jinja2 evaluado en el servidor dentro de la sección Cuenta del panel lateral móvil (#drawer-movil).
+                           Función técnica:    Garantiza que la opción «Mis compras» solo exista en el HTML móvil cuando el rol en sesión sea exactamente 'CLIENTE' (RN01, RNF01).
+                           Rol arquitectónico: Coherencia de permisos entre el menú de escritorio y el panel lateral móvil.
+                           Diccionario:
+                             - session.get('rol'): devuelve el rol almacenado en la sesión del servidor.
+                           ─────────────────────────────────────────────────────────── #}
+                        {% if session.get('rol') == 'CLIENTE' %}
+                            {# ───────────────────────────────────────────────────────────
+                               Elemento:           <a href="{{ url_for('mis_compras.ver_historial') }}" class="drawer-enlace ...">Mis compras</a>
+                               Comentario técnico: Crea el enlace «Mis compras» en el menú móvil y agrega la clase 'activo' cuando el usuario ya está en ver_historial.
+                               Función técnica:    Permite al Cliente Autenticado acceder a /mis-compras desde dispositivos móviles (<= 768px) con resaltado de vista activa.
+                               Rol arquitectónico: Punto de entrada adaptativo hacia el módulo Mis compras en base.html.
+                               Diccionario:
+                                 - drawer-enlace: clase CSS de base.css para las opciones del panel lateral móvil.
+                                 - request.endpoint: nombre interno de la ruta que está viendo el usuario en este momento.
+                               ─────────────────────────────────────────────────────────── #}
+                            <a href="{{ url_for('mis_compras.ver_historial') }}" class="drawer-enlace {% if request.endpoint == 'mis_compras.ver_historial' %}activo{% endif %}">Mis compras</a>
+                        {# ───────────────────────────────────────────────────────────
+                           Elemento:           {% endif %}
+                           Comentario técnico: Cierra el condicional Jinja2 del enlace «Mis compras» dentro del panel móvil.
+                           Función técnica:    Finaliza la renderización exclusiva para el rol CLIENTE en #drawer-movil.
+                           Rol arquitectónico: Cierre de control condicional en base.html.
+                           Diccionario:
+                             - {% endif %}: cierra la estructura {% if %} en Jinja2.
+                           ─────────────────────────────────────────────────────────── #}
+                        {% endif %}
+                        {# <<< FIN ADENDO INCREMENTO MIS COMPRAS #}
                         <a href="{{ url_for('cerrar_sesion') }}" class="drawer-enlace">Cerrar sesión</a>
                     {% else %}
                         <a href="{{ url_for('registro') }}" class="drawer-enlace {% if request.endpoint == 'registro' %}activo{% endif %}">Registrarse</a>

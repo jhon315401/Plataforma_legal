@@ -457,6 +457,51 @@ def inicializar_bd():
             # ───────────────────────────────────────────────────────────
             conexion.executescript(script_sql)
 
+            # >>> INICIO ADENDO INCREMENTO COMPRAR DOCUMENTO — Migración segura de compras.resultado (RN22, RNF22)
+            # ───────────────────────────────────────────────────────────
+            # Elemento:           Verificación PRAGMA table_info(compras) y ALTER TABLE compras ADD COLUMN resultado
+            # Comentario técnico: Consulta las columnas reales de la tabla compras; si falta "resultado" en una base previa del Incremento 6, la agrega con ALTER TABLE sin borrar datos.
+            # Función técnica:    Garantizar compatibilidad en bases de datos ya creadas donde CREATE TABLE IF NOT EXISTS no modifica tablas existentes.
+            # Rol arquitectónico: Cumple RN22 y RNF22 evitando recrear plataforma_legal.db y preservando intactas las tablas usuarios, plantillas y codigo_recuperacion.
+            # Diccionario:
+            #   - PRAGMA table_info(compras): orden de SQLite que devuelve la lista de columnas de la tabla compras.
+            #   - ALTER TABLE ... ADD COLUMN: orden SQL que agrega una columna nueva a una tabla existente sin perder sus filas.
+            #   - migración: ajuste controlado de la estructura de una base de datos existente conservando la información guardada.
+            # ───────────────────────────────────────────────────────────
+            columnas_compras = [
+                fila["name"] for fila in conexion.execute("PRAGMA table_info(compras)").fetchall()
+            ]
+            if "resultado" not in columnas_compras:
+                conexion.execute(
+                    "ALTER TABLE compras ADD COLUMN resultado TEXT NOT NULL DEFAULT 'ÉXITO'"
+                )
+            # <<< FIN ADENDO INCREMENTO COMPRAR DOCUMENTO
+
+            # >>> INICIO ADENDO INCREMENTO MIS COMPRAS — Migración idempotente de columnas históricas (RN07, RN08)
+            # ───────────────────────────────────────────────────────────
+            # Elemento:           ALTER TABLE compras ADD COLUMN ... para las 6 columnas históricas faltantes
+            # Comentario técnico: Recorre la tupla de columnas históricas y agrega con ALTER TABLE únicamente aquellas que aún no existen en la tabla compras de la base de datos local.
+            # Función técnica:    Actualizar bases de datos SQLite preexistentes sin borrar ni alterar registros previos de compras (RN07, RN08).
+            # Rol arquitectónico: Migración segura e idempotente en la capa de persistencia durante inicializar_bd().
+            # Diccionario:
+            #   - ALTER TABLE ... ADD COLUMN: orden SQL que añade una columna nueva a una tabla existente conservando sus filas.
+            #   - idempotente: operación que puede ejecutarse muchas veces produciendo siempre el mismo resultado sin fallar.
+            # ───────────────────────────────────────────────────────────
+            columnas_historicas_compras = (
+                ("codigo_transaccion", "TEXT"),
+                ("nombre_plantilla", "TEXT"),
+                ("categoria_plantilla", "TEXT"),
+                ("version_plantilla", "TEXT"),
+                ("precio_pagado", "INTEGER"),
+                ("fecha_hora", "TEXT"),
+            )
+            for nombre_col, tipo_col in columnas_historicas_compras:
+                if nombre_col not in columnas_compras:
+                    conexion.execute(
+                        f"ALTER TABLE compras ADD COLUMN {nombre_col} {tipo_col}"
+                    )
+            # <<< FIN ADENDO INCREMENTO MIS COMPRAS
+
             # ───────────────────────────────────────────────────────────
             # Elemento:           conexion.commit()
             # Comentario técnico: Confirma los cambios hechos en la base de datos.

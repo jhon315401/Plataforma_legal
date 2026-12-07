@@ -1,0 +1,386 @@
+/* ═══════════════════════════════════════════════════════════
+   ARCHIVO:    static/css/mis_compras.css
+   FUNCIÓN:    Estilos específicos de la vista «Mis compras» (filtros, tabla histórica, estados y responsivo)
+   PROYECTO:   PMV Plataforma Legalis — SENA ADSO
+   VERSIÓN:    1.0 (Alineado a la paleta institucional oficial)
+   ═══════════════════════════════════════════════════════════ */
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:      Contenedor general de la vista «Mis compras».
+   Efecto:         Centra el contenido a todo el ancho disponible dentro de .seccion-principal con separación vertical uniforme.
+   Resultado:      La vista mantiene aire visual coherente con el resto de Legalis.
+   Nota de diseño: No redefine la fuente ni el fondo de body porque ya los provee base.css.
+   Diccionario:
+     - width: 100%: ocupa todo el ancho permitido por el contenedor padre (.seccion-principal).
+   ─────────────────────────────────────────────────────────── */
+.contenedor-mis-compras {
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:      Contenedor superior de mensajes flash (éxito o excepción).
+   Efecto:         Separa los avisos del encabezado principal sin pegarlos a los bordes.
+   Resultado:      Los mensajes MSJ-FP-01 y MSJ-FA-* son visibles al instante arriba de la página.
+   Nota de diseño: Reutiliza las clases .mensaje-exito y .mensaje-excepcion declaradas en registro.css.
+   Diccionario:
+     - margin-bottom: espacio exterior debajo del bloque.
+   ─────────────────────────────────────────────────────────── */
+.zona-mensajes-mis-compras {
+    margin-bottom: 20px;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:      Bloque de título y subtítulo de la vista.
+   Efecto:         Separa el encabezado del formulario de filtros o de la tarjeta de estado vacío.
+   Resultado:      Jerarquía visual clara desde el primer vistazo.
+   Nota de diseño: Usa tipografía en rem conforme al sistema de diseño (2.2rem / 1rem).
+   Diccionario:
+     - rem: unidad relativa al tamaño de letra raíz (1rem = 16px).
+   ─────────────────────────────────────────────────────────── */
+.encabezado-vista {
+    margin-bottom: 24px;
+}
+
+.titulo-vista {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #333333;
+    margin: 0 0 8px 0;
+}
+
+.subtitulo-vista {
+    font-size: 1rem;
+    color: #555555;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:      Tarjeta contenedora de los filtros de búsqueda combinada.
+   Efecto:         Aplica fondo blanco, borde suave #E5E5E5, esquinas de 8px y sombra ligera oficial.
+   Resultado:      Separa visualmente los controles de filtrado de la tabla de resultados.
+   Nota de diseño: Misma estética de tarjeta que .bloque-legal y .contenedor-formulario.
+   Diccionario:
+     - border-radius: redondeo de las esquinas de un contenedor.
+     - box-shadow: sombra suave que da sensación de elevación.
+   ─────────────────────────────────────────────────────────── */
+.tarjeta-filtros {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:      Distribución en cuadrícula del formulario de filtros.
+   Efecto:         Alinea los 3 campos y el bloque de botones en una fila equilibrada en escritorio.
+   Resultado:      Permite escribir y filtrar de forma rápida sin ocupar demasiada altura.
+   Nota de diseño: align-items: end alinea los botones con la base de los campos de entrada.
+   Diccionario:
+     - display: grid: distribuye elementos hijos en columnas y filas flexibles.
+     - gap: separación uniforme entre columnas y filas.
+   ─────────────────────────────────────────────────────────── */
+.formulario-filtros {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr auto;
+    gap: 16px;
+    align-items: end;
+}
+
+.formulario-filtros .grupo-campo {
+    margin-bottom: 0;
+}
+
+.formulario-filtros .input-campo {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:      Agrupación de los botones «Filtrar» y «Limpiar filtros».
+   Efecto:         Coloca ambos botones uno al lado del otro con separación uniforme.
+   Resultado:      Acciones claras y accesibles en escritorio y móvil.
+   Nota de diseño: white-space: nowrap evita que el texto de los botones se parta en dos líneas.
+   Diccionario:
+     - display: flex: alinea elementos en línea horizontal o vertical.
+   ─────────────────────────────────────────────────────────── */
+.acciones-filtros {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:      Botón de acción principal («Filtrar» y «Regresar a la tienda»).
+   Efecto:         Aplica azul institucional #1F4E79 con texto blanco y cambio a #163A5C al pasar el cursor.
+   Resultado:      Destaca la acción principal de cada sección conforme a la paleta oficial.
+   Nota de diseño: Funciona igual en <button> y en <a> (text-decoration: none).
+   Diccionario:
+     - :hover: estado visual cuando el puntero del ratón pasa sobre el elemento.
+   ─────────────────────────────────────────────────────────── */
+.boton-primario {
+    display: inline-block;
+    background-color: #1F4E79;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.boton-primario:hover {
+    background-color: #163A5C;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:      Botón secundario («Limpiar filtros»).
+   Efecto:         Fondo blanco, borde #1F4E79, texto #1F4E79 y fondo suave #E8EEF4 al pasar el cursor.
+   Resultado:      Se distingue claramente del botón primario sin perder coherencia cromática.
+   Nota de diseño: Misma convención de botón secundario usada en catalogo.css.
+   Diccionario:
+     - transition: suaviza el cambio de color durante 0.2 segundos.
+   ─────────────────────────────────────────────────────────── */
+.boton-secundario {
+    display: inline-block;
+    background-color: #FFFFFF;
+    color: #1F4E79;
+    border: 1px solid #1F4E79;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.boton-secundario:hover {
+    background-color: #E8EEF4;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:      Tarjeta contenedora de la tabla histórica de compras.
+   Efecto:         Encierra la tabla en un bloque blanco con borde suave y sombra ligera.
+   Resultado:      Presentación limpia y ordenada de los 7 campos históricos más la columna Acción.
+   Nota de diseño: overflow: hidden mantiene limpias las esquinas redondeadas de la tarjeta.
+   Diccionario:
+     - overflow: hidden: recorta cualquier contenido que sobresalga de las esquinas redondeadas.
+   ─────────────────────────────────────────────────────────── */
+.tarjeta-tabla {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:      Contenedor con desplazamiento horizontal para la tabla en pantallas estrechas.
+   Efecto:         Activa barra de desplazamiento horizontal solo cuando la tabla supera el ancho visible.
+   Resultado:      Evita desbordamientos o columnas ilegibles en tablets y teléfonos (RNF14).
+   Nota de diseño: -webkit-overflow-scrolling: touch suaviza el desplazamiento táctil en móviles.
+   Diccionario:
+     - overflow-x: auto: muestra barra horizontal únicamente si el contenido es más ancho que la pantalla.
+   ─────────────────────────────────────────────────────────── */
+.tabla-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:      Tabla histórica de compras (.tabla-compras).
+   Efecto:         Define cabeceras con fondo #FAFAFA, filas separadas por #E5E5E5 y resaltado suave al pasar el cursor.
+   Resultado:      Facilita la lectura rápida de cada fila y sus columnas sin fatiga visual.
+   Nota de diseño: border-collapse: collapse une los bordes internos en una sola línea limpia.
+   Diccionario:
+     - border-collapse: elimina espacios dobles entre las celdas de una tabla HTML.
+   ─────────────────────────────────────────────────────────── */
+.tabla-compras {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
+
+.tabla-compras thead th {
+    background-color: #FAFAFA;
+    color: #333333;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-align: left;
+    padding: 12px 10px;
+    border-bottom: 1px solid #E5E5E5;
+}
+
+.tabla-compras tbody td {
+    padding: 12px 10px;
+    font-size: 0.86rem;
+    color: #333333;
+    border-bottom: 1px solid #F0F0F0;
+    vertical-align: middle;
+}
+
+.tabla-compras tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabla-compras tbody tr:hover {
+    background-color: #FAFAFA;
+}
+
+.col-codigo {
+    font-weight: 600;
+    color: #1F4E79;
+    white-space: nowrap;
+}
+
+.col-nombre {
+    font-weight: 600;
+    color: #333333;
+}
+
+.col-precio,
+.col-fecha {
+    white-space: nowrap;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:      Etiquetas visuales (badges) para los tres resultados oficiales de compra.
+   Efecto:         Colorea cada estado con la paleta oficial: verde para ÉXITO, rojo para NO APROBADO y naranja para EXCEPCIÓN DEL SISTEMA.
+   Resultado:      Permite diferenciar al instante qué compras tienen descarga habilitada y cuáles no.
+   Nota de diseño: Usa exactamente los pares texto/fondo de AGENTS.md sección 11.
+   Diccionario:
+     - badge: etiqueta pequeña redondeada que resalta un estado o categoría.
+   ─────────────────────────────────────────────────────────── */
+.badge-resultado {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge-exito {
+    color: #2E7D32;
+    background-color: #E8F5E9;
+}
+
+.badge-no-aprobado {
+    color: #D32F2F;
+    background-color: #FDECEA;
+}
+
+.badge-excepcion {
+    color: #E65100;
+    background-color: #FFF3E0;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:      Botón «Descargar documento» y texto informativo para compras no exitosas.
+   Efecto:         Botón azul institucional compacto para compras ÉXITO; texto secundario sobrio cuando no hay descarga.
+   Resultado:      Comunica claramente cuándo el archivo .docx está disponible (RN13).
+   Nota de diseño: .texto-reintento usa #666666 para no competir visualmente con los botones activos.
+   Diccionario:
+     - line-height: espacio vertical entre líneas de un mismo texto.
+   ─────────────────────────────────────────────────────────── */
+.boton-descarga {
+    display: inline-block;
+    background-color: #1F4E79;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.boton-descarga:hover {
+    background-color: #163A5C;
+}
+
+.texto-reintento {
+    display: block;
+    font-size: 0.82rem;
+    color: #666666;
+    line-height: 1.4;
+    max-width: 220px;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:      Tarjeta centrada para estados vacíos (MSJ-FA-03 y MSJ-FA-05).
+   Efecto:         Presenta un aviso limpio sobre tarjeta blanca con margen amplio y botón de retorno cuando aplica.
+   Resultado:      Evita pantallas en blanco o tablas sin filas que confundan al cliente.
+   Nota de diseño: Mantiene radio 8px, borde #E5E5E5 y sombra oficial.
+   Diccionario:
+     - text-align: center: centra el texto y elementos en línea dentro del bloque.
+   ─────────────────────────────────────────────────────────── */
+.tarjeta-estado {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    padding: 40px 24px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.tarjeta-estado h2 {
+    font-size: 1.35rem;
+    color: #333333;
+    margin: 0 0 10px 0;
+}
+
+.tarjeta-estado p {
+    font-size: 0.95rem;
+    color: #555555;
+    margin: 0 0 20px 0;
+    line-height: 1.5;
+}
+
+/* ───────────────────────────────────────────────────────────
+   Propósito:      Adaptación responsiva para pantallas móviles (<= 768px).
+   Efecto:         Apila los filtros en una sola columna, ajusta el título a 1.8rem y expande los botones a ancho completo.
+   Resultado:      Interfaz cómoda y sin recortes en teléfonos celulares (coherente con base.css).
+   Nota de diseño: Breakpoint oficial de Legalis: max-width: 768px.
+   Diccionario:
+     - @media (max-width: 768px): regla CSS que solo se aplica cuando el ancho de la pantalla es de 768px o menor.
+   ─────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .titulo-vista {
+        font-size: 1.8rem;
+    }
+
+    .tarjeta-filtros {
+        padding: 18px;
+    }
+
+    .formulario-filtros {
+        grid-template-columns: 1fr;
+    }
+
+    .acciones-filtros {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .acciones-filtros .boton-primario,
+    .acciones-filtros .boton-secundario {
+        text-align: center;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .tarjeta-estado {
+        padding: 28px 18px;
+    }
+}

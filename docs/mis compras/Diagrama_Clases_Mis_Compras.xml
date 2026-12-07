@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="diag_clases_mis_compras" name="Diagrama de Clases — Mis compras">
+    <mxGraphModel dx="1420" dy="880" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="titulo" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=18;fontColor=#1F4E79;fontStyle=1;" value="Diagrama de Clases — Caso de Uso: Mis compras (Capa Modelo: logic/compra.py)" vertex="1">
+          <mxGeometry x="40" y="16" width="1340" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitulo" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#666666;" value="Proyecto PMV Plataforma Legalis (SENA ADSO) — Extensión de la clase Compra (logic/compra.py) trazada a la matriz de requisitos y al caso de uso Mis compras." vertex="1">
+          <mxGeometry x="40" y="48" width="1340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_compra" parent="1" style="swimlane;fontStyle=1;align=center;startSize=26;html=1;collapsible=0;fillColor=#DCE6F1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=14;" value="Compra  (logic/compra.py)" vertex="1">
+          <mxGeometry x="600" y="100" width="780" height="544" as="geometry" />
+        </mxCell>
+        <mxCell id="co_a0" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ id : entero  {PK, entero positivo — RN08, RN15}" vertex="1">
+          <mxGeometry y="26" width="780" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="co_a1" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ usuario_id : entero  {FK → usuarios.id — RN05, RN15}" vertex="1">
+          <mxGeometry y="48" width="780" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="co_a2" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ plantilla_id : entero  {FK → plantillas.id — RN17}" vertex="1">
+          <mxGeometry y="70" width="780" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="co_a3" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ codigo_transaccion : texto  {admite None/NULL previo al adendo — RN07}" vertex="1">
+          <mxGeometry y="92" width="780" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="co_a4" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ nombre_plantilla : texto  {histórico, admite None/NULL — RN07}" vertex="1">
+          <mxGeometry y="114" width="780" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="co_a5" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ categoria_plantilla : texto  {histórica, admite None/NULL — RN07}" vertex="1">
+          <mxGeometry y="136" width="780" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="co_a6" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ version_plantilla : texto  {histórica, formato Versión X.Y, admite None/NULL — RN07}" vertex="1">
+          <mxGeometry y="158" width="780" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="co_a7" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ precio_pagado : entero  {formato $ XX.XXX, admite None/NULL — RN07}" vertex="1">
+          <mxGeometry y="180" width="780" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="co_a8" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ fecha_hora : texto  {orden DESC, admite None/NULL — RN07, RN08}" vertex="1">
+          <mxGeometry y="202" width="780" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="co_a9" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ resultado : texto  {ÉXITO | NO APROBADO | EXCEPCIÓN DEL SISTEMA — RN06, RN16}" vertex="1">
+          <mxGeometry y="224" width="780" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="co_sep" parent="cls_compra" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;strokeColor=#1F4E79;" value="" vertex="1">
+          <mxGeometry y="246" width="780" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="co_g0" parent="cls_compra" style="text;strokeColor=none;fillColor=#F2F2F2;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=2;fontColor=#555555;fontSize=11;" value="— Operaciones existentes en logic/compra.py (Comprar Documento) —" vertex="1">
+          <mxGeometry y="254" width="780" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="co_m0" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ verificar_compra_previa(usuario_id, plantilla_id) {método de clase} : (bool, código)" vertex="1">
+          <mxGeometry y="276" width="780" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="co_m1" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_resultado_simulacion(resultado) {método de clase} : (bool, código)" vertex="1">
+          <mxGeometry y="300" width="780" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="co_m2" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ tiene_compra_exitosa(usuario_id, plantilla_id) {método de clase} : (bool, código)" vertex="1">
+          <mxGeometry y="324" width="780" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="co_m3" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ registrar_compra(usuario_id, plantilla_id, resultado) {método de clase} : (bool, código)" vertex="1">
+          <mxGeometry y="348" width="780" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="co_g1" parent="cls_compra" style="text;strokeColor=none;fillColor=#F2F2F2;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=2;fontColor=#555555;fontSize=11;" value="— Consulta y filtrado del historial (Mis compras: RF06–RF08, RF12–RF13) —" vertex="1">
+          <mxGeometry y="372" width="780" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="co_m4" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ normalizar_filtros(nombre, categoria, resultado) {método de clase} : diccionario" vertex="1">
+          <mxGeometry y="394" width="780" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="co_m5" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ listar_por_cliente(usuario_id, nombre, categoria, resultado) {método de clase} : (bool, filas | código)" vertex="1">
+          <mxGeometry y="418" width="780" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="co_m6" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ formatear_registro_historico(fila) {método de clase} : diccionario" vertex="1">
+          <mxGeometry y="442" width="780" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="co_g2" parent="cls_compra" style="text;strokeColor=none;fillColor=#F2F2F2;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontStyle=2;fontColor=#555555;fontSize=11;" value="— Validación y preparación de descarga (Mis compras: RF15–RF17, RF19) —" vertex="1">
+          <mxGeometry y="466" width="780" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="co_m7" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_id_compra(id_compra) {método de clase} : (bool, entero | código)" vertex="1">
+          <mxGeometry y="488" width="780" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="co_m8" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ obtener_compra_para_descarga(id_compra, usuario_id) {método de clase} : (bool, datos | código)" vertex="1">
+          <mxGeometry y="512" width="780" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_usuario" parent="1" style="swimlane;fontStyle=1;align=center;startSize=26;html=1;collapsible=0;fillColor=#E7E6E6;strokeColor=#7F7F7F;fontColor=#404040;fontSize=14;" value="Usuario  (logic/usuario.py)" vertex="1">
+          <mxGeometry x="40" y="315" width="360" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="u_0" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10;" value="«clase existente: no se modifica»" vertex="1">
+          <mxGeometry y="26" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="u_1" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10;" value="+ id : entero" vertex="1">
+          <mxGeometry y="46" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="u_2" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10;" value="+ rol : texto  {CLIENTE | ADMINISTRADOR}" vertex="1">
+          <mxGeometry y="66" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="u_3" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10;" value="… otros atributos y métodos (CU-01, CU-02)" vertex="1">
+          <mxGeometry y="86" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_plantilla" parent="1" style="swimlane;fontStyle=1;align=center;startSize=26;html=1;collapsible=0;fillColor=#E7E6E6;strokeColor=#7F7F7F;fontColor=#404040;fontSize=14;" value="Plantilla  (logic/plantilla.py)" vertex="1">
+          <mxGeometry x="40" y="455" width="360" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="p_0" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10;" value="«clase existente: no se modifica»" vertex="1">
+          <mxGeometry y="26" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p_1" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10;" value="+ id : entero" vertex="1">
+          <mxGeometry y="46" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p_2" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10;" value="+ estado : texto  {ACTIVO | INACTIVO}" vertex="1">
+          <mxGeometry y="66" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p_3" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10;" value="+ archivo_word : texto  {almacen_privado/plantillas_word/}" vertex="1">
+          <mxGeometry y="86" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p_4" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10;" value="… otros atributos y métodos (CU-04, Tienda y Detalle)" vertex="1">
+          <mxGeometry y="106" width="360" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_u_co" edge="1" parent="1" source="cls_usuario" target="cls_compra" style="endArrow=none;startArrow=none;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=12;fontColor=#1F4E79;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.493;" value="realiza [CLIENTE]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mult_u_1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontStyle=1;fontSize=12;fontColor=#1F4E79;" value="1" vertex="1">
+          <mxGeometry x="406" y="344" width="24" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="mult_u_n" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontStyle=1;fontSize=12;fontColor=#1F4E79;" value="0..*" vertex="1">
+          <mxGeometry x="558" y="344" width="36" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_p_co" edge="1" parent="1" source="cls_plantilla" target="cls_compra" style="endArrow=none;startArrow=none;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=12;fontColor=#1F4E79;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.768;" value="es adquirida en">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mult_p_1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontStyle=1;fontSize=12;fontColor=#1F4E79;" value="1" vertex="1">
+          <mxGeometry x="406" y="494" width="24" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="mult_p_n" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontStyle=1;fontSize=12;fontColor=#1F4E79;" value="0..*" vertex="1">
+          <mxGeometry x="558" y="494" width="36" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="note1" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#999999;align=left;spacingLeft=10;spacingRight=8;verticalAlign=top;fontSize=11;" value="&lt;b&gt;Constantes de clase y dominios (Compra — no son atributos)&lt;/b&gt;&lt;br&gt;&lt;b&gt;CATEGORIAS_VALIDAS:&lt;/b&gt; Salud, Educación, Laboral, Pensión, Derecho de petición, Habeas data (+ «Todas» en filtro)&lt;br&gt;&lt;b&gt;RESULTADOS_PERMITIDOS:&lt;/b&gt; ÉXITO (RESULTADO_EXITO), NO APROBADO (RESULTADO_NO_APROBADO), EXCEPCIÓN DEL SISTEMA (RESULTADO_EXCEPCION) (+ «Todos»)&lt;br&gt;&lt;b&gt;VALOR_NO_REGISTRADO:&lt;/b&gt; «No registrado» (ante NULL histórico — RN07)&lt;br&gt;&lt;b&gt;Códigos existentes:&lt;/b&gt; YA_ADQUIRIDA, NO_ADQUIRIDA, RESULTADO_INVALIDO, NO_EXISTE, INACTIVA, ERROR_BD, ERROR_BD_PLANTILLA&lt;br&gt;&lt;b&gt;Códigos Mis compras:&lt;/b&gt; ID_INVALIDO / NO_AUTORIZADA (MSJ-FA-07), NO_EXITOSA (MSJ-FA-08), ERROR_BD (MSJ-FA-04, MSJ-FA-06)" vertex="1">
+          <mxGeometry x="40" y="100" width="470" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="note2" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#999999;align=left;spacingLeft=10;spacingRight=8;verticalAlign=top;fontSize=11;" value="&lt;b&gt;Convenciones de resultado y arquitectura MVC (AGENTS.md)&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Retorno BD:&lt;/b&gt; (True, filas | datos) o (False, código). Consultas SQL parametrizadas (?) mediante database/conexion.py.&lt;br&gt;• &lt;b&gt;Separación de capas:&lt;/b&gt; Compra no importa Flask, session, flash ni genera HTML, ni lee/envía archivos físicos.&lt;br&gt;• &lt;b&gt;Responsabilidad del Controlador:&lt;/b&gt; ejecuta requiere_rol('CLIENTE') en cada solicitud HTTP (RN02–RN04; MSJ-FA-01, MSJ-FA-02), lee session['cliente_id'] (RN05), localiza el .docx en almacen_privado/plantillas_word/ sin exponer rutas internas (MSJ-FA-09, MSJ-FA-10) y lo envía como adjunto (MSJ-FA-11).&lt;br&gt;• &lt;b&gt;Solo lectura en Mis compras:&lt;/b&gt; el módulo nunca registra nuevas compras, no modifica resultados ni limita descargas (RN18, RN19); la descarga permanece habilitada si la plantilla está INACTIVO (RN17 / RN20 Comprar Documento)." vertex="1">
+          <mxGeometry x="40" y="615" width="470" height="235" as="geometry" />
+        </mxCell>
+        <mxCell id="note3" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#999999;align=left;spacingLeft=10;spacingRight=8;verticalAlign=top;fontSize=11;" value="&lt;b&gt;Reglas implementadas en los métodos de Compra (Mis compras)&lt;/b&gt;&lt;br&gt;• &lt;b&gt;listar_por_cliente():&lt;/b&gt; ordena por fecha_hora DESC y ubica registros con fecha_hora NULL al final ordenados por id DESC (RN08); aplica filtros combinados (AND): nombre parcial con strip() y SQLite LIKE (coherente con RN20 de CU-04), categoría y resultado por coincidencia exacta (fuera de lista → «Todas» / «Todos») (RN12).&lt;br&gt;• &lt;b&gt;formatear_registro_historico():&lt;/b&gt; formatea los 7 campos históricos (Versión X.Y, $ XX.XXX); ante NULL presenta «No registrado» sin sustituir con la tabla plantillas (RN07).&lt;br&gt;• &lt;b&gt;obtener_compra_para_descarga():&lt;/b&gt; valida titularidad por usuario_id (RN15), resultado == 'ÉXITO' (RN16) y consulta plantillas.archivo_word vía compras.plantilla_id sin exigir estado ACTIVO (RN17)." vertex="1">
+          <mxGeometry x="600" y="669" width="780" height="130" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,111 @@
+{# ═══════════════════════════════════════════════════════════
+   ARCHIVO:    templates/resultado_compra.html
+   FUNCIÓN:    Página «Resultado de compra» (Pasos 13–15 · RN16–RN19)
+   PROYECTO:   PMV Plataforma Legalis — SENA ADSO
+   VERSIÓN:    1.0 (Incremento Comprar Documento v5)
+   ═══════════════════════════════════════════════════════════ #}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           {% extends "base.html" %}
+   Comentario técnico: Hereda la plantilla maestra de Legalis (encabezado, menú según rol y pie de página).
+   Función técnica:    Inserta la vista «Resultado de compra» dentro del marco oficial del sitio sin duplicar HTML.
+   Rol arquitectónico: Cumple RNF16 y RNF17 (consistencia visual y comunicativa en la capa Vista).
+   Diccionario:
+     - extends: directiva de Jinja2 que reutiliza base.html como molde principal.
+   ─────────────────────────────────────────────────────────── #}
+{% extends "base.html" %}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           {% block titulo_pestana %}Resultado de compra{% endblock %}
+   Comentario técnico: Define el texto que aparece en la pestaña del navegador antes de « - Legalis».
+   Función técnica:    Identifica la pantalla actual como «Resultado de compra - Legalis».
+   Rol arquitectónico: Personalización del título heredado desde base.html.
+   Diccionario:
+     - block: sección reemplazable definida en la plantilla padre base.html.
+   ─────────────────────────────────────────────────────────── #}
+{% block titulo_pestana %}Resultado de compra{% endblock %}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           {% block estilos_adicionales %} (registro.css + comprar.css)
+   Comentario técnico: Enlaza primero registro.css (reutilizando .contenedor-formulario, .mensaje-exito y .mensaje-excepcion) y después comprar.css.
+   Función técnica:    Aplica la paleta institucional oficial y los estilos de resumen de resultado sin tocar base.css.
+   Rol arquitectónico: Reutilización modular de hojas de estilo en la capa Vista.
+   Diccionario:
+     - url_for('static', filename=...): calcula la ruta segura hacia archivos dentro de static/.
+   ─────────────────────────────────────────────────────────── #}
+{% block estilos_adicionales %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/registro.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/comprar.css') }}">
+{% endblock %}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           {% block contenido %} y <section class="contenedor-formulario contenedor-compra">
+   Comentario técnico: Abre el bloque principal de contenido y encierra la tarjeta centrada de resultado de compra.
+   Función técnica:    Muestra el aviso oficial del resultado, los 5 datos de confirmación y las dos acciones de salida (14.1 y 14.2).
+   Rol arquitectónico: Cuerpo visible de la Actividad 8 del caso de uso Comprar Documento (v5).
+   Diccionario:
+     - aria-labelledby: vincula la sección con el título #titulo-resultado para accesibilidad.
+   ─────────────────────────────────────────────────────────── #}
+{% block contenido %}
+<section class="contenedor-formulario contenedor-compra" aria-labelledby="titulo-resultado">
+    <h1 id="titulo-resultado" class="titulo-formulario">Resultado de compra</h1>
+
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           <div class="{{ 'mensaje-exito' if tipo_mensaje == 'exito' else 'mensaje-excepcion' }}">
+       Comentario técnico: Aplica la clase verde .mensaje-exito para ÉXITO (MSJ-FP-01) o naranja .mensaje-excepcion para NO APROBADO (MSJ-FA-11) y EXCEPCIÓN DEL SISTEMA (MSJ-FA-12).
+       Función técnica:    Presenta el mensaje literal oficial en la parte superior sin necesidad de desplazarse (RN16, RN17, RNF16, RNF17).
+       Rol arquitectónico: Confirmación visual inmediata del resultado persistido en compras.
+       Diccionario:
+         - .mensaje-exito / .mensaje-excepcion: clases semánticas oficiales declaradas en static/css/registro.css.
+         - role="status": informa a lectores de pantalla el resultado de la operación recién registrada.
+       ─────────────────────────────────────────────────────────── #}
+    <div class="{{ 'mensaje-exito' if tipo_mensaje == 'exito' else 'mensaje-excepcion' }}" role="status">
+        <span>{{ mensaje_resultado }}</span>
+    </div>
+
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           <div class="resultado-resumen"> con las 5 filas de datos de la operación
+       Comentario técnico: Muestra el identificador del registro (#compra_id), nombre, categoría y versión, precio y resultado registrado.
+       Función técnica:    Confirmar al Cliente Autenticado los detalles de la operación recién guardada sin exponer archivos .docx ni historial (RN19).
+       Rol arquitectónico: Resumen de solo lectura en la capa Vista.
+       Diccionario:
+         - operacion: diccionario enviado por resultado_compra() en controllers/compra.py.
+       ─────────────────────────────────────────────────────────── #}
+    <div class="resultado-resumen">
+        <div class="resultado-fila">
+            <span class="resultado-clave">Registro de operación</span>
+            <span class="resultado-valor">#{{ operacion.compra_id }}</span>
+        </div>
+        <div class="resultado-fila">
+            <span class="resultado-clave">Plantilla</span>
+            <span class="resultado-valor">{{ operacion.nombre }}</span>
+        </div>
+        <div class="resultado-fila">
+            <span class="resultado-clave">Categoría y versión</span>
+            <span class="resultado-valor">{{ operacion.categoria }} · Versión {{ operacion.version }}</span>
+        </div>
+        <div class="resultado-fila">
+            <span class="resultado-clave">Precio</span>
+            <span class="resultado-valor">{{ operacion.precio_texto }}</span>
+        </div>
+        <div class="resultado-fila">
+            <span class="resultado-clave">Resultado registrado</span>
+            <span class="resultado-valor">{{ operacion.resultado }}</span>
+        </div>
+    </div>
+
+    {# ───────────────────────────────────────────────────────────
+       Elemento:           Enlaces «Ir a Mis compras» (Paso 14.1) y «Volver a la página del documento» (Paso 14.2)
+       Comentario técnico: Dos únicas opciones de salida desde la página «Resultado de compra», sin descarga de .docx ni historial (RN19).
+       Función técnica:    Permite al Cliente Autenticado ir al módulo «Mis compras» (mis_compras.ver_historial) o regresar a la Página de Documento de origen (detalle_plantilla), finalizando el caso de uso (Paso 15).
+       Rol arquitectónico: Integración limpia entre Comprar Documento (compra_bp) y Mis compras (mis_compras_bp) conforme a RN18 y RF18.
+       Diccionario:
+         - url_for('mis_compras.ver_historial'): calcula la dirección /mis-compras del Blueprint mis_compras_bp.
+         - url_for('detalle_plantilla', id_texto=operacion.plantilla_id): retorna a /plantilla/<id>.
+       ─────────────────────────────────────────────────────────── #}
+    <div class="acciones-resultado">
+        <a href="{{ url_for('mis_compras.ver_historial') }}" class="boton-comprar boton-ancho">Ir a Mis compras</a>
+        <a href="{{ url_for('detalle_plantilla', id_texto=operacion.plantilla_id) }}" class="boton-secundario boton-ancho">Volver a la página del documento</a>
+    </div>
+</section>
+{% endblock %}

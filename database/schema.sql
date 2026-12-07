@@ -569,6 +569,38 @@ CREATE TABLE IF NOT EXISTS compras (
     -- ───────────────────────────────────────────────────────────
     plantilla_id INTEGER NOT NULL,
 
+    -- >>> INICIO ADENDO INCREMENTO COMPRAR DOCUMENTO — Columna resultado (RN14, RN22)
+    -- ───────────────────────────────────────────────────────────
+    -- Elemento:           resultado TEXT NOT NULL,
+    -- Comentario técnico: "resultado" es el nombre de la columna; "TEXT" indica cadena de texto; "NOT NULL" obliga a guardar siempre un valor.
+    -- Función técnica:    Almacena el desenlace oficial de cada operación simulada ('ÉXITO', 'NO APROBADO' o 'EXCEPCIÓN DEL SISTEMA') rechazando inserciones vacías.
+    -- Rol arquitectónico: Soporta RN14, RN16 y RN17 para distinguir adquisiciones efectivas de intentos fallidos dentro de la tabla compras.
+    -- Diccionario:
+    --   - resultado: columna obligatoria que guarda el desenlace de cada simulación de compra.
+    --   - TEXT: tipo de dato para texto en SQLite.
+    --   - NOT NULL: restricción que impide dejar la columna sin valor.
+    -- ───────────────────────────────────────────────────────────
+    resultado TEXT NOT NULL,
+    -- <<< FIN ADENDO INCREMENTO COMPRAR DOCUMENTO
+
+    -- >>> INICIO ADENDO INCREMENTO MIS COMPRAS — Columnas históricas (RN06, RN07, RN08)
+    -- ───────────────────────────────────────────────────────────
+    -- Elemento:           codigo_transaccion, nombre_plantilla, categoria_plantilla, version_plantilla, precio_pagado y fecha_hora
+    -- Comentario técnico: Seis columnas históricas que admiten NULL (TEXT para textos/fechas e INTEGER para precio_pagado), complementando la columna resultado ya existente.
+    -- Función técnica:    Almacenan la fotografía exacta de cada compra y admiten NULL en registros anteriores al adendo para mostrar «No registrado» sin consultar datos vigentes de plantillas (RN07).
+    -- Rol arquitectónico: Garantizan inmutabilidad histórica y ordenamiento descendente por fecha_hora e id en Mis compras (RN07, RN08).
+    -- Diccionario:
+    --   - NULL: ausencia de valor registrado en una columna (permite compatibilidad con registros previos).
+    --   - desnormalización histórica: guardar copias de los datos de la plantilla en el momento de la compra para que no cambien si el catálogo se edita después.
+    -- ───────────────────────────────────────────────────────────
+    codigo_transaccion TEXT,
+    nombre_plantilla TEXT,
+    categoria_plantilla TEXT,
+    version_plantilla TEXT,
+    precio_pagado INTEGER,
+    fecha_hora TEXT,
+    -- <<< FIN ADENDO INCREMENTO MIS COMPRAS
+
     -- ───────────────────────────────────────────────────────────
     -- Elemento:           FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
     -- Comentario técnico: "FOREIGN KEY (usuario_id)" declara llave foránea; "REFERENCES usuarios(id)" obliga a que el valor exista en la columna id de usuarios.

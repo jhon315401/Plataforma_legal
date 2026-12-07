@@ -508,7 +508,22 @@
                                     <form method="post" action="{{ url_for('catalogo.cambiar_estado', id_texto=fila.id) }}" class="formulario-en-linea">
                                         <button type="submit" class="boton-fila">{% if fila.estado == 'ACTIVO' %}Inactivar{% else %}Activar{% endif %}</button>
                                     </form>
-                                    <button type="button" class="boton-fila boton-deshabilitado" aria-disabled="true" title="Disponible en el incremento de compras">Eliminar</button>
+                                    <!-- >>> INICIO ADENDO ELIMINAR PLANTILLA (RN57) -->
+                                    {# ───────────────────────────────────────────────────────────
+                                       Elemento:           {% if fila.puede_eliminar %} ... <form method="post" action="{{ url_for('catalogo.eliminar', id_texto=fila.id) }}">
+                                       Comentario técnico: Condicional Jinja2 que habilita el formulario POST de eliminación únicamente cuando fila.puede_eliminar es True (ningún cliente ha comprado la plantilla).
+                                       Función técnica:    Si no tiene compras, muestra el botón activo con confirmación previa; si ya fue comprada, lo mantiene deshabilitado con atributo disabled y aviso explicativo.
+                                       Rol arquitectónico: Refleja en la Vista la regla RN57 respaldada por la validación definitiva del servidor en controllers/catalogo.py y logic/plantilla.py.
+                                       Diccionario:        Control condicional que activa el botón Eliminar solo en plantillas sin compras registradas.
+                                       ─────────────────────────────────────────────────────────── #}
+                                    {% if fila.puede_eliminar %}
+                                    <form method="post" action="{{ url_for('catalogo.eliminar', id_texto=fila.id) }}" class="formulario-en-linea" onsubmit="return confirm('¿Está seguro de eliminar esta plantilla? Esta acción no se puede deshacer.');">
+                                        <button type="submit" class="boton-fila">Eliminar</button>
+                                    </form>
+                                    {% else %}
+                                    <button type="button" class="boton-fila boton-deshabilitado" disabled aria-disabled="true" title="No se puede eliminar porque ya tiene compras registradas">Eliminar</button>
+                                    {% endif %}
+                                    <!-- <<< FIN ADENDO ELIMINAR PLANTILLA (RN57) -->
                                 </div>
                             </td>
                         </tr>

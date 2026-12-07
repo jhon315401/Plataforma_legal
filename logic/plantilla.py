@@ -4487,3 +4487,86 @@ class Plantilla:
                 conexion.close()
 
     # <<< FIN ADENDO INCREMENTO 6
+
+    # >>> INICIO ADENDO ELIMINAR PLANTILLA (RN57)
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           TIENE_COMPRAS = "TIENE_COMPRAS"
+    # Comentario técnico: Constante de clase que identifica el rechazo cuando una plantilla ya tiene registros asociados en la tabla compras.
+    # Función técnica:    Permite al Controlador distinguir entre un error técnico (ERROR_BD), una plantilla inexistente (NO_EXISTE) y una plantilla protegida por compras (TIENE_COMPRAS).
+    # Rol arquitectónico: Contrato de retorno entre la capa Modelo (logic/plantilla.py) y el Controlador (controllers/catalogo.py) para RN57.
+    # Diccionario:        Código interno que avisa que una plantilla no puede eliminarse porque un cliente ya la compró.
+    # ───────────────────────────────────────────────────────────
+    TIENE_COMPRAS = "TIENE_COMPRAS"
+
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           @staticmethod def tiene_compras(id_plantilla)
+    # Comentario técnico: Método estático que ejecuta una consulta SQL parametrizada sobre la tabla compras buscando al menos una fila con plantilla_id igual al id recibido.
+    # Función técnica:    Cuando SQLite ejecuta SELECT 1 FROM compras WHERE plantilla_id = ? LIMIT 1, devuelve (True, True) si existe alguna compra o (True, False) si está libre.
+    # Rol arquitectónico: Determina en el servidor si el botón «Eliminar» puede habilitarse en gestionar_catalogo.html y valida RN57 antes de borrar.
+    # Diccionario:        Consulta rápida que comprueba si algún cliente ya compró la plantilla indicada.
+    # ───────────────────────────────────────────────────────────
+    @staticmethod
+    def tiene_compras(id_plantilla):
+        from database.conexion import obtener_conexion
+
+        conexion = None
+        try:
+            conexion = obtener_conexion()
+            cursor = conexion.cursor()
+            cursor.execute(
+                "SELECT 1 FROM compras WHERE plantilla_id = ? LIMIT 1",
+                (id_plantilla,),
+            )
+            return True, (cursor.fetchone() is not None)
+        except sqlite3.Error as error_bd:
+            print(f"# Error al verificar compras de plantilla: {error_bd}")
+            return False, ERROR_BD
+        finally:
+            if conexion:
+                conexion.close()
+
+    # ───────────────────────────────────────────────────────────
+    # Elemento:           def eliminar(self)
+    # Comentario técnico: Método de instancia que verifica existencia y ausencia de compras en SQLite antes de ejecutar DELETE FROM plantillas WHERE id = ?.
+    # Función técnica:    Si no existen compras para self.id, borra la fila en plantillas y confirma con commit(); si ya fue comprada, rechaza devolviendo (False, TIENE_COMPRAS).
+    # Rol arquitectónico: Garantiza en la capa Modelo el cumplimiento definitivo de RN57 y protege la integridad referencial con la tabla compras.
+    # Diccionario:        Operación del Modelo que elimina una plantilla solo cuando ningún cliente la ha comprado.
+    # ───────────────────────────────────────────────────────────
+    def eliminar(self):
+        from database.conexion import obtener_conexion
+
+        conexion = None
+        try:
+            conexion = obtener_conexion()
+            cursor = conexion.cursor()
+
+            cursor.execute(
+                "SELECT id, nombre, version, archivo_word, portada FROM plantillas WHERE id = ?",
+                (self.id,),
+            )
+            fila = cursor.fetchone()
+            if fila is None:
+                return False, NO_EXISTE
+
+            cursor.execute(
+                "SELECT 1 FROM compras WHERE plantilla_id = ? LIMIT 1",
+                (self.id,),
+            )
+            if cursor.fetchone() is not None:
+                return False, Plantilla.TIENE_COMPRAS
+
+            self.nombre = fila["nombre"]
+            self.version = fila["version"]
+            self.archivo_word = fila["archivo_word"]
+            self.portada = fila["portada"]
+
+            cursor.execute("DELETE FROM plantillas WHERE id = ?", (self.id,))
+            conexion.commit()
+            return True, None
+        except sqlite3.Error as error_bd:
+            print(f"# Error al eliminar plantilla: {error_bd}")
+            return False, ERROR_BD
+        finally:
+            if conexion:
+                conexion.close()
+    # <<< FIN ADENDO ELIMINAR PLANTILLA (RN57)

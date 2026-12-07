@@ -1,0 +1,221 @@
+<!-- >>> INICIO INCREMENTO CONSULTAR COMPRAS -->
+{# ═══════════════════════════════════════════════════════════
+   ARCHIVO:    templates/consultar_compras.html
+   FUNCIÓN:    Capa Vista del Caso de Uso: Consultar compras (Panel Administrador)
+   PROYECTO:   PMV Plataforma Legalis — SENA ADSO
+   VERSIÓN:    1.0 (Incremento Consultar compras — RN05 a RN19, RNF06 a RNF18)
+   ═══════════════════════════════════════════════════════════ #}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           {% extends "base.html" %}
+   Comentario técnico: Directiva de Jinja2 que hereda el encabezado, el menú desplegable, el menú móvil y el pie de página definidos en base.html.
+   Función técnica:    Cuando Flask renderiza esta vista, inserta el panel administrativo dentro de la estructura maestra sin duplicar código HTML.
+   Rol arquitectónico: Cumple RN07 y RNF07 manteniendo la identidad visual y navegación oficial de Legalis.
+   Diccionario:        Instrucción de plantilla que reutiliza el esqueleto principal del sitio web.
+   ─────────────────────────────────────────────────────────── #}
+{% extends "base.html" %}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           {% block titulo_pestana %}Consultar compras{% endblock %}
+   Comentario técnico: Sobrescribe el bloque titulo_pestana de base.html para definir el título visible en la pestaña del navegador.
+   Función técnica:    Cuando el navegador carga la página, muestra «Consultar compras - Legalis» en la pestaña activa.
+   Rol arquitectónico: Identifica claramente el módulo administrativo dentro de la capa Vista.
+   Diccionario:        Bloque reemplazable de Jinja2 que establece el nombre de la pestaña del navegador.
+   ─────────────────────────────────────────────────────────── #}
+{% block titulo_pestana %}Consultar compras{% endblock %}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           {% block estilos_adicionales %} (registro.css y consultar_compras.css)
+   Comentario técnico: Enlaza primero registro.css (para reutilizar .mensaje-exito, .mensaje-excepcion y .input-campo) y luego consultar_compras.css mediante url_for('static', ...).
+   Función técnica:    Cuando el navegador descarga estas hojas, aplica la paleta institucional y el diseño responsivo del panel sin modificar base.css.
+   Rol arquitectónico: Cumple la regla de separación de estilos de AGENTS.md y RNF07.
+   Diccionario:        Bloque que carga las hojas de estilo específicas de esta pantalla.
+   ─────────────────────────────────────────────────────────── #}
+{% block estilos_adicionales %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/registro.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/consultar_compras.css') }}">
+{% endblock %}
+
+{# ───────────────────────────────────────────────────────────
+   Elemento:           {% block contenido %} y <section class="contenedor-admin">
+   Comentario técnico: Abre el bloque principal de contenido de base.html e inicia la sección semántica que envuelve todo el panel administrativo.
+   Función técnica:    Agrupa la cabecera con el botón PDF, los mensajes flash, los 6 indicadores globales, la barra de filtros y la tabla de 7 columnas.
+   Rol arquitectónico: Contenedor raíz de la capa Vista para el incremento «Consultar compras».
+   Diccionario:        Etiqueta HTML5 que encapsula el contenido principal del panel administrativo.
+   ─────────────────────────────────────────────────────────── #}
+{% block contenido %}
+<section class="contenedor-admin">
+    <div class="tarjeta-panel">
+
+        {# ───────────────────────────────────────────────────────────
+           Elemento:           <div class="cabecera-panel-admin"> y enlace «Generar informe PDF»
+           Comentario técnico: Encabezado del panel con título, subtítulo de solo lectura y el botón-enlace hacia la ruta /admin/consultar-compras/pdf acompañado de su aclaración de alcance total.
+           Función técnica:    Al pulsar «Generar informe PDF», el navegador solicita la descarga del informe completo sin filtros (Pasos 15–19).
+           Rol arquitectónico: Cumple RN14, RNF14 y RN17 comunicando explícitamente el alcance global del PDF y el modo de solo lectura.
+           Diccionario:        Zona superior del panel que presenta el título y el acceso directo a la exportación PDF general.
+           ─────────────────────────────────────────────────────────── #}
+        <div class="cabecera-panel-admin">
+            <div>
+                <h1 class="titulo-panel-admin">Consultar compras</h1>
+                <p class="subtitulo-panel-admin">Panel administrativo de solo lectura — supervisión general de transacciones y exportación de informe PDF.</p>
+            </div>
+            {% if not error_carga %}
+            <div class="bloque-pdf-accion">
+                <a href="{{ url_for('consulta_compras_admin.generar_informe_pdf') }}" class="btn-primario">
+                    Generar informe PDF
+                </a>
+                <span class="nota-pdf-global">El informe incluye todas las transacciones registradas, sin aplicar los filtros activos del panel.</span>
+            </div>
+            {% endif %}
+        </div>
+
+        {# ───────────────────────────────────────────────────────────
+           Elemento:           {% with mensajes = get_flashed_messages(with_categories=true) %}
+           Comentario técnico: Recupera los mensajes temporales emitidos por el Controlador con flash(mensaje, categoria) y los dibuja con .mensaje-exito o .mensaje-excepcion.
+           Función técnica:    Muestra los avisos literales oficiales (MSJ-FA-03, MSJ-FA-05, MSJ-FA-07, MSJ-FA-08) en la parte superior del panel sin exponer detalles técnicos.
+           Rol arquitectónico: Canal de retroalimentación controlada entre el Controlador y el Administrador (RN18, RNF18).
+           Diccionario:        Bloque de plantilla que muestra avisos temporales enviados desde el servidor.
+           ─────────────────────────────────────────────────────────── #}
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+            {% if mensajes %}
+                <div class="zona-mensajes-admin" role="alert">
+                    {% for categoria, mensaje in mensajes %}
+                        <div class="{{ 'mensaje-exito' if categoria == 'exito' else 'mensaje-excepcion' }}">{{ mensaje }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {# ───────────────────────────────────────────────────────────
+           Elemento:           {% if not error_carga and indicadores %}
+           Comentario técnico: Condicional Jinja2 que verifica ausencia de fallo en carga inicial (not error_carga) y presencia de métricas válidas (indicadores).
+           Función técnica:    Si ocurre un error de base de datos al cargar (Paso 3.1), oculta las tarjetas de indicadores y la tabla para no mostrar falsos ceros ni datos parciales.
+           Rol arquitectónico: Cumple RN05 y RNF05 garantizando integridad visual ante fallos técnicos (EXC01).
+           Diccionario:        Condición que protege el tablero evitando dibujar indicadores falsos cuando falla la consulta.
+           ─────────────────────────────────────────────────────────── #}
+        {% if not error_carga and indicadores %}
+        {# ───────────────────────────────────────────────────────────
+           Elemento:           <div class="grid-kpis"> (6 tarjetas de indicadores globales)
+           Comentario técnico: Cuadrícula CSS que muestra los 6 indicadores calculados en el servidor sobre el conjunto total de registros (sin verse alterados por filtros).
+           Función técnica:    Presenta total de transacciones, compras ÉXITO, NO APROBADO, EXCEPCIÓN DEL SISTEMA, valor acumulado de ÉXITO ($ XX.XXX / $ 0) y plantillas en estado ACTIVO.
+           Rol arquitectónico: Implementa RN06, RN12 y RNF06 asegurando consistencia exacta con el resumen del informe PDF.
+           Diccionario:        Panel superior de seis tarjetas con las métricas globales de la tienda.
+           ─────────────────────────────────────────────────────────── #}
+        <div class="grid-kpis" aria-label="Indicadores generales de transacciones">
+            <div class="kpi-card">
+                <span class="kpi-etiqueta">Total de transacciones registradas</span>
+                <strong class="kpi-valor-numero">{{ indicadores.total_transacciones }}</strong>
+            </div>
+            <div class="kpi-card kpi-exito">
+                <span class="kpi-etiqueta">Compras exitosas (ÉXITO)</span>
+                <strong class="kpi-valor-numero">{{ indicadores.total_exito }}</strong>
+            </div>
+            <div class="kpi-card kpi-alerta">
+                <span class="kpi-etiqueta">No aprobadas (NO APROBADO)</span>
+                <strong class="kpi-valor-numero">{{ indicadores.total_no_aprobado }}</strong>
+            </div>
+            <div class="kpi-card kpi-error">
+                <span class="kpi-etiqueta">Excepciones (EXCEPCIÓN DEL SISTEMA)</span>
+                <strong class="kpi-valor-numero">{{ indicadores.total_excepcion }}</strong>
+            </div>
+            <div class="kpi-card kpi-valor">
+                <span class="kpi-etiqueta">Valor acumulado de compras exitosas</span>
+                <strong class="kpi-valor-numero">{{ indicadores.valor_acumulado_formateado }}</strong>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-etiqueta">Plantillas en estado ACTIVO</span>
+                <strong class="kpi-valor-numero">{{ indicadores.plantillas_activas }}</strong>
+            </div>
+        </div>
+        {% endif %}
+
+        {# ───────────────────────────────────────────────────────────
+           Elemento:           <form class="barra-filtros" method="GET" action="{{ url_for('consulta_compras_admin.consultar_compras') }}">
+           Comentario técnico: Formulario GET que contiene el campo de texto «Buscar por comprador o plantilla» (name="q"), la lista cerrada «Resultado de la compra» (name="resultado") y los botones «Filtrar» y «Limpiar filtros».
+           Función técnica:    Envía los criterios en la URL al servidor y conserva los valores aplicados tras recargar, incluso cuando no hay coincidencias (Paso 11.1) o falla la búsqueda (Paso 10.1).
+           Rol arquitectónico: Implementa la Actividad 3 del Caso de Uso (RN10–RN13, RNF10–RNF13).
+           Diccionario:        Barra de búsqueda y selección que filtra o restablece el listado de transacciones.
+           ─────────────────────────────────────────────────────────── #}
+        {% if not error_carga %}
+        <form class="barra-filtros" method="GET" action="{{ url_for('consulta_compras_admin.consultar_compras') }}" aria-label="Filtros de transacciones">
+            <div class="campo-filtro">
+                <label for="filtro-texto" class="etiqueta-campo">Buscar por comprador o plantilla</label>
+                <input
+                    type="text"
+                    id="filtro-texto"
+                    name="q"
+                    class="input-campo"
+                    value="{{ filtro_texto }}"
+                    placeholder="Ej: Laura Méndez o Derecho de petición"
+                >
+            </div>
+            <div class="campo-filtro">
+                <label for="filtro-resultado" class="etiqueta-campo">Resultado de la compra</label>
+                <select id="filtro-resultado" name="resultado" class="input-campo select-campo">
+                    <option value="Todos" {% if filtro_resultado == 'Todos' %}selected{% endif %}>Todos</option>
+                    <option value="ÉXITO" {% if filtro_resultado == 'ÉXITO' %}selected{% endif %}>ÉXITO</option>
+                    <option value="NO APROBADO" {% if filtro_resultado == 'NO APROBADO' %}selected{% endif %}>NO APROBADO</option>
+                    <option value="EXCEPCIÓN DEL SISTEMA" {% if filtro_resultado == 'EXCEPCIÓN DEL SISTEMA' %}selected{% endif %}>EXCEPCIÓN DEL SISTEMA</option>
+                </select>
+            </div>
+            <div class="acciones-filtro">
+                <button type="submit" class="btn-primario">Filtrar</button>
+                <a href="{{ url_for('consulta_compras_admin.consultar_compras', limpiar=1) }}" class="btn-secundario">Limpiar filtros</a>
+            </div>
+        </form>
+
+        {# ───────────────────────────────────────────────────────────
+           Elemento:           <div class="tabla-responsive"> con <table class="tabla-transacciones"> (7 columnas oficiales)
+           Comentario técnico: Contenedor con desplazamiento horizontal seguro y tabla de exactamente 7 columnas en orden oficial, sin enlaces de descarga Word ni acciones de escritura.
+           Función técnica:    Recorre cada transacción formateada por el Modelo y aplica una etiqueta visual distintiva con texto y color al resultado de la compra; si la lista está vacía muestra MSJ-FA-04 o MSJ-FA-06.
+           Rol arquitectónico: Cumple RN07, RN08, RN17, RNF07 y RNF17 garantizando solo lectura y legibilidad en pantallas <= 768 px.
+           Diccionario:        Tabla adaptable que despliega el detalle histórico completo de las transacciones registradas.
+           ─────────────────────────────────────────────────────────── #}
+        {% if transacciones %}
+        <div class="tabla-responsive">
+            <table class="tabla-transacciones">
+                <thead>
+                    <tr>
+                        <th>Código de transacción</th>
+                        <th>Nombre de la plantilla</th>
+                        <th>Nombre del comprador</th>
+                        <th>Correo electrónico del comprador</th>
+                        <th>Precio pagado</th>
+                        <th>Fecha y hora de la transacción</th>
+                        <th class="col-resultado">Resultado de la compra</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in transacciones %}
+                    <tr>
+                        <td>{{ t.codigo_transaccion }}</td>
+                        <td>{{ t.nombre_plantilla }}</td>
+                        <td>{{ t.nombre_comprador }}</td>
+                        <td>{{ t.correo_comprador }}</td>
+                        <td class="col-precio">{{ t.precio_pagado }}</td>
+                        <td class="col-fecha">{{ t.fecha_hora }}</td>
+                        <td class="col-resultado">
+                            {% if t.resultado == 'ÉXITO' %}
+                                <span class="etiqueta-resultado etiqueta-resultado-exito">{{ t.resultado }}</span>
+                            {% elif t.resultado == 'NO APROBADO' %}
+                                <span class="etiqueta-resultado etiqueta-resultado-alerta">{{ t.resultado }}</span>
+                            {% else %}
+                                <span class="etiqueta-resultado etiqueta-resultado-error">{{ t.resultado }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% elif not error_busqueda %}
+        <div class="estado-vacio">
+            <p>{{ 'No se encontraron transacciones que coincidan con los criterios de búsqueda' if hay_filtros else 'No hay transacciones registradas para consultar' }}</p>
+        </div>
+        {% endif %}
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}
+<!-- <<< FIN INCREMENTO CONSULTAR COMPRAS -->

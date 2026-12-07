@@ -261,6 +261,18 @@ from controllers.mis_compras import mis_compras_bp
 app.register_blueprint(mis_compras_bp)
 # <<< FIN ADENDO INCREMENTO MIS COMPRAS
 
+# >>> INICIO ADENDO INCREMENTO CONSULTAR COMPRAS
+# ───────────────────────────────────────────────────────────
+# Elemento:           from controllers.consulta_compras_admin import consulta_compras_admin_bp y app.register_blueprint(consulta_compras_admin_bp)
+# Comentario técnico: Importa el Blueprint modular del panel administrativo «Consultar compras» y lo conecta a la aplicación principal Flask (app).
+# Función técnica:    Al arrancar app.py después de inicializar la base de datos, activa las rutas /admin/consultar-compras y /admin/consultar-compras/pdf.
+# Rol arquitectónico: Cierra la integración MVC del incremento «Consultar compras» siguiendo el mismo patrón de catalogo_bp, compra_bp y mis_compras_bp (RN19).
+# Diccionario:        Instrucción que registra las rutas del nuevo módulo administrativo dentro de la aplicación web.
+# ───────────────────────────────────────────────────────────
+from controllers.consulta_compras_admin import consulta_compras_admin_bp
+app.register_blueprint(consulta_compras_admin_bp)
+# <<< FIN ADENDO INCREMENTO CONSULTAR COMPRAS
+
 # ==============================================================
 # RUTAS — INCREMENTO: REGISTRAR CLIENTE
 # ==============================================================

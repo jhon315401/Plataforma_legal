@@ -290,6 +290,19 @@
                             <a href="{{ url_for('catalogo.listado') }}" class="enlace-menu-desplegable">Gestionar catálogo</a>
                             {% endif %}
 
+                            <!-- >>> INICIO ADENDO INCREMENTO CONSULTAR COMPRAS -->
+                            {# ───────────────────────────────────────────────────────────
+                               Elemento:           {% if session.get('rol') == 'ADMINISTRADOR' %} y <a href="{{ url_for('consulta_compras_admin.consultar_compras') }}">Consultar compras</a>
+                               Comentario técnico: session.get('rol') lee el rol guardado en la sesión del servidor; == 'ADMINISTRADOR' exige coincidencia exacta antes de incluir el enlace generado con url_for().
+                               Función técnica:    Jinja2 solo dibuja la opción «Consultar compras» en el menú desplegable de cuenta cuando el usuario autenticado es ADMINISTRADOR; para visitantes y clientes no existe en el HTML.
+                               Rol arquitectónico: Cumple RN01 y RNF01 (mínima exposición y acceso en máximo dos clics sin modificar opciones existentes).
+                               Diccionario:        Filtro de plantilla que muestra el acceso al panel de compras exclusivamente al administrador.
+                               ─────────────────────────────────────────────────────────── #}
+                            {% if session.get('rol') == 'ADMINISTRADOR' %}
+                            <a href="{{ url_for('consulta_compras_admin.consultar_compras') }}" class="enlace-menu-desplegable">Consultar compras</a>
+                            {% endif %}
+                            <!-- <<< FIN ADENDO INCREMENTO CONSULTAR COMPRAS -->
+
                             {# >>> INICIO ADENDO INCREMENTO MIS COMPRAS — Opción «Mis compras» en menú desplegable (RN01, RNF01) #}
                             {# ───────────────────────────────────────────────────────────
                                Elemento:           {% if session.get('rol') == 'CLIENTE' %}
@@ -456,6 +469,18 @@
                         {% if session.get('rol') == 'ADMINISTRADOR' %}
                             <a href="{{ url_for('catalogo.listado') }}" class="drawer-enlace {% if request.endpoint == 'catalogo.listado' %}activo{% endif %}">Gestionar catálogo</a>
                         {% endif %}
+                        <!-- >>> INICIO ADENDO INCREMENTO CONSULTAR COMPRAS -->
+                        {# ───────────────────────────────────────────────────────────
+                           Elemento:           {% if session.get('rol') == 'ADMINISTRADOR' %} y <a href="{{ url_for('consulta_compras_admin.consultar_compras') }}" class="drawer-enlace ...">Consultar compras</a>
+                           Comentario técnico: Condicional Jinja2 en el panel lateral móvil (#drawer-movil) que evalúa el rol en el servidor y resalta el enlace si request.endpoint coincide con consultar_compras.
+                           Función técnica:    Permite al Administrador abrir «Consultar compras» desde pantallas <= 768 px manteniendo oculto el enlace para visitantes y clientes.
+                           Rol arquitectónico: Coherencia de navegación y mínima exposición entre escritorio y móvil (RN01, RNF01, RNF07).
+                           Diccionario:        Enlace móvil del panel lateral visible únicamente para usuarios con rol administrador.
+                           ─────────────────────────────────────────────────────────── #}
+                        {% if session.get('rol') == 'ADMINISTRADOR' %}
+                            <a href="{{ url_for('consulta_compras_admin.consultar_compras') }}" class="drawer-enlace {% if request.endpoint == 'consulta_compras_admin.consultar_compras' %}activo{% endif %}">Consultar compras</a>
+                        {% endif %}
+                        <!-- <<< FIN ADENDO INCREMENTO CONSULTAR COMPRAS -->
                         {# >>> INICIO ADENDO INCREMENTO MIS COMPRAS — Opción «Mis compras» en menú móvil (RN01, RNF01) #}
                         {# ───────────────────────────────────────────────────────────
                            Elemento:           {% if session.get('rol') == 'CLIENTE' %}

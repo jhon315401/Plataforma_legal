@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.1 Chrome/142.0.7444.265 Electron/39.8.0 Safari/537.36" version="29.6.1">
+  <diagram name="Modelo conceptual — Consultar compras" id="modelo_conceptual_consultar_compras">
+    <mxGraphModel dx="1320" dy="980" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c3" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=18;fontColor=#1F4E79;fontStyle=1;" value="Modelo conceptual — Consultar compras (Panel Administrador)" vertex="1">
+          <mxGeometry x="40" y="16" width="1240" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#666666;" value="Proyecto PMV Plataforma Legalis — Entidades existentes consultadas en modo de solo lectura y exportación PDF (sin entidades ni atributos nuevos; sin tipos de datos ni llaves)." vertex="1">
+          <mxGeometry x="40" y="54" width="1240" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#7F7F7F;fontColor=#FFFFFF;strokeColor=#7F7F7F;fontSize=13;whiteSpace=wrap;html=1;" value="USUARIO (existente — solo lectura)" vertex="1">
+          <mxGeometry x="40" y="108" width="320" height="186" as="geometry"/>
+        </mxCell>
+        <mxCell id="c6" parent="c5" style="text;strokeColor=#CCCCCC;fillColor=#EBF3FB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Nombre completo  [consultado y filtro]" vertex="1">
+          <mxGeometry x="0" y="30" width="320" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c7" parent="c5" style="text;strokeColor=#CCCCCC;fillColor=#EBF3FB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Correo electrónico (identificador)  [consultado]" vertex="1">
+          <mxGeometry x="0" y="56" width="320" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c8" parent="c5" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Contraseña  (no expuesta)" vertex="1">
+          <mxGeometry x="0" y="82" width="320" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c9" parent="c5" style="text;strokeColor=#CCCCCC;fillColor=#EBF3FB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Rol  [valida ADMINISTRADOR]" vertex="1">
+          <mxGeometry x="0" y="108" width="320" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c10" parent="c5" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Estado" vertex="1">
+          <mxGeometry x="0" y="134" width="320" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c11" parent="c5" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Aceptación de términos" vertex="1">
+          <mxGeometry x="0" y="160" width="320" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c12" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#7F7F7F;fontColor=#FFFFFF;strokeColor=#7F7F7F;fontSize=13;whiteSpace=wrap;html=1;" value="PLANTILLA (existente — solo lectura)" vertex="1">
+          <mxGeometry x="940" y="96" width="340" height="264" as="geometry"/>
+        </mxCell>
+        <mxCell id="c13" parent="c12" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Nombre" vertex="1">
+          <mxGeometry x="0" y="30" width="340" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c14" parent="c12" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Versión" vertex="1">
+          <mxGeometry x="0" y="56" width="340" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c15" parent="c12" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Descripción" vertex="1">
+          <mxGeometry x="0" y="82" width="340" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c16" parent="c12" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Categoría" vertex="1">
+          <mxGeometry x="0" y="108" width="340" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c17" parent="c12" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Precio" vertex="1">
+          <mxGeometry x="0" y="134" width="340" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c18" parent="c12" style="text;strokeColor=#CCCCCC;fillColor=#EBF3FB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Estado  [consultado: conteo ACTIVO]" vertex="1">
+          <mxGeometry x="0" y="160" width="340" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c19" parent="c12" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Archivo Word  (protegido, no expuesto)" vertex="1">
+          <mxGeometry x="0" y="186" width="340" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c20" parent="c12" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Portada" vertex="1">
+          <mxGeometry x="0" y="212" width="340" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c21" parent="c12" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Fecha de registro" vertex="1">
+          <mxGeometry x="0" y="238" width="340" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c22" parent="1" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#7F7F7F;fontColor=#FFFFFF;strokeColor=#7F7F7F;fontSize=13;whiteSpace=wrap;html=1;" value="COMPRA (existente — solo lectura)" vertex="1">
+          <mxGeometry x="460" y="420" width="400" height="212" as="geometry"/>
+        </mxCell>
+        <mxCell id="c23" parent="c22" style="text;strokeColor=#CCCCCC;fillColor=#EBF3FB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Código de transacción  [consultado]" vertex="1">
+          <mxGeometry x="0" y="30" width="400" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c24" parent="c22" style="text;strokeColor=#CCCCCC;fillColor=#EBF3FB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Nombre de la plantilla (histórico)  [consultado y filtro]" vertex="1">
+          <mxGeometry x="0" y="56" width="400" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c25" parent="c22" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Categoría de la plantilla (histórica)" vertex="1">
+          <mxGeometry x="0" y="82" width="400" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c26" parent="c22" style="text;strokeColor=#CCCCCC;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Versión de la plantilla (histórica)" vertex="1">
+          <mxGeometry x="0" y="108" width="400" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c27" parent="c22" style="text;strokeColor=#CCCCCC;fillColor=#EBF3FB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Precio pagado (histórico)  [consultado y suma ÉXITO]" vertex="1">
+          <mxGeometry x="0" y="134" width="400" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c28" parent="c22" style="text;strokeColor=#CCCCCC;fillColor=#EBF3FB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Fecha y hora de la transacción  [consultada y orden DESC]" vertex="1">
+          <mxGeometry x="0" y="160" width="400" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c29" parent="c22" style="text;strokeColor=#CCCCCC;fillColor=#EBF3FB;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="Resultado de la compra  [consultado, filtro e indicadores]" vertex="1">
+          <mxGeometry x="0" y="186" width="400" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c30" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#DCE6F1;strokeColor=#1F4E79;fontStyle=1;fontSize=12;fontColor=#1F4E79;" value="registra&lt;br&gt;&lt;span style='font-size:10px;font-weight:normal;'&gt;(ADMINISTRADOR)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="580" y="165" width="160" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="c31" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#DCE6F1;strokeColor=#1F4E79;fontStyle=1;fontSize=12;fontColor=#1F4E79;" value="realiza&lt;br&gt;&lt;span style='font-size:10px;font-weight:normal;'&gt;(CLIENTE comprador)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="120" y="488" width="160" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="c32" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#DCE6F1;strokeColor=#1F4E79;fontStyle=1;fontSize=12;fontColor=#1F4E79;" value="es adquirida&lt;br&gt;en" vertex="1">
+          <mxGeometry x="1030" y="490" width="160" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="c33" edge="1" parent="1" source="c5" target="c30" style="endArrow=none;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#1F4E79;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c34" edge="1" parent="1" source="c30" target="c12" style="endArrow=none;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#1F4E79;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.398;entryDx=0;entryDy=0;" value="N">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c35" edge="1" parent="1" source="c5" target="c31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#1F4E79;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-14" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c36" edge="1" parent="1" source="c31" target="c22" style="endArrow=none;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#1F4E79;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="N">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c37" edge="1" parent="1" source="c12" target="c32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#1F4E79;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="14" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c38" edge="1" parent="1" source="c32" target="c22" style="endArrow=none;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#1F4E79;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="N">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c39" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#333333;" value="&lt;b&gt;Reglas del modelo — Consultar compras (RN01–RN19, sin entidades nuevas ni alucinaciones):&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Sin entidades nuevas (RN17, RN19):&lt;/b&gt; Consultar compras es un módulo exclusivamente de solo lectura y exportación PDF para el rol ADMINISTRADOR. No crea entidades ni añade atributos; reutiliza las tres entidades existentes (encabezado gris &lt;i&gt;#7F7F7F&lt;/i&gt;). Los atributos consultados directamente en este incremento se destacan en azul suave (&lt;i&gt;#EBF3FB&lt;/i&gt;).&lt;br&gt;• &lt;b&gt;¿Por qué el Informe PDF y los 6 indicadores NO son entidades?&lt;/b&gt; Tanto los 6 indicadores generales como el «Informe general de transacciones» en PDF son salidas derivadas generadas en memoria a partir de USUARIO, COMPRA y PLANTILLA (RN06, RN15, RN16). No se persisten en la base de datos ni dejan archivos temporales.&lt;br&gt;• &lt;b&gt;USUARIO — COMPRA (realiza):&lt;/b&gt; Un USUARIO con rol CLIENTE realiza de 0 a N COMPRAS; cada COMPRA pertenece a un único comprador. Consultar compras lee únicamente &lt;i&gt;Nombre completo&lt;/i&gt; y &lt;i&gt;Correo electrónico&lt;/i&gt; del comprador (nunca &lt;i&gt;Contraseña&lt;/i&gt;; RN05, RN18). El acceso al panel lo autoriza &lt;i&gt;Rol = ADMINISTRADOR&lt;/i&gt; (RN03).&lt;br&gt;• &lt;b&gt;COMPRA (inmutabilidad histórica — RN07, RN08, RN09):&lt;/b&gt; El listado de 7 columnas y el informe PDF leen de COMPRA el &lt;i&gt;Código de transacción&lt;/i&gt;, &lt;i&gt;Nombre de la plantilla (histórico)&lt;/i&gt;, &lt;i&gt;Precio pagado&lt;/i&gt;, &lt;i&gt;Fecha y hora&lt;/i&gt; y &lt;i&gt;Resultado de la compra&lt;/i&gt; (ÉXITO, NO APROBADO o EXCEPCIÓN DEL SISTEMA). Si un registro antiguo carece de algún dato histórico, se presenta «No registrado» sin sustituirlo por datos vigentes de PLANTILLA.&lt;br&gt;• &lt;b&gt;PLANTILLA (conteo de activas y protección — RN05, RN06, RN17, RN18):&lt;/b&gt; De PLANTILLA solo se consulta el atributo &lt;i&gt;Estado&lt;/i&gt; para calcular el indicador «Total de plantillas en estado ACTIVO». El &lt;i&gt;Archivo Word&lt;/i&gt; permanece protegido en almacenamiento privado y nunca se expone ni se descarga en este módulo.&lt;br&gt;• &lt;b&gt;Entidades fuera del alcance de este incremento:&lt;/b&gt; CÓDIGO DE RECUPERACIÓN (CU-003) no interviene en Consultar compras y por ello no se incluye en esta vista conceptual." vertex="1">
+          <mxGeometry x="40" y="676" width="1240" height="275" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

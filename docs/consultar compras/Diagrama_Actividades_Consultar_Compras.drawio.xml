@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram id="act_consultar_compras" name="Pagina-1">
+    <mxGraphModel dx="1440" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="2039" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="titulo" value="Diagrama de actividades — Caso de Uso: Consultar compras (Panel Administrador, PMV Plataforma Legalis)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=1;fontSize=15;fontColor=#1F4E79;" vertex="1" parent="1">
+          <mxGeometry x="30" y="14" width="1380" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitulo" value="Flujo principal (pasos 1–19) y flujos alternos (2.1–17.2) · Trazabilidad RN01–RN19 / RF01–RF19 · Solo lectura + Informe PDF · SENA ADSO" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="30" y="52" width="1380" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="start" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="705" y="88" width="30" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="a1" value="Administrador abre el menú desplegable de su cuenta (adendo a base.html, visible solo para ADMINISTRADOR) y selecciona «Consultar compras»&lt;br&gt;Paso 1 · RN01" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE6F1;strokeColor=#1F4E79;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="485" y="146" width="470" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="start" target="a1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" value="Verificar en el servidor sesión activa y rol ADMINISTRADOR (requiere_rol('ADMINISTRADOR')); enviar cabeceras de no caché en cada solicitud&lt;br&gt;Paso 2 · RN02, RN03, RN04" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE6F1;strokeColor=#1F4E79;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="485" y="240" width="470" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a1" target="a2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d1" value="¿Tiene sesión activa y&lt;br&gt;rol ADMINISTRADOR?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#BF9000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="550" y="334" width="340" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a2" target="d1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r1_visit" value="Impedir acceso sin consultar datos y redirigir a Iniciar sesión (CU-02, /ingreso). Si cancela en CU-02 → Página Principal (/)&lt;br&gt;Paso 2.1 · RN02" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="335" width="370" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1_visit" value="Fin: CU-02 / Inicio" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E65100;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="447" width="230" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_3" value="Sin sesión&lt;br&gt;(Visitante)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d1" target="r1_visit">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r1_visit" target="e1_visit">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r1_rol" value="Rechazar acceso (MSJ-FA-01), no consultar ni mostrar transacciones y redirigir fuera del módulo a Página Principal (/)&lt;br&gt;Paso 2.2 · RN03" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDE9E7;strokeColor=#C0392B;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="335" width="370" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1_rol" value="Fin: acceso rechazado" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="447" width="230" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_5" value="Rol distinto&lt;br&gt;(ej. CLIENTE)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d1" target="r1_rol">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r1_rol" target="e1_rol">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a3" value="Consultar en SQLite (SQL parametrizado): compras unido con usuarios (nombre_completo, correo_electronico) y conteo de plantillas ACTIVO&lt;br&gt;Paso 3 · RN05, RN18, RN19" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE6F1;strokeColor=#1F4E79;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="485" y="523" width="470" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_7" value="Sí (ADMINISTRADOR)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d1" target="a3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d2" value="¿La consulta inicial&lt;br&gt;en BD fue exitosa?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#BF9000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="550" y="619" width="340" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a3" target="d2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2_err" value="Mostrar «No fue posible consultar las transacciones. Intente nuevamente o comuníquese con soporte» (MSJ-FA-03); sin indicadores parciales ni falsos ceros&lt;br&gt;Paso 3.1 · EXC01" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDE9E7;strokeColor=#C0392B;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="615" width="370" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2_err" value="Fin: error de BD" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="737" width="230" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_9" value="Error técnico BD" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d2" target="r2_err">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r2_err" target="e2_err">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a4" value="Calcular los 6 indicadores generales sobre el conjunto total (total, ÉXITO, NO APROBADO, EXCEPCIÓN, valor acumulado ÉXITO $ XX.XXX/$ 0, plantillas ACTIVO) y ordenar por fecha_hora DESC (NULL al final por compras.id DESC · Paso 5.3)&lt;br&gt;Pasos 4–5 · RN06, RN08, RN09" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE6F1;strokeColor=#1F4E79;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="485" y="811" width="470" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_11" value="Sí" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d2" target="a4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a5" value="Presentar en base.html: los 6 indicadores globales, la sección de filtros (Buscar por comprador o plantilla, Resultado de la compra, Filtrar, Limpiar filtros), el botón «Generar informe PDF» con aviso de alcance total y la tabla de 7 columnas (NULL → «No registrado» · Paso 5.2; si vacía → MSJ-FA-04 · Paso 5.1)&lt;br&gt;Pasos 5–6 · RN07, RN08, RN10, RN14" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F3E8;strokeColor=#2E7D32;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="485" y="929" width="470" height="108" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a4" target="a5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d3" value="¿Qué acción realiza el&lt;br&gt;Administrador en el panel?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#BF9000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="550" y="1067" width="340" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a5" target="d3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f1" value="Ingresar texto y/o elegir resultado y pulsar «Filtrar» (Pasos 7–9), o pulsar «Limpiar filtros» (Paso 13). Revalidar sesión y rol ADMINISTRADOR (Paso 2)&lt;br&gt;RN10, RN11, RN13" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE6F1;strokeColor=#1F4E79;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1209" width="370" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_14" value="Filtrar / Limpiar&lt;br&gt;(Actividad 3)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d3" target="f1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="215" y="1111"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="df_ses" value="¿Sesión y rol vigentes?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#BF9000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1329" width="270" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="f1" target="df_ses">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2" value="Si «Limpiar filtros» → vaciar texto, seleccionar «Todos» y mostrar listado completo (Paso 14). Si «Filtrar» → consulta parametrizada combinada (strip(), SQLite LIKE en nombre_completo/nombre_plantilla + resultado exacto; inválido → Todos)&lt;br&gt;Pasos 10, 14 · RN11, RN13" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE6F1;strokeColor=#1F4E79;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1433" width="370" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_16" value="Sí (ADMIN)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="df_ses" target="f2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="df_res" value="¿Resultado de consulta&lt;br&gt;filtrada?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#BF9000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1579" width="270" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="f2" target="df_res">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3" value="Mostrar listado filtrado en orden DESC manteniendo filtros y los 6 indicadores globales intactos (Paso 11). Si 0 coincidencias → MSJ-FA-06 conservando filtros (Paso 11.1). Si error BD → MSJ-FA-05 sin resultados parciales (Paso 10.1 · EXC01)&lt;br&gt;Pasos 10.1–12 · RN12" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F3E8;strokeColor=#2E7D32;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1691" width="370" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_18" value="OK / 0 filas / Error BD" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="df_res" target="f3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ef_ok" value="Fin: consulta filtrada&lt;br&gt;(puede refiltrar · Paso 12)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E7D32;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="90" y="1839" width="250" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="f3" target="ef_ok">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1" value="Presionar «Generar informe PDF» (aviso: incluye todas las transacciones sin filtros). Revalidar sesión y rol ADMINISTRADOR (Paso 2)&lt;br&gt;Pasos 15–16 · RN14" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE6F1;strokeColor=#1F4E79;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="1209" width="370" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_20" value="Generar informe PDF&lt;br&gt;(Actividad 4)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d3" target="p1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1225" y="1111"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dp_ses" value="¿Sesión y rol vigentes?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#BF9000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="1329" width="270" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1" target="dp_ses">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2" value="Consultar en BD la información completa de compras, usuarios y plantillas ignorando filtros activos (Paso 16). Construir PDF institucional paginado con encabezados repetibles, 6 indicadores y tabla de 7 columnas (si 0 compras → nota sin registros · Paso 17.2)&lt;br&gt;Pasos 16–17 · RN14, RN15" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE6F1;strokeColor=#1F4E79;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="1433" width="370" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_22" value="Sí (ADMIN)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dp_ses" target="p2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dp_ok" value="¿Consulta BD y construcción&lt;br&gt;del PDF exitosas?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#BF9000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1085" y="1579" width="280" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p2" target="dp_ok">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3" value="Enviar PDF como adjunto descargable sin alterar la BD ni dejar archivos huérfanos en el servidor&lt;br&gt;Pasos 18–19 · RN16, RN17" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F3E8;strokeColor=#2E7D32;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="1691" width="370" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_24" value="Sí" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dp_ok" target="p3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ep_ok" value="Fin: informe PDF entregado&lt;br&gt;(Paso 19)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E7D32;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="1809" width="250" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_25" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p3" target="ep_ok">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_cons" value="Fin: consulta concluida (Paso 19)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E7D32;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="585" y="1193" width="270" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_26" value="Finalizar consulta" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d3" target="e_cons">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r_exp" value="Sesión expirada o cerrada: rechazar operación (MSJ-FA-02), no entregar datos ni PDF y redirigir a Iniciar sesión (CU-02)&lt;br&gt;Paso 2.3 · RN04" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="515" y="1325" width="410" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_27" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="df_ses" target="r_exp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_28" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="dp_ses" target="r_exp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_exp" value="Fin: sesión expirada (CU-02)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E65100;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="600" y="1431" width="240" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_29" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r_exp" target="e_exp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r_pdf_err" value="Error de consulta BD (Paso 16.1 · MSJ-FA-07 · EXC02) o fallo al construir/entregar PDF (Paso 17.1 · MSJ-FA-08 · EXC03): mostrar «No fue posible generar el informe PDF. Intente nuevamente», sin exponer rutas internas y permitiendo reintentar" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDE9E7;strokeColor=#C0392B;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="505" y="1567" width="430" height="102" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_30" value="No (Error)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="dp_ok" target="r_pdf_err">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_pdf_err" value="Fin: PDF no generado" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=3;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="605" y="1693" width="230" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#1F4E79;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=11;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r_pdf_err" target="e_pdf_err">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="nota_transversal" value="&lt;b&gt;Restricciones transversales (Actividad 5 · RN17–RN19 · EXC04):&lt;/b&gt; Módulo estrictamente de solo lectura y exportación PDF (sin crear, editar ni eliminar registros en compras, usuarios ni plantillas; sin descarga ni exposición de archivos Word .docx en almacen_privado/plantillas_word/). Nunca se expone usuarios.contrasena_hash ni rutas internas; todos los mensajes mantienen trato formal en «usted». Reutiliza el esquema SQLite vigente con PRAGMA foreign_keys = ON bajo arquitectura MVC (logic/consulta_compras_admin.py, controllers/consulta_compras_admin.py, templates/consultar_compras.html). Consultas parametrizadas &lt;= 2 s (EXC04)." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#D6B656;fontColor=#5C4500;fontSize=11;align=left;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1925" width="1380" height="84" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

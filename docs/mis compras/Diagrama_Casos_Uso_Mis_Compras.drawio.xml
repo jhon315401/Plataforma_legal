@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-07T14:15:00.000Z" agent="Plataforma Legalis UML" version="24.7.17" type="device">
+  <diagram id="uml-casos-uso-mis-compras" name="Casos de Uso — Módulo Mis compras">
+    <mxGraphModel dx="1320" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ========================================================= -->
+        <!-- TÍTULO DEL DIAGRAMA                                       -->
+        <!-- ========================================================= -->
+        <mxCell id="titulo-mc" value="&lt;b&gt;Diagrama de Casos de Uso UML — Módulo «Mis compras» (PMV Plataforma Legalis)&lt;/b&gt;&lt;br&gt;Trazabilidad verificada en código: controllers/mis_compras.py · logic/compra.py · templates/mis_compras.html · auxiliares_controlador.py" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#1F4E79;" vertex="1" parent="1">
+          <mxGeometry x="220" y="15" width="900" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================= -->
+        <!-- LÍMITE DEL SISTEMA (SYSTEM BOUNDARY)                      -->
+        <!-- ========================================================= -->
+        <mxCell id="sys-mis-compras" value="PMV Plataforma Legalis — Módulo «Mis compras» (Blueprint mis_compras_bp)" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;recursiveResize=0;container=1;collapsible=0;width=460;height=30;fillColor=#FAFAFA;strokeColor=#1F4E79;strokeWidth=2;fontColor=#1F4E79;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="220" y="75" width="900" height="720" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================= -->
+        <!-- CASOS DE USO DENTRO DEL MÓDULO                            -->
+        <!-- ========================================================= -->
+
+        <!-- Caso de uso principal -->
+        <mxCell id="uc-consultar-historial" value="&lt;b&gt;Consultar historial de compras&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(GET /mis-compras — 7 campos históricos)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=2;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-mis-compras">
+          <mxGeometry x="70" y="245" width="270" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Extensión 1: Filtrar historial -->
+        <mxCell id="uc-filtrar-historial" value="Filtrar historial de compras&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(nombre, categoría, resultado / limpiar filtros)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF4;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-mis-compras">
+          <mxGeometry x="75" y="75" width="260" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Extensión 2: Descargar documento Word -->
+        <mxCell id="uc-descargar-docx" value="&lt;b&gt;Descargar documento Word (.docx)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(GET /mis-compras/descargar/&amp;lt;id_texto&amp;gt;)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF4;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-mis-compras">
+          <mxGeometry x="70" y="435" width="270" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Incluido 1: Validar sesión y rol CLIENTE -->
+        <mxCell id="uc-validar-sesion-rol" value="Validar sesión y rol CLIENTE&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(requiere_rol('CLIENTE') en servidor)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-mis-compras">
+          <mxGeometry x="520" y="185" width="270" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Extensión de seguridad: CU-02 Iniciar sesión -->
+        <mxCell id="uc-cu02-ingreso" value="CU-02: Iniciar sesión&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(/ingreso — Alt 2.1 retorno / Alt 2.3 expirada)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;strokeWidth=1.2;dashed=1;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-mis-compras">
+          <mxGeometry x="525" y="55" width="260" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Incluido 2: Validar titularidad y resultado ÉXITO -->
+        <mxCell id="uc-validar-titularidad" value="Validar titularidad y resultado ÉXITO&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(Compra.obtener_compra_para_descarga)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-mis-compras">
+          <mxGeometry x="520" y="345" width="270" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Incluido 3: Localizar y entregar archivo .docx protegido -->
+        <mxCell id="uc-entregar-archivo" value="Localizar y entregar archivo .docx&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(os.path.basename + send_from_directory)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-mis-compras">
+          <mxGeometry x="520" y="475" width="270" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Nota UML con restricciones verificadas en código -->
+        <mxCell id="nota-reglas-mc" value="&lt;b&gt;Restricciones verificadas en código:&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Visitante&lt;/b&gt; (sin sesión): redirigido a /ingreso conservando destino_mis_compras (Alt 2.1).&lt;br&gt;• &lt;b&gt;Administrador&lt;/b&gt;: rechazado por requiere_rol('CLIENTE') con aviso MSJ-FA-01 (Alt 2.2).&lt;br&gt;• &lt;b&gt;Aislamiento (RN05)&lt;/b&gt;: siempre filtra por session['cliente_id'] en servidor.&lt;br&gt;• &lt;b&gt;Descarga (RN15–RN20)&lt;/b&gt;: solo compras propias con resultado 'ÉXITO', ilimitada y vigente aunque la plantilla pase a INACTIVO." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=14;align=left;verticalAlign=top;spacing=8;fillColor=#FFF3E0;strokeColor=#E65100;fontColor=#333333;fontSize=10;" vertex="1" parent="sys-mis-compras">
+          <mxGeometry x="70" y="575" width="760" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================= -->
+        <!-- RELACIONES UML («include» y «extend»)                     -->
+        <!-- ========================================================= -->
+
+        <!-- Filtrar «extend» -> Consultar historial -->
+        <mxCell id="rel-ext-filtrar" value="«extend»" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=10;" edge="1" parent="sys-mis-compras" source="uc-filtrar-historial" target="uc-consultar-historial">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Descargar «extend» -> Consultar historial -->
+        <mxCell id="rel-ext-descargar" value="«extend»" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=10;" edge="1" parent="sys-mis-compras" source="uc-descargar-docx" target="uc-consultar-historial">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Consultar historial «include» -> Validar sesión y rol -->
+        <mxCell id="rel-inc-hist-sesion" value="«include»" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=10;" edge="1" parent="sys-mis-compras" source="uc-consultar-historial" target="uc-validar-sesion-rol">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Descargar «include» -> Validar sesión y rol -->
+        <mxCell id="rel-inc-desc-sesion" value="«include»" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=10;" edge="1" parent="sys-mis-compras" source="uc-descargar-docx" target="uc-validar-sesion-rol">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- CU-02 Iniciar sesión «extend» -> Validar sesión y rol (si sin sesión / expirada) -->
+        <mxCell id="rel-ext-ingreso-sesion" value="«extend»&#xa;[sin sesión / expirada]" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#666666;fontColor=#555555;fontSize=10;" edge="1" parent="sys-mis-compras" source="uc-cu02-ingreso" target="uc-validar-sesion-rol">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Descargar «include» -> Validar titularidad y resultado ÉXITO -->
+        <mxCell id="rel-inc-desc-titularidad" value="«include»" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=10;" edge="1" parent="sys-mis-compras" source="uc-descargar-docx" target="uc-validar-titularidad">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Descargar «include» -> Localizar y entregar archivo .docx -->
+        <mxCell id="rel-inc-desc-entregar" value="«include»" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=10;" edge="1" parent="sys-mis-compras" source="uc-descargar-docx" target="uc-entregar-archivo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================= -->
+        <!-- ACTOR PRIMARIO (IZQUIERDA)                                -->
+        <!-- ========================================================= -->
+        <mxCell id="actor-cliente-mc" value="Cliente Autenticado&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(rol: CLIENTE)&lt;/font&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="75" y="315" width="50" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================= -->
+        <!-- ACTOR SECUNDARIO (DERECHA)                                -->
+        <!-- ========================================================= -->
+        <mxCell id="actor-almacen-mc" value="Almacén Privado&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(almacen_privado/plantillas_word)&lt;/font&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#E8EEF4;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1205" y="540" width="50" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================= -->
+        <!-- ASOCIACIONES ACTORES <-> CASOS DE USO                     -->
+        <!-- ========================================================= -->
+        <mxCell id="assoc-cli-historial" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#1F4E79;strokeWidth=1.5;" edge="1" parent="1" source="actor-cliente-mc" target="uc-consultar-historial">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="assoc-cli-filtrar" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#1F4E79;" edge="1" parent="1" source="actor-cliente-mc" target="uc-filtrar-historial">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="assoc-cli-descargar" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#1F4E79;strokeWidth=1.5;" edge="1" parent="1" source="actor-cliente-mc" target="uc-descargar-docx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="assoc-entregar-almacen" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#1F4E79;strokeWidth=1.5;" edge="1" parent="1" source="uc-entregar-archivo" target="actor-almacen-mc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

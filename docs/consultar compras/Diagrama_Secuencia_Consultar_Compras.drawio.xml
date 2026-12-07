@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram id="seq_consultar_compras" name="Consultar compras">
+    <mxGraphModel dx="1220" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1220" pageHeight="2438" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c3" value="Diagrama de secuencia — Caso de Uso: Consultar compras (Panel Administrador, PMV Plataforma Legalis)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=1;fontSize=14;fontColor=#1F4E79;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="1180" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4" value="Arquitectura MVC (Flask + logic/consulta_compras_admin.py + SQLite + PDF en memoria) · Pasos 1–19 y alternos 2.1–17.2 · RN01–RN19 · SENA ADSO" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="20" y="34" width="1180" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5" value="Administrador / Usuario&lt;br&gt;(navegador)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1F4E79;fontColor=#FFFFFF;fontStyle=1;fontSize=10;strokeColor=#1F4E79;" vertex="1" parent="1">
+          <mxGeometry x="34" y="58" width="196" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="c6" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#9E9E9E;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="132" y="112" as="sourcePoint"/>
+            <mxPoint x="132" y="2322" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c7" value="Controlador&lt;br&gt;(Flask — sesión y rol)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1F4E79;fontColor=#FFFFFF;fontStyle=1;fontSize=10;strokeColor=#1F4E79;" vertex="1" parent="1">
+          <mxGeometry x="273" y="58" width="196" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="c8" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#9E9E9E;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="371" y="112" as="sourcePoint"/>
+            <mxPoint x="371" y="2322" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c9" value="Modelo&lt;br&gt;(logic/consulta_compras_admin.py)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1F4E79;fontColor=#FFFFFF;fontStyle=1;fontSize=10;strokeColor=#1F4E79;" vertex="1" parent="1">
+          <mxGeometry x="512" y="58" width="196" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="c10" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#9E9E9E;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="610" y="112" as="sourcePoint"/>
+            <mxPoint x="610" y="2322" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c11" value="Base de datos SQLite&lt;br&gt;(compras, usuarios, plantillas)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1F4E79;fontColor=#FFFFFF;fontStyle=1;fontSize=10;strokeColor=#1F4E79;" vertex="1" parent="1">
+          <mxGeometry x="751" y="58" width="196" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="c12" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#9E9E9E;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="849" y="112" as="sourcePoint"/>
+            <mxPoint x="849" y="2322" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c13" value="Generador PDF&lt;br&gt;(en memoria — sin huérfanos)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1F4E79;fontColor=#FFFFFF;fontStyle=1;fontSize=10;strokeColor=#1F4E79;" vertex="1" parent="1">
+          <mxGeometry x="990" y="58" width="196" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="c14" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#9E9E9E;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1088" y="112" as="sourcePoint"/>
+            <mxPoint x="1088" y="2322" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c15" value="FASE 1 — Acceder al módulo, validar sesión/rol ADMINISTRADOR y cargar indicadores + listado completo  (Pasos 1–6 · RN01–RN10)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1F4E79;fontColor=#FFFFFF;strokeColor=#1F4E79;align=left;spacingLeft=8;fontStyle=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="20" y="132" width="1180" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c16" value="1. Selecciona «Consultar compras» en menú desplegable de cuenta&lt;br&gt;(adendo a base.html, visible solo para ADMINISTRADOR · RN01)" style="endArrow=block;endFill=1;html=1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="132" y="198" as="sourcePoint"/>
+            <mxPoint x="371" y="198" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c17" value="2. Validar sesión activa y rol ADMINISTRADOR&lt;br&gt;requiere_rol('ADMINISTRADOR') + cabeceras no caché (RN02–RN04)" style="endArrow=block;endFill=1;html=1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=9.5;labelBackgroundColor=#FFFFFF;align=left;spacingLeft=6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="371" y="228" as="sourcePoint"/>
+            <mxPoint x="371" y="256" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="413" y="228"/>
+              <mxPoint x="413" y="256"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c18" value="ALT   Sin sesión (Cliente Visitante · Paso 2.1) o rol distinto de ADMINISTRADOR (ej. CLIENTE · Paso 2.2)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF3CD;strokeColor=#B0A070;align=left;spacingLeft=8;fontStyle=1;fontSize=9.5;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="20" y="286" width="1180" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c19" value="2.1. Sin sesión: redirige a Iniciar sesión (CU-02, /ingreso) sin consultar datos (si cancela → Página Principal /)" style="endArrow=block;endFill=1;html=1;dashed=1;strokeColor=#E65100;fontColor=#E65100;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="371" y="348" as="sourcePoint"/>
+            <mxPoint x="132" y="348" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c20" value="2.2. Rol != ADMINISTRADOR: rechaza acceso [MSJ-FA-01] y redirige a Página Principal (/) sin mostrar transacciones" style="endArrow=block;endFill=1;html=1;dashed=1;strokeColor=#B71C1C;fontColor=#B71C1C;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="371" y="392" as="sourcePoint"/>
+            <mxPoint x="132" y="392" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c21" value="SIGUE   Sesión activa y rol ADMINISTRADOR confirmados" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E3F2E1;strokeColor=#B0A070;align=left;spacingLeft=8;fontStyle=1;fontSize=9.5;fontColor=#1B5E20;" vertex="1" parent="1">
+          <mxGeometry x="20" y="418" width="1180" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c22" value="3. Solicitar indicadores globales y listado completo de transacciones (RN05–RN09)" style="endArrow=block;endFill=1;html=1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="371" y="476" as="sourcePoint"/>
+            <mxPoint x="610" y="476" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c23" value="3. Consultas SQL parametrizadas (? · &lt;= 2 s): compras JOIN usuarios (nombre_completo, correo_electronico)&lt;br&gt;ordenadas por fecha_hora DESC (NULL al final por compras.id DESC) + COUNT(*) plantillas estado='ACTIVO'" style="endArrow=block;endFill=1;html=1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="610" y="524" as="sourcePoint"/>
+            <mxPoint x="849" y="524" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c24" value="Filas de compras+usuarios + conteo de plantillas ACTIVO / error técnico BD" style="endArrow=block;endFill=1;html=1;dashed=1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="849" y="566" as="sourcePoint"/>
+            <mxPoint x="610" y="566" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c25" value="(True, indicadores_6, transacciones_ordenadas) o (False, ERROR_BD)" style="endArrow=block;endFill=1;html=1;dashed=1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="610" y="610" as="sourcePoint"/>
+            <mxPoint x="371" y="610" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c26" value="ALT   Error técnico al consultar la base de datos (Paso 3.1 · EXC01)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF3CD;strokeColor=#B0A070;align=left;spacingLeft=8;fontStyle=1;fontSize=9.5;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="20" y="636" width="1180" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c27" value="3.1. Muestra «No fue posible consultar las transacciones. Intente nuevamente o comuníquese con soporte» [MSJ-FA-03]&lt;br&gt;(sin indicadores parciales ni falsos ceros)" style="endArrow=block;endFill=1;html=1;dashed=1;strokeColor=#B71C1C;fontColor=#B71C1C;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="371" y="694" as="sourcePoint"/>
+            <mxPoint x="132" y="694" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c28" value="SIGUE   Consulta exitosa (Paso 5.1: si 0 compras → MSJ-FA-04, 5 indicadores en 0/$ 0 y plantillas activas reales; Paso 5.2: NULL → «No registrado»)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E3F2E1;strokeColor=#B0A070;align=left;spacingLeft=8;fontStyle=1;fontSize=9.5;fontColor=#1B5E20;" vertex="1" parent="1">
+          <mxGeometry x="20" y="720" width="1180" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c29" value="4–6. Renderiza consultar_compras.html (base.html, no caché): 6 indicadores globales, tabla 7 columnas,&lt;br&gt;sección de filtros (Buscar por comprador o plantilla, Resultado, Filtrar, Limpiar) y botón «Generar informe PDF»" style="endArrow=block;endFill=1;html=1;dashed=1;strokeColor=#2E7D32;fontColor=#2E7D32;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="371" y="784" as="sourcePoint"/>
+            <mxPoint x="132" y="784" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c30" value="FASE 2 — Filtrar transacciones por comprador/plantilla y resultado, o restablecer con «Limpiar filtros»  (Pasos 7–14 · RN10–RN13)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1F4E79;fontColor=#FFFFFF;strokeColor=#1F4E79;align=left;spacingLeft=8;fontStyle=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="20" y="816" width="1180" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c31" value="7–9 / 13. Envía texto y/o resultado y pulsa «Filtrar», o pulsa «Limpiar filtros»" style="endArrow=block;endFill=1;html=1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="132" y="882" as="sourcePoint"/>
+            <mxPoint x="371" y="882" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c32" value="10 / 14. Repetir requiere_rol('ADMINISTRADOR') (RN04)&lt;br&gt;y validar resultado permitido (fuera de lista → «Todos» · RN11)" style="endArrow=block;endFill=1;html=1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=9.5;labelBackgroundColor=#FFFFFF;align=left;spacingLeft=6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="371" y="912" as="sourcePoint"/>
+            <mxPoint x="371" y="940" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="413" y="912"/>
+              <mxPoint x="413" y="940"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c33" value="ALT   Sesión expirada o cerrada antes de filtrar o limpiar (Paso 2.3 · RN04)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF3CD;strokeColor=#B0A070;align=left;spacingLeft=8;fontStyle=1;fontSize=9.5;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="20" y="970" width="1180" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c34" value="2.3. Rechaza operación [MSJ-FA-02], no entrega datos y redirige a Iniciar sesión (CU-02, /ingreso)" style="endArrow=block;endFill=1;html=1;dashed=1;strokeColor=#E65100;fontColor=#E65100;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="371" y="1026" as="sourcePoint"/>
+            <mxPoint x="132" y="1026" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c35" value="SIGUE   Sesión ADMINISTRADOR vigente (en «Limpiar filtros» vacía controles y consulta listado completo · Paso 14)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E3F2E1;strokeColor=#B0A070;align=left;spacingLeft=8;fontStyle=1;fontSize=9.5;fontColor=#1B5E20;" vertex="1" parent="1">
+          <mxGeometry x="20" y="1052" width="1180" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c36" value="10. Consultar transacciones filtradas (texto.strip(), resultado) + indicadores globales intactos (RN11, RN12)" style="endArrow=block;endFill=1;html=1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="371" y="1110" as="sourcePoint"/>
+            <mxPoint x="610" y="1110" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c37" value="10. SQL parametrizado (? · &lt;= 2 s): LIKE en usuarios.nombre_completo o compras.nombre_plantilla&lt;br&gt;+ coincidencia exacta en compras.resultado, manteniendo orden DESC y cálculo global de los 6 indicadores" style="endArrow=block;endFill=1;html=1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="610" y="1158" as="sourcePoint"/>
+            <mxPoint x="849" y="1158" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c38" value="Filas coincidentes (o 0 filas) + totales globales / error técnico BD" style="endArrow=block;endFill=1;html=1;dashed=1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="849" y="1200" as="sourcePoint"/>
+            <mxPoint x="610" y="1200" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c39" value="(True, indicadores_globales, filas_filtradas) o (False, ERROR_BD)" style="endArrow=block;endFill=1;html=1;dashed=1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="610" y="1244" as="sourcePoint"/>
+            <mxPoint x="371" y="1244" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c40" value="ALT   Error técnico en búsqueda filtrada (Paso 10.1 · EXC01) o sin coincidencias (Paso 11.1)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF3CD;strokeColor=#B0A070;align=left;spacingLeft=8;fontStyle=1;fontSize=9.5;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="20" y="1270" width="1180" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c41" value="10.1. Error BD: «No fue posible realizar la búsqueda. Intente nuevamente» [MSJ-FA-05] (conserva filtros, sin resultados parciales)" style="endArrow=block;endFill=1;html=1;dashed=1;strokeColor=#B71C1C;fontColor=#B71C1C;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="371" y="1326" as="sourcePoint"/>
+            <mxPoint x="132" y="1326" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c42" value="11.1. Sin coincidencias: «No se encontraron transacciones que coincidan con los criterios de búsqueda» [MSJ-FA-06] (conserva filtros)" style="endArrow=block;endFill=1;html=1;dashed=1;strokeColor=#E65100;fontColor=#E65100;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="371" y="1370" as="sourcePoint"/>
+            <mxPoint x="132" y="1370" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c43" value="SIGUE   Registros coincidentes encontrados (o listado completo tras «Limpiar filtros»)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E3F2E1;strokeColor=#B0A070;align=left;spacingLeft=8;fontStyle=1;fontSize=9.5;fontColor=#1B5E20;" vertex="1" parent="1">
+          <mxGeometry x="20" y="1396" width="1180" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c44" value="11–12 / 14. Presenta listado actualizado en orden DESC, conserva filtros y mantiene los 6 indicadores globales intactos" style="endArrow=block;endFill=1;html=1;dashed=1;strokeColor=#2E7D32;fontColor=#2E7D32;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="371" y="1456" as="sourcePoint"/>
+            <mxPoint x="132" y="1456" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c45" value="FASE 3 — Generar y descargar el «Informe general de transacciones» en PDF (ignorando filtros activos)  (Pasos 15–19 · RN14–RN16)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1F4E79;fontColor=#FFFFFF;strokeColor=#1F4E79;align=left;spacingLeft=8;fontStyle=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="20" y="1488" width="1180" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c46" value="15. Presiona «Generar informe PDF» (aclaración visible: incluye todas las transacciones sin filtros · RN14)" style="endArrow=block;endFill=1;html=1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="132" y="1552" as="sourcePoint"/>
+            <mxPoint x="371" y="1552" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c47" value="16. Repetir requiere_rol('ADMINISTRADOR') (RN04)" style="endArrow=block;endFill=1;html=1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=9.5;labelBackgroundColor=#FFFFFF;align=left;spacingLeft=6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="371" y="1582" as="sourcePoint"/>
+            <mxPoint x="371" y="1608" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="413" y="1582"/>
+              <mxPoint x="413" y="1608"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c48" value="ALT   Sesión expirada o cerrada antes de generar el PDF (Paso 2.3 · RN04)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF3CD;strokeColor=#B0A070;align=left;spacingLeft=8;fontStyle=1;fontSize=9.5;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="20" y="1638" width="1180" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c49" value="2.3. Rechaza operación [MSJ-FA-02], no entrega archivo y redirige a Iniciar sesión (CU-02, /ingreso)" style="endArrow=block;endFill=1;html=1;dashed=1;strokeColor=#E65100;fontColor=#E65100;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="371" y="1694" as="sourcePoint"/>
+            <mxPoint x="132" y="1694" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c50" value="SIGUE   Sesión ADMINISTRADOR vigente — consulta completa ignorando filtros activos" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E3F2E1;strokeColor=#B0A070;align=left;spacingLeft=8;fontStyle=1;fontSize=9.5;fontColor=#1B5E20;" vertex="1" parent="1">
+          <mxGeometry x="20" y="1720" width="1180" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c51" value="16. Consultar información completa para el informe PDF (sin filtros · RN14)" style="endArrow=block;endFill=1;html=1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="371" y="1778" as="sourcePoint"/>
+            <mxPoint x="610" y="1778" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c52" value="16. SQL parametrizado (? · &lt;= 2 s): todas las compras + usuarios (nombre, correo) + COUNT plantillas ACTIVO" style="endArrow=block;endFill=1;html=1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="610" y="1822" as="sourcePoint"/>
+            <mxPoint x="849" y="1822" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c53" value="Totales globales + todas las transacciones ordenadas (o lista vacía) / error técnico BD" style="endArrow=block;endFill=1;html=1;dashed=1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="849" y="1862" as="sourcePoint"/>
+            <mxPoint x="610" y="1862" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c54" value="(True, indicadores_6, todas_las_transacciones) o (False, ERROR_BD)" style="endArrow=block;endFill=1;html=1;dashed=1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="610" y="1906" as="sourcePoint"/>
+            <mxPoint x="371" y="1906" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c55" value="ALT   Error técnico al consultar BD para el PDF (Paso 16.1 · EXC02)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF3CD;strokeColor=#B0A070;align=left;spacingLeft=8;fontStyle=1;fontSize=9.5;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="20" y="1932" width="1180" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c56" value="16.1. Muestra «No fue posible generar el informe PDF. Intente nuevamente» [MSJ-FA-07] (sin archivo; permite reintentar)" style="endArrow=block;endFill=1;html=1;dashed=1;strokeColor=#B71C1C;fontColor=#B71C1C;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="371" y="1988" as="sourcePoint"/>
+            <mxPoint x="132" y="1988" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c57" value="SIGUE   Datos completos listos — construcción del PDF en memoria (Paso 17.2: si 0 compras → indicadores en 0/$ 0 y nota sin registros)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E3F2E1;strokeColor=#B0A070;align=left;spacingLeft=8;fontStyle=1;fontSize=9.5;fontColor=#1B5E20;" vertex="1" parent="1">
+          <mxGeometry x="20" y="2014" width="1180" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c58" value="17. Construir «Informe general de transacciones» en memoria: logo/título, fecha/hora (DD/MM/AAAA HH:MM),&lt;br&gt;6 indicadores, tabla 7 columnas (NULL → «No registrado»), numeración de páginas y encabezados repetibles" style="endArrow=block;endFill=1;html=1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="371" y="2076" as="sourcePoint"/>
+            <mxPoint x="1088" y="2076" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c59" value="Flujo binario PDF en memoria / error técnico de generación" style="endArrow=block;endFill=1;html=1;dashed=1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1088" y="2120" as="sourcePoint"/>
+            <mxPoint x="371" y="2120" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c60" value="ALT   Error técnico al construir o entregar el documento PDF (Paso 17.1 · EXC03)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF3CD;strokeColor=#B0A070;align=left;spacingLeft=8;fontStyle=1;fontSize=9.5;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="20" y="2146" width="1180" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c61" value="17.1. Muestra «No fue posible generar el informe PDF. Intente nuevamente» [MSJ-FA-08]&lt;br&gt;(sin exponer rutas internas ni dejar archivos huérfanos; permite reintentar)" style="endArrow=block;endFill=1;html=1;dashed=1;strokeColor=#B71C1C;fontColor=#B71C1C;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="371" y="2204" as="sourcePoint"/>
+            <mxPoint x="132" y="2204" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c62" value="FIN   Pasos 18–19 — Entrega del informe PDF general y finalización del caso de uso" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE9F5;strokeColor=#1F4E79;align=left;spacingLeft=8;fontStyle=1;fontSize=9.5;fontColor=#1F4E79;" vertex="1" parent="1">
+          <mxGeometry x="20" y="2230" width="1180" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="c63" value="18–19. Envía el archivo PDF como adjunto descargable (sin alterar la BD ni conservar archivos huérfanos · Fin)" style="endArrow=block;endFill=1;html=1;dashed=1;strokeColor=#2E7D32;fontColor=#2E7D32;fontSize=9.5;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="371" y="2290" as="sourcePoint"/>
+            <mxPoint x="132" y="2290" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c64" value="&lt;b&gt;Notas de arquitectura y alcance (Matriz y Caso de Uso — Consultar compras · RN17–RN19 · EXC04):&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Separación MVC y solo lectura:&lt;/b&gt; el Controlador exige &lt;i&gt;requiere_rol('ADMINISTRADOR')&lt;/i&gt; y cabeceras de no caché en cada solicitud HTTP; el Modelo (&lt;i&gt;logic/consulta_compras_admin.py&lt;/i&gt;) ejecuta únicamente consultas &lt;i&gt;SELECT&lt;/i&gt; parametrizadas (?) con &lt;i&gt;PRAGMA foreign_keys = ON&lt;/i&gt; sin importar Flask ni modificar tablas.&lt;br&gt;• &lt;b&gt;Confidencialidad y cero alucinaciones:&lt;/b&gt; nunca se consulta ni expone &lt;i&gt;usuarios.contrasena_hash&lt;/i&gt;, rutas del servidor ni archivos &lt;i&gt;.docx&lt;/i&gt; en &lt;i&gt;almacen_privado/plantillas_word/&lt;/i&gt;; no existe descarga de plantillas Word en este módulo.&lt;br&gt;• &lt;b&gt;Inmutabilidad y rendimiento:&lt;/b&gt; campos históricos &lt;i&gt;NULL&lt;/i&gt; de &lt;i&gt;compras&lt;/i&gt; muestran «No registrado» sin sustituir con valores vigentes de &lt;i&gt;plantillas&lt;/i&gt;; consultas parametrizadas responden en &amp;lt;= 2 s (&lt;i&gt;EXC04&lt;/i&gt;)." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#D6B656;align=left;spacingLeft=10;spacingRight=10;fontSize=9.5;fontColor=#5C4500;" vertex="1" parent="1">
+          <mxGeometry x="20" y="2338" width="1180" height="76" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

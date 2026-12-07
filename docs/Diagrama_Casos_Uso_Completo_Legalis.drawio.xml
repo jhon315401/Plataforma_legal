@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-07T14:00:00.000Z" agent="Plataforma Legalis UML" version="24.7.17" type="device">
+  <diagram id="uml-casos-uso-legalis-completo" name="Casos de Uso — Plataforma Legalis (Inc. 1 a 8)">
+    <mxGraphModel dx="1580" dy="1180" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1250" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ========================================================= -->
+        <!-- TÍTULO Y LEYENDA DE REFERENCIA                            -->
+        <!-- ========================================================= -->
+        <mxCell id="titulo-diagrama" value="&lt;b&gt;Diagrama de Casos de Uso UML — PMV Plataforma Legalis (SENA ADSO)&lt;/b&gt;&lt;br&gt;Alcance completo verificado en código: Incrementos 1 al 8 (Estructura base, CU-01, CU-02, CU-003, CU-04, CU-05, Página de Documento, Comprar Documento y Mis Compras)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#1F4E79;" vertex="1" parent="1">
+          <mxGeometry x="250" y="10" width="1060" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================= -->
+        <!-- LÍMITE DEL SISTEMA (SYSTEM BOUNDARY)                      -->
+        <!-- ========================================================= -->
+        <mxCell id="sys-pmv-legalis" value="PMV — Plataforma Legalis (Tienda Web de Plantillas de Tutelas .docx)" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;recursiveResize=0;container=1;collapsible=0;width=440;height=30;fillColor=#FAFAFA;strokeColor=#1F4E79;strokeWidth=2;fontColor=#1F4E79;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="250" y="70" width="1060" height="1120" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================= -->
+        <!-- BANDA 1: ACCESO, AUTENTICACIÓN Y RECUPERACIÓN             -->
+        <!-- ========================================================= -->
+        <mxCell id="lbl-banda-1" value="Acceso y Gestión de Cuenta (CU-01, CU-02, CU-003)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=11;fontColor=#666666;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="20" y="40" width="360" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-cu01-registrar" value="CU-01: Registrar cliente&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(/registro)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="90" y="70" width="230" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-cu02-ingresar" value="CU-02: Iniciar sesión&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(/ingreso)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="90" y="155" width="230" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-cu003-recuperar" value="CU-003: Recuperar contraseña&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(/recuperar/*)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="450" y="120" width="240" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-enviar-codigo" value="Enviar código de verificación&lt;br&gt;por correo (6 dígitos)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF4;strokeColor=#1F4E79;strokeWidth=1.2;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="800" y="120" width="230" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-cerrar-sesion" value="CU-02: Cerrar sesión&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(/cerrar-sesion)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="90" y="240" width="230" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Relaciones Banda 1 -->
+        <mxCell id="rel-ext-cu003-cu02" value="«extend»" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=10;" edge="1" parent="sys-pmv-legalis" source="uc-cu003-recuperar" target="uc-cu02-ingresar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel-inc-cu003-smtp" value="«include»" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=10;" edge="1" parent="sys-pmv-legalis" source="uc-cu003-recuperar" target="uc-enviar-codigo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Separador visual Banda 1-2 -->
+        <mxCell id="sep-1-2" value="" style="line;strokeWidth=1;html=1;strokeColor=#E5E5E5;dashed=1;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="20" y="315" width="1020" height="10" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================= -->
+        <!-- BANDA 2: NAVEGACIÓN PÚBLICA, TIENDA Y DETALLE             -->
+        <!-- ========================================================= -->
+        <mxCell id="lbl-banda-2" value="Tienda Pública y Navegación Institucional (Inc. 1, CU-05, Inc. 6)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=11;fontColor=#666666;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="20" y="328" width="420" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-paginas-info" value="Consultar páginas informativas&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(/preguntas, /nosotros, /privacidad, /terminos)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="90" y="360" width="270" height="68" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-cu05-tienda" value="CU-05: Consultar catálogo público&lt;br&gt;(Página Principal)&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(/)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="90" y="450" width="270" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-filtrar-tienda" value="Buscar y filtrar plantillas&lt;br&gt;en tiempo real&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(/api/plantillas-activas)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF4;strokeColor=#1F4E79;strokeWidth=1.2;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="490" y="405" width="240" height="68" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-inc6-detalle" value="Inc. 6: Consultar página de documento&lt;br&gt;(Detalle de plantilla)&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(/plantilla/&amp;lt;id&amp;gt;)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="490" y="495" width="250" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- Relaciones Banda 2 -->
+        <mxCell id="rel-ext-filtrar-cu05" value="«extend»" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=10;" edge="1" parent="sys-pmv-legalis" source="uc-filtrar-tienda" target="uc-cu05-tienda">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel-ext-detalle-cu05" value="«extend»" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=10;" edge="1" parent="sys-pmv-legalis" source="uc-inc6-detalle" target="uc-cu05-tienda">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Separador visual Banda 2-3 -->
+        <mxCell id="sep-2-3" value="" style="line;strokeWidth=1;html=1;strokeColor=#E5E5E5;dashed=1;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="20" y="582" width="1020" height="10" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================= -->
+        <!-- BANDA 3: COMPRAR DOCUMENTO Y MIS COMPRAS (SOLO CLIENTE)   -->
+        <!-- ========================================================= -->
+        <mxCell id="lbl-banda-3" value="Compra y Descarga de Documentos — Exclusivo Cliente Autenticado (Inc. 7 y Inc. 8)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=11;fontColor=#666666;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="20" y="595" width="540" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-inc7-comprar" value="Inc. 7: Comprar documento&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(/comprar-documento/&amp;lt;id&amp;gt;)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="90" y="640" width="250" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-verificar-compra" value="Verificar compra previa&lt;br&gt;y disponibilidad (ACTIVO)&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(/plantilla/&amp;lt;id&amp;gt;/verificar-compra)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF4;strokeColor=#1F4E79;strokeWidth=1.2;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="470" y="605" width="250" height="68" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-simular-pago" value="Simular pago y registrar compra&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(ÉXITO / NO APROBADO / EXCEPCIÓN)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF4;strokeColor=#1F4E79;strokeWidth=1.2;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="470" y="690" width="250" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-inc8-mis-compras" value="Inc. 8: Consultar historial&lt;br&gt;de compras (Mis compras)&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(/mis-compras)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="90" y="775" width="250" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-filtrar-compras" value="Filtrar historial de compras&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(nombre, categoría, resultado)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF4;strokeColor=#1F4E79;strokeWidth=1.2;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="470" y="775" width="240" height="62" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-descargar-word" value="Descargar documento Word (.docx)&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(/mis-compras/descargar/&amp;lt;id&amp;gt;)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF4;strokeColor=#1F4E79;strokeWidth=1.2;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="770" y="775" width="260" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- Relaciones Banda 3 -->
+        <mxCell id="rel-inc-comprar-verificar" value="«include»" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=10;" edge="1" parent="sys-pmv-legalis" source="uc-inc7-comprar" target="uc-verificar-compra">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel-inc-comprar-simular" value="«include»" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=10;" edge="1" parent="sys-pmv-legalis" source="uc-inc7-comprar" target="uc-simular-pago">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel-ext-filtrar-compras" value="«extend»" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=10;" edge="1" parent="sys-pmv-legalis" source="uc-filtrar-compras" target="uc-inc8-mis-compras">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel-ext-descargar-compras" value="«extend»" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=10;exitX=0;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="sys-pmv-legalis" source="uc-descargar-word" target="uc-inc8-mis-compras">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="868" />
+              <mxPoint x="320" y="868" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Separador visual Banda 3-4 -->
+        <mxCell id="sep-3-4" value="" style="line;strokeWidth=1;html=1;strokeColor=#E5E5E5;dashed=1;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="20" y="885" width="1020" height="10" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================= -->
+        <!-- BANDA 4: ADMINISTRACIÓN DEL CATÁLOGO (SOLO ADMINISTRADOR) -->
+        <!-- ========================================================= -->
+        <mxCell id="lbl-banda-4" value="Administración del Catálogo — Exclusivo Administrador (CU-04)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=11;fontColor=#666666;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="20" y="898" width="440" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-cu04-gestionar" value="CU-04: Gestionar catálogo&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(/gestionar-catalogo/)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="90" y="975" width="240" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-cu04-listar" value="Listar y filtrar plantillas&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(nombre, categoría, estado)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF4;strokeColor=#1F4E79;strokeWidth=1.2;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="450" y="925" width="230" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-cu04-registrar" value="Registrar nueva plantilla&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(/gestionar-catalogo/registrar)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF4;strokeColor=#1F4E79;strokeWidth=1.2;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="760" y="925" width="250" height="58" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-cu04-editar" value="Editar plantilla y archivos&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(/gestionar-catalogo/editar/&amp;lt;id&amp;gt;)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF4;strokeColor=#1F4E79;strokeWidth=1.2;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="760" y="1005" width="250" height="58" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-cu04-estado" value="Cambiar estado de plantilla&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(ACTIVO / INACTIVO)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E8EEF4;strokeColor=#1F4E79;strokeWidth=1.2;fontColor=#333333;fontSize=11;" vertex="1" parent="sys-pmv-legalis">
+          <mxGeometry x="450" y="1030" width="230" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Relaciones Banda 4 -->
+        <mxCell id="rel-ext-listar-cu04" value="«extend»" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=10;" edge="1" parent="sys-pmv-legalis" source="uc-cu04-listar" target="uc-cu04-gestionar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel-ext-registrar-cu04" value="«extend»" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=10;" edge="1" parent="sys-pmv-legalis" source="uc-cu04-registrar" target="uc-cu04-gestionar">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="710" y="995" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="rel-ext-editar-cu04" value="«extend»" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=10;" edge="1" parent="sys-pmv-legalis" source="uc-cu04-editar" target="uc-cu04-gestionar">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="710" y="1018" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="rel-ext-estado-cu04" value="«extend»" style="dashed=1;endArrow=open;endSize=12;html=1;rounded=0;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=10;" edge="1" parent="sys-pmv-legalis" source="uc-cu04-estado" target="uc-cu04-gestionar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================= -->
+        <!-- ACTORES PRIMARIOS (IZQUIERDA)                             -->
+        <!-- ========================================================= -->
+        <mxCell id="actor-visitante" value="Visitante&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(No autenticado)&lt;/font&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="210" width="50" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="actor-cliente" value="Cliente Autenticado&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(rol: CLIENTE)&lt;/font&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="690" width="50" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="actor-admin" value="Administrador&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(rol: ADMINISTRADOR)&lt;/font&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1020" width="50" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================= -->
+        <!-- ACTORES SECUNDARIOS / SISTEMAS EXTERNOS (DERECHA)         -->
+        <!-- ========================================================= -->
+        <mxCell id="actor-smtp" value="Servidor SMTP&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;«sistema externo»&lt;/font&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#E8EEF4;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="180" width="50" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="actor-almacen" value="Almacén Privado&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#555555;&quot;&gt;(.docx fuera de static/)&lt;/font&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#E8EEF4;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#333333;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="880" width="50" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================= -->
+        <!-- ASOCIACIONES: VISITANTE                                   -->
+        <!-- ========================================================= -->
+        <mxCell id="assoc-vis-cu01" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;" edge="1" parent="1" source="actor-visitante" target="uc-cu01-registrar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="assoc-vis-cu02" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;" edge="1" parent="1" source="actor-visitante" target="uc-cu02-ingresar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="assoc-vis-info" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;" edge="1" parent="1" source="actor-visitante" target="uc-paginas-info">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="assoc-vis-cu05" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#333333;" edge="1" parent="1" source="actor-visitante" target="uc-cu05-tienda">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================= -->
+        <!-- ASOCIACIONES: CLIENTE AUTENTICADO                         -->
+        <!-- ========================================================= -->
+        <mxCell id="assoc-cli-cerrar" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#1F4E79;" edge="1" parent="1" source="actor-cliente" target="uc-cerrar-sesion">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="190" y="690" />
+              <mxPoint x="190" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="assoc-cli-info" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#1F4E79;" edge="1" parent="1" source="actor-cliente" target="uc-paginas-info">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="205" y="705" />
+              <mxPoint x="205" y="475" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="assoc-cli-cu05" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#1F4E79;" edge="1" parent="1" source="actor-cliente" target="uc-cu05-tienda">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="720" />
+              <mxPoint x="220" y="556" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="assoc-cli-comprar" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#1F4E79;strokeWidth=1.5;" edge="1" parent="1" source="actor-cliente" target="uc-inc7-comprar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="assoc-cli-mis-compras" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#1F4E79;strokeWidth=1.5;" edge="1" parent="1" source="actor-cliente" target="uc-inc8-mis-compras">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================= -->
+        <!-- ASOCIACIONES: ADMINISTRADOR                               -->
+        <!-- ========================================================= -->
+        <mxCell id="assoc-adm-cerrar" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#666666;" edge="1" parent="1" source="actor-admin" target="uc-cerrar-sesion">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="35" y="1040" />
+              <mxPoint x="35" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="assoc-adm-cu05" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#666666;" edge="1" parent="1" source="actor-admin" target="uc-cu05-tienda">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="50" y="1050" />
+              <mxPoint x="50" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="assoc-adm-cu04" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#1F4E79;strokeWidth=1.5;" edge="1" parent="1" source="actor-admin" target="uc-cu04-gestionar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================================= -->
+        <!-- ASOCIACIONES: ACTORES SECUNDARIOS                         -->
+        <!-- ========================================================= -->
+        <mxCell id="assoc-smtp-enviar" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#1F4E79;" edge="1" parent="1" source="uc-enviar-codigo" target="actor-smtp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="assoc-almacen-descargar" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#1F4E79;" edge="1" parent="1" source="uc-descargar-word" target="actor-almacen">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="assoc-almacen-registrar" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#1F4E79;" edge="1" parent="1" source="uc-cu04-registrar" target="actor-almacen">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="assoc-almacen-editar" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#1F4E79;" edge="1" parent="1" source="uc-cu04-editar" target="actor-almacen">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

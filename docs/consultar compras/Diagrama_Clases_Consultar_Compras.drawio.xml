@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="Electron" version="29.6.1">
+  <diagram id="diag_clases_consultar_compras" name="Diagrama de Clases — Consultar compras">
+    <mxGraphModel dx="1420" dy="1050" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="titulo" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=18;fontColor=#1F4E79;fontStyle=1;" value="Diagrama de Clases — Capa Modelo (logic/) — Caso de Uso: Consultar compras" vertex="1">
+          <mxGeometry x="40" y="16" width="1340" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitulo" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#666666;" value="Proyecto PMV Plataforma Legalis — Nueva clase de consulta administrativa (logic/consulta_compras_admin.py) y su relación de solo lectura con las clases existentes sin modificar (Usuario, Plantilla y Compra)." vertex="1">
+          <mxGeometry x="40" y="56" width="1340" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="cls_consulta_compras_admin" parent="1" style="swimlane;fontStyle=1;align=center;startSize=26;html=1;collapsible=0;fillColor=#DCE6F1;strokeColor=#1F4E79;fontColor=#1F4E79;fontSize=13;" value="ConsultaComprasAdmin  (logic/consulta_compras_admin.py)" vertex="1">
+          <mxGeometry x="640" y="102" width="740" height="294" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3" parent="cls_consulta_compras_admin" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;fontStyle=2;fontColor=#555555;" value="«sin atributos de instancia: operaciones de solo lectura sobre compras, usuarios y plantillas»" vertex="1">
+          <mxGeometry x="0" y="26" width="740" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4" parent="cls_consulta_compras_admin" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;strokeColor=#1F4E79;" value="" vertex="1">
+          <mxGeometry x="0" y="46" width="740" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5" parent="cls_consulta_compras_admin" style="text;strokeColor=none;fillColor=#F2F2F2;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontStyle=2;fontColor=#555555;fontSize=11;" value="— Preparación y validación de filtros (RN10, RN11) —" vertex="1">
+          <mxGeometry x="0" y="54" width="740" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c6" parent="cls_consulta_compras_admin" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ normalizar_texto_busqueda(texto) {método de clase} : texto" vertex="1">
+          <mxGeometry x="0" y="74" width="740" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c7" parent="cls_consulta_compras_admin" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ validar_resultado_filtro(resultado) {método de clase} : texto | None" vertex="1">
+          <mxGeometry x="0" y="94" width="740" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c8" parent="cls_consulta_compras_admin" style="text;strokeColor=none;fillColor=#F2F2F2;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontStyle=2;fontColor=#555555;fontSize=11;" value="— Formateo de salida para pantalla y PDF (RN06, RN07, RN08) —" vertex="1">
+          <mxGeometry x="0" y="114" width="740" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c9" parent="cls_consulta_compras_admin" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ formatear_precio(precio) {método de clase} : texto" vertex="1">
+          <mxGeometry x="0" y="134" width="740" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c10" parent="cls_consulta_compras_admin" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ formatear_fecha_hora(fecha_hora) {método de clase} : texto" vertex="1">
+          <mxGeometry x="0" y="154" width="740" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c11" parent="cls_consulta_compras_admin" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ formatear_campo_historico(valor) {método de clase} : texto" vertex="1">
+          <mxGeometry x="0" y="174" width="740" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c12" parent="cls_consulta_compras_admin" style="text;strokeColor=none;fillColor=#F2F2F2;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontStyle=2;fontColor=#555555;fontSize=11;" value="— Consultas de solo lectura en SQLite (RN05–RN09, RN11–RN15) —" vertex="1">
+          <mxGeometry x="0" y="194" width="740" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c13" parent="cls_consulta_compras_admin" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ obtener_indicadores_generales() {método de clase} : (bool, indicadores | código)" vertex="1">
+          <mxGeometry x="0" y="214" width="740" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c14" parent="cls_consulta_compras_admin" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ listar_transacciones(texto_busqueda, resultado) {método de clase} : (bool, filas | código)" vertex="1">
+          <mxGeometry x="0" y="234" width="740" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c15" parent="cls_consulta_compras_admin" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ obtener_datos_panel(texto_busqueda, resultado) {método de clase} : (bool, datos | código)" vertex="1">
+          <mxGeometry x="0" y="254" width="740" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c16" parent="cls_consulta_compras_admin" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=11;" value="+ obtener_datos_informe_pdf() {método de clase} : (bool, datos | código)" vertex="1">
+          <mxGeometry x="0" y="274" width="740" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="cls_usuario" parent="1" style="swimlane;fontStyle=1;align=center;startSize=26;html=1;collapsible=0;fillColor=#E7E6E6;strokeColor=#7F7F7F;fontColor=#404040;fontSize=13;" value="Usuario  (logic/usuario.py)" vertex="1">
+          <mxGeometry x="40" y="102" width="450" height="146" as="geometry"/>
+        </mxCell>
+        <mxCell id="c17" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10.5;fontStyle=2;fontColor=#555555;" value="«clase existente: no se modifica»" vertex="1">
+          <mxGeometry x="0" y="26" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c18" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10.5;" value="+ id : entero" vertex="1">
+          <mxGeometry x="0" y="46" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c19" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10.5;" value="+ nombre_completo : texto  {consultado y filtro}" vertex="1">
+          <mxGeometry x="0" y="66" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c20" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10.5;" value="+ correo_electronico : texto  {consultado}" vertex="1">
+          <mxGeometry x="0" y="86" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c21" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10.5;" value="+ rol : texto  {ADMINISTRADOR / CLIENTE}" vertex="1">
+          <mxGeometry x="0" y="106" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c22" parent="cls_usuario" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10.5;fontStyle=2;fontColor=#555555;" value="… contraseña nunca expuesta; otros métodos (CU-01, CU-02)" vertex="1">
+          <mxGeometry x="0" y="126" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="cls_compra" parent="1" style="swimlane;fontStyle=1;align=center;startSize=26;html=1;collapsible=0;fillColor=#E7E6E6;strokeColor=#7F7F7F;fontColor=#404040;fontSize=13;" value="Compra  (logic/compra.py)" vertex="1">
+          <mxGeometry x="40" y="358" width="450" height="154" as="geometry"/>
+        </mxCell>
+        <mxCell id="c23" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10.5;fontStyle=2;fontColor=#555555;" value="«clase existente: no se modifica»" vertex="1">
+          <mxGeometry x="0" y="26" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c24" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10.5;" value="«tabla compras: id, usuario_id, plantilla_id, resultado»" vertex="1">
+          <mxGeometry x="0" y="46" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c25" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10.5;" value="«snapshot histórico: codigo_transaccion, nombre_plantilla,»" vertex="1">
+          <mxGeometry x="0" y="66" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c26" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10.5;" value="«categoria_plantilla, version_plantilla, precio_pagado, fecha_hora»" vertex="1">
+          <mxGeometry x="0" y="86" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c27" parent="cls_compra" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;strokeColor=#7F7F7F;" value="" vertex="1">
+          <mxGeometry x="0" y="106" width="450" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="c28" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10.5;" value="+ verificar_compra_previa(...) / tiene_compra_exitosa(...)" vertex="1">
+          <mxGeometry x="0" y="114" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c29" parent="cls_compra" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10.5;" value="+ validar_resultado_simulacion(...) / registrar_compra(...)" vertex="1">
+          <mxGeometry x="0" y="134" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="cls_plantilla" parent="1" style="swimlane;fontStyle=1;align=center;startSize=26;html=1;collapsible=0;fillColor=#E7E6E6;strokeColor=#7F7F7F;fontColor=#404040;fontSize=13;" value="Plantilla  (logic/plantilla.py)" vertex="1">
+          <mxGeometry x="40" y="588" width="450" height="126" as="geometry"/>
+        </mxCell>
+        <mxCell id="c30" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10.5;fontStyle=2;fontColor=#555555;" value="«clase existente: no se modifica»" vertex="1">
+          <mxGeometry x="0" y="26" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c31" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10.5;" value="+ id : entero" vertex="1">
+          <mxGeometry x="0" y="46" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c32" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10.5;" value="+ estado : texto  {consultado: conteo estado = ACTIVO}" vertex="1">
+          <mxGeometry x="0" y="66" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c33" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10.5;" value="+ archivo_word : texto  {protegido, nunca expuesto ni descargado}" vertex="1">
+          <mxGeometry x="0" y="86" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="c34" parent="cls_plantilla" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=6;overflow=hidden;rotatable=0;fontFamily=Courier New;fontSize=10.5;fontStyle=2;fontColor=#555555;" value="… otros atributos y métodos (CU-04, Tienda, Detalle)" vertex="1">
+          <mxGeometry x="0" y="106" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="dep_cca_u" edge="1" parent="1" source="cls_consulta_compras_admin" target="cls_usuario" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;startArrow=none;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=11;fontColor=#1F4E79;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.22;exitDx=0;exitDy=0;entryX=1;entryY=0.45;entryDx=0;entryDy=0;" value="«consulta solo lectura»
+nombre_completo, correo_electronico">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-18" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep_cca_c" edge="1" parent="1" source="cls_consulta_compras_admin" target="cls_compra" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;startArrow=none;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=11;fontColor=#1F4E79;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.72;exitDx=0;exitDy=0;entryX=1;entryY=0.32;entryDx=0;entryDy=0;" value="«consulta solo lectura»
+snapshot histórico y resultados">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="565" y="314"/>
+              <mxPoint x="565" y="413"/>
+            </Array>
+            <mxPoint x="0" y="-18" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep_cca_p" edge="1" parent="1" source="cls_consulta_compras_admin" target="cls_plantilla" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;startArrow=none;html=1;strokeColor=#1F4E79;strokeWidth=2;fontSize=11;fontColor=#1F4E79;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.14;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="«consulta solo lectura»
+conteo estado = ACTIVO">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="744" y="651"/>
+            </Array>
+            <mxPoint x="-30" y="-18" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_u_c" edge="1" parent="1" source="cls_usuario" target="cls_compra" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;startArrow=none;html=1;strokeColor=#7F7F7F;strokeWidth=1.5;fontSize=10.5;fontColor=#555555;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="realiza [CLIENTE] (1 : 0..*)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_p_c" edge="1" parent="1" source="cls_plantilla" target="cls_compra" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;startArrow=none;html=1;strokeColor=#7F7F7F;strokeWidth=1.5;fontSize=10.5;fontColor=#555555;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" value="es adquirida en (1 : 0..*)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note_const" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#999999;align=left;spacingLeft=10;spacingRight=8;verticalAlign=top;fontSize=11;fontColor=#333333;" value="&lt;b&gt;Constantes de clase y convenciones (ConsultaComprasAdmin)&lt;/b&gt;&lt;br&gt;• &lt;b&gt;RESULTADOS_PERMITIDOS:&lt;/b&gt; ('ÉXITO', 'NO APROBADO', 'EXCEPCIÓN DEL SISTEMA') (RN10, RN11).&lt;br&gt;• &lt;b&gt;TEXTO_NO_REGISTRADO:&lt;/b&gt; 'No registrado' para campos históricos NULL sin leer datos vigentes de plantillas (RN08).&lt;br&gt;• &lt;b&gt;Códigos de resultado (Tipo C — base de datos):&lt;/b&gt; (True, indicadores | filas | datos) o (False, 'ERROR_BD').&lt;br&gt;• &lt;b&gt;Ordenamiento (RN09):&lt;/b&gt; fecha_hora DESC; registros con fecha_hora NULL al final ordenados por compras.id DESC.&lt;br&gt;• &lt;b&gt;Búsqueda (RN11):&lt;/b&gt; strip() y SQLite LIKE sobre usuarios.nombre_completo o compras.nombre_plantilla; resultado inválido se trata como «Todos»." vertex="1">
+          <mxGeometry x="40" y="755" width="570" height="255" as="geometry"/>
+        </mxCell>
+        <mxCell id="note_arq" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#999999;align=left;spacingLeft=10;spacingRight=8;verticalAlign=top;fontSize=11;fontColor=#333333;" value="&lt;b&gt;Reglas de arquitectura MVC y alcance del incremento (RN17–RN19)&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Separación estricta MVC:&lt;/b&gt; ConsultaComprasAdmin nunca importa Flask, session ni flash, ni genera HTML; solo ejecuta consultas SELECT parametrizadas (?) mediante database/conexion.py con PRAGMA foreign_keys = ON.&lt;br&gt;• &lt;b&gt;Responsabilidades del Controlador (controllers/consulta_compras_admin.py):&lt;/b&gt; valida requiere_rol('ADMINISTRADOR') y cabeceras de no caché en cada solicitud HTTP (RN02–RN04), renderiza templates/consultar_compras.html, construye en memoria el «Informe general de transacciones» en PDF (RN15) y lo entrega como adjunto sin archivos huérfanos (RN16).&lt;br&gt;• &lt;b&gt;Solo lectura y confidencialidad:&lt;/b&gt; no existen métodos de inserción, edición ni eliminación; jamás consulta usuarios.contrasena_hash ni plantillas.archivo_word (almacen_privado/plantillas_word/).&lt;br&gt;• &lt;b&gt;Clases no involucradas:&lt;/b&gt; RecuperacionContrasena (logic/recuperacion.py, CU-003) no participa en este módulo." vertex="1">
+          <mxGeometry x="640" y="755" width="740" height="255" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
